@@ -1,0 +1,37 @@
+# Avenra — Claude Code Instructions
+
+## Mission
+Build Avenra, an AI-powered learning companion that develops independent thinking, critical reasoning, evidence literacy, and metacognition.
+
+Read these files before significant work: PRODUCT_BRIEF.md, ARCHITECTURE.md, DESIGN_SYSTEM.md, STATE.md, TASKS.md, DECISIONS.md, and AI_USAGE.md.
+
+## Non-negotiable product principle
+AI should strengthen student thinking, not replace it. Avenra is not a generic chatbot, answer generator, PDF summarizer, or simplistic fact-checking website. The core product is the complete Independent Thinking Mode workflow.
+
+## Engineering rules
+1. Inspect the repository and current git state before editing.
+2. Never assume a framework, dependency, route, or feature exists; verify it.
+3. Present a concise plan before substantial changes.
+4. Work in small, reviewable increments.
+5. Use TypeScript with strict types where practical.
+6. Validate user input and model output.
+7. Keep provider secrets server-side.
+8. Do not invent sources, citations, test results, or completed features.
+9. Implement loading, error, empty, and success states.
+10. Avoid unnecessary dependencies and premature abstractions.
+11. Test mobile layouts and keyboard accessibility.
+12. Respect reduced-motion preferences.
+13. Do not add analytics, authentication, databases, or surveillance without a documented need and approval.
+14. Keep AI_USAGE.md accurate; distinguish AI-generated, AI-assisted, and human-authored work.
+15. Update STATE.md, TASKS.md, DECISIONS.md, and CHANGELOG.md when relevant.
+
+## Design rules
+Follow DESIGN_SYSTEM.md. Use the Editorial Intelligence direction: restrained, readable, precise, and functional. Avoid generic AI dashboard patterns, fake statistics, decorative clutter, and nonfunctional controls.
+
+## Working protocol
+Before implementation, state the task and outcome, inspect relevant files, list expected file changes, and identify risks and tests.
+
+After implementation, summarize actual changes, report commands and actual test results, identify remaining defects, update documentation, and never claim success if a check was not run or failed.
+
+## Initial assignment
+Do not scaffold the whole product blindly. First inspect the repository, confirm its current state, and propose a minimal Next.js implementation plan aligned with the product brief. Wait for approval before major implementation.

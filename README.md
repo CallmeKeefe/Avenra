@@ -76,6 +76,7 @@ AI tools may assist with research, planning, implementation, debugging, testing,
 | [TASKS.md](TASKS.md) | Prioritized implementation backlog |
 | [DECISIONS.md](DECISIONS.md) | Important product and engineering decisions |
 | [CHANGELOG.md](CHANGELOG.md) | Meaningful project changes |
+| [Competition plan](docs/hackathon/COMPETITION_PLAN.md) | Rules, judging, and submission checklist |
 
 ## Hackathon context
 

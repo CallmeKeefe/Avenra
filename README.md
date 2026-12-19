@@ -1,157 +1,101 @@
-Avenra
+# Avenra
 
-Think independently. Learn deeply.
+### Think independently. Learn deeply.
 
-An AI-powered learning companion designed to develop independent thinking, critical reasoning, and metacognition.
+Avenra is an AI-powered learning companion being developed to help students strengthen **independent thinking, critical reasoning, evidence literacy, and metacognition**.
 
-Avenra explores a different approach to educational AI: instead of simply giving students answers, it helps them understand how they think, question information, evaluate evidence, and develop their own conclusions.
+> AI should strengthen human thinking, not replace it.
 
-«AI should strengthen human thinking, not replace it.»
+## The problem
 
----
+Students encounter a high volume of online information, including unsupported claims, misleading arguments, and AI-generated material. Answer-first AI tools can also make it easy to outsource the reasoning that learning is meant to develop.
 
-The Problem
+Avenra explores a different approach: guide students through forming, examining, and revising their own conclusions.
 
-Students increasingly encounter enormous amounts of information online, including AI-generated content, misleading claims, incomplete explanations, and unsupported opinions.
+## Product principles
 
-At the same time, conventional AI assistants make it easy to outsource reasoning. Students can receive polished answers without necessarily understanding the evidence or thinking behind them.
+- **Metacognition first:** help learners notice what they know, what they do not know, and how their thinking changes.
+- **Reasoning over answer generation:** ask useful questions before offering explanations.
+- **Evidence over confidence:** examine sources, counterarguments, and uncertainty.
+- **Transparency over false certainty:** distinguish supported, contradicted, and insufficiently evidenced claims.
+- **Independence over dependency:** gradually reduce scaffolding so learners can apply the process without AI.
 
-This creates an important educational challenge:
+## Planned MVP: Independent Thinking Mode
 
-How can AI help students become better thinkers without making them dependent on AI?
+1. **Encounter** — introduce a topic, question, or claim.
+2. **Think** — record an initial position, rationale, and confidence.
+3. **Investigate** — identify questions and examine relevant sources.
+4. **Challenge** — test assumptions and consider alternative explanations.
+5. **Verify** — assess claims against evidence and disclose uncertainty.
+6. **Reflect** — compare initial and final reasoning and identify what was learned.
 
-Avenra is being developed to explore that question.
+The MVP is intended to complete this learning loop. Features will only be described as implemented after they have been built and tested.
 
-Our Vision
+## Planned systems
 
-Avenra aims to become an intelligent learning environment that helps students:
+- **Critical Thinking Coach:** prompts learners to examine assumptions and arguments.
+- **Metacognition Engine:** supports reflection and confidence calibration.
+- **Evidence Explorer:** helps inspect sources and evaluate claims.
+- **Digital Media Literacy:** teaches careful evaluation of online information without unsupported AI/bot-detection claims.
 
-- Think critically rather than accept information automatically.
-- Recognize assumptions and weaknesses in their reasoning.
-- Distinguish evidence, interpretation, and opinion.
-- Investigate original and credible sources.
-- Understand uncertainty and calibrate confidence.
-- Reflect on how their understanding changes.
-- Become increasingly independent learners.
+## Development status
 
-The goal is not to make students agree with AI. It is to help them develop the ability to reach and defend their own conclusions.
+**Status:** Early project foundation; application implementation has not started.
 
-Core Principles
+Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The initial target is a focused, responsive web application—not separate native mobile and desktop apps.
 
-1. Metacognition First
+## Technology direction
 
-Students should understand their own thinking.
+The proposed stack is Next.js App Router, React, TypeScript, Tailwind CSS, accessible reusable UI components, server-side AI integration, source-backed evidence retrieval, Vercel deployment, and Playwright testing.
 
-Avenra encourages learners to plan, monitor, and evaluate their reasoning, including recognizing what they know, what they do not know, and what could change their minds.
+These are planned choices, not a claim that the stack has already been implemented. Final dependencies and architecture will be recorded as they are selected.
 
-2. Critical Thinking Over Answer Generation
+## Responsible AI and disclosure
 
-Rather than immediately producing complete answers, Avenra encourages questioning, examination of assumptions, alternative explanations, and reasoned conclusions.
+AI tools may assist with research, planning, implementation, debugging, testing, and documentation. Their use will be disclosed accurately in [AI_USAGE.md](AI_USAGE.md). Generated code must be reviewed and tested before it is treated as complete.
 
-3. Evidence Over Confidence
+## Privacy principles
 
-Claims should be examined against available evidence. Avenra should distinguish supported claims, contradicted claims, and situations where evidence is insufficient.
+- Collect only data necessary for the learning experience.
+- Prefer local storage for the initial prototype where practical.
+- Clearly disclose when information is sent to an external AI or evidence provider.
+- Do not introduce background recording or surveillance.
+- Keep API credentials on the server.
+- Avoid presenting AI output as authoritative or infallible.
 
-4. Transparency Over Artificial Certainty
+## Repository guide
 
-AI-generated explanations are not automatically true. Sources, limitations, uncertainty, and reasoning should be made visible.
+| File | Purpose |
+|---|---|
+| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | Product vision, users, problem, and MVP |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Proposed technical architecture |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Visual and interaction principles |
+| [AI_USAGE.md](AI_USAGE.md) | AI-tool and contribution disclosure |
+| [CLAUDE.md](CLAUDE.md) | Instructions for the primary coding agent |
+| [STATE.md](STATE.md) | Current project state and next action |
+| [TASKS.md](TASKS.md) | Prioritized implementation backlog |
+| [DECISIONS.md](DECISIONS.md) | Important product and engineering decisions |
+| [CHANGELOG.md](CHANGELOG.md) | Meaningful project changes |
 
-5. Independence Over Dependency
+## Hackathon context
 
-The learning experience should gradually transfer responsibility from AI to the student.
+- **Event:** Cosmo Hacks 2026
+- **Theme:** Tech for Student & Community Life
+- **Division:** Middle & High School
+- **Submission:** public GitHub repository and 2–3 minute demo video
+- **Demo requirement:** state “Middle/High School” at the beginning
+- **AI use:** disclose tools and contributions according to organizer rules
+- **Build deadline recorded by the team:** January 19, 2027, 5:00 AM WIB
 
-Success means students can apply their reasoning skills without needing Avenra.
+Check the official event pages for the latest requirements:
+- https://cosmohacks.com/
+- https://cosmohacks.com/judging.html
+- https://cosmohacks.devpost.com/
 
----
+## License
 
-Core Learning Experience
-
-The planned learning workflow consists of six stages:
-
-Stage| Purpose
-Encounter| Introduce a topic, claim, article, or learning material.
-Think| Record an initial position, reasoning, and confidence.
-Investigate| Identify questions and independently explore evidence.
-Challenge| Examine assumptions, contradictions, and alternative explanations.
-Verify| Evaluate claims against credible sources and available evidence.
-Reflect| Review what changed, why it changed, and what was learned.
-
-Planned Systems
-
-- Critical Thinking Coach — challenges assumptions and encourages reasoned arguments.
-- Metacognition Engine — supports reflection, confidence calibration, and awareness of learning.
-- Evidence Explorer — helps investigate claims and examine source material.
-- Digital Media Literacy — develops awareness of unreliable information, misleading arguments, and synthetic online content.
-
-These are product design goals, not claims that every system is already implemented.
-
----
-
-Development Status
-
-Project stage: Hackathon development.
-
-Avenra is being developed for Cosmo Hacks 2026 under the theme:
-
-Tech for Student & Community Life
-
-The initial product focus is Independent Thinking Mode: a guided experience in which students examine a claim, investigate evidence, challenge their initial assumptions, and reflect on their reasoning.
-
-Features will be marked as implemented only after they are built and tested.
-
-Technology
-
-The final technology stack will be documented as implementation decisions are made.
-
-The project is intended to use modular components for learning guidance, evidence evaluation, and metacognitive reflection.
-
-AI Usage and Development Transparency
-
-Avenra is an AI-assisted development project.
-
-AI coding tools may be used to support research, planning, implementation, debugging, testing, and documentation.
-
-The project aims to maintain transparent attribution:
-
-- AI-generated and AI-assisted contributions should be documented.
-- Product direction and development decisions should be traceable.
-- Implementations should be reviewed and tested.
-- Development history should reflect actual work.
-- AI usage should be disclosed according to competition requirements.
-
-See "AI_USAGE.md" (AI_USAGE.md) for the project's disclosure record when available.
-
-Privacy and Responsible AI
-
-Avenra's intended design principles include:
-
-- Collect only information necessary for the learning experience.
-- Make data processing and external AI services transparent.
-- Avoid unnecessary background monitoring or surveillance.
-- Do not treat AI-generated conclusions as unquestionable facts.
-- Avoid unsupported claims about detecting bots or AI-generated content.
-- Protect student information and use appropriate consent mechanisms.
-
-Privacy and security requirements will be documented as the architecture develops.
-
-Contributing
-
-Contributions, feedback, and thoughtful discussion are welcome.
-
-Before contributing, please review the project's contribution guidelines and code of conduct.
-
-Hackathon
-
-Event: Cosmo Hacks 2026
-Theme: Tech for Student & Community Life
-Division: Middle & High School
-
-Avenra is being developed as a student-focused project addressing the challenges of independent learning, information evaluation, and critical thinking.
-
-License
-
-This project is licensed under the MIT License. See "LICENSE" (LICENSE) for details.
+Avenra is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ---
 
-Avenra — Think independently. Learn deeply.
+**Avenra — Think independently. Learn deeply.**

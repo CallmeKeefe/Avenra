@@ -11,13 +11,12 @@ This file records AI tools used in the development of Avenra and the nature of t
 - Do not invent dates, tools, prompts, or contribution percentages.
 - Follow the competition's latest disclosure instructions.
 
-## Tools
-Claude Code is the selected primary coding environment. Actual use and contributions must be recorded as they occur. Add other tools only when used.
+## Tools and activity log
 
-## Activity log
-| Date (WIB) | Tool | Purpose | AI contribution | Human review / contribution | Evidence |
+| Date (WIB) | Tool | Purpose | AI contribution | Human contribution / review | Evidence |
 |---|---|---|---|---|---|
-| Pending | Claude Code | Planned primary coding agent | Not yet recorded | Not yet recorded | Add commit or PR reference after use |
+| 2026-12-20 | ChatGPT (GPT-6) | Initial repository documentation and planning | Drafted/refined README, product brief, architecture, design-system guidance, project instructions, and planning documents | Project owner supplied the core product vision and selected Claude Code, Editorial Intelligence, and Vercel. Owner review of each document remains part of the next step. | Initial repository commits |
+| Pending | Claude Code | Planned primary coding agent | No implementation contribution recorded yet | Not yet applicable | Add commit or PR reference after use |
 
 ## Contribution categories
 - **AI-generated:** content or code substantially produced by an AI tool.

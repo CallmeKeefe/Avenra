@@ -8,13 +8,14 @@ description: Design or review Avenra's learning workflow, prompts, feedback, ref
 ## Product principle
 AI should develop the learner's thinking, not replace it. Avenra should gradually make itself less necessary as the learner becomes more capable.
 
-## Six-stage workflow
+## Seven-stage workflow
 1. Encounter: student submits a topic, claim, article, or study material.
 2. Think: capture initial position, rationale, confidence, and what evidence could change the student's mind.
-3. Investigate: help formulate questions and find original sources; the student does the investigating.
-4. Challenge: surface assumptions, missing evidence, alternatives, contradictions, and reasoning weaknesses respectfully.
-5. Verify: present inspectable source evidence with Supported, Contradicted, or Insufficient evidence labels. Explain uncertainty.
-6. Reflect: compare initial and final reasoning, identify decisive evidence and remaining questions, and calibrate confidence.
+3. Attempt: make a first reasoning attempt; identify where it is uncertain.
+4. Investigate: help formulate questions and find original sources; the student does the investigating.
+5. Challenge: surface assumptions, missing evidence, alternatives, contradictions, and reasoning weaknesses respectfully.
+6. Verify: present inspectable source evidence with Supported, Contradicted, Mixed / Contested, or Insufficient evidence labels. Explain uncertainty.
+7. Reflect and Transfer: compare initial and final reasoning, identify decisive evidence and remaining questions, calibrate confidence, and apply the process to a new task without AI.
 
 ## Learning safeguards
 - Ask for the student's thinking before revealing a complete answer when pedagogically appropriate.

@@ -45,3 +45,4 @@ blob-report/
 # Local temporary files
 .tmp/
 .temp/
+.devswarm-temp/

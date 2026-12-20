@@ -22,6 +22,7 @@ Support the student's investigation with inspectable sources. Retrieval is not t
 Use exactly these evidence states:
 - Supported: available reliable evidence supports the specific claim.
 - Contradicted: available reliable evidence conflicts with the specific claim.
+- Mixed / Contested: evidence points both ways or sources disagree; the claim cannot be settled as Supported or Contradicted.
 - Insufficient evidence: the available evidence does not justify either conclusion.
 
 A claim must be narrow enough to evaluate. Break compound claims into separate propositions. Distinguish absence of evidence from evidence of absence. Explain source limitations and disagreement.

@@ -31,7 +31,7 @@ If the project supports a narrower device, include it. Do not claim a viewport w
 - Dialogs and menus must fit within the viewport and remain keyboard accessible.
 
 ## Avenra-specific behavior
-- The six-stage thinking workflow should feel focused on mobile: show the current stage and a clear next action, not six dense panels at once.
+- The seven-stage thinking workflow should feel focused on mobile: show the current stage and a clear next action, not seven dense panels at once.
 - Evidence comparison may become stacked sections on mobile and side-by-side panels on wide screens.
 - Reflection comparison must remain understandable when stacked vertically.
 - Preserve the student's reasoning and context when navigating between stages.

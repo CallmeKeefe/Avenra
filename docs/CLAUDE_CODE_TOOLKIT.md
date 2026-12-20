@@ -9,7 +9,7 @@ This toolkit combines reusable skills with carefully selected integrations. It i
 | `/avenra-design` | Plan visual direction, page hierarchy, components, and interaction patterns. |
 | `/avenra-responsive` | Implement and verify mobile, tablet, and desktop layouts. |
 | `/avenra-ux-review` | Critique a UI for usability, visual quality, accessibility, and generic AI patterns. |
-| `/avenra-learning-experience` | Design the six-stage learning experience and metacognitive prompts. |
+| `/avenra-learning-experience` | Design the seven-stage learning experience and metacognitive prompts. |
 | `/avenra-backend-architecture` | Evaluate backend, Momen, data, security, and privacy decisions. |
 | `/avenra-evidence-engineering` | Build source retrieval and evidence provenance with Firecrawl. |
 | `/avenra-implementation` | Execute bounded tasks with acceptance criteria and honest test reporting. |

@@ -51,8 +51,6 @@ Use explicit TypeScript types and validate untrusted model output at runtime.
 ## Unresolved architectural choices
 - AI provider and data-processing terms (see OQ-1).
 - Localization approach and reviewer (OQ-6).
-- Local-AI phase and device policy (OQ-7).
-- Analytics (OQ-8).
 
 These choices must be resolved before implementation; the architecture above is the accepted foundation.
 

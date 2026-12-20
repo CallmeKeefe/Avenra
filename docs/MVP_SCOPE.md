@@ -70,7 +70,7 @@ The task's priority list is used as the delivery order. Each item is expected to
 
 ### 4.2 Technical scope
 
-- Client: responsive web app; browser-local storage for sessions (technology unresolved: see `PRODUCT_SPEC_V1.md` OQ-4).
+- Client: responsive web app; browser-local storage for sessions (accepted in principle per D-006; Dexie.js/IndexedDB subject to implementation validation).
 - Server: thin API layer for AI and (optionally) retrieval; no client secrets; server-side input and output validation.
 - Model: provider-independent adapter interface; provider selection is an open choice (OQ-1). No model download or local inference in V1.
 - Evidence: optional retrieval adapter (Firecrawl is a candidate tool, not an adopted dependency) with provenance fields; manual path is a complete fallback.

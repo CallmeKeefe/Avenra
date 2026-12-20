@@ -35,3 +35,15 @@ After implementation, summarize actual changes, report commands and actual test 
 
 ## Initial assignment
 Do not scaffold the whole product blindly. First inspect the repository, confirm its current state, and propose a minimal Next.js implementation plan aligned with the product brief. Wait for approval before major implementation.
+
+## Skill routing
+Use the project skills in `.claude/skills/` when relevant:
+- UI direction or new screens: `/avenra-design`
+- Responsive layout and viewport QA: `/avenra-responsive`
+- Visual/usability critique: `/avenra-ux-review`
+- Learning flow and metacognition: `/avenra-learning-experience`
+- Backend, Momen, data, privacy, or security: `/avenra-backend-architecture`
+- Firecrawl, source retrieval, and citations: `/avenra-evidence-engineering`
+- Bounded implementation and verification: `/avenra-implementation`
+
+For substantial UI work, use design -> implementation -> responsive verification -> UX review. Do not invoke every skill for every task; load only the skills relevant to the work. See `docs/CLAUDE_CODE_TOOLKIT.md` for integrations and reuse guidance.

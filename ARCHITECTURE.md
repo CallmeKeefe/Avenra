@@ -1,7 +1,7 @@
 # Architecture
 
 ## Status
-Proposed foundation architecture — accepted in principle, pending implementation validation and resolution of OQ-1 (AI provider), OQ-4 (storage technology), OQ-8 (no analytics), OQ-6 (localization reviewer), and OQ-9 (sensitive input handling). Update this document when implementation details are validated.
+Proposed foundation architecture — accepted in principle, subject to implementation validation. D-006 (persistence) and D-013 (no analytics) are accepted. OQ-1 (AI provider), OQ-6 (localization), and OQ-9 (sensitive input handling) remain unresolved. Update this document when implementation details are validated.
 
 ## Application shape
 Build one responsive Next.js web application with modular services. Do not begin with a multi-agent system or separate native applications.

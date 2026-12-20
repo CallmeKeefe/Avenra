@@ -16,10 +16,13 @@ Learners should become better able to explain their position, identify assumptio
 
 1. **Encounter:** enter a topic, question, claim, or short piece of material.
 2. **Think:** record an initial position, rationale, confidence from 0–100%, and what evidence might change their mind.
-3. **Investigate:** turn the topic into investigable questions and inspect original sources.
-4. **Challenge:** examine assumptions, definitions, missing evidence, contradictions, and alternative explanations.
-5. **Verify:** assess claims against traceable evidence. Use supported, contradicted, or insufficient evidence as provisional labels, not absolute truth labels.
-6. **Reflect:** record final position, confidence, reasoning, evidence that mattered, remaining uncertainty, and next questions.
+3. **Attempt:** make a first attempt at a reasoning step and identify where it is uncertain.
+4. **Investigate:** turn the topic into investigable questions and inspect original sources.
+5. **Challenge:** examine assumptions, definitions, missing evidence, contradictions, and alternative explanations.
+6. **Verify:** assess claims against traceable evidence. Use supported, contradicted, or insufficient evidence as provisional labels, not absolute truth labels.
+7. **Reflect and Transfer:** record final position, confidence, reasoning, evidence that mattered, remaining uncertainty, and next questions; apply the process to a new task without AI.
+
+**Stage-model note:** Avenra uses these seven conceptual stages.
 
 ## MVP acceptance criteria
 - Start a learning session.
@@ -32,6 +35,7 @@ Learners should become better able to explain their position, identify assumptio
 - Complete the workflow on a mobile-sized screen.
 - Recover gracefully from loading, network, and model errors.
 - Use the workflow without being forced to create an account.
+- Persist sessions locally using IndexedDB (Dexie.js).
 
 ## Non-goals
 Native mobile apps, always-on background agents, social networks, model marketplaces, definitive AI/bot detection, psychological diagnosis, and claims of proven long-term educational improvement.

@@ -142,7 +142,7 @@ Do not create the Vercel project before the application scaffold exists. Once th
 ## Definition of done
 
 Avenra is ready for the hackathon only when:
-- The complete six-stage workflow works.
+- The complete seven-stage workflow works.
 - The student retains meaningful reasoning responsibility.
 - Evidence and citations are traceable or limitations are explicit.
 - Initial and final reflections can be compared.

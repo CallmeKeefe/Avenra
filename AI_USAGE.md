@@ -25,11 +25,11 @@ This file records AI tools used in the development of Avenra and the nature of t
 - **Human decision / verification:** product choices, prioritization, review, manual testing, and acceptance decisions made by the project owner.
 
 ## Submission disclosure — complete before submitting
-- Tools and models actually used: ChatGPT (GPT-6), Claude Code (Claude SDK)
-- Main tasks performed by AI: drafting and reconciling repository documentation (README, product brief, architecture, design-system guidance, project instructions, spec foundation, MVP scope, research basis, decisions, state, tasks, AI usage disclosure)
-- Main tasks and decisions performed by the student: core product vision, selected Claude Code, Editorial Intelligence visual identity, Vercel deployment target; owner review of each document pending
-- External APIs, libraries, datasets, and assets: none (no application code created; no packages installed)
-- Any reused code or prior work: none
-- How generated code was reviewed and tested: no application code generated; documentation reviewed for internal consistency (decision statuses, open-question register, workflow terminology, evidence labels); no runtime tests performed
+- Tools and models actually used: ChatGPT (GPT-6), Claude Code
+- Main tasks performed by AI: Drafting/refining repository documentation (README, product brief, architecture, design-system guidance, planning documents); AI-assisted drafting and reconciliation of project documentation in PR #3.
+- Main tasks and decisions performed by the student: Product vision and requirements; selected Claude Code, Editorial Intelligence, and Vercel; owner review of each document.
+- External APIs, libraries, datasets, and assets: None yet — no application code created.
+- Any reused code or prior work: None.
+- How generated code was reviewed and tested: No application code generated; documentation changes reviewed via PR #3; `git diff --check` clean.
 
 Do not estimate percentages unless the organizers specifically request them and a defensible method is available.

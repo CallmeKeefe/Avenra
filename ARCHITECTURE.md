@@ -1,7 +1,7 @@
 # Architecture
 
 ## Status
-Proposed foundation architecture — accepted in principle, subject to implementation validation. D-006 (persistence) and D-013 (no analytics) are accepted. OQ-1 (AI provider), OQ-6 (localization), and OQ-9 (sensitive input handling) remain unresolved. Update this document when implementation details are validated.
+Accepted foundation architecture. Update this document when implementation details are validated.
 
 ## Application shape
 Build one responsive Next.js web application with modular services. Do not begin with a multi-agent system or separate native applications.
@@ -50,9 +50,11 @@ Use explicit TypeScript types and validate untrusted model output at runtime.
 
 ## Unresolved architectural choices
 - AI provider and data-processing terms (see OQ-1).
-- Localization approach and reviewer (OQ-6).
+- Sensitive input handling (OQ-9).
 
-These choices must be resolved before implementation; the architecture above is the accepted foundation.
+For the complete list of project open questions across architecture, product, and evaluation, refer to `docs/PRODUCT_SPEC_V1.md` §7.
+
+These architectural choices must be resolved before implementation; the architecture above is the accepted foundation.
 
 ## AI boundary
 - AI calls must happen server-side.

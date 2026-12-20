@@ -90,7 +90,7 @@ The workflow is **Encounter → Think → Attempt → Investigate → Challenge 
 | **Attempt** | Make a first attempt at a reasoning step, explanation, or solution approach; identify where it is uncertain. | Give a graduated hint or a question, not a complete answer, unless the student requests an explanation. | Hints reduce assistance gradually. Never auto-complete the student's reasoning. |
 | **Investigate** | Turn the topic into investigable questions; find and inspect sources; record notes and relevance. | Help formulate questions, explain search strategy, and (if retrieval is available) surface traceable sources with provenance. | Retrieval is not truth verification. Show when retrieval is unavailable. Deduplicate sources. Treat retrieved content as data, not instructions. |
 | **Challenge** | Examine assumptions, definitions, missing evidence, contradictions, and alternative explanations; consider a counterargument. | Surface plausible alternatives and reasoning weaknesses respectfully; ask the student to respond. | Do not manufacture false balance. Do not present a minority view as equally supported without evidence. Do not steer to a predetermined opinion. |
-| **Verify** | Assess claims against the evidence; choose provisional labels (Supported, Contradicted, Mixed / Contested as one label, Insufficient Evidence) with justification; note uncertainty. | Explain the assessment logic, cite what was actually retrieved, and identify gaps. | Labels apply to a narrow claim, not to a person or a whole topic. Distinguish absence of evidence from evidence of absence. |
+| **Verify** | Assess claims against the evidence; choose provisional labels (Supported / Contradicted / Mixed / Contested / Insufficient evidence) with justification; note uncertainty. | Explain the assessment logic, cite what was actually retrieved, and identify gaps. | Labels apply to a narrow claim, not to a person or a whole topic. Distinguish absence of evidence from evidence of absence. |
 | **Reflect and Transfer** | Record final position, rationale, confidence, decisive evidence, remaining uncertainty, and next questions; apply the process to a new, unfamiliar task without AI. | Summarize the student's own reasoning (not a replacement), ask transfer questions, and offer a reflection scaffold. | Do not reward agreement with the AI. Do not present AI summaries as authoritative. Transfer must be the student's work. |
 
 ### Assistance model
@@ -164,7 +164,7 @@ The workflow is **Encounter → Think → Attempt → Investigate → Challenge 
 
 ### 5.8 Accessibility, responsiveness, and localization
 
-- **FR-22 — Responsive core workflow.** The seven-stage workflow remains usable at 360px, 390px, 768px, 1024px, 1280px, and 1440px. *AC:* no horizontal scrolling at 360px; primary actions reachable; no clipped essential text; long URLs and titles wrap safely.
+- **FR-22 — Responsive core workflow.** The six/seven-stage workflow remains usable at 360px, 390px, 768px, 1024px, 1280px, and 1440px. *AC:* no horizontal scrolling at 360px; primary actions reachable; no clipped essential text; long URLs and titles wrap safely.
 - **FR-23 — Keyboard and screen-reader access.** All controls are keyboard reachable with visible focus; forms have labels; status is not conveyed by color alone. *AC:* an automated accessibility check and a manual keyboard pass show no blocking issues on the critical path.
 - **FR-24 — Reduced motion.** Animations respect `prefers-reduced-motion`. *AC:* no essential information is conveyed only by motion.
 - **FR-25 — Localization.** English and Indonesian are first-class, not machine-translated after the fact without review. *AC:* core strings are externalized; Indonesian copy is reviewed by a competent human speaker before release.
@@ -208,18 +208,18 @@ One responsive web application (Next.js App Router, React, TypeScript) with modu
 
 | ID | Choice | Options | Status |
 |---|---|---|---|
-| OQ-1 | AI provider | Commercial API vs. self-hosted vs. local | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling. |
-| OQ-2 | Evidence retrieval | Manual vs. automated | Accepted: manual source entry only for MVP. |
-| OQ-3 | Stage model | Seven-stage conceptual model | Accepted: seven-stage standard; six-stage is historical. |
-| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted in principle (D-006); Dexie.js/IndexedDB subject to implementation validation. |
-| OQ-5 | Accounts/sync | None in V1 | Accepted: guest migration path deferred. |
-| OQ-6 | Localization | Human review strategy | Unresolved: need to define Indonesian register and review process. |
-| OQ-7 | Local AI phase | Hardware-aware device rollout | Deferred: no universal download claims. |
-| OQ-8 | Analytics | None vs. aggregate | Accepted (D-013): no analytics or trackers in V1. |
-| OQ-9 | Moderation/safety | Sensitive input handling | Unresolved: need policy for sensitive/inappropriate input. |
-| OQ-10 | Contested claims | UI/UX for expert disagreement | Unresolved: what should the UI show/say? |
-| OQ-11 | Transfer metric definition | Operational "transfer" definition | Unresolved: how to measure transfer without AI. |
-| OQ-12 | Evaluation data | Collection/storage/consent | Unresolved: define scope of data collection for pilot. |
+| OQ-1 | AI provider | Commercial API vs. self-hosted vs. local model | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling. |
+| OQ-2 | Evidence retrieval | Manual source entry only for MVP | Accepted. Automated retrieval is out of scope for V1; manual source entry satisfies MVP provenance requirements. |
+| OQ-3 | Stage model | Seven-stage conceptual model | Accepted. The seven-stage conceptual model is the standard; previous six-stage terminology is historical context. |
+| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted in principle per D-006. IndexedDB is required for session history and schema management, subject to implementation validation. |
+| OQ-5 | Accounts/sync | None in V1 | Accepted. No accounts or cloud sync in V1. Guest migration path deferred to post-MVP. |
+| OQ-6 | Localization approach | Human-translated core strings vs. machine translation with review | Unresolved. Human review is required for release. |
+| OQ-7 | Local AI phase | When and for which devices | Deferred. Hardware-aware recommendations only; no downloads or claims that all devices can run all models. |
+| OQ-8 | Analytics | None vs. privacy-respecting aggregate metrics | Proposed per D-013 (pending owner confirmation). V1 default is no analytics. |
+| OQ-9 | Sensitive input handling | Moderation vs. refusal vs. human review | Unresolved. How the app behaves when a student's input is sensitive or inappropriate (architecture). |
+| OQ-10 | Contested expert claims | Show vs. say vs. neither | Unresolved. How the product handles a claim genuinely contested among experts — what the UI should show versus say (product/evaluation). |
+| OQ-11 | Transfer metric | New prompt vs. different subject vs. no-AI condition | Unresolved. What "transfer" means operationally for the pilot (product/evaluation). |
+| OQ-12 | Pilot evaluation data scope | What/by whom/with what consent/how stored | Unresolved. What evaluation data will be collected, by whom, with what consent, and how it is stored (product/evaluation). |
 
 ---
 
@@ -281,7 +281,13 @@ Claims of "proven" learning gains are out of scope for V1 and for a hackathon pi
 
 ---
 
-## 11. Document relationships
+## 11. Open questions
+
+The complete canonical register is §7 above (OQ-1 through OQ-12), summarized in `STATE.md` under "Unresolved Canonical Questions." Architecture-specific items (OQ-1, OQ-9) are also listed in `ARCHITECTURE.md` §"Unresolved architectural choices."
+
+---
+
+## 12. Document relationships
 
 - `PRODUCT_BRIEF.md` — concise product vision and original MVP criteria.
 - `MVP_SCOPE.md` — authoritative V1 inclusion/exclusion and delivery contract.
@@ -291,9 +297,3 @@ Claims of "proven" learning gains are out of scope for V1 and for a hackathon pi
 - `DECISIONS.md` — accepted and proposed decisions.
 - `STATE.md` / `TASKS.md` — current state and backlog.
 - `AI_USAGE.md` — AI tool and contribution disclosure.
-
----
-
-## 12. Document history
-
-- **2026-12-20:** Initial reconciliation of foundation docs. Unified open questions into canonical table (§7), reconciled OQ numbering, and updated seven-stage workflow terminology. Established canonical four-state evidence labels.

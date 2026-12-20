@@ -15,7 +15,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Create `docs/PRODUCT_SPEC_V1.md` (goals/non-goals, users/age considerations, 7-stage journey, requirements and acceptance criteria, privacy/data ownership, architecture and open choices, exclusions, testing/evaluation, risks).
 - [x] P0 — Create `docs/RESEARCH_BASIS.md` (established findings vs. hypotheses vs. assumptions, with source titles/links and verification notes).
 - [x] P0 — Create `docs/MVP_SCOPE.md` (prioritized MVP 1–9, exclusions, acceptance contract, non-claims).
-- [ ] P0 — Reconcile `PRODUCT_BRIEF.md` and `ARCHITECTURE.md` to the seven-stage conceptual model without overwriting accepted decisions.
+- [x] P0 — Reconcile `PRODUCT_BRIEF.md` and `ARCHITECTURE.md` to the seven-stage conceptual model without overwriting accepted decisions.
 - [ ] P0 — Record decisions in `DECISIONS.md`: stage model, AI/evidence provider independence, persistence, accounts/sync, i18n strategy, local-AI phase.
 - [ ] P0 — Update `AI_USAGE.md` with this documentation work (AI-assisted) and complete the submission disclosure block.
 - [ ] P1 — Define evaluation plan: metrics, baseline, pilot design, consent/data handling, and inter-rater process for reasoning rubrics.
@@ -29,7 +29,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Implement stage-aware questioning (all seven conceptual stages).
 - [ ] P0 — Add graduated hint ladder and explicit explanation-on-request behavior.
 - [ ] P0 — Add student investigation notes.
-- [ ] P0 — Add source/evidence panel with provenance and the four-state label (Supported / Contradicted / Mixed / Contested / Insufficient evidence).
+- [ ] P0 — Add source/evidence panel with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence.
 - [ ] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
 - [ ] P0 — Capture final position and confidence.
 - [ ] P0 — Build reflection comparison (changes, continuities, reasons — no change/unchanged score).

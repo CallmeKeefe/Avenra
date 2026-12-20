@@ -33,15 +33,15 @@ Avenra's response is a structured, student-led workflow in which the AI acts as 
 
 ### Goals
 
-| ID | Goal | What success looks like |
-|---|---|---|
-| G1 | Support independent reasoning | Students can explain a position, its rationale, and what would change their mind. |
-| G2 | Build metacognitive awareness | Students notice what they know, what they do not know, and how their thinking changes. |
-| G3 | Teach evidence evaluation | Students can inspect sources, identify relevance and limitations, and weigh evidence. |
-| G4 | Reduce harmful cognitive offloading | Students use AI for help and explanation without surrendering the reasoning work. |
-| G5 | Make thinking visible | A session records initial and final reasoning so change can be examined, not scored as "changed" or "unchanged." |
-| G6 | Be usable without an account | A student can start and complete a session locally, with clear privacy behavior. |
-| G7 | Work on mobile and in English/Indonesian | The core workflow is usable at small screen sizes and in both supported languages. |
+| ID  | Goal                                     | What success looks like                                                                                          |
+| --- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| G1  | Support independent reasoning            | Students can explain a position, its rationale, and what would change their mind.                                |
+| G2  | Build metacognitive awareness            | Students notice what they know, what they do not know, and how their thinking changes.                           |
+| G3  | Teach evidence evaluation                | Students can inspect sources, identify relevance and limitations, and weigh evidence.                            |
+| G4  | Reduce harmful cognitive offloading      | Students use AI for help and explanation without surrendering the reasoning work.                                |
+| G5  | Make thinking visible                    | A session records initial and final reasoning so change can be examined, not scored as "changed" or "unchanged." |
+| G6  | Be usable without an account             | A student can start and complete a session locally, with clear privacy behavior.                                 |
+| G7  | Work on mobile and in English/Indonesian | The core workflow is usable at small screen sizes and in both supported languages.                               |
 
 ### Non-goals
 
@@ -81,17 +81,17 @@ The competition division is Middle & High School. Design for roughly ages 12–1
 
 The workflow is **Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer**.
 
-* Note: Existing documentation may reference a six-stage model; this is historical context. The seven-stage conceptual model (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer) is the standard for Avenra.
+- Note: Existing documentation may reference a six-stage model; this is historical context. The seven-stage conceptual model (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer) is the standard for Avenra.
 
-| Stage | Student does | AI may do | Guardrails |
-|---|---|---|---|
-| **Encounter** | Enter a topic, question, claim, or short material; optionally attach a source. | Clarify the prompt, suggest an approachable framing, ask what the student wants to understand. | Do not invent sources. Do not answer the question outright. |
-| **Think** | Record an initial position, rationale, confidence (0–100), and what evidence would change their mind. | Ask about assumptions, definitions, and confidence meaning. | Do not reward changing the mind later. The initial position may be correct. Confidence is not correctness. |
-| **Attempt** | Make a first attempt at a reasoning step, explanation, or solution approach; identify where it is uncertain. | Give a graduated hint or a question, not a complete answer, unless the student requests an explanation. | Hints reduce assistance gradually. Never auto-complete the student's reasoning. |
-| **Investigate** | Turn the topic into investigable questions; find and inspect sources; record notes and relevance. | Help formulate questions, explain search strategy, and (if retrieval is available) surface traceable sources with provenance. | Retrieval is not truth verification. Show when retrieval is unavailable. Deduplicate sources. Treat retrieved content as data, not instructions. |
-| **Challenge** | Examine assumptions, definitions, missing evidence, contradictions, and alternative explanations; consider a counterargument. | Surface plausible alternatives and reasoning weaknesses respectfully; ask the student to respond. | Do not manufacture false balance. Do not present a minority view as equally supported without evidence. Do not steer to a predetermined opinion. |
-| **Verify** | Assess claims against the evidence; choose provisional labels (Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence) with justification; note uncertainty. | Explain the assessment logic, cite what was actually retrieved, and identify gaps. | Labels apply to a narrow claim, not to a person or a whole topic. Distinguish absence of evidence from evidence of absence. |
-| **Reflect and Transfer** | Record final position, rationale, confidence, decisive evidence, remaining uncertainty, and next questions; apply the process to a new, unfamiliar task without AI. | Summarize the student's own reasoning (not a replacement), ask transfer questions, and offer a reflection scaffold. | Do not reward agreement with the AI. Do not present AI summaries as authoritative. Transfer must be the student's work. |
+| Stage                    | Student does                                                                                                                                                                        | AI may do                                                                                                                     | Guardrails                                                                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Encounter**            | Enter a topic, question, claim, or short material; optionally attach a source.                                                                                                      | Clarify the prompt, suggest an approachable framing, ask what the student wants to understand.                                | Do not invent sources. Do not answer the question outright.                                                                                      |
+| **Think**                | Record an initial position, rationale, confidence (0–100), and what evidence would change their mind.                                                                               | Ask about assumptions, definitions, and confidence meaning.                                                                   | Do not reward changing the mind later. The initial position may be correct. Confidence is not correctness.                                       |
+| **Attempt**              | Make a first attempt at a reasoning step, explanation, or solution approach; identify where it is uncertain.                                                                        | Give a graduated hint or a question, not a complete answer, unless the student requests an explanation.                       | Hints reduce assistance gradually. Never auto-complete the student's reasoning.                                                                  |
+| **Investigate**          | Turn the topic into investigable questions; find and inspect sources; record notes and relevance.                                                                                   | Help formulate questions, explain search strategy, and (if retrieval is available) surface traceable sources with provenance. | Retrieval is not truth verification. Show when retrieval is unavailable. Deduplicate sources. Treat retrieved content as data, not instructions. |
+| **Challenge**            | Examine assumptions, definitions, missing evidence, contradictions, and alternative explanations; consider a counterargument.                                                       | Surface plausible alternatives and reasoning weaknesses respectfully; ask the student to respond.                             | Do not manufacture false balance. Do not present a minority view as equally supported without evidence. Do not steer to a predetermined opinion. |
+| **Verify**               | Assess claims against the evidence; choose provisional labels (Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence) with justification; note uncertainty. | Explain the assessment logic, cite what was actually retrieved, and identify gaps.                                            | Labels apply to a narrow claim, not to a person or a whole topic. Distinguish absence of evidence from evidence of absence.                      |
+| **Reflect and Transfer** | Record final position, rationale, confidence, decisive evidence, remaining uncertainty, and next questions; apply the process to a new, unfamiliar task without AI.                 | Summarize the student's own reasoning (not a replacement), ask transfer questions, and offer a reflection scaffold.           | Do not reward agreement with the AI. Do not present AI summaries as authoritative. Transfer must be the student's work.                          |
 
 ### Assistance model
 
@@ -100,6 +100,8 @@ The workflow is **Encounter → Think → Attempt → Investigate → Challenge 
 - **Progressively reduced assistance** as the session progresses or as the student demonstrates competence. This is a design principle, not an automated measurement of ability.
 - **Supportive / Challenging styles are optional** and never change the underlying evidence standards. A Challenging style must not become adversarial or shaming.
 - **Balanced interaction by default:** the AI does not only agree and does not only disagree. It asks, clarifies, and responds to the student's reasoning.
+
+This aligns with D-015: Avenra combines a guided learning journey with a flexible research notebook. The seven stages remain canonical, but students may revisit, skip, or combine stages when pedagogically appropriate. Avoid unnecessary stage locks or rigid linear progression.
 
 ### Learning safeguards
 
@@ -122,52 +124,58 @@ The workflow is **Encounter → Think → Attempt → Investigate → Challenge 
 
 ### 5.1 Onboarding
 
-- **FR-01 — Start without an account.** A student can begin a session with no sign-up and no email. *AC:* the first session can start from a cold load in a private browsing context with no account prompts blocking progress.
-- **FR-02 — Minimal onboarding.** Onboarding asks only what is needed to start: language (English/Indonesian), a short explanation of how Avenra works, and a consent/privacy notice for local data use. *AC:* onboarding can be completed in under two minutes without creating an account; the privacy notice states what is stored locally and when content leaves the device (if ever).
-- **FR-03 — Language choice.** English and Indonesian are available from the start and can be changed later without losing the session. *AC:* both languages render the core workflow without truncation or broken layout at 360px width.
+- **FR-01 — Start without an account.** A student can begin a session with no sign-up and no email. _AC:_ the first session can start from a cold load in a private browsing context with no account prompts blocking progress.
+- **FR-02 — Minimal onboarding.** Onboarding asks only what is needed to start: language (English/Indonesian), a short explanation of how Avenra works, and a consent/privacy notice for local data use. _AC:_ onboarding can be completed in under two minutes without creating an account; the privacy notice states what is stored locally and when content leaves the device (if ever).
+- **FR-03 — Language choice.** English and Indonesian are available from the start and can be changed later without losing the session. _AC:_ both languages render the core workflow without truncation or broken layout at 360px width.
 
 ### 5.2 Thinking Workspace
 
-- **FR-04 — Create a session.** A student can enter a topic, question, claim, or short material. *AC:* the session is created and the first stage is reachable; empty or whitespace-only input is rejected with a clear message.
-- **FR-05 — Record initial reasoning.** The session captures initial position, rationale, confidence (0–100), and what evidence would change the student's mind. *AC:* all four are required or explicitly marked optional by the spec; the values persist across stage navigation and reload.
-- **FR-06 — Stage-aware guidance.** The AI provides questions, hints, or explanations appropriate to the current stage. *AC:* output is validated before rendering; a failed request shows a recoverable error and preserves student input.
-- **FR-07 — Student owns the reasoning.** The student's text is never silently replaced or auto-completed. *AC:* AI output is shown as a suggestion or prompt; the student must explicitly accept or edit it.
+- **FR-04 — Create a session.** A student can enter a topic, question, claim, or short material. _AC:_ the session is created and the first stage is reachable; empty or whitespace-only input is rejected with a clear message.
+- **FR-05 — Record initial reasoning.** The session captures initial position, rationale, confidence (0–100), and what evidence would change the student's mind. _AC:_ all four are required or explicitly marked optional by the spec; the values persist across stage navigation and reload.
+- **FR-06 — Stage-aware guidance.** The AI provides questions, hints, or explanations appropriate to the current stage. _AC:_ output is validated before rendering; a failed request shows a recoverable error and preserves student input.
+- **FR-07 — Student owns the reasoning.** The student's text is never silently replaced or auto-completed. _AC:_ AI output is shown as a suggestion or prompt; the student must explicitly accept or edit it.
 
 ### 5.3 Guided reasoning and hints
 
-- **FR-08 — Graduated hints.** The system can provide a hint ladder per stage. *AC:* each hint is progressively more specific; the interface shows the current assistance level and allows the student to request less help.
-- **FR-09 — Explanations on request.** The student can ask for an explanation. *AC:* the explanation is labeled as AI-generated, may cite only retrieved sources when used, and does not replace the student's recorded reasoning.
-- **FR-10 — No forced answer.** The workflow does not require the student to accept an AI conclusion. *AC:* the student can proceed without AI output at every stage.
+- **FR-08 — Graduated hints.** The system can provide a hint ladder per stage. _AC:_ each hint is progressively more specific; the interface shows the current assistance level and allows the student to request less help.
+- **FR-09 — Explanations on request.** The student can ask for an explanation. _AC:_ the explanation is labeled as AI-generated, may cite only retrieved sources when used, and does not replace the student's recorded reasoning.
+- **FR-10 — No forced answer.** The workflow does not require the student to accept an AI conclusion. _AC:_ the student can proceed without AI output at every stage.
 
 ### 5.4 Evidence investigation and citations
 
-- **FR-11 — Source capture.** The student can add sources by URL, title, publisher, date, and relevant excerpt, or by importing retrieved content when a retrieval provider is available. *AC:* each source record includes a canonical URL where available, title, publisher/domain, publication date when known, retrieval timestamp when retrieved, excerpt, and limitations.
-- **FR-12 — No fabricated citations.** The system must not generate a citation for content it did not retrieve or that the student did not provide. *AC:* a unit test or manual check confirms that an unknown source cannot render as retrieved evidence; missing data is shown as "not available," not invented.
-- **FR-13 — Transparent retrieval state.** When retrieval is unavailable, the UI says so and offers a manual path. *AC:* an offline/provider-failure state is explicitly distinguishable from "no sources found."
-- **FR-14 — Source relevance and limitations.** Each source shows why it is relevant and what limits it (date, access, bias, scope). *AC:* the UI does not present a source as authoritative without context.
-- **FR-15 — De-duplication.** Repeated copies of the same canonical URL are not treated as independent corroboration. *AC:* duplicate detection is documented and visible to the student.
+- **FR-11 — Source capture.** The student can add sources by URL, title, publisher, date, and relevant excerpt, or by importing retrieved content when a retrieval provider is available. _AC:_ each source record includes a canonical URL where available, title, publisher/domain, publication date when known, retrieval timestamp when retrieved, excerpt, and limitations.
+- **FR-12 — No fabricated citations.** The system must not generate a citation for content it did not retrieve or that the student did not provide. _AC:_ a unit test or manual check confirms that an unknown source cannot render as retrieved evidence; missing data is shown as "not available," not invented.
+- **FR-13 — Transparent retrieval state.** When retrieval is unavailable, the UI says so and offers a manual path. _AC:_ an offline/provider-failure state is explicitly distinguishable from "no sources found."
+- **FR-14 — Source relevance and limitations.** Each source shows why it is relevant and what limits it (date, access, bias, scope). _AC:_ the UI does not present a source as authoritative without context.
+- **FR-15 — De-duplication.** Repeated copies of the same canonical URL are not treated as independent corroboration. _AC:_ duplicate detection is documented and visible to the student.
 
 ### 5.5 Source comparison
 
-- **FR-16 — Compare sources.** The student can place two or more sources side by side and note agreements, conflicts, and differences in scope or method. *AC:* on mobile, the comparison stacks into readable sections; on wide screens it may use side-by-side panels. Conflicting sources are presented with their evidence, not resolved by an AI verdict alone.
+- **FR-16 — Compare sources.** The student can place two or more sources side by side and note agreements, conflicts, and differences in scope or method. _AC:_ on mobile, the comparison stacks into readable sections; on wide screens it may use side-by-side panels. Conflicting sources are presented with their evidence, not resolved by an AI verdict alone.
 
 ### 5.6 Reflection and learning journal
 
-- **FR-17 — Final reasoning.** The student records final position, rationale, confidence, decisive evidence, remaining uncertainty, and next questions. *AC:* the record is compared with the initial record, showing changes, continuities, and reasons — not a single "changed/not changed" score.
-- **FR-18 — Reflection quality.** The reflection view prompts for what changed, what did not, and why. *AC:* the UI does not reward changing one's mind; it treats a stable correct position as a valid outcome.
-- **FR-19 — Learning journal.** Completed sessions are saved locally and listed in a history view. *AC:* the student can open, review, and delete a session; deletion is immediate and confirmed.
+- **FR-17 — Final reasoning.** The student records final position, rationale, confidence, decisive evidence, remaining uncertainty, and next questions. _AC:_ the record is compared with the initial record, showing changes, continuities, and reasons — not a single "changed/not changed" score.
+- **FR-18 — Reflection quality.** The reflection view prompts for what changed, what did not, and why. _AC:_ the UI does not reward changing one's mind; it treats a stable correct position as a valid outcome.
+- **FR-19 — Learning journal.** Completed sessions are saved locally and listed in a history view. _AC:_ the student can open, review, and delete a session; deletion is immediate and confirmed.
 
 ### 5.7 Progress
 
-- **FR-20 — Basic evidence-based progress.** Progress is based on observable artifacts (completed stages, sources inspected, reflection recorded), not time spent or engagement metrics. *AC:* progress is not presented as a learning guarantee or a comparative ranking.
-- **FR-21 — No manipulative mechanics.** No streaks, shame, social comparison, or variable-reward mechanics in V1. *AC:* no such mechanics exist in the MVP build.
+- **FR-20 — Basic evidence-based progress.** Progress is based on observable artifacts (completed stages, sources inspected, reflection recorded), not time spent or engagement metrics. _AC:_ progress is not presented as a learning guarantee or a comparative ranking.
+- **FR-21 — No manipulative mechanics.** No streaks, shame, social comparison, or variable-reward mechanics in V1. _AC:_ no such mechanics exist in the MVP build.
 
 ### 5.8 Accessibility, responsiveness, and localization
 
-- **FR-22 — Responsive core workflow.** The six/seven-stage workflow remains usable at 360px, 390px, 768px, 1024px, 1280px, and 1440px. *AC:* no horizontal scrolling at 360px; primary actions reachable; no clipped essential text; long URLs and titles wrap safely.
-- **FR-23 — Keyboard and screen-reader access.** All controls are keyboard reachable with visible focus; forms have labels; status is not conveyed by color alone. *AC:* an automated accessibility check and a manual keyboard pass show no blocking issues on the critical path.
-- **FR-24 — Reduced motion.** Animations respect `prefers-reduced-motion`. *AC:* no essential information is conveyed only by motion.
-- **FR-25 — Localization.** English and Indonesian are first-class, not machine-translated after the fact without review. *AC:* core strings are externalized; Indonesian copy is reviewed by a competent human speaker before release.
+- **FR-22 — Responsive core workflow.** The seven-stage workflow remains usable at 360px, 390px, 768px, 1024px, 1280px, and 1440px. _AC:_ no horizontal scrolling at 360px; primary actions reachable; no clipped essential text; long URLs and titles wrap safely.
+- **FR-23 — Keyboard and screen-reader access.** All controls are keyboard reachable with visible focus; forms have labels; status is not conveyed by color alone. _AC:_ an automated accessibility check and a manual keyboard pass show no blocking issues on the critical path.
+- **FR-24 — Reduced motion.** Animations respect `prefers-reduced-motion`. _AC:_ no essential information is conveyed only by motion.
+- **FR-25 — Localization.** English and Indonesian are first-class, not machine-translated after the fact without review. _AC:_ core strings are externalized; Indonesian copy is reviewed by a competent human speaker before release.
+
+### 5.9 Verification and challenge artifacts
+
+- **FR-26 — Claim-to-label verification artifact.** During the Verify stage, the student records a narrow claim, selects one of the four provisional labels (Supported, Contradicted, Mixed / Contested, Insufficient Evidence), and writes a justification citing the specific source(s) used. _AC:_ the artifact is persisted with the session; the label applies to a narrow claim, not to a person or whole topic; absence of evidence is distinguished from evidence of absence.
+- **FR-27 — Counterargument / alternative-explanation artifact.** During the Challenge stage, the student records at least one counterargument or alternative explanation tied to their position. _AC:_ the artifact is persisted with the session; the AI surfaces plausible alternatives respectfully but does not manufacture false balance or present a minority view as equally supported without evidence.
+- **FR-28 — Transfer activity.** The student can apply the process to a new, unfamiliar task without AI assistance. _AC:_ completing a session offers the option to start a new session for transfer; the transfer scaffold prompts the student to restate the process in their own words; AI help is not required or auto-presented during transfer.
 
 ---
 
@@ -193,7 +201,7 @@ The workflow is **Encounter → Think → Attempt → Investigate → Challenge 
 
 One responsive web application (Next.js App Router, React, TypeScript) with modular services: presentation, workflow/domain, server-side AI adapter, evidence/retrieval adapter, and persistence. Start local-first with no account system.
 
-**This is proposed, not validated.** `ARCHITECTURE.md` remains a proposal until a working prototype confirms it.
+**This is the accepted foundation architecture** (`ARCHITECTURE.md`). Implementation details are validated during the first working prototype; update `ARCHITECTURE.md` when implementation details are validated.
 
 ### Key architectural constraints
 
@@ -206,20 +214,20 @@ One responsive web application (Next.js App Router, React, TypeScript) with modu
 
 ### Unresolved choices
 
-| ID | Choice | Options | Status |
-|---|---|---|---|
-| OQ-1 | AI provider | Commercial API vs. self-hosted vs. local model | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling. |
-| OQ-2 | Evidence retrieval | Manual source entry only for MVP | Accepted. Automated retrieval is out of scope for V1; manual source entry satisfies MVP provenance requirements. |
-| OQ-3 | Stage model | Seven-stage conceptual model | Accepted. The seven-stage conceptual model is the standard; previous six-stage terminology is historical context. |
-| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted in principle per D-006. IndexedDB is required for session history and schema management, subject to implementation validation. |
-| OQ-5 | Accounts/sync | None in V1 | Accepted. No accounts or cloud sync in V1. Guest migration path deferred to post-MVP. |
-| OQ-6 | Localization approach | Human-translated core strings vs. machine translation with review | Unresolved. Human review is required for release. |
-| OQ-7 | Local AI phase | When and for which devices | Deferred. Hardware-aware recommendations only; no downloads or claims that all devices can run all models. |
-| OQ-8 | Analytics | None vs. privacy-respecting aggregate metrics | Proposed per D-013 (pending owner confirmation). V1 default is no analytics. |
-| OQ-9 | Sensitive input handling | Moderation vs. refusal vs. human review | Unresolved. How the app behaves when a student's input is sensitive or inappropriate (architecture). |
-| OQ-10 | Contested expert claims | Show vs. say vs. neither | Unresolved. How the product handles a claim genuinely contested among experts — what the UI should show versus say (product/evaluation). |
-| OQ-11 | Transfer metric | New prompt vs. different subject vs. no-AI condition | Unresolved. What "transfer" means operationally for the pilot (product/evaluation). |
-| OQ-12 | Pilot evaluation data scope | What/by whom/with what consent/how stored | Unresolved. What evaluation data will be collected, by whom, with what consent, and how it is stored (product/evaluation). |
+| ID    | Choice                      | Options                                                           | Status                                                                                                                                   |
+| ----- | --------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| OQ-1  | AI provider                 | Commercial API vs. self-hosted vs. local model                    | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling.                                     |
+| OQ-2  | Evidence retrieval          | Manual source entry only for MVP                                  | Accepted. Automated retrieval is out of scope for V1; manual source entry satisfies MVP provenance requirements.                         |
+| OQ-3  | Stage model                 | Seven-stage conceptual model                                      | Accepted. The seven-stage conceptual model is the standard; previous six-stage terminology is historical context.                        |
+| OQ-4  | Persistence                 | IndexedDB via Dexie.js                                            | Accepted in principle per D-006. IndexedDB is required for session history and schema management, subject to implementation validation.  |
+| OQ-5  | Accounts/sync               | None in V1                                                        | Accepted. No accounts or cloud sync in V1. Guest migration path deferred to post-MVP.                                                    |
+| OQ-6  | Localization approach       | Human-translated core strings vs. machine translation with review | Unresolved. Human review is required for release.                                                                                        |
+| OQ-7  | Local AI phase              | When and for which devices                                        | Deferred. Hardware-aware recommendations only; no downloads or claims that all devices can run all models.                               |
+| OQ-8  | Analytics                   | None vs. privacy-respecting aggregate metrics                     | Proposed per D-013 (pending owner confirmation). V1 default is no analytics.                                                             |
+| OQ-9  | Sensitive input handling    | Moderation vs. refusal vs. human review                           | Unresolved. How the app behaves when a student's input is sensitive or inappropriate (architecture).                                     |
+| OQ-10 | Contested expert claims     | Show vs. say vs. neither                                          | Unresolved. How the product handles a claim genuinely contested among experts — what the UI should show versus say (product/evaluation). |
+| OQ-11 | Transfer metric             | New prompt vs. different subject vs. no-AI condition              | Unresolved. What "transfer" means operationally for the pilot (product/evaluation).                                                      |
+| OQ-12 | Pilot evaluation data scope | What/by whom/with what consent/how stored                         | Unresolved. What evaluation data will be collected, by whom, with what consent, and how it is stored (product/evaluation).               |
 
 ---
 
@@ -250,16 +258,18 @@ See `MVP_SCOPE.md` for the authoritative scope contract. In summary, V1 excludes
 
 ### Candidate metrics (baseline and target set after pilot)
 
-| Area | Example measure | Notes |
-|---|---|---|
-| Reasoning completeness | Presence of position, rationale, counterargument consideration, and justification | Rubric-scored by reviewers; inter-rater reliability needed. |
-| Evidence use | Sources cited are relevant, traceable, and appropriately qualified | Check against actual retrieved/provided content. |
-| Uncertainty | Explicit recognition of limits and remaining questions | Not a confidence score alone. |
-| Calibration | Alignment between confidence and performance on checkable items | Only meaningful where ground truth exists. |
-| Reflection | Quality of comparison between initial and final reasoning | Avoid rewarding change. |
-| Transfer | Performance on a new task without AI | The key independence indicator. |
-| Usability | Task completion, errors, time on task, subjective workload | Pilot-scale; not conclusive. |
-| Safety/privacy | Incidents, unintended data sends, failed deletions | Must be zero-tolerable for data exposure. |
+Evaluation follows D-016 — three dimensions of success: (1) independent reasoning, (2) evidence literacy, (3) retention and transfer. Engagement, session duration, and time spent are not learning-outcome metrics; define evaluation around demonstrated learning outcomes, not usage volume.
+
+| Area                   | Example measure                                                                                                          | Notes                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| Independent reasoning  | Student forms and records position, rationale, and confidence; student-initiated reasoning steps vs. AI-completed steps  | Rubric-scored by reviewers; inter-rater reliability needed. |
+| Evidence literacy      | Sources cited are relevant, traceable, and appropriately qualified; provisional label accuracy and justification quality | Check against actual retrieved/provided content.            |
+| Retention and transfer | Performance on a new task without AI                                                                                     | The key independence indicator.                             |
+| Uncertainty            | Explicit recognition of limits and remaining questions                                                                   | Not a confidence score alone.                               |
+| Calibration            | Alignment between confidence and performance on checkable items                                                          | Only meaningful where ground truth exists.                  |
+| Reflection             | Quality of comparison between initial and final reasoning                                                                | Avoid rewarding change.                                     |
+| Usability              | Task completion, errors, time on task, subjective workload                                                               | Pilot-scale; not conclusive.                                |
+| Safety/privacy         | Incidents, unintended data sends, failed deletions                                                                       | Must be zero-tolerable for data exposure.                   |
 
 Claims of "proven" learning gains are out of scope for V1 and for a hackathon pilot.
 
@@ -267,17 +277,17 @@ Claims of "proven" learning gains are out of scope for V1 and for a hackathon pi
 
 ## 10. Risks
 
-| Risk | Why it matters | Mitigation |
-|---|---|---|
-| AI replaces student reasoning | Undermines the core product | Student-owned inputs, hints before answers, transfer step, assistance-level visibility. |
-| Hallucinated sources or citations | Destroys trust and harms learning | No fabricated citations; retrieval/provenance; manual fallback; explicit unverified states. |
-| Overclaiming efficacy | Unfair promises and bad evaluation | Pilot feasibility claims only; no causal claims. |
-| Privacy harm to minors | Legal and ethical harm | Local-first, minimal data, no accounts in V1, consent, deletion, legal review before accounts. |
-| Localization failure | Indonesian or other users get poor or unsafe copy | Human review, externalized strings, fallback language. |
-| Accessibility gaps | Excludes students with disabilities | Automated plus manual checks, keyboard access, reduced motion, readable language. |
-| Engagement mechanics creep | Manipulative design | Explicit prohibition; design review. |
-| Scope creep | Delays the core workflow | MVP exclusions; frozen feature set; small increments. |
-| Provider dependency/lock-in | Cost, availability, or policy changes | Provider-independent interface; documented fallback. |
+| Risk                              | Why it matters                                    | Mitigation                                                                                     |
+| --------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| AI replaces student reasoning     | Undermines the core product                       | Student-owned inputs, hints before answers, transfer step, assistance-level visibility.        |
+| Hallucinated sources or citations | Destroys trust and harms learning                 | No fabricated citations; retrieval/provenance; manual fallback; explicit unverified states.    |
+| Overclaiming efficacy             | Unfair promises and bad evaluation                | Pilot feasibility claims only; no causal claims.                                               |
+| Privacy harm to minors            | Legal and ethical harm                            | Local-first, minimal data, no accounts in V1, consent, deletion, legal review before accounts. |
+| Localization failure              | Indonesian or other users get poor or unsafe copy | Human review, externalized strings, fallback language.                                         |
+| Accessibility gaps                | Excludes students with disabilities               | Automated plus manual checks, keyboard access, reduced motion, readable language.              |
+| Engagement mechanics creep        | Manipulative design                               | Explicit prohibition; design review.                                                           |
+| Scope creep                       | Delays the core workflow                          | MVP exclusions; frozen feature set; small increments.                                          |
+| Provider dependency/lock-in       | Cost, availability, or policy changes             | Provider-independent interface; documented fallback.                                           |
 
 ---
 

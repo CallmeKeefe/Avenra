@@ -60,7 +60,7 @@ The task's priority list is used as the delivery order. Each item is expected to
 - Server-side AI assistance behind a provider-independent interface, with timeouts, retries, and failure states.
 - Structured validation of model output before it is shown.
 - Manual source capture with provenance fields; optional retrieval behind the same source model.
-- Evidence labels: **Supported / Contradicted / Mixed / Contested / Insufficient evidence**, applied to narrow claims, with uncertainty shown.
+- Evidence labels: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence, applied to narrow claims, with uncertainty shown.
 - Source comparison and side-by-side conflict display.
 - Initial/final reflection comparison and local history.
 - Basic progress based on observable artifacts.

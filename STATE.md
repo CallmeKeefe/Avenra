@@ -16,16 +16,6 @@ Foundation specification work completed on 2026-12-20: `docs/PRODUCT_SPEC_V1.md`
 - Core principle: develop student reasoning and metacognition rather than replace them.
 - Learning workflow: Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer (seven-stage conceptual model).
 
-## Confirmed direction
-- Product: Avenra.
-- Tagline: Think independently. Learn deeply.
-- Primary coding environment: Claude Code.
-- Visual identity: Editorial Intelligence.
-- Deployment target: Vercel.
-- Initial product: responsive web application.
-- MVP: Independent Thinking Mode.
-- Core principle: develop student reasoning and metacognition rather than replace them.
-
 ## Current known limitations
 - No application scaffold yet.
 - No AI provider selected or configured.

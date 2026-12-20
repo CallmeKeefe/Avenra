@@ -26,11 +26,11 @@ Use a restrained, typography-led, academic/research-oriented interface.
 Target Vercel for hosting. Do not create paid resources or add integrations without explicit approval.
 
 ## D-006 — Local-first initial persistence
-**Status:** Proposed
+**Status:** Accepted (principle); Dexie.js subject to implementation validation
 
 Prefer browser-local session persistence for the first prototype. Revisit if the core workflow requires cross-device access or accounts.
 
-This decision records the principle, not the storage technology. The specific storage mechanism, export format, and retention behavior remain unresolved (see `docs/PRODUCT_SPEC_V1.md` OQ-4 and `docs/MVP_SCOPE.md` §4.2).
+This decision records the principle, not the storage technology. Dexie.js/IndexedDB is approved for the prototype subject to testing. The specific storage mechanism, export format, and retention behavior remain subject to validation (see `docs/PRODUCT_SPEC_V1.md` OQ-4 and `docs/MVP_SCOPE.md` §4.2).
 
 ## D-007 — No definitive bot/AI-content detector
 **Status:** Accepted
@@ -63,6 +63,6 @@ If reliable automated retrieval is not implemented, a transparent manual-source 
 Offline inference and model downloads are not part of V1. Any future local-AI phase must be hardware-aware, explicitly optional, and must not claim that all devices can run all models or that local models cannot hallucinate.
 
 ## D-013 — No analytics or tracking in V1
-**Status:** Proposed for MVP
+**Status:** Accepted for MVP
 
-The default is no analytics, advertising, or third-party trackers. Any future metric requires a documented need, minimization, and disclosure. This decision is proposed because it should be confirmed by the project owner before scaffold work.
+The default is no analytics, advertising, or third-party trackers. Any future metric requires a documented need, minimization, and disclosure.

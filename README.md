@@ -17,7 +17,7 @@ Avenra explores a different approach: guide students through forming, examining,
 - **Metacognition first:** help learners notice what they know, what they do not know, and how their thinking changes.
 - **Reasoning over answer generation:** ask useful questions before offering explanations.
 - **Evidence over confidence:** examine sources, counterarguments, and uncertainty.
-- **Transparency over false certainty:** distinguish supported, contradicted, and insufficiently evidenced claims.
+- **Transparency over false certainty:** distinguish Supported, Contradicted, Mixed / Contested (one label), and Insufficient Evidence claims.
 - **Independence over dependency:** gradually reduce scaffolding so learners can apply the process without AI.
 
 ## Planned MVP: Independent Thinking Mode

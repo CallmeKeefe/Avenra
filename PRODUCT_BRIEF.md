@@ -19,7 +19,7 @@ Learners should become better able to explain their position, identify assumptio
 3. **Attempt:** make a first attempt at a reasoning step and identify where it is uncertain.
 4. **Investigate:** turn the topic into investigable questions and inspect original sources.
 5. **Challenge:** examine assumptions, definitions, missing evidence, contradictions, and alternative explanations.
-6. **Verify:** assess claims against traceable evidence. Use supported, contradicted, or insufficient evidence as provisional labels, not absolute truth labels.
+6. **Verify:** assess claims against traceable evidence. Use Supported, Contradicted, Mixed / Contested (one label), or Insufficient Evidence as provisional labels, not absolute truth labels.
 7. **Reflect and Transfer:** record final position, confidence, reasoning, evidence that mattered, remaining uncertainty, and next questions; apply the process to a new task without AI.
 
 **Stage-model note:** Avenra uses these seven conceptual stages.

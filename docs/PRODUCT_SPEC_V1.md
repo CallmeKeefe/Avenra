@@ -208,14 +208,18 @@ One responsive web application (Next.js App Router, React, TypeScript) with modu
 
 | ID | Choice | Options | Status |
 |---|---|---|---|
-| OQ-1 | AI provider | Commercial API vs. self-hosted vs. local model | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling. |
-| OQ-2 | Evidence retrieval | Manual source entry only for MVP | Accepted. Automated retrieval is out of scope for V1; manual source entry satisfies MVP provenance requirements. |
-| OQ-3 | Stage model | Seven-stage conceptual model | Accepted. The seven-stage conceptual model is the standard; previous six-stage terminology is historical context. |
-| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted. IndexedDB is required for session history and schema management. |
-| OQ-5 | Accounts/sync | None in V1 | Accepted. No accounts or cloud sync in V1. Guest migration path deferred to post-MVP. |
-| OQ-6 | Localization approach | Human-translated core strings vs. machine translation with review | Unresolved. Human review is required for release. |
-| OQ-7 | Local AI phase | When and for which devices | Deferred. Hardware-aware recommendations only; no downloads or claims that all devices can run all models. |
-| OQ-8 | Analytics | None vs. privacy-respecting aggregate metrics | Unresolved. V1 default is no analytics. |
+| OQ-1 | AI provider | Commercial API vs. self-hosted vs. local | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling. |
+| OQ-2 | Evidence retrieval | Manual vs. automated | Accepted: manual source entry only for MVP. |
+| OQ-3 | Stage model | Seven-stage conceptual model | Accepted: seven-stage standard; six-stage is historical. |
+| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted: required for session history and schema management. |
+| OQ-5 | Accounts/sync | None in V1 | Accepted: guest migration path deferred. |
+| OQ-6 | Localization | Human review strategy | Unresolved: need to define Indonesian register and review process. |
+| OQ-7 | Local AI phase | Hardware-aware device rollout | Deferred: no universal download claims. |
+| OQ-8 | Analytics | None vs. aggregate | Unresolved: V1 default is no analytics. |
+| OQ-9 | Moderation/safety | Sensitive input handling | Unresolved: need policy for sensitive/inappropriate input. |
+| OQ-10 | Contested claims | UI/UX for expert disagreement | Unresolved: what should the UI show/say? |
+| OQ-11 | Pilot metrics | Operational "transfer" definition | Unresolved: how to measure transfer without AI. |
+| OQ-12 | Evaluation data | Collection/storage/consent | Unresolved: define scope of data collection for pilot. |
 
 ---
 
@@ -277,22 +281,7 @@ Claims of "proven" learning gains are out of scope for V1 and for a hackathon pi
 
 ---
 
-## 11. Open questions
-
-1. **OQ-1** AI provider and data-processing terms (see §7).
-2. **OQ-2** Automated retrieval vs. manual sources — Accepted: manual source entry only for MVP; automated retrieval is out of scope for V1.
-3. **OQ-3** Stage model — Accepted: seven-stage conceptual model is the standard; six-stage terminology is historical context.
-4. **OQ-4** Storage technology — Accepted: IndexedDB via Dexie.js; backup/export format is JSON export/import validation.
-5. **OQ-5** Accounts/sync — Accepted: none in V1; guest migration deferred to post-MVP.
-6. **OQ-6** Which Indonesian register/variety and who reviews copy.
-7. **OQ-7** What "transfer" means operationally for the pilot (a new prompt? a different subject? no-AI condition?).
-8. **OQ-8** What evaluation data will be collected, by whom, with what consent, and how it is stored.
-9. **OQ-9** How the app behaves when a student's input is sensitive or inappropriate (moderation vs. refusal vs. human review).
-10. **OQ-10** How the product handles a claim that is genuinely contested among experts — what the UI should show versus say.
-
----
-
-## 12. Document relationships
+## 11. Document relationships
 
 - `PRODUCT_BRIEF.md` — concise product vision and original MVP criteria.
 - `MVP_SCOPE.md` — authoritative V1 inclusion/exclusion and delivery contract.
@@ -302,3 +291,9 @@ Claims of "proven" learning gains are out of scope for V1 and for a hackathon pi
 - `DECISIONS.md` — accepted and proposed decisions.
 - `STATE.md` / `TASKS.md` — current state and backlog.
 - `AI_USAGE.md` — AI tool and contribution disclosure.
+
+---
+
+## 12. Document history
+
+- **2026-12-20:** Initial reconciliation of foundation docs. Unified open questions into canonical table (§7), reconciled OQ numbering, and updated seven-stage workflow terminology. Established canonical four-state evidence labels.

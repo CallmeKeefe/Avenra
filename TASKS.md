@@ -11,32 +11,51 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Establish design tokens and typography.
 - [ ] P0 — Build responsive application shell.
 
+## Specification and documentation
+- [x] P0 — Create `docs/PRODUCT_SPEC_V1.md` (goals/non-goals, users/age considerations, 7-stage journey, requirements and acceptance criteria, privacy/data ownership, architecture and open choices, exclusions, testing/evaluation, risks).
+- [x] P0 — Create `docs/RESEARCH_BASIS.md` (established findings vs. hypotheses vs. assumptions, with source titles/links and verification notes).
+- [x] P0 — Create `docs/MVP_SCOPE.md` (prioritized MVP 1–9, exclusions, acceptance contract, non-claims).
+- [ ] P0 — Reconcile `PRODUCT_BRIEF.md` and `ARCHITECTURE.md` to the seven-stage conceptual model without overwriting accepted decisions.
+- [ ] P0 — Record decisions in `DECISIONS.md`: stage model, AI/evidence provider independence, persistence, accounts/sync, i18n strategy, local-AI phase.
+- [ ] P0 — Update `AI_USAGE.md` with this documentation work (AI-assisted) and complete the submission disclosure block.
+- [ ] P1 — Define evaluation plan: metrics, baseline, pilot design, consent/data handling, and inter-rater process for reasoning rubrics.
+- [ ] P1 — Define data-retention and export/delete requirements for guest and (later) account data.
+- [ ] P2 — Research local-AI feasibility and hardware-aware model recommendations (no downloads in V1).
+
 ## Independent Thinking Mode
-- [ ] P0 — Define typed learning-session model.
+- [ ] P0 — Define typed learning-session model (initial/final reasoning, confidence 0–100, sources, evidence labels, reflection).
 - [ ] P0 — Build session creation and topic input.
 - [ ] P0 — Capture initial position, rationale, and confidence.
-- [ ] P0 — Implement stage-aware questioning.
+- [ ] P0 — Implement stage-aware questioning (all seven conceptual stages).
+- [ ] P0 — Add graduated hint ladder and explicit explanation-on-request behavior.
 - [ ] P0 — Add student investigation notes.
-- [ ] P0 — Add source/evidence panel with provenance.
-- [ ] P0 — Add counterargument and alternative-explanation step.
+- [ ] P0 — Add source/evidence panel with provenance and the four-state label (Supported / Contradicted / Mixed / Contested / Insufficient evidence).
+- [ ] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
 - [ ] P0 — Capture final position and confidence.
-- [ ] P0 — Build reflection comparison.
-- [ ] P0 — Persist sessions locally with clear privacy messaging.
+- [ ] P0 — Build reflection comparison (changes, continuities, reasons — no change/unchanged score).
+- [ ] P0 — Persist sessions locally with clear privacy messaging and delete/export behavior.
+- [ ] P1 — Add age-appropriate content safeguards and a pause/leave path for minors.
+- [ ] P1 — Add Indonesian localization of core strings with human review; externalize strings.
 
 ## AI and evidence
 - [ ] P0 — Choose AI provider based on cost, availability, privacy, and reliability.
-- [ ] P0 — Implement server-side AI adapter.
-- [ ] P0 — Validate model output with schemas.
-- [ ] P0 — Add timeout and error handling.
-- [ ] P0 — Decide whether reliable source retrieval fits MVP scope.
+- [ ] P0 — Implement server-side AI adapter behind a provider-independent interface.
+- [ ] P0 — Validate model output with schemas; treat output and retrieved content as untrusted.
+- [ ] P0 — Add timeout and error handling; preserve student input on failure.
+- [ ] P0 — Decide whether reliable source retrieval fits MVP scope; manual-source path is acceptable.
 - [ ] P0 — Never render fabricated citations or unsupported evidence labels.
+- [ ] P1 — Implement retrieval provenance (URL, publisher, date, retrieval time, excerpt, relevance, limitations) and duplicate handling.
+- [ ] P1 — Test evidence edge cases: invalid URLs, extraction failure, empty pages, duplicates, stale pages, conflicting evidence, missing dates, timeouts, quota exhaustion.
 
 ## Quality and submission
 - [ ] P0 — Add unit tests for workflow transitions and validation.
-- [ ] P0 — Add Playwright critical-path test.
-- [ ] P0 — Test mobile and desktop layouts.
-- [ ] P0 — Check keyboard accessibility and reduced motion.
+- [ ] P0 — Add Playwright critical-path test (create → reasoning → guidance → sources → challenge → verify → reflect → history → delete).
+- [ ] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
+- [ ] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
+- [ ] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
 - [ ] P0 — Review privacy and exposed secrets.
+- [ ] P0 — Define evaluation metrics and baseline before any pilot; record that pilot results are feasibility evidence, not proof of learning gains.
+- [ ] P0 — Review data ownership, deletion, and (if added later) account/guest-migration behavior against privacy principles.
 - [ ] P0 — Update AI_USAGE.md with actual contributions.
 - [ ] P0 — Prepare accurate README screenshots and feature status.
 - [ ] P0 — Record 2–3 minute demo and state Middle/High School at the beginning.

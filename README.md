@@ -22,14 +22,23 @@ Avenra explores a different approach: guide students through forming, examining,
 
 ## Planned MVP: Independent Thinking Mode
 
+The conceptual learning journey has seven stages: **Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer**.
+
 1. **Encounter** — introduce a topic, question, or claim.
 2. **Think** — record an initial position, rationale, and confidence.
-3. **Investigate** — identify questions and examine relevant sources.
-4. **Challenge** — test assumptions and consider alternative explanations.
-5. **Verify** — assess claims against evidence and disclose uncertainty.
-6. **Reflect** — compare initial and final reasoning and identify what was learned.
+3. **Attempt** — make a first reasoning attempt and identify where it is uncertain.
+4. **Investigate** — identify questions and examine relevant sources.
+5. **Challenge** — test assumptions and consider alternative explanations.
+6. **Verify** — assess claims against evidence and disclose uncertainty.
+7. **Reflect and Transfer** — compare initial and final reasoning, record what was learned, and apply the process to a new task without AI.
 
 The MVP is intended to complete this learning loop. Features will only be described as implemented after they have been built and tested.
+
+## Documentation
+
+- [Product spec V1](docs/PRODUCT_SPEC_V1.md) — goals, users, journey, requirements, privacy, architecture, risks, open questions.
+- [Research basis](docs/RESEARCH_BASIS.md) — established findings, product hypotheses, and assumptions; no invented evidence.
+- [MVP scope](docs/MVP_SCOPE.md) — prioritized MVP scope, exclusions, and acceptance contract.
 
 ## Planned systems
 
@@ -68,6 +77,9 @@ AI tools may assist with research, planning, implementation, debugging, testing,
 | File | Purpose |
 |---|---|
 | [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | Product vision, users, problem, and MVP |
+| [PRODUCT_SPEC_V1.md](docs/PRODUCT_SPEC_V1.md) | Full product specification V1 |
+| [RESEARCH_BASIS.md](docs/RESEARCH_BASIS.md) | Evidence status: findings, hypotheses, assumptions |
+| [MVP_SCOPE.md](docs/MVP_SCOPE.md) | MVP inclusion/exclusion and acceptance contract |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Proposed technical architecture |
 | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Visual and interaction principles |
 | [AI_USAGE.md](AI_USAGE.md) | AI-tool and contribution disclosure |

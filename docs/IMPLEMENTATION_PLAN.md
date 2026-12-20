@@ -78,7 +78,7 @@ Exit criteria: AI supports the workflow without taking over the student's work; 
 - Implement a transparent source-capture experience.
 - Start with student-provided source URLs, titles, and excerpts if reliable automated retrieval is not ready.
 - If automated retrieval is added, ensure citations are real, traceable, and tied to retrieved content.
-- Implement provisional evidence labels: supported, contradicted, or insufficient evidence.
+- Implement provisional evidence labels: Supported, Contradicted, Mixed / Contested (one label), or Insufficient Evidence.
 - Build initial-versus-final reflection comparison.
 - Record remaining uncertainty and next questions.
 

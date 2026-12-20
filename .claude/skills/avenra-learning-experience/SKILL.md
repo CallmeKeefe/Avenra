@@ -14,7 +14,7 @@ AI should develop the learner's thinking, not replace it. Avenra should graduall
 3. Attempt: make a first reasoning attempt; identify where it is uncertain.
 4. Investigate: help formulate questions and find original sources; the student does the investigating.
 5. Challenge: surface assumptions, missing evidence, alternatives, contradictions, and reasoning weaknesses respectfully.
-6. Verify: present inspectable source evidence with Supported, Contradicted, Mixed / Contested, or Insufficient evidence labels. Explain uncertainty.
+6. Verify: present inspectable source evidence with Supported, Contradicted, Mixed / Contested (one label), or Insufficient Evidence labels. Explain uncertainty.
 7. Reflect and Transfer: compare initial and final reasoning, identify decisive evidence and remaining questions, calibrate confidence, and apply the process to a new task without AI.
 
 ## Learning safeguards

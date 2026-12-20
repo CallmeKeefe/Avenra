@@ -211,14 +211,14 @@ One responsive web application (Next.js App Router, React, TypeScript) with modu
 | OQ-1 | AI provider | Commercial API vs. self-hosted vs. local | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling. |
 | OQ-2 | Evidence retrieval | Manual vs. automated | Accepted: manual source entry only for MVP. |
 | OQ-3 | Stage model | Seven-stage conceptual model | Accepted: seven-stage standard; six-stage is historical. |
-| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted: required for session history and schema management. |
+| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted in principle (D-006); Dexie.js/IndexedDB subject to implementation validation. |
 | OQ-5 | Accounts/sync | None in V1 | Accepted: guest migration path deferred. |
 | OQ-6 | Localization | Human review strategy | Unresolved: need to define Indonesian register and review process. |
 | OQ-7 | Local AI phase | Hardware-aware device rollout | Deferred: no universal download claims. |
-| OQ-8 | Analytics | None vs. aggregate | Unresolved: V1 default is no analytics. |
+| OQ-8 | Analytics | None vs. aggregate | Accepted (D-013): no analytics or trackers in V1. |
 | OQ-9 | Moderation/safety | Sensitive input handling | Unresolved: need policy for sensitive/inappropriate input. |
 | OQ-10 | Contested claims | UI/UX for expert disagreement | Unresolved: what should the UI show/say? |
-| OQ-11 | Pilot metrics | Operational "transfer" definition | Unresolved: how to measure transfer without AI. |
+| OQ-11 | Transfer metric definition | Operational "transfer" definition | Unresolved: how to measure transfer without AI. |
 | OQ-12 | Evaluation data | Collection/storage/consent | Unresolved: define scope of data collection for pilot. |
 
 ---

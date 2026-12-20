@@ -25,7 +25,13 @@ Foundation specification work completed on 2026-12-20: `docs/PRODUCT_SPEC_V1.md`
 - No user research or outcome evaluation yet.
 
 ## Next action
-The specification foundation is complete. Next is human review and approval of the spec, research basis, and MVP scope. After approval, propose the minimal Next.js scaffold and dependencies, and wait for approval before implementation. Open decisions requiring a choice: AI/evidence provider, storage technology, accounts/sync, and localization review process.
+The specification foundation is complete. Next is human review and approval of the spec, research basis, and MVP scope. After approval, propose the minimal Next.js scaffold and dependencies, and wait for approval before implementation.
+
+Decisions requiring a choice:
+
+**Accepted:** accounts/sync none in V1 (D-008, OQ-5); storage local-first via IndexedDB/Dexie.js accepted in principle subject to validation (D-006, OQ-4); no analytics in V1 (D-013, OQ-8); local AI deferred out of V1 (D-012, OQ-7).
+
+**Unresolved:** AI/evidence provider (OQ-1), localization review process (OQ-6), sensitive input handling (OQ-9).
 
 ## Update protocol
 After each meaningful work session, record what changed, the commit, tests actually run and results, known defects, and the next concrete task.

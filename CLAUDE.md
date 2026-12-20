@@ -1,14 +1,17 @@
 # Avenra — Claude Code Instructions
 
 ## Mission
+
 Build Avenra, an AI-powered learning companion that develops independent thinking, critical reasoning, evidence literacy, and metacognition.
 
-Read these files before significant work: PRODUCT_BRIEF.md, ARCHITECTURE.md, DESIGN_SYSTEM.md, STATE.md, TASKS.md, DECISIONS.md, and AI_USAGE.md.
+Read these files before significant work: PRODUCT_BRIEF.md, ARCHITECTURE.md, DESIGN_SYSTEM.md, STATE.md, TASKS.md, DECISIONS.md, AI_USAGE.md, and .claude/rules/avenra-competition.md.
 
 ## Non-negotiable product principle
+
 AI should strengthen student thinking, not replace it. Avenra is not a generic chatbot, answer generator, PDF summarizer, or simplistic fact-checking website. The core product is the complete Independent Thinking Mode workflow.
 
 ## Engineering rules
+
 1. Inspect the repository and current git state before editing.
 2. Never assume a framework, dependency, route, or feature exists; verify it.
 3. Present a concise plan before substantial changes.
@@ -26,18 +29,23 @@ AI should strengthen student thinking, not replace it. Avenra is not a generic c
 15. Update STATE.md, TASKS.md, DECISIONS.md, and CHANGELOG.md when relevant.
 
 ## Design rules
+
 Follow DESIGN_SYSTEM.md. Use the Editorial Intelligence direction: restrained, readable, precise, and functional. Avoid generic AI dashboard patterns, fake statistics, decorative clutter, and nonfunctional controls.
 
 ## Working protocol
+
 Before implementation, state the task and outcome, inspect relevant files, list expected file changes, and identify risks and tests.
 
 After implementation, summarize actual changes, report commands and actual test results, identify remaining defects, update documentation, and never claim success if a check was not run or failed.
 
 ## Initial assignment
+
 Do not scaffold the whole product blindly. First inspect the repository, confirm its current state, and propose a minimal Next.js implementation plan aligned with the product brief. Wait for approval before major implementation.
 
 ## Skill routing
+
 Use the project skills in `.claude/skills/` when relevant:
+
 - UI direction or new screens: `/avenra-design`
 - Responsive layout and viewport QA: `/avenra-responsive`
 - Visual/usability critique: `/avenra-ux-review`

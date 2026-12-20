@@ -45,7 +45,7 @@ A student can start and complete a core session without an account. Guest mode i
 ## D-009 — Four-state provisional evidence labels
 **Status:** Accepted
 
-Evidence assessment uses exactly four provisional labels — Supported, Contradicted, Mixed / Contested, Insufficient evidence — applied to narrow claims, not to people or whole topics. Absence of evidence is not evidence of absence, and duplicate copies of a source are not independent corroboration.
+Evidence assessment uses exactly four provisional labels — Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence — applied to narrow claims, not to people or whole topics. Absence of evidence is not evidence of absence, and duplicate copies of a source are not independent corroboration.
 
 ## D-010 — English and Indonesian as first-class languages
 **Status:** Accepted for MVP

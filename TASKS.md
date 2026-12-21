@@ -20,6 +20,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Reconcile `PRODUCT_BRIEF.md` and `ARCHITECTURE.md` to the seven-stage conceptual model without overwriting accepted decisions.
 - [x] P0 — Record decisions in `DECISIONS.md`: stage model, AI/evidence provider independence, persistence, accounts/sync, i18n strategy, local-AI phase.
 - [x] P0 — Update `AI_USAGE.md` with this documentation work (AI-assisted) and complete the submission disclosure block.
+- [x] P0 — Reconcile accepted decisions D-013/D-015/D-016 and privacy-first V1 statements across PRODUCT_BRIEF.md, ARCHITECTURE.md, STATE.md, MVP_SCOPE.md, SECURITY.md, README.md, CHANGELOG.md, and AI_USAGE.md (this session).
 - [ ] P1 — Define evaluation plan: metrics, baseline, pilot design, consent/data handling, and inter-rater process for reasoning rubrics.
 - [ ] P1 — Define three-dimensional evaluation metrics per D-016: independent reasoning, evidence literacy, retention and transfer; engagement/time-spent are not learning-outcome metrics.
 - [ ] P1 — Define data-retention and export/delete requirements for guest and (later) account data.

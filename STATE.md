@@ -4,7 +4,7 @@
 
 Repository documentation foundation established. Product implementation has not started.
 
-Foundation specification work completed on 2026-12-20: `docs/PRODUCT_SPEC_V1.md`, `docs/RESEARCH_BASIS.md`, and `docs/MVP_SCOPE.md` were created; existing briefs, architecture, decisions, state, tasks, and AI usage were reconciled to the seven-stage conceptual workflow and to explicit evidence classification.
+Foundation specification work and documentation reconciliation completed on 2026-12-21: `docs/PRODUCT_SPEC_V1.md`, `docs/RESEARCH_BASIS.md`, and `docs/MVP_SCOPE.md` were created; existing briefs, architecture, decisions, state, tasks, and AI usage were reconciled to the seven-stage conceptual workflow, explicit evidence classification, and privacy-first V1 principles.
 
 ## Confirmed direction
 
@@ -16,6 +16,7 @@ Foundation specification work completed on 2026-12-20: `docs/PRODUCT_SPEC_V1.md`
 - Initial product: responsive web application.
 - MVP: Independent Thinking Mode.
 - Core principle: develop student reasoning and metacognition rather than replace them.
+- Privacy: strictly no analytics, advertising, or third-party trackers in V1 (D-013, Accepted).
 - Learning workflow: Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer (seven-stage conceptual model).
 - Interaction model: hybrid guided journey + flexible research notebook (D-015, Accepted).
 - Success measurement: three dimensions — independent reasoning, evidence literacy, retention and transfer (D-016, Accepted).

@@ -76,9 +76,9 @@ Offline inference and model downloads are not part of V1. Any future local-AI ph
 
 ## D-013 — No analytics or tracking in V1
 
-**Status:** Proposed for MVP
+**Status:** Accepted
 
-The default is no analytics, advertising, or third-party trackers. Any future metric requires a documented need, minimization, and disclosure. This decision is proposed because it should be confirmed by the project owner before scaffold work.
+The default is no analytics, advertising, or third-party trackers. Any future metric requires a documented need, minimization, and disclosure.
 
 ## D-014 — Seven-stage conceptual model as product standard
 
@@ -88,7 +88,7 @@ The learning workflow is Encounter → Think → Attempt → Investigate → Cha
 
 ## D-015 — Hybrid interaction model
 
-**Status:** Proposed for MVP
+**Status:** Accepted
 
 Avenra combines a guided learning journey with a flexible research notebook.
 
@@ -98,7 +98,7 @@ Avenra combines a guided learning journey with a flexible research notebook.
 
 ## D-016 — Three-dimensional success measurement
 
-**Status:** Proposed for MVP
+**Status:** Accepted
 
 Evaluate Avenra through three dimensions:
 

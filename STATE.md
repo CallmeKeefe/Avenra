@@ -17,8 +17,8 @@ Foundation specification work completed on 2026-12-20: `docs/PRODUCT_SPEC_V1.md`
 - MVP: Independent Thinking Mode.
 - Core principle: develop student reasoning and metacognition rather than replace them.
 - Learning workflow: Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer (seven-stage conceptual model).
-- Interaction model: hybrid guided journey + flexible research notebook (D-015, Proposed for MVP).
-- Success measurement: three dimensions — independent reasoning, evidence literacy, retention and transfer (D-016, Proposed for MVP).
+- Interaction model: hybrid guided journey + flexible research notebook (D-015, Accepted).
+- Success measurement: three dimensions — independent reasoning, evidence literacy, retention and transfer (D-016, Accepted).
 
 ## Current known limitations
 

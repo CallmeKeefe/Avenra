@@ -91,6 +91,8 @@ If reliable retrieval cannot be implemented within the MVP, show a transparent m
 - Do not introduce background recording or surveillance. Treat student reflections as potentially sensitive.
 - Do not add analytics or third-party trackers without a clear need and disclosure.
 - No claims of guaranteed privacy or zero data loss: local storage can be cleared by the browser or device.
+- V1 privacy-first: no accounts, no analytics or trackers, and guest mode is first-class (D-013, D-015, D-016). Any future cloud sync or accounts require explicit consent.
+- Encryption at rest is not specified or implemented in V1. Do not claim encrypted local storage; IndexedDB is not encryption.
 
 See `docs/PRODUCT_SPEC_V1.md` §6 and `docs/MVP_SCOPE.md` for the full principles and exclusions.
 

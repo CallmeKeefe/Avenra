@@ -1,15 +1,19 @@
 # Avenra — Product Brief
 
 ## Definition
+
 Avenra is an AI-powered learning companion that guides students through independent reasoning, evidence evaluation, and metacognitive reflection instead of simply supplying answers.
 
 ## User problem
+
 Students need to make sense of online information and school topics while developing the ability to reason independently. Answer-first AI tools can short-circuit that process. Avenra should make the student's thinking visible and help improve it.
 
 ## Primary user
+
 A middle- or high-school student who wants to understand a topic, evaluate a claim, or develop a reasoned position.
 
 ## Intended outcomes
+
 Learners should become better able to explain their position, identify assumptions, distinguish evidence from interpretation, evaluate sources, express uncertainty, reflect on changes in understanding, and apply the process with less AI assistance.
 
 ## Core experience: Independent Thinking Mode
@@ -25,6 +29,7 @@ Learners should become better able to explain their position, identify assumptio
 **Stage-model note:** Avenra uses these seven conceptual stages.
 
 ## MVP acceptance criteria
+
 - Start a learning session.
 - Record initial position, rationale, and confidence.
 - Receive relevant, stage-aware questioning.
@@ -38,12 +43,15 @@ Learners should become better able to explain their position, identify assumptio
 - Persist sessions locally using IndexedDB (Dexie.js).
 
 ## Non-goals
+
 Native mobile apps, always-on background agents, social networks, model marketplaces, definitive AI/bot detection, psychological diagnosis, and claims of proven long-term educational improvement.
 
 ## Success measures
+
 Reasoning quality, evidence evaluation, confidence calibration, quality of reflection, and transfer to a new task without AI. A small hackathon pilot can demonstrate feasibility, not long-term causal impact.
 
 ## Guardrails
+
 - Do not reward changing one's mind by itself; the initial position may be correct.
 - Do not equate confidence with correctness.
 - Do not treat popularity or engagement as proof.
@@ -51,3 +59,12 @@ Reasoning quality, evidence evaluation, confidence calibration, quality of refle
 - Do not invent sources, quotations, or research findings.
 - Show uncertainty and abstain when evidence is inadequate.
 - Do not steer students toward a predetermined opinion.
+
+## Privacy-first V1 (accepted decisions)
+
+Avenra is built for minors and privacy by design:
+
+- **No accounts required.** A student can start and complete a core session without an account (D-008). Guest mode is a first-class path, not a degraded mode.
+- **No analytics or trackers in V1.** The default is no analytics, advertising, or third-party trackers. Any future metric requires a documented need, minimization, and disclosure (D-013).
+- **Local-first by default.** Sessions persist locally via IndexedDB (Dexie.js); cloud sync and accounts are later features requiring explicit consent (D-006).
+- **No bot/AI-content detection.** Avenra must not label accounts or content as AI-generated/bot-operated without strong, validated evidence (D-007).

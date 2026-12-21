@@ -72,24 +72,26 @@ AI tools may assist with research, planning, implementation, debugging, testing,
 - Keep API credentials on the server.
 - Avoid presenting AI output as authoritative or infallible.
 
+Accepted decisions: no analytics or third-party trackers in V1 (D-013); stage flexibility / seven canonical stages (D-015); independent reasoning, evidence literacy, retention and transfer as success dimensions (D-016).
+
 ## Repository guide
 
-| File | Purpose |
-|---|---|
-| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md) | Product vision, users, problem, and MVP |
-| [PRODUCT_SPEC_V1.md](docs/PRODUCT_SPEC_V1.md) | Full product specification V1 |
-| [RESEARCH_BASIS.md](docs/RESEARCH_BASIS.md) | Evidence status: findings, hypotheses, assumptions |
-| [MVP_SCOPE.md](docs/MVP_SCOPE.md) | MVP inclusion/exclusion and acceptance contract |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Proposed technical architecture |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Visual and interaction principles |
-| [AI_USAGE.md](AI_USAGE.md) | AI-tool and contribution disclosure |
-| [CLAUDE.md](CLAUDE.md) | Instructions for the primary coding agent |
-| [STATE.md](STATE.md) | Current project state and next action |
-| [TASKS.md](TASKS.md) | Prioritized implementation backlog |
-| [DECISIONS.md](DECISIONS.md) | Important product and engineering decisions |
-| [CHANGELOG.md](CHANGELOG.md) | Meaningful project changes |
-| [Implementation plan](docs/IMPLEMENTATION_PLAN.md) | Phases, milestones, and definition of done |
-| [Competition plan](docs/hackathon/COMPETITION_PLAN.md) | Rules, judging, and submission checklist |
+| File                                                   | Purpose                                            |
+| ------------------------------------------------------ | -------------------------------------------------- |
+| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md)                   | Product vision, users, problem, and MVP            |
+| [PRODUCT_SPEC_V1.md](docs/PRODUCT_SPEC_V1.md)          | Full product specification V1                      |
+| [RESEARCH_BASIS.md](docs/RESEARCH_BASIS.md)            | Evidence status: findings, hypotheses, assumptions |
+| [MVP_SCOPE.md](docs/MVP_SCOPE.md)                      | MVP inclusion/exclusion and acceptance contract    |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                     | Proposed technical architecture                    |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                   | Visual and interaction principles                  |
+| [AI_USAGE.md](AI_USAGE.md)                             | AI-tool and contribution disclosure                |
+| [CLAUDE.md](CLAUDE.md)                                 | Instructions for the primary coding agent          |
+| [STATE.md](STATE.md)                                   | Current project state and next action              |
+| [TASKS.md](TASKS.md)                                   | Prioritized implementation backlog                 |
+| [DECISIONS.md](DECISIONS.md)                           | Important product and engineering decisions        |
+| [CHANGELOG.md](CHANGELOG.md)                           | Meaningful project changes                         |
+| [Implementation plan](docs/IMPLEMENTATION_PLAN.md)     | Phases, milestones, and definition of done         |
+| [Competition plan](docs/hackathon/COMPETITION_PLAN.md) | Rules, judging, and submission checklist           |
 
 ## Hackathon context
 
@@ -102,6 +104,7 @@ AI tools may assist with research, planning, implementation, debugging, testing,
 - **Build deadline recorded by the team:** January 19, 2027, 5:00 AM WIB
 
 Check the official event pages for the latest requirements:
+
 - https://cosmohacks.com/
 - https://cosmohacks.com/judging.html
 - https://cosmohacks.devpost.com/

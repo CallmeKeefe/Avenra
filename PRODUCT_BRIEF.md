@@ -40,7 +40,7 @@ Learners should become better able to explain their position, identify assumptio
 - Complete the workflow on a mobile-sized screen.
 - Recover gracefully from loading, network, and model errors.
 - Use the workflow without being forced to create an account.
-- Persist sessions locally using IndexedDB (Dexie.js).
+- Local-first session persistence is proposed; the storage technology remains undecided.
 
 ## Non-goals
 
@@ -66,5 +66,5 @@ Avenra is built for minors and privacy by design:
 
 - **No accounts required.** A student can start and complete a core session without an account (D-008). Guest mode is a first-class path, not a degraded mode.
 - **No analytics or trackers in V1.** The default is no analytics, advertising, or third-party trackers. Any future metric requires a documented need, minimization, and disclosure (D-013).
-- **Local-first by default.** Sessions persist locally via IndexedDB (Dexie.js); cloud sync and accounts are later features requiring explicit consent (D-006).
+- **Local-first by default (proposed).** Local session storage is the intended direction; the storage technology, retention, export, and deletion behavior remain open under D-006/OQ-4. Cloud sync and accounts remain deferred and require explicit consent.
 - **No bot/AI-content detection.** Avenra must not label accounts or content as AI-generated/bot-operated without strong, validated evidence (D-007).

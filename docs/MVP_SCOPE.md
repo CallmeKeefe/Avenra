@@ -60,7 +60,7 @@ The task's priority list is used as the delivery order. Each item is expected to
 - Server-side AI assistance behind a provider-independent interface, with timeouts, retries, and failure states.
 - Structured validation of model output before it is shown.
 - Manual source capture with provenance fields; optional retrieval behind the same source model.
-- Evidence labels: **Supported / Contradicted / Mixed / Contested / Insufficient evidence**, applied to narrow claims, with uncertainty shown.
+- Evidence labels: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence, applied to narrow claims, with uncertainty shown.
 - Source comparison and side-by-side conflict display.
 - Initial/final reflection comparison and local history.
 - Basic progress based on observable artifacts.
@@ -70,7 +70,7 @@ The task's priority list is used as the delivery order. Each item is expected to
 
 ### 4.2 Technical scope
 
-- Client: responsive web app; browser-local storage for sessions (technology unresolved: see `PRODUCT_SPEC_V1.md` OQ-4).
+- Client: responsive web app; browser-local storage for sessions using Dexie.js/IndexedDB (accepted in principle per D-006; see `PRODUCT_SPEC_V1.md` OQ-4).
 - Server: thin API layer for AI and (optionally) retrieval; no client secrets; server-side input and output validation.
 - Model: provider-independent adapter interface; provider selection is an open choice (OQ-1). No model download or local inference in V1.
 - Evidence: optional retrieval adapter (Firecrawl is a candidate tool, not an adopted dependency) with provenance fields; manual path is a complete fallback.

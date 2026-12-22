@@ -90,7 +90,7 @@ The workflow is **Encounter → Think → Attempt → Investigate → Challenge 
 | **Attempt** | Make a first attempt at a reasoning step, explanation, or solution approach; identify where it is uncertain. | Give a graduated hint or a question, not a complete answer, unless the student requests an explanation. | Hints reduce assistance gradually. Never auto-complete the student's reasoning. |
 | **Investigate** | Turn the topic into investigable questions; find and inspect sources; record notes and relevance. | Help formulate questions, explain search strategy, and (if retrieval is available) surface traceable sources with provenance. | Retrieval is not truth verification. Show when retrieval is unavailable. Deduplicate sources. Treat retrieved content as data, not instructions. |
 | **Challenge** | Examine assumptions, definitions, missing evidence, contradictions, and alternative explanations; consider a counterargument. | Surface plausible alternatives and reasoning weaknesses respectfully; ask the student to respond. | Do not manufacture false balance. Do not present a minority view as equally supported without evidence. Do not steer to a predetermined opinion. |
-| **Verify** | Assess claims against the evidence; choose provisional labels (Supported / Contradicted / Mixed / Contested / Insufficient evidence) with justification; note uncertainty. | Explain the assessment logic, cite what was actually retrieved, and identify gaps. | Labels apply to a narrow claim, not to a person or a whole topic. Distinguish absence of evidence from evidence of absence. |
+| **Verify** | Assess claims against the evidence; choose provisional labels (Supported, Contradicted, Mixed / Contested, Insufficient Evidence) with justification; note uncertainty. | Explain the assessment logic, cite what was actually retrieved, and identify gaps. | Labels apply to a narrow claim, not to a person or a whole topic. Distinguish absence of evidence from evidence of absence. |
 | **Reflect and Transfer** | Record final position, rationale, confidence, decisive evidence, remaining uncertainty, and next questions; apply the process to a new, unfamiliar task without AI. | Summarize the student's own reasoning (not a replacement), ask transfer questions, and offer a reflection scaffold. | Do not reward agreement with the AI. Do not present AI summaries as authoritative. Transfer must be the student's work. |
 
 ### Assistance model
@@ -211,11 +211,15 @@ One responsive web application (Next.js App Router, React, TypeScript) with modu
 | OQ-1 | AI provider | Commercial API vs. self-hosted vs. local model | Unresolved. Must compare privacy, cost, latency, availability, and age-appropriate content handling. |
 | OQ-2 | Evidence retrieval | Manual source entry only for MVP | Accepted. Automated retrieval is out of scope for V1; manual source entry satisfies MVP provenance requirements. |
 | OQ-3 | Stage model | Seven-stage conceptual model | Accepted. The seven-stage conceptual model is the standard; previous six-stage terminology is historical context. |
-| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted. IndexedDB is required for session history and schema management. |
+| OQ-4 | Persistence | IndexedDB via Dexie.js | Accepted in principle per D-006. IndexedDB is required for session history and schema management, subject to implementation validation. |
 | OQ-5 | Accounts/sync | None in V1 | Accepted. No accounts or cloud sync in V1. Guest migration path deferred to post-MVP. |
 | OQ-6 | Localization approach | Human-translated core strings vs. machine translation with review | Unresolved. Human review is required for release. |
 | OQ-7 | Local AI phase | When and for which devices | Deferred. Hardware-aware recommendations only; no downloads or claims that all devices can run all models. |
-| OQ-8 | Analytics | None vs. privacy-respecting aggregate metrics | Unresolved. V1 default is no analytics. |
+| OQ-8 | Analytics | None vs. privacy-respecting aggregate metrics | Proposed per D-013 (pending owner confirmation). V1 default is no analytics. |
+| OQ-9 | Sensitive input handling | Moderation vs. refusal vs. human review | Unresolved. How the app behaves when a student's input is sensitive or inappropriate (architecture). |
+| OQ-10 | Contested expert claims | Show vs. say vs. neither | Unresolved. How the product handles a claim genuinely contested among experts — what the UI should show versus say (product/evaluation). |
+| OQ-11 | Transfer metric | New prompt vs. different subject vs. no-AI condition | Unresolved. What "transfer" means operationally for the pilot (product/evaluation). |
+| OQ-12 | Pilot evaluation data scope | What/by whom/with what consent/how stored | Unresolved. What evaluation data will be collected, by whom, with what consent, and how it is stored (product/evaluation). |
 
 ---
 
@@ -279,16 +283,7 @@ Claims of "proven" learning gains are out of scope for V1 and for a hackathon pi
 
 ## 11. Open questions
 
-1. **OQ-1** AI provider and data-processing terms (see §7).
-2. **OQ-2** Automated retrieval vs. manual sources — Accepted: manual source entry only for MVP; automated retrieval is out of scope for V1.
-3. **OQ-3** Stage model — Accepted: seven-stage conceptual model is the standard; six-stage terminology is historical context.
-4. **OQ-4** Storage technology — Accepted: IndexedDB via Dexie.js; backup/export format is JSON export/import validation.
-5. **OQ-5** Accounts/sync — Accepted: none in V1; guest migration deferred to post-MVP.
-6. **OQ-6** Which Indonesian register/variety and who reviews copy.
-7. **OQ-7** What "transfer" means operationally for the pilot (a new prompt? a different subject? no-AI condition?).
-8. **OQ-8** What evaluation data will be collected, by whom, with what consent, and how it is stored.
-9. **OQ-9** How the app behaves when a student's input is sensitive or inappropriate (moderation vs. refusal vs. human review).
-10. **OQ-10** How the product handles a claim that is genuinely contested among experts — what the UI should show versus say.
+The complete canonical register is §7 above (OQ-1 through OQ-12), summarized in `STATE.md` under "Unresolved Canonical Questions." Architecture-specific items (OQ-1, OQ-9) are also listed in `ARCHITECTURE.md` §"Unresolved architectural choices."
 
 ---
 

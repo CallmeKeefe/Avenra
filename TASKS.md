@@ -3,7 +3,8 @@
 Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
 ## Foundation
-- [ ] P0 — Inspect repository and confirm default branch.
+
+- [x] P0 — Inspect repository and confirm default branch.
 - [ ] P0 — Select and document Next.js version and package manager.
 - [ ] P0 — Scaffold minimal Next.js App Router + TypeScript project.
 - [ ] P0 — Configure linting, formatting, and type checking.
@@ -12,17 +13,21 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Build responsive application shell.
 
 ## Specification and documentation
+
 - [x] P0 — Create `docs/PRODUCT_SPEC_V1.md` (goals/non-goals, users/age considerations, 7-stage journey, requirements and acceptance criteria, privacy/data ownership, architecture and open choices, exclusions, testing/evaluation, risks).
 - [x] P0 — Create `docs/RESEARCH_BASIS.md` (established findings vs. hypotheses vs. assumptions, with source titles/links and verification notes).
 - [x] P0 — Create `docs/MVP_SCOPE.md` (prioritized MVP 1–9, exclusions, acceptance contract, non-claims).
 - [x] P0 — Reconcile `PRODUCT_BRIEF.md` and `ARCHITECTURE.md` to the seven-stage conceptual model without overwriting accepted decisions.
 - [x] P0 — Record decisions in `DECISIONS.md`: stage model, AI/evidence provider independence, persistence, accounts/sync, i18n strategy, local-AI phase.
 - [x] P0 — Update `AI_USAGE.md` with this documentation work (AI-assisted) and complete the submission disclosure block.
+- [x] P0 — Reconcile accepted decisions D-013/D-015/D-016 and privacy-first V1 statements across PRODUCT_BRIEF.md, ARCHITECTURE.md, STATE.md, MVP_SCOPE.md, SECURITY.md, README.md, CHANGELOG.md, and AI_USAGE.md (this session).
 - [ ] P1 — Define evaluation plan: metrics, baseline, pilot design, consent/data handling, and inter-rater process for reasoning rubrics.
+- [ ] P1 — Define three-dimensional evaluation metrics per D-016: independent reasoning, evidence literacy, retention and transfer; engagement/time-spent are not learning-outcome metrics.
 - [ ] P1 — Define data-retention and export/delete requirements for guest and (later) account data.
 - [ ] P2 — Research local-AI feasibility and hardware-aware model recommendations (no downloads in V1).
 
 ## Independent Thinking Mode
+
 - [ ] P0 — Define typed learning-session model (initial/final reasoning, confidence 0–100, sources, evidence labels, reflection).
 - [ ] P0 — Build session creation and topic input.
 - [ ] P0 — Capture initial position, rationale, and confidence.
@@ -38,6 +43,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P1 — Add Indonesian localization of core strings with human review; externalize strings.
 
 ## AI and evidence
+
 - [ ] P0 — Choose AI provider based on cost, availability, privacy, and reliability.
 - [ ] P0 — Implement server-side AI adapter behind a provider-independent interface.
 - [ ] P0 — Validate model output with schemas; treat output and retrieved content as untrusted.
@@ -48,6 +54,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P1 — Test evidence edge cases: invalid URLs, extraction failure, empty pages, duplicates, stale pages, conflicting evidence, missing dates, timeouts, quota exhaustion.
 
 ## Quality and submission
+
 - [ ] P0 — Add unit tests for workflow transitions and validation.
 - [ ] P0 — Add Playwright critical-path test (create → reasoning → guidance → sources → challenge → verify → reflect → history → delete).
 - [ ] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
@@ -62,6 +69,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Verify Devpost division, links, credits, and submission requirements.
 
 ## Deferred
+
 - [ ] P2 — Native mobile applications.
 - [ ] P2 — Voice interaction.
 - [ ] P2 — Floating desktop assistant.

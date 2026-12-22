@@ -32,11 +32,9 @@ Target Vercel for hosting. Do not create paid resources or add integrations with
 
 ## D-006 — Local-first initial persistence
 
-**Status:** Accepted for MVP
+**Status:** Proposed
 
-Prefer browser-local session persistence for the first prototype using Dexie.js/IndexedDB. This is the selected prototype approach, subject to implementation validation. Revisit if the core workflow requires cross-device access or accounts.
-
-The storage mechanism, export format, and retention behavior are defined in the persistence design (see `docs/PRODUCT_SPEC_V1.md` OQ-4 and `docs/MVP_SCOPE.md` §4.2).
+Prefer browser-local session persistence for the first prototype. The storage technology (including whether to use IndexedDB/Dexie.js), export format, and retention behavior remain unresolved. Evaluate options against privacy, reliability, export/delete requirements, and implementation complexity before accepting a decision.
 
 ## D-007 — No definitive bot/AI-content detector
 

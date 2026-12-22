@@ -38,7 +38,7 @@ Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7.
 
 **Unresolved Canonical Questions:**
 
-- **Architecture:** AI provider (OQ-1), sensitive input handling (OQ-9).
+- **Architecture:** AI provider (OQ-1), persistence technology and retention/export behavior (OQ-4), sensitive input handling (OQ-9).
 - **Product/Evaluation:** Localization review process (OQ-6), UI/UX for expert disagreement (OQ-10), transfer metric definition (OQ-11), scope of pilot evaluation data collection (OQ-12).
 
 ## Update protocol

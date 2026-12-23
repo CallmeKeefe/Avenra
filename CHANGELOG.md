@@ -61,6 +61,5 @@ All notable project changes are recorded here.
 
 ### Deployment
 
-- Created Vercel project "avenra"
-- Deployed to https://avenra-teal.vercel.app
-- Ready for demo and competition submission
+- Vercel PR preview deployments are connected through the GitHub integration.
+- Production domain/alias and production deployment status remain unverified; do not treat the preview URL as the production site.

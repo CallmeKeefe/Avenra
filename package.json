@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Avenra is an AI-powered learning companion being developed to help students strengthen independent thinking, critical reasoning, evidence literacy, and metacognition.",
-  "license": "ISC",
+  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,7 +16,6 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
-    "dexie": "^4.0.0",
     "lucide-react": "^1.95.0",
     "next": "^15.0.0",
     "playwright": "^1.48.0",
@@ -41,17 +40,25 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "roots": ["<rootDir>/src"],
-    "testMatch": ["**/__tests__/**/*.{ts,tsx}", "**/?test.{ts,tsx}"],
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.{ts,tsx}",
+      "**/?test.{ts,tsx}"
+    ],
     "transform": {
-      "^.+\\.(ts|tsx)$": ["ts-jest", {
-        "tsconfig": {
-          "noEmit": true,
-          "jsx": "react-jsx",
-          "esModuleInterop": true,
-          "moduleResolution": "node"
+      "^.+\\.(ts|tsx)$": [
+        "ts-jest",
+        {
+          "tsconfig": {
+            "noEmit": true,
+            "jsx": "react-jsx",
+            "esModuleInterop": true,
+            "moduleResolution": "node"
+          }
         }
-      }]
+      ]
     },
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1"

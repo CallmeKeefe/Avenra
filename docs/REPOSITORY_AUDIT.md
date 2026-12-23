@@ -9,9 +9,9 @@
 
 - PR #7 is open and has not been merged.
 - The branch contains the seven-stage application scaffold and related configuration.
-- The branch diverged from `main`: four commits on `main` were not yet included at the start of this audit.
+- The feature branch now includes the current `main` commit as a merge parent; the branch comparison reports zero commits behind `main`.
 - The initial GitHub Actions build failed during TypeScript checking.
-- The PR contains an implementation of Dexie.js/IndexedDB persistence, but this is not an approved architecture decision.
+- The original PR contained Dexie.js/IndexedDB persistence, but the unapproved adapter and dependency have been removed; the current scaffold is memory-only.
 
 ## Findings and repairs applied
 

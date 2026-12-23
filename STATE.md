@@ -2,11 +2,11 @@
 
 ## Current status
 
-Prototype scaffold under review in PR #7 (2026-12-23). The branch contains a seven-stage UI, session forms, basic manual source entry, and English/Indonesian dictionaries. It is not a complete or release-ready MVP.
+Prototype scaffold under review in PR #7 (2026-12-23). The branch contains a seven-stage UI, session forms, basic manual source entry, English/Indonesian dictionaries, and a temporary in-memory session adapter. It is not a complete or release-ready MVP; sessions are lost on reload or page close.
 
 **VERIFICATION**: The initial GitHub Actions run failed TypeScript checking because Jest globals were excluded from `tsconfig.json`. The compiler configuration has been corrected to include Jest types. A fresh CI run is pending; do not claim the current branch passes until that run completes.
 
-**ARCHITECTURE**: Dexie.js/IndexedDB code exists in the PR branch, but D-006 remains Proposed and OQ-4 unresolved. The implementation is provisional and must not be treated as an approved storage decision.
+**ARCHITECTURE**: Persistent storage is not implemented. The provisional Dexie.js/IndexedDB code was removed so D-006 remains unresolved without silently choosing a technology. The current in-memory adapter is temporary and loses sessions on reload or page close.
 
 Foundation specification work and documentation reconciliation completed on 2026-12-21: `docs/PRODUCT_SPEC_V1.md`, `docs/RESEARCH_BASIS.md`, and `docs/MVP_SCOPE.md` were created; existing briefs, architecture, decisions, state, tasks, and AI usage were reconciled to the seven-stage conceptual workflow, explicit evidence classification, and privacy-first V1 principles.
 
@@ -50,7 +50,7 @@ Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note:
 
 | Decision | Status | Notes |
 |----------|--------|-------|
-| D-006 Local-first initial persistence | Proposed | Storage technology, retention, export, and deletion behavior unresolved; Dexie/IndexedDB in PR #7 is not approved |
+| D-006 Local-first initial persistence | Proposed | Storage technology, retention, export, and deletion behavior unresolved; current prototype is memory-only |
 | D-008 No account required | Accepted for MVP | Guest mode functioning correctly |
 | D-012 Local AI deferred | Accepted for V1 | Offline inference/model downloads phased to post-MVP |
 | D-013 No analytics/trackers | Accepted | Privacy-first default |

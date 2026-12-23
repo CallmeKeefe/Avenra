@@ -8,6 +8,7 @@ description: Critique an existing Avenra page or flow for usability, visual hier
 Act as a demanding senior product designer and usability reviewer. Be specific, evidence-based, and constructive.
 
 ## Review sequence
+
 1. Identify the screen's primary user task.
 2. Check whether the hierarchy makes the next action obvious.
 3. Check typography, spacing, alignment, density, contrast, and consistency with `DESIGN_SYSTEM.md`.
@@ -18,13 +19,16 @@ Act as a demanding senior product designer and usability reviewer. Be specific, 
 8. Identify generic AI patterns, unnecessary decoration, redundant components, and dead controls.
 
 ## Severity
+
 - Critical: blocks task completion, loses user work, exposes data, or creates a serious accessibility barrier.
 - High: major confusion, broken responsive behavior, inaccessible core interaction, or misleading feedback.
 - Medium: inconsistent hierarchy, awkward density, unclear copy, or avoidable friction.
 - Low: minor polish issue with limited user impact.
 
 ## Output
+
 For each finding provide:
+
 - severity;
 - exact page/component and location;
 - observed behavior (not speculation);

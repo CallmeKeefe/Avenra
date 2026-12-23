@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System Tokens - Editorial Intelligence */
+
+/* Colors */
+:root {
+  /* Tailwind CSS compatible variables */
+  --background: #121316;
+  --foreground: #F3F4F6;
+  --primary: #6366F1;
+  --primary-foreground: #F3F4F6;
+  --secondary: #9CA3AF;
+  --secondary-foreground: #F3F4F6;
+  --muted: #22252B;
+  --muted-foreground: #9CA3AF;
+  --accent: #6366F1;
+  --accent-foreground: #F3F4F6;
+  --accent-hover: #4F46E5;
+  --border: #2E323B;
+  --input: #22252B;
+  --ring: #6366F1;
+  --subtle: #1A1C20;
+  --surface: #1A1C20;
+
+  /* Evidence labels */
+  --evidence-supported-bg: #064E3B;
+  --evidence-supported-text: #A7F3D0;
+  --evidence-supported-border: #047857;
+
+  --evidence-contradicted-bg: #7F1D1D;
+  --evidence-contradicted-text: #FECACA;
+  --evidence-contradicted-border: #B91C1C;
+
+  --evidence-mixed-bg: #78350F;
+  --evidence-mixed-text: #FDE68A;
+  --evidence-mixed-border: #B45309;
+
+  --evidence-insufficient-bg: #374151;
+  --evidence-insufficient-text: #E5E7EB;
+  --evidence-insufficient-border: #4B5563;
+}
+
+/* Dark mode defaults */
+.dark {
+  --background: #121316;
+  --foreground: #F3F4F6;
+  --primary: #6366F1;
+  --primary-foreground: #F3F4F6;
+  --secondary: #9CA3AF;
+  --secondary-foreground: #F3F4F6;
+  --muted: #22252B;
+  --muted-foreground: #9CA3AF;
+  --accent: #6366F1;
+  --accent-foreground: #F3F4F6;
+  --accent-hover: #4F46E5;
+  --border: #2E323B;
+  --input: #22252B;
+  --ring: #6366F1;
+  --subtle: #1A1C20;
+  --surface: #1A1C20;
+}
+
+/* Base typography */
+html {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Prose styling for content */
+.max-w-prose {
+  max-width: 65ch;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: ui-serif, Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--focus-ring);
+}
+
+/* Selection highlight */
+::selection {
+  background-color: var(--accent);
+  color: var(--background);
+}
+
+/* Input styles */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}

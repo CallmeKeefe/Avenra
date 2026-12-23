@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
 import { STAGE_ORDER, type StageId } from '@/types/session'
 
 interface WorkspaceContextValue {
@@ -23,10 +23,20 @@ export function useWorkspace() {
 interface WorkspaceProviderProps {
   children: ReactNode
   initialStage?: StageId
+  onStageChange?: (stage: StageId) => void
 }
 
-export function WorkspaceProvider({ children, initialStage = 'encounter' }: WorkspaceProviderProps) {
-  const [currentStage, setCurrentStage] = useState<StageId>(initialStage)
+export function WorkspaceProvider({
+  children,
+  initialStage = 'encounter',
+  onStageChange,
+}: WorkspaceProviderProps) {
+  const [currentStage, setCurrentStageState] = useState<StageId>(initialStage)
+
+  const setCurrentStage = useCallback((stage: StageId) => {
+    setCurrentStageState(stage)
+    onStageChange?.(stage)
+  }, [onStageChange])
 
   const currentIndex = STAGE_ORDER.indexOf(currentStage)
   const canAdvance = currentIndex < STAGE_ORDER.length - 1
@@ -37,7 +47,7 @@ export function WorkspaceProvider({ children, initialStage = 'encounter' }: Work
       currentStage,
       setCurrentStage,
       canAdvance,
-      canGoBack
+      canGoBack,
     }}>
       {children}
     </WorkspaceContext.Provider>

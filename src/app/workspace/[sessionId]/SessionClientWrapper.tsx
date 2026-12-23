@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import WorkspaceLayout from '@/app/workspace/layout'
+import SessionHeader from './SessionHeader'
 import { getSession, updateSession, type LearningSession } from '@/lib/db'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { type StageId, STAGE_ORDER } from '@/types/session'
@@ -24,6 +25,14 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
   const { t } = useTranslation()
   const [session, setSession] = useState<LearningSession | null>(null)
   const [loading, setLoading] = useState(true)
+
+  const handleStageNavigation = useCallback((stage: StageId) => {
+    const updatedAt = new Date().toISOString()
+    setSession((current) =>
+      current ? { ...current, currentStage: stage, updatedAt } : current
+    )
+    void updateSession(sessionId, { currentStage: stage })
+  }, [sessionId])
 
   useEffect(() => {
     loadSession()
@@ -160,7 +169,11 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
   }
 
   return (
-    <WorkspaceProvider initialStage={session.currentStage}>
+    <WorkspaceProvider
+      initialStage={session.currentStage}
+      onStageChange={handleStageNavigation}
+    >
+      <SessionHeader />
       <WorkspaceLayout>
         <StageNavigator />
       </WorkspaceLayout>

@@ -30,7 +30,7 @@
 
 D-006 remains **Proposed**. The storage technology, retention, export, and deletion behavior are unresolved.
 
-The PR currently contains a Dexie.js/IndexedDB implementation and uses it for session CRUD. Its presence in code does not constitute approval. Do not merge this implementation into `main` until the project owner explicitly chooses whether to approve it or defer persistence and revise the scaffold accordingly.
+The provisional Dexie.js/IndexedDB implementation and dependency were removed during this audit. The scaffold now uses a temporary in-memory adapter so it can be exercised without selecting a persistent storage technology. Sessions are lost on reload or page close. D-006/OQ-4 remain unresolved; persistent storage must not be implemented until the project owner approves a documented decision.
 
 ## Remaining implementation gaps
 
@@ -39,7 +39,7 @@ The PR currently contains a Dexie.js/IndexedDB implementation and uses it for se
 - Source comparison and complete provenance/limitations review are not implemented.
 - Language selection is not exposed as a complete user-facing control.
 - No formal WCAG 2.2 AA audit or verified responsive test matrix.
-- The current Jest tests cover a small subset of constants and navigation assumptions; they are not comprehensive workflow or persistence tests.
+- The Jest suite covers stage/evidence constants and basic in-memory adapter CRUD; it is not a substitute for browser-level workflow, persistence, or end-to-end tests.
 - No Playwright end-to-end critical-path test has been completed.
 
 ## Verification status
@@ -55,7 +55,7 @@ PR #7 is not ready to merge until all of the following are true:
 
 1. The feature branch includes the current `main` history and merge conflicts are resolved.
 2. CI passes: lint, TypeScript, tests, and production build.
-3. D-006/OQ-4 is resolved by an explicit owner decision, or the Dexie implementation is removed and the product scope is updated consistently.
+3. The PR contains no unapproved persistent-storage implementation; D-006/OQ-4 remain unresolved and the memory-only limitation is disclosed consistently.
 4. The PR description, README, STATE, TASKS, CHANGELOG, and AI_USAGE accurately describe what exists and what has been verified.
 5. The final diff and mergeability state are re-audited.
 

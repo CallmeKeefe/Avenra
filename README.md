@@ -57,7 +57,7 @@ Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for S
 
 - [x] Next.js 15 App Router with TypeScript and Tailwind CSS
 - [x] Seven-stage workflow scaffold and stage forms (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect); full MVP behavior and acceptance testing remain incomplete.
-- [ ] Session persistence: a Dexie.js/IndexedDB implementation exists in the PR branch, but it is provisional and not approved; D-006 remains Proposed and OQ-4 unresolved.
+- [ ] Persistent session storage is deferred pending D-006/OQ-4. The current prototype uses an in-memory adapter; sessions are lost on reload or page close.
 - [x] English and Indonesian localization with `useTranslation` hook
 - [x] Reusable UI components: Button, Input, Textarea, ConfidenceSelector
 - [x] Session creation flow and workspace navigation

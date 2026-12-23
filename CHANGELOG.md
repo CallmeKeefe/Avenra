@@ -39,7 +39,7 @@ All notable project changes are recorded here.
 ### CI/CD Configuration
 
 - Added GitHub Actions CI workflow with type check, test, and build steps.
-- Added ESLint configuration; CI lint verification is pending.
+- Added ESLint 9 core rules for JavaScript configuration files. TypeScript/TSX are typechecked separately; full TypeScript-aware ESLint rules remain a follow-up. CI verification is pending.
 - The first remote CI run failed TypeScript checking. Jest type configuration was corrected; verification on the latest branch is pending.
 - Added a small Jest test file (13 test cases focused mainly on stage order and evidence-label constants); remote execution and broader workflow coverage remain pending.
 - Updated AI_USAGE.md with accurate commit tracking; added documentation reconciliation entry.

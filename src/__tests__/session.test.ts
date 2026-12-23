@@ -3,6 +3,8 @@
  * Tests the core Independent Thinking Mode workflow
  */
 
+import { createSession, getSession, updateSession, deleteSession, getAllSessions, clearAllSessions } from '../lib/db';
+
 import {
   StageId,
   STAGE_ORDER,
@@ -137,5 +139,58 @@ describe('LearningSession State Machine', () => {
   it('should have language support for en and id', () => {
     const session = createMockSession();
     expect(['en', 'id']).toContain(session.language);
+  });
+});
+
+describe('Temporary in-memory session adapter', () => {
+  beforeEach(async () => {
+    await clearAllSessions();
+  });
+
+  it('creates and retrieves a session', async () => {
+    const created = await createSession();
+    const retrieved = await getSession(created.id);
+
+    expect(retrieved).toEqual(created);
+    expect(created.currentStage).toBe('encounter');
+    expect(created.completed).toBe(false);
+  });
+
+  it('updates a session without replacing unrelated stage data', async () => {
+    const created = await createSession();
+
+    await updateSession(created.id, {
+      currentStage: 'think',
+      think: {
+        stage: 'think',
+        initialPosition: 'Initial view',
+        confidence: 60,
+      },
+    });
+
+    const updated = await getSession(created.id);
+    expect(updated?.currentStage).toBe('think');
+    expect(updated?.think.initialPosition).toBe('Initial view');
+    expect(updated?.encounter).toEqual(created.encounter);
+  });
+
+  it('returns metadata sorted newest first', async () => {
+    const first = await createSession();
+    await new Promise((resolve) => setTimeout(resolve, 2));
+    const second = await createSession();
+
+    const history = await getAllSessions();
+
+    expect(history.map((session) => session.id)).toEqual([second.id, first.id]);
+    expect(history[0]).not.toHaveProperty('encounter');
+  });
+
+  it('deletes a session', async () => {
+    const created = await createSession();
+
+    await deleteSession(created.id);
+
+    expect(await getSession(created.id)).toBeUndefined();
+    expect(await getAllSessions()).toHaveLength(0);
   });
 });

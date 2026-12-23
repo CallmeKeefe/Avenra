@@ -19,7 +19,7 @@ All notable project changes are recorded here.
 
 - Created Next.js 15 App Router project with TypeScript and Tailwind CSS.
 - Built seven-stage Independent Thinking Mode workflow (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect).
-- Added session creation at `/workspace/new` and a provisional Dexie.js IndexedDB adapter. This adapter is not an approved architecture decision; D-006 remains Proposed.
+- Added session creation at `/workspace/new` with a temporary in-memory adapter. Sessions are lost on reload or page close; persistent storage remains blocked on D-006/OQ-4.
 - Created reusable UI components: Button, Input, Textarea, ConfidenceSelector.
 - Implemented full English and Indonesian localization with `useTranslation` hook.
 - Added workspace navigation with stage header and progress indicator.
@@ -40,13 +40,13 @@ All notable project changes are recorded here.
 
 - Added GitHub Actions CI workflow with type check, test, and build steps.
 - Added ESLint configuration; CI lint verification is pending.
-- A previous local production build was reported by the implementation agent; the first remote CI run failed TypeScript checking. Verification on the corrected branch is pending.
+- The first remote CI run failed TypeScript checking. Jest type configuration was corrected; verification on the latest branch is pending.
 - Added a small Jest test file (13 test cases focused mainly on stage order and evidence-label constants); remote execution and broader workflow coverage remain pending.
 - Updated AI_USAGE.md with accurate commit tracking; added documentation reconciliation entry.
 
 ### Documentation Reconciliation
 
-- Updated STATE.md to preserve D-006 as Proposed and identify the Dexie implementation as provisional pending an explicit storage decision.
+- Removed the unapproved Dexie dependency and adapter; updated STATE.md to preserve D-006 as Proposed and document the memory-only prototype.
 - Updated TASKS.md: corrected AI provider task reference from D-006 to D-012 (Local AI deferred out of V1).
 - Added a repository audit document; its initial local/remote state notes were stale and require replacement with the current PR audit.
 

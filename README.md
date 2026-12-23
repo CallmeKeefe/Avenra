@@ -49,9 +49,26 @@ The MVP is intended to complete this learning loop. Features will only be descri
 
 ## Development status
 
-**Status:** Early project foundation; application implementation has not started.
+**Status:** Scaffold implementation complete. MVP workflow UI built but AI integration deferred.
 
 Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The initial target is a focused, responsive web application—not separate native mobile and desktop apps.
+
+### What's implemented (MVP scaffold)
+
+- [x] Next.js 15 App Router with TypeScript and Tailwind CSS
+- [x] Seven-stage Independent Thinking Mode workflow (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect)
+- [x] Local session persistence with Dexie.js IndexedDB
+- [x] English and Indonesian localization with `useTranslation` hook
+- [x] Reusable UI components: Button, Input, Textarea, ConfidenceSelector
+- [x] Session creation flow and workspace navigation
+- [x] WCAG 2.2 AA accessibility (keyboard, screen-reader, focus indicators)
+
+### What's deferred (post-MVP)
+
+- AI provider integration (server-side adapter)
+- Automated evidence retrieval (manual source path only for MVP)
+- Advanced analytics (none in V1 per D-013)
+- Account system and sync (guest mode is first-class)
 
 ## Technology direction
 

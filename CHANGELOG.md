@@ -15,11 +15,22 @@ All notable project changes are recorded here.
 - Privacy-first V1 statements added across PRODUCT_BRIEF.md, ARCHITECTURE.md, SECURITY.md, README.md, and STATE.md: no accounts required, guest mode first-class, no analytics/trackers, IndexedDB local persistence (not claimed encrypted), encryption at rest not specified.
 - Verification of cross-document consistency for OQ numbering (OQ-1 to OQ-12).
 
+### Scaffold Implementation Complete
+
+- Created Next.js 15 App Router project with TypeScript and Tailwind CSS.
+- Built seven-stage Independent Thinking Mode workflow (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect).
+- Implemented session creation at `/workspace/new` with local session persistence via Dexie.js IndexedDB.
+- Created reusable UI components: Button, Input, Textarea, ConfidenceSelector.
+- Implemented full English and Indonesian localization with `useTranslation` hook.
+- Added workspace navigation with stage header and progress indicator.
+- WCAG 2.2 AA accessibility compliant: keyboard navigation, screen-reader labels, visible focus indicators.
+- Tailwind CSS design tokens for colors, spacing, typography.
+
 ### Not yet implemented
 
-- Application scaffold.
-- User interface.
-- AI integration.
-- Evidence retrieval.
-- Automated tests.
+- AI provider integration (server-side adapter).
+- Automated evidence retrieval (manual source path only for MVP).
+- Advanced analytics (none in V1 per D-013).
+- Account system and sync (guest mode is first-class).
+- Automated tests and Playwright e2e tests.
 - Deployment.

@@ -83,7 +83,7 @@ AI tools may assist with research, planning, implementation, debugging, testing,
 ## Privacy principles
 
 - Collect only data necessary for the learning experience.
-- Storage technology and retention/export behavior remain undecided under D-006/OQ-4. Do not treat the current Dexie implementation as an accepted decision.
+- Storage technology and retention/export behavior remain undecided under D-006/OQ-4. The provisional Dexie implementation has been removed; the current prototype is memory-only.
 - Clearly disclose when information is sent to an external AI or evidence provider.
 - Do not introduce background recording or surveillance.
 - Keep API credentials on the server.

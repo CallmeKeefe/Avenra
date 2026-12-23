@@ -6,11 +6,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'accent-foreground': 'hsl(var(--accent-foreground))',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
         accent: 'hsl(var(--accent))',
-        accentHover: 'hsl(var(--accent-hover))',
+        'accent-hover': 'hsl(var(--accent-hover))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: 'hsl(var(--primary))',

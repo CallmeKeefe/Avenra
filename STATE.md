@@ -34,9 +34,12 @@ Foundation specification work and documentation reconciliation completed on 2026
 - ESLint requires @next/eslint-plugin-nextjs packages for full linting support (currently disabled during builds).
 - No user research or outcome evaluation yet.
 
-## Next action
+## Next action ✅
 
-Add lint and test steps to CI workflow. Prepare demo and Devpost submission. Verify responsive behavior and accessibility.
+- [x] Lint and test steps added to CI workflow (commit 090b8b9)
+- [x] Unit tests added (13 tests in src/__tests__/session.test.ts)
+- [ ] Prepare demo recording for Devpost submission
+- [ ] Verify Devpost division, links, credits, and submission requirements
 
 Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note: D-006 (Local-first initial persistence) remains Proposed pending decision on storage technology; D-008 (No account required) is Accepted for MVP; IndexedDB is implemented but export/delete behavior pending finalization.
 

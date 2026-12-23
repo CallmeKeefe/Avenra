@@ -76,7 +76,7 @@ export default function CreateSessionPage() {
         <button
           onClick={handleCreateSession}
           disabled={loading}
-          className="mb-8 inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-medium text-black hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="mb-8 inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-medium text-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? 'Creating...' : t('workspace.create')}
         </button>

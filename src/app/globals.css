@@ -2,64 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design System Tokens - Editorial Intelligence */
+/* Design System Tokens - Editorial Intelligence (HSL for Tailwind compatibility) */
 
-/* Colors */
+/* Colors - using HSL values for Tailwind CSS compatibility */
 :root {
-  /* Tailwind CSS compatible variables */
-  --background: #121316;
-  --foreground: #F3F4F6;
-  --primary: #6366F1;
-  --primary-foreground: #F3F4F6;
-  --secondary: #9CA3AF;
-  --secondary-foreground: #F3F4F6;
-  --muted: #22252B;
-  --muted-foreground: #9CA3AF;
-  --accent: #6366F1;
-  --accent-foreground: #F3F4F6;
-  --accent-hover: #4F46E5;
-  --border: #2E323B;
-  --input: #22252B;
-  --ring: #6366F1;
-  --subtle: #1A1C20;
-  --surface: #1A1C20;
+  --background: 220 10% 4%;
+  --foreground: 0 0% 96%;
+  --primary: 240 82% 55%;
+  --primary-foreground: 0 0% 96%;
+  --secondary: 220 10% 60%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 220 10% 14%;
+  --muted-foreground: 220 10% 60%;
+  --accent: 240 82% 55%;
+  --accent-foreground: 0 0% 96%;
+  --accent-hover: 240 82% 50%;
+  --border: 220 10% 20%;
+  --input: 220 10% 14%;
+  --ring: 240 82% 55%;
+  --subtle: 220 10% 12%;
+  --surface: 220 10% 12%;
 
   /* Evidence labels */
-  --evidence-supported-bg: #064E3B;
-  --evidence-supported-text: #A7F3D0;
-  --evidence-supported-border: #047857;
+  --evidence-supported-bg: 174 79% 45%;
+  --evidence-supported-text: 0 85% 86%;
+  --evidence-supported-border: 174 79% 40%;
 
-  --evidence-contradicted-bg: #7F1D1D;
-  --evidence-contradicted-text: #FECACA;
-  --evidence-contradicted-border: #B91C1C;
+  --evidence-contradicted-bg: 0 86% 51%;
+  --evidence-contradicted-text: 0 80% 95%;
+  --evidence-contradicted-border: 0 82% 60%;
 
-  --evidence-mixed-bg: #78350F;
-  --evidence-mixed-text: #FDE68A;
-  --evidence-mixed-border: #B45309;
+  --evidence-mixed-bg: 25 83% 52%;
+  --evidence-mixed-text: 45 100% 90%;
+  --evidence-mixed-border: 45 85% 55%;
 
-  --evidence-insufficient-bg: #374151;
-  --evidence-insufficient-text: #E5E7EB;
-  --evidence-insufficient-border: #4B5563;
+  --evidence-insufficient-bg: 220 12% 50%;
+  --evidence-insufficient-text: 0 0% 85%;
+  --evidence-insufficient-border: 220 12% 55%;
 }
 
 /* Dark mode defaults */
 .dark {
-  --background: #121316;
-  --foreground: #F3F4F6;
-  --primary: #6366F1;
-  --primary-foreground: #F3F4F6;
-  --secondary: #9CA3AF;
-  --secondary-foreground: #F3F4F6;
-  --muted: #22252B;
-  --muted-foreground: #9CA3AF;
-  --accent: #6366F1;
-  --accent-foreground: #F3F4F6;
-  --accent-hover: #4F46E5;
-  --border: #2E323B;
-  --input: #22252B;
-  --ring: #6366F1;
-  --subtle: #1A1C20;
-  --surface: #1A1C20;
+  --background: 220 10% 4%;
+  --foreground: 0 0% 96%;
+  --primary: 240 82% 55%;
+  --primary-foreground: 0 0% 96%;
+  --secondary: 220 10% 60%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 220 10% 14%;
+  --muted-foreground: 220 10% 60%;
+  --accent: 240 82% 55%;
+  --accent-foreground: 0 0% 96%;
+  --accent-hover: 240 82% 50%;
+  --border: 220 10% 20%;
+  --input: 220 10% 14%;
+  --ring: 240 82% 55%;
+  --subtle: 220 10% 12%;
+  --surface: 220 10% 12%;
 }
 
 /* Base typography */
@@ -70,8 +69,8 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
   min-height: 100vh;
 }
 
@@ -84,7 +83,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: ui-serif, Georgia, serif;
   font-weight: 500;
   line-height: 1.2;
-  color: var(--foreground);
+  color: hsl(var(--foreground));
 }
 
 h1 { font-size: 2.5rem; }
@@ -99,7 +98,7 @@ p {
 
 /* Focus styles */
 :focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
 
@@ -119,22 +118,22 @@ p {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--subtle);
+  background: hsl(var(--subtle));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: hsl(var(--border));
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ring);
+  background: hsl(var(--ring));
 }
 
 /* Selection highlight */
 ::selection {
-  background-color: var(--accent);
-  color: var(--background);
+  background-color: hsl(var(--accent));
+  color: hsl(var(--background));
 }
 
 /* Input styles */

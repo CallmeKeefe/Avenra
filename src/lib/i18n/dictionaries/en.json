@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Avenra",
-    "description": "AI-powered learning companion for independent thinking"
+    "description": "Prototype of an AI-assisted learning companion for independent thinking"
   },
   "navigation": {
     "about": "About",
@@ -122,7 +122,7 @@
   },
   "about": {
     "title": "About Avenra",
-    "description": "Avenra is an AI-powered learning companion that helps students develop independent thinking, critical reasoning, evidence literacy, and metacognition.",
+    "description": "Avenra is being developed as an AI-assisted learning companion for independent thinking, critical reasoning, evidence literacy, and metacognition. AI features are not connected in this prototype.",
     "howItWorks": "How It Works",
     "privacy": "Privacy",
     "aiUsage": "AI Usage",

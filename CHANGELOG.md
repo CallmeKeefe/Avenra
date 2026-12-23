@@ -28,8 +28,11 @@ All notable project changes are recorded here.
 
 ### Fixes and Accessibility Improvements
 
+- Fixed button text color: changed `text-black` to `text-foreground` in Button.tsx (primary/accent variants), history page CTA button, and home page CTA link for proper contrast on dark background.
 - Fixed database schema: changed `'++id'` to `'id'` for UUID primary key matching `crypto.randomUUID()` string generation.
 - Fixed CSS variable accessibility: changed `focus:ring-focus-ring` to `focus:ring-ring`, `text-primary` to `text-foreground` in stage inputs.
+- Added missing Tailwind color `accent-foreground` for use in stage component buttons.
+- Fixed translation keys for evidence labels: updated English and Indonesian dictionaries to use consistent key names matching EvidenceLabel union type values (Supported, Contradicted, Mixed/Contested, Insufficient Evidence).
 - Implemented stage navigation via context-based state (StageNavigator component).
 - Added completion handlers for VerifyStage (evidence labels) and ReflectStage (key insights).
 
@@ -54,4 +57,10 @@ All notable project changes are recorded here.
 - Advanced analytics (none in V1 per D-013).
 - Account system and sync (guest mode is first-class).
 - Playwright e2e tests (critical path verification).
-- Deployment (requires Vercel project creation).
+- Custom domain (avenra.vercel.app already in use; using avenra-teal.vercel.app).
+
+### Deployment
+
+- Created Vercel project "avenra"
+- Deployed to https://avenra-teal.vercel.app
+- Ready for demo and competition submission

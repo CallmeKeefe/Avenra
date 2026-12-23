@@ -15,7 +15,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
   const [questions, setQuestions] = useState(session.investigate.investigableQuestions?.join('\n') || '')
   const [sources, setSources] = useState<Source[]>([...session.investigate.sources])
 
-  const isValid = sources.length > 0
+  const isValid = sources.some((source) => Boolean(source.title?.trim() || source.url?.trim()))
 
   const addSource = () => {
     const newSource: Source = {

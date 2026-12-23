@@ -34,7 +34,7 @@ export default function CreateSessionPage() {
 
         <p className="mb-8 text-lg text-secondary">
           Start a new learning investigation with Avenra's Independent Thinking Mode.
-          Work through seven stages that strengthen your reasoning skills. AI acts as a coach.
+          This prototype guides you through seven stages of independent reasoning. AI coaching is planned but is not active in this version.
         </p>
 
         {/* Core Value Proposition */}
@@ -43,7 +43,7 @@ export default function CreateSessionPage() {
             {t('about.independentThinking')}
           </h2>
           <p className="text-secondary">
-            Work through seven stages that strengthen your reasoning skills. AI acts as a coach, not a replacement.
+            The workflow helps you record and examine your own reasoning. No AI provider is connected in this prototype.
           </p>
         </div>
 

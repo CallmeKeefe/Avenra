@@ -24,7 +24,7 @@ export default function HomePage() {
             {t('about.independentThinking')}
           </h2>
           <p className="text-secondary">
-            Work through seven stages that strengthen your reasoning skills. AI acts as a coach, not a replacement.
+            This prototype guides you through seven stages of independent reasoning. AI coaching is planned but is not active in this version.
           </p>
         </div>
 

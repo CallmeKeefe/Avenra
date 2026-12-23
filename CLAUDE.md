@@ -55,3 +55,9 @@ Use the project skills in `.claude/skills/` when relevant:
 - Bounded implementation and verification: `/avenra-implementation`
 
 For substantial UI work, use design -> implementation -> responsive verification -> UX review. Do not invoke every skill for every task; load only the skills relevant to the work. See `docs/CLAUDE_CODE_TOOLKIT.md` for integrations and reuse guidance.
+
+## Git authorship and AI disclosure
+
+- Do not add `Co-Authored-By: Claude Code <noreply@anthropic.com>` (or any automatic AI co-author trailer) to commits in this repository.
+- Keep Git author and committer identities truthful; never rewrite a human or AI identity to misrepresent who authored work.
+- Record meaningful AI-generated and AI-assisted contributions accurately in `AI_USAGE.md`.

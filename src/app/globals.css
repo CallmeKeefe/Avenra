@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System Tokens - Editorial Intelligence (HSL for Tailwind compatibility) */
+
+/* Colors - using HSL values for Tailwind CSS compatibility */
+:root {
+  --background: 220 10% 4%;
+  --foreground: 0 0% 96%;
+  --primary: 240 82% 55%;
+  --primary-foreground: 0 0% 96%;
+  --secondary: 220 10% 60%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 220 10% 14%;
+  --muted-foreground: 220 10% 60%;
+  --accent: 240 82% 55%;
+  --accent-foreground: 0 0% 96%;
+  --accent-hover: 240 82% 50%;
+  --border: 220 10% 20%;
+  --input: 220 10% 14%;
+  --ring: 240 82% 55%;
+  --subtle: 220 10% 12%;
+  --surface: 220 10% 12%;
+
+  /* Evidence labels */
+  --evidence-supported-bg: 174 79% 45%;
+  --evidence-supported-text: 0 85% 86%;
+  --evidence-supported-border: 174 79% 40%;
+
+  --evidence-contradicted-bg: 0 86% 51%;
+  --evidence-contradicted-text: 0 80% 95%;
+  --evidence-contradicted-border: 0 82% 60%;
+
+  --evidence-mixed-bg: 25 83% 52%;
+  --evidence-mixed-text: 45 100% 90%;
+  --evidence-mixed-border: 45 85% 55%;
+
+  --evidence-insufficient-bg: 220 12% 50%;
+  --evidence-insufficient-text: 0 0% 85%;
+  --evidence-insufficient-border: 220 12% 55%;
+}
+
+/* Dark mode defaults */
+.dark {
+  --background: 220 10% 4%;
+  --foreground: 0 0% 96%;
+  --primary: 240 82% 55%;
+  --primary-foreground: 0 0% 96%;
+  --secondary: 220 10% 60%;
+  --secondary-foreground: 0 0% 96%;
+  --muted: 220 10% 14%;
+  --muted-foreground: 220 10% 60%;
+  --accent: 240 82% 55%;
+  --accent-foreground: 0 0% 96%;
+  --accent-hover: 240 82% 50%;
+  --border: 220 10% 20%;
+  --input: 220 10% 14%;
+  --ring: 240 82% 55%;
+  --subtle: 220 10% 12%;
+  --surface: 220 10% 12%;
+}
+
+/* Base typography */
+html {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  min-height: 100vh;
+}
+
+/* Prose styling for content */
+.max-w-prose {
+  max-width: 65ch;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: ui-serif, Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: hsl(var(--foreground));
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+  margin-top: 0;
+  margin-bottom: 1em;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--subtle));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--ring));
+}
+
+/* Selection highlight */
+::selection {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--background));
+}
+
+/* Input styles */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}

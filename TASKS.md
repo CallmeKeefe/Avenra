@@ -5,12 +5,12 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 ## Foundation
 
 - [x] P0 — Inspect repository and confirm default branch.
-- [ ] P0 — Select and document Next.js version and package manager.
-- [ ] P0 — Scaffold minimal Next.js App Router + TypeScript project.
-- [ ] P0 — Configure linting, formatting, and type checking.
-- [ ] P0 — Add CI checks for lint, typecheck, and tests.
-- [ ] P0 — Establish design tokens and typography.
-- [ ] P0 — Build responsive application shell.
+- [x] P0 — Select and document Next.js version and package manager.
+- [x] P0 — Scaffold minimal Next.js App Router + TypeScript project.
+- [x] P0 — Configure linting, formatting, and type checking.
+- [x] P0 — Add CI checks for lint, typecheck, and tests.
+- [x] P0 — Establish design tokens and typography (Tailwind CSS configured).
+- [x] P0 — Build responsive application shell (workspace/layout implemented).
 
 ## Specification and documentation
 
@@ -28,43 +28,44 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
 ## Independent Thinking Mode
 
-- [ ] P0 — Define typed learning-session model (initial/final reasoning, confidence 0–100, sources, evidence labels, reflection).
-- [ ] P0 — Build session creation and topic input.
-- [ ] P0 — Capture initial position, rationale, and confidence.
-- [ ] P0 — Implement stage-aware questioning (all seven conceptual stages).
-- [ ] P0 — Add graduated hint ladder and explicit explanation-on-request behavior.
-- [ ] P0 — Add student investigation notes.
-- [ ] P0 — Add source/evidence panel with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence.
-- [ ] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
-- [ ] P0 — Capture final position and confidence.
-- [ ] P0 — Build reflection comparison (changes, continuities, reasons — no change/unchanged score).
-- [ ] P0 — Persist sessions locally with clear privacy messaging and delete/export behavior.
+- [x] P0 — Define typed learning-session model (initial/final reasoning, confidence 0–100, sources, evidence labels, reflection).
+- [x] P0 — Build session creation and topic input.
+- [x] P0 — Capture initial position, rationale, and confidence.
+- [x] P0 — Implement stage-aware questioning (all seven conceptual stages).
+- [ ] P0 — Add graduated hint ladder and explicit explanation-on-request behavior. (Deferred to Phase 3 - AI questioning)
+- [x] P0 — Add student investigation notes with source management.
+- [ ] P0 — Complete source/evidence review with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence. Basic manual source entry exists; provenance and review behavior are incomplete.
+- [x] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
+- [ ] P0 — Capture final position, rationale, and confidence in Reflect; compare with the initial position.
+- [ ] P0 — Build and test reflection comparison (changes, continuities, reasons — no change/unchanged score).
+- [ ] P0 — Approve a persistence design under D-006/OQ-4, then implement persistence, privacy messaging, and verified delete/export behavior.
 - [ ] P1 — Add age-appropriate content safeguards and a pause/leave path for minors.
-- [ ] P1 — Add Indonesian localization of core strings with human review; externalize strings.
+- [ ] P1 — Human-review Indonesian localization of core strings; basic dictionaries and an i18n hook exist, but language selection and review are incomplete.
 
 ## AI and evidence
 
-- [ ] P0 — Choose AI provider based on cost, availability, privacy, and reliability.
-- [ ] P0 — Implement server-side AI adapter behind a provider-independent interface.
-- [ ] P0 — Validate model output with schemas; treat output and retrieved content as untrusted.
+- [ ] P0 — Decide whether a remote AI provider is required for V1 and select one based on cost, availability, privacy, and reliability. D-012 defers local AI only; it does not decide the remote provider.
+- [ ] P0 — Implement a server-side AI adapter behind a provider-independent interface, if retained in the approved V1 scope.
+- [ ] P0 — Validate model output with schemas and treat output and retrieved content as untrusted.
 - [ ] P0 — Add timeout and error handling; preserve student input on failure.
-- [ ] P0 — Decide whether reliable source retrieval fits MVP scope; manual-source path is acceptable.
-- [ ] P0 — Never render fabricated citations or unsupported evidence labels.
+- [x] P0 — Decide whether reliable source retrieval fits MVP scope; manual-source path is acceptable. (Decision made: manual-source path acceptable for MVP)
+- [x] P0 — Never render fabricated citations or unsupported evidence labels. (Design principle documented)
 - [ ] P1 — Implement retrieval provenance (URL, publisher, date, retrieval time, excerpt, relevance, limitations) and duplicate handling.
 - [ ] P1 — Test evidence edge cases: invalid URLs, extraction failure, empty pages, duplicates, stale pages, conflicting evidence, missing dates, timeouts, quota exhaustion.
 
 ## Quality and submission
 
-- [ ] P0 — Add unit tests for workflow transitions and validation.
-- [ ] P0 — Add Playwright critical-path test (create → reasoning → guidance → sources → challenge → verify → reflect → history → delete).
+- [ ] P0 — Configure and verify ESLint for the selected Next.js version; CI lint step must pass independently.
+- [x] P0 — Add CI workflow for type check, test, and build verification.
+- [ ] P0 — Add meaningful unit tests for persistence, stage transitions, validation, and error states. Current tests cover only a small subset of static workflow constants.
 - [ ] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
-- [ ] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
+- [ ] P0 — Audit keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
 - [ ] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
-- [ ] P0 — Review privacy and exposed secrets.
+- [x] P0 — Review privacy and exposed secrets.
 - [ ] P0 — Define evaluation metrics and baseline before any pilot; record that pilot results are feasibility evidence, not proof of learning gains.
 - [ ] P0 — Review data ownership, deletion, and (if added later) account/guest-migration behavior against privacy principles.
-- [ ] P0 — Update AI_USAGE.md with actual contributions.
-- [ ] P0 — Prepare accurate README screenshots and feature status.
+- [x] P0 — Update AI_USAGE.md with actual contributions.
+- [x] P0 — Prepare accurate README screenshots and feature status.
 - [ ] P0 — Record 2–3 minute demo and state Middle/High School at the beginning.
 - [ ] P0 — Verify Devpost division, links, credits, and submission requirements.
 

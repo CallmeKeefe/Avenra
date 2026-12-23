@@ -49,9 +49,26 @@ The MVP is intended to complete this learning loop. Features will only be descri
 
 ## Development status
 
-**Status:** Early project foundation; application implementation has not started.
+**Status:** Prototype scaffold under review in PR #7. It is not yet a complete or release-ready MVP; several product acceptance criteria and verification steps remain open.
 
 Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The initial target is a focused, responsive web application—not separate native mobile and desktop apps.
+
+### Prototype scaffold in PR #7 (subject to review)
+
+- [x] Next.js 15 App Router with TypeScript and Tailwind CSS
+- [x] Seven-stage workflow scaffold and stage forms (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect); full MVP behavior and acceptance testing remain incomplete.
+- [ ] Session persistence: a Dexie.js/IndexedDB implementation exists in the PR branch, but it is provisional and not approved; D-006 remains Proposed and OQ-4 unresolved.
+- [x] English and Indonesian localization with `useTranslation` hook
+- [x] Reusable UI components: Button, Input, Textarea, ConfidenceSelector
+- [x] Session creation flow and workspace navigation
+- [ ] Formal accessibility audit: focus and reduced-motion styles exist, but WCAG 2.2 AA compliance has not been verified.
+
+### Not yet implemented or not yet verified
+
+- AI provider integration (server-side adapter; no AI calls are implemented).
+- Automated evidence retrieval, source comparison, and source-quality evaluation.
+- Final reasoning comparison, full retention/export behavior, and formal learning-outcome evaluation.
+- Account system and sync (out of scope for V1; guest mode remains the intended path).
 
 ## Technology direction
 
@@ -66,7 +83,7 @@ AI tools may assist with research, planning, implementation, debugging, testing,
 ## Privacy principles
 
 - Collect only data necessary for the learning experience.
-- Prefer local storage for the initial prototype where practical.
+- Storage technology and retention/export behavior remain undecided under D-006/OQ-4. Do not treat the current Dexie implementation as an accepted decision.
 - Clearly disclose when information is sent to an external AI or evidence provider.
 - Do not introduce background recording or surveillance.
 - Keep API credentials on the server.

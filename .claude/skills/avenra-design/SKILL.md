@@ -6,9 +6,11 @@ description: Plan, design, or substantially revise Avenra interfaces. Use for pr
 # Avenra Design Direction
 
 ## Mission
+
 Design a calm, professional, comfortable learning workspace that supports independent thinking. Follow the Editorial Intelligence direction in `DESIGN_SYSTEM.md`.
 
 ## Before designing
+
 1. Read `PRODUCT_BRIEF.md`, `DESIGN_SYSTEM.md`, and relevant route/component files.
 2. Identify the user, task, context, and desired outcome for the screen.
 3. Map the information hierarchy and primary action before choosing visual treatments.
@@ -16,6 +18,7 @@ Design a calm, professional, comfortable learning workspace that supports indepe
 5. If a visual reference is available through Figma or a user-provided reference, inspect it. Do not claim to have inspected inaccessible files.
 
 ## Visual quality rules
+
 - Prioritize typography, spacing, alignment, hierarchy, and content clarity over decoration.
 - Use a restrained palette, purposeful contrast, subtle borders, and consistent spacing.
 - Make the interface feel trustworthy and calm, not sterile, childish, or like a generic SaaS admin dashboard.
@@ -26,6 +29,7 @@ Design a calm, professional, comfortable learning workspace that supports indepe
 - Every visual element must support comprehension, orientation, feedback, or task completion.
 
 ## Comfort and accessibility
+
 - Keep reading line lengths comfortable and body text legible.
 - Use clear labels and concise microcopy.
 - Provide visible keyboard focus, semantic controls, sufficient contrast, and reduced-motion support.
@@ -33,7 +37,9 @@ Design a calm, professional, comfortable learning workspace that supports indepe
 - Avoid time pressure, manipulative streaks, shame, or gamified pressure in learning flows.
 
 ## Design deliverable
+
 Before implementation, provide:
+
 1. User goal and key task.
 2. Proposed information hierarchy.
 3. Component inventory and reusable patterns.

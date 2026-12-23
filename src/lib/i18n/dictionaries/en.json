@@ -6,6 +6,8 @@
   },
   "navigation": {
     "label": "Primary navigation",
+    "index": "Index",
+    "more": "More",
     "overview": "Overview",
     "think": "Think",
     "investigate": "Investigate",
@@ -44,6 +46,9 @@
   },
   "overview": {
     "eyebrow": "Independent Thinking Mode",
+    "methodEyebrow": "The method",
+    "practicesEyebrow": "Practice",
+    "recentEyebrow": "Your work",
     "headline": "Make room for better questions.",
     "lead": "Avenra is a quiet, guided workspace for thinking things through. You commit to a first view, examine evidence and counterarguments, and reflect on how your thinking changed.",
     "inquiryLabel": "What do you want to think through?",
@@ -164,7 +169,10 @@
     "completedBody": "You finished the reflection. Every stage stays open if you want to revisit your reasoning or evidence.",
     "openGuided": "Open guided reflection stage",
     "finalPositionLabel": "Final position",
-    "finalConfidenceLabel": "Final confidence"
+    "finalConfidenceLabel": "Final confidence",
+    "confidenceTitle": "Confidence, then and now",
+    "confidenceChange": "{delta} points",
+    "confidenceSame": "Unchanged"
   },
   "libraryPage": {
     "eyebrow": "Your inquiries",

@@ -1,10 +1,11 @@
 'use client'
 
-import type { ReactNode } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/Button'
+import { Field } from '@/components/Field'
 import { Input } from '@/components/Input'
 import { Textarea } from '@/components/Textarea'
+import { STAGE_TONE } from '@/lib/stage-tones'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import type { Source } from '@/types/session'
 
@@ -12,6 +13,8 @@ interface SourceListEditorProps {
   sources: Source[]
   onChange: (sources: Source[]) => void
 }
+
+const SOURCE_TONES = [STAGE_TONE.encounter, STAGE_TONE.investigate, STAGE_TONE.challenge]
 
 export function SourceListEditor({ sources, onChange }: SourceListEditorProps) {
   const { t } = useTranslation()
@@ -42,44 +45,59 @@ export function SourceListEditor({ sources, onChange }: SourceListEditorProps) {
   return (
     <div className="space-y-4">
       {sources.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-border-strong bg-surface-muted px-5 py-8 text-center">
-          <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground">
+        <div className="rounded-[16px] border border-dashed border-border-strong bg-surface-muted/50 px-5 py-7">
+          <p className="max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
             {t('investigate.emptySources')}
           </p>
-          <Button variant="primary" size="sm" className="mt-4" onClick={addSource}>
+          <Button variant="dashed" size="sm" className="mt-4" onClick={addSource}>
             <Plus className="h-4 w-4" aria-hidden="true" />
             {t('investigate.addSource')}
           </Button>
         </div>
       ) : (
-        <div className="space-y-4">
+        <>
           {sources.map((source, index) => {
             const sourceId = source.id ?? `source-${index}`
             const sourceKey = source.id ?? sourceId
             const fieldId = (name: string) => `${sourceId}-${name}`
+            const tone = SOURCE_TONES[index % SOURCE_TONES.length]
 
             return (
               <article
                 key={sourceKey}
-                className="rounded-2xl border border-border bg-surface p-4 shadow-soft sm:p-5"
+                className="relative overflow-hidden rounded-[16px] border border-border bg-surface shadow-paper"
                 aria-label={t('investigate.sourceLabel', { n: index + 1 })}
               >
-                <header className="flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-lg text-foreground">
-                    {t('investigate.sourceLabel', { n: index + 1 })}
-                  </h3>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px]"
+                  style={{ backgroundColor: tone.color }}
+                />
+                <header className="flex items-center justify-between gap-3 px-4 pt-4 sm:px-5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className="inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 font-serif text-[13px] leading-none tabular-nums"
+                      style={{ backgroundColor: tone.soft, color: tone.color }}
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="truncate font-serif text-[19px] leading-none text-foreground">
+                      {t('investigate.sourceLabel', { n: index + 1 })}
+                    </h3>
+                  </div>
                   <button
                     type="button"
                     onClick={() => removeSource(sourceKey)}
                     aria-label={`${t('investigate.removeSource')} ${index + 1}`}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </header>
 
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <Field id={fieldId('title')} label={t('investigate.titleField')}>
+                <div className="mt-4 grid gap-4 px-4 pb-4 sm:grid-cols-2 sm:px-5 sm:pb-5">
+                  <Field label={t('investigate.titleField')} htmlFor={fieldId('title')}>
                     <Input
                       id={fieldId('title')}
                       value={source.title ?? ''}
@@ -87,7 +105,7 @@ export function SourceListEditor({ sources, onChange }: SourceListEditorProps) {
                       placeholder={t('investigate.titlePlaceholder')}
                     />
                   </Field>
-                  <Field id={fieldId('url')} label={t('investigate.url')}>
+                  <Field label={t('investigate.url')} htmlFor={fieldId('url')}>
                     <Input
                       id={fieldId('url')}
                       type="text"
@@ -97,7 +115,7 @@ export function SourceListEditor({ sources, onChange }: SourceListEditorProps) {
                       placeholder={t('investigate.urlPlaceholder')}
                     />
                   </Field>
-                  <Field id={fieldId('publisher')} label={t('investigate.publisher')}>
+                  <Field label={t('investigate.publisher')} htmlFor={fieldId('publisher')}>
                     <Input
                       id={fieldId('publisher')}
                       value={source.publisher ?? ''}
@@ -105,7 +123,7 @@ export function SourceListEditor({ sources, onChange }: SourceListEditorProps) {
                       placeholder={t('investigate.publisherPlaceholder')}
                     />
                   </Field>
-                  <Field id={fieldId('date')} label={t('investigate.date')}>
+                  <Field label={t('investigate.date')} htmlFor={fieldId('date')}>
                     <Input
                       id={fieldId('date')}
                       value={source.date ?? ''}
@@ -113,36 +131,37 @@ export function SourceListEditor({ sources, onChange }: SourceListEditorProps) {
                       placeholder={t('investigate.datePlaceholder')}
                     />
                   </Field>
-                  <div className="sm:col-span-2">
-                    <Field id={fieldId('excerpt')} label={t('investigate.excerpt')}>
-                      <Textarea
-                        id={fieldId('excerpt')}
-                        value={source.excerpt ?? ''}
-                        onChange={(event) => updateSource(sourceKey, 'excerpt', event.target.value)}
-                        placeholder={t('investigate.excerptPlaceholder')}
-                        rows={3}
-                        className="min-h-[88px]"
-                      />
-                    </Field>
-                  </div>
-                  <Field id={fieldId('relevance')} label={t('investigate.relevance')}>
+                  <Field
+                    className="sm:col-span-2"
+                    label={t('investigate.excerpt')}
+                    htmlFor={fieldId('excerpt')}
+                  >
+                    <Textarea
+                      id={fieldId('excerpt')}
+                      ruled
+                      value={source.excerpt ?? ''}
+                      onChange={(event) => updateSource(sourceKey, 'excerpt', event.target.value)}
+                      placeholder={t('investigate.excerptPlaceholder')}
+                      rows={3}
+                      className="font-serif italic"
+                    />
+                  </Field>
+                  <Field label={t('investigate.relevance')} htmlFor={fieldId('relevance')}>
                     <Textarea
                       id={fieldId('relevance')}
                       value={source.relevance ?? ''}
                       onChange={(event) => updateSource(sourceKey, 'relevance', event.target.value)}
                       placeholder={t('investigate.relevancePlaceholder')}
-                      rows={2}
-                      className="min-h-[80px]"
+                      rows={3}
                     />
                   </Field>
-                  <Field id={fieldId('limitations')} label={t('investigate.limitations')}>
+                  <Field label={t('investigate.limitations')} htmlFor={fieldId('limitations')}>
                     <Textarea
                       id={fieldId('limitations')}
                       value={source.limitations ?? ''}
                       onChange={(event) => updateSource(sourceKey, 'limitations', event.target.value)}
                       placeholder={t('investigate.limitationsPlaceholder')}
-                      rows={2}
-                      className="min-h-[80px]"
+                      rows={3}
                     />
                   </Field>
                 </div>
@@ -150,23 +169,12 @@ export function SourceListEditor({ sources, onChange }: SourceListEditorProps) {
             )
           })}
 
-          <Button variant="secondary" size="sm" onClick={addSource}>
+          <Button variant="dashed" size="sm" onClick={addSource}>
             <Plus className="h-4 w-4" aria-hidden="true" />
             {t('investigate.addSource')}
           </Button>
-        </div>
+        </>
       )}
-    </div>
-  )
-}
-
-function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-foreground">
-        {label}
-      </label>
-      {children}
     </div>
   )
 }

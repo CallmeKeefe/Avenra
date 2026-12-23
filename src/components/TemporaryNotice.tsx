@@ -18,11 +18,11 @@ export function TemporaryNotice({ className, compact = false, title }: Temporary
       <p
         role="note"
         className={cn(
-          'flex items-start gap-2 text-xs leading-relaxed text-muted-foreground',
+          'flex items-start gap-2 text-[12.5px] leading-relaxed text-muted-foreground',
           className
         )}
       >
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-strong" aria-hidden="true" />
         <span>{t('common.temporaryNote')}</span>
       </p>
     )
@@ -32,15 +32,15 @@ export function TemporaryNotice({ className, compact = false, title }: Temporary
     <div
       role="note"
       className={cn(
-        'flex items-start gap-3 rounded-2xl border border-sand-deep bg-sand px-4 py-3.5 text-sm leading-relaxed text-foreground',
+        'flex items-start gap-3 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground',
         className
       )}
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" aria-hidden="true" />
-      <div>
-        <p className="font-medium">{title ?? t('common.temporary')}</p>
-        <p className="mt-0.5 text-muted-foreground">{t('common.temporaryNote')}</p>
-      </div>
+      <p className="mb-0">
+        <span className="font-medium text-foreground">{title ?? t('common.temporary')}.</span>{' '}
+        {t('common.temporaryNote')}
+      </p>
     </div>
   )
 }

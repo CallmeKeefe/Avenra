@@ -2,6 +2,7 @@
 
 import { useId } from 'react'
 import { ConfidenceSelector } from '@/components/ConfidenceSelector'
+import { Field } from '@/components/Field'
 import { Textarea } from '@/components/Textarea'
 import { ListEditor } from '@/components/stage/ListEditor'
 import { useTranslation } from '@/lib/i18n/use-translation'
@@ -24,146 +25,129 @@ export function ReflectionForm({ reflect, onUpdate }: ReflectionFormProps) {
   const remainingUncertaintyId = `${baseId}-remaining-uncertainty`
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-soft sm:p-6">
-        <h2 className="font-serif text-2xl text-foreground">{t('reflect.sectionPosition')}</h2>
+    <div className="overflow-hidden rounded-[18px] border border-border bg-surface shadow-paper">
+      <section className="p-5 sm:p-7">
+        <h2 className="font-serif text-[1.65rem] leading-tight text-foreground">
+          {t('reflect.sectionPosition')}
+        </h2>
 
-        <div>
-          <label htmlFor={finalPositionId} className="mb-1.5 block text-sm font-medium text-foreground">
-            {t('reflect.finalPosition')}
-          </label>
-          <Textarea
-            id={finalPositionId}
-            value={reflect.finalPosition ?? ''}
-            onChange={(event) => onUpdate({ finalPosition: event.target.value })}
-            placeholder={t('reflect.finalPositionPlaceholder')}
-            rows={3}
-          />
-        </div>
+        <div className="mt-5 grid gap-6">
+          <Field label={t('reflect.finalPosition')} htmlFor={finalPositionId}>
+            <Textarea
+              id={finalPositionId}
+              ruled
+              value={reflect.finalPosition ?? ''}
+              onChange={(event) => onUpdate({ finalPosition: event.target.value })}
+              placeholder={t('reflect.finalPositionPlaceholder')}
+              rows={3}
+            />
+          </Field>
 
-        <div>
-          <label htmlFor={finalRationaleId} className="mb-1.5 block text-sm font-medium text-foreground">
-            {t('reflect.finalRationale')}
-          </label>
-          <Textarea
-            id={finalRationaleId}
-            value={reflect.finalRationale ?? ''}
-            onChange={(event) => onUpdate({ finalRationale: event.target.value })}
-            placeholder={t('reflect.finalRationalePlaceholder')}
-            rows={3}
-          />
-        </div>
+          <Field label={t('reflect.finalRationale')} htmlFor={finalRationaleId}>
+            <Textarea
+              id={finalRationaleId}
+              ruled
+              value={reflect.finalRationale ?? ''}
+              onChange={(event) => onUpdate({ finalRationale: event.target.value })}
+              placeholder={t('reflect.finalRationalePlaceholder')}
+              rows={3}
+            />
+          </Field>
 
-        <div>
-          <label htmlFor={confidenceId} className="mb-1.5 block text-sm font-medium text-foreground">
-            {t('reflect.finalConfidence')}
-          </label>
-          <ConfidenceSelector
-            id={confidenceId}
-            describedBy={confidenceHintId}
-            value={reflect.finalConfidence}
-            onChange={(value) => onUpdate({ finalConfidence: value })}
-          />
-          <p id={confidenceHintId} className="mt-2 text-xs text-muted-foreground">
-            {t('think.confidenceHint')}
-          </p>
-        </div>
-      </section>
-
-      <section className="space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-soft sm:p-6">
-        <h2 className="font-serif text-2xl text-foreground">{t('reflect.sectionChanged')}</h2>
-
-        <FieldBlock label={t('reflect.keyInsights')} help={t('reflect.keyInsightsHelp')}>
-          <ListEditor
-            items={reflect.keyInsights ?? []}
-            onChange={(items) => onUpdate({ keyInsights: items })}
-            placeholder={t('reflect.keyInsightsPlaceholder')}
-            addLabel={t('reflect.addItem')}
-            itemLabel={t('reflect.keyInsights')}
-          />
-        </FieldBlock>
-
-        <FieldBlock label={t('reflect.assumptionsChanged')} help={t('reflect.assumptionsChangedHelp')}>
-          <ListEditor
-            items={reflect.assumptionsChanged ?? []}
-            onChange={(items) => onUpdate({ assumptionsChanged: items })}
-            placeholder={t('reflect.assumptionsChangedPlaceholder')}
-            addLabel={t('reflect.addItem')}
-            itemLabel={t('reflect.assumptionsChanged')}
-          />
-        </FieldBlock>
-
-        <div>
-          <label htmlFor={decisiveEvidenceId} className="mb-1.5 block text-sm font-medium text-foreground">
-            {t('reflect.decisiveEvidence')}
-          </label>
-          <Textarea
-            id={decisiveEvidenceId}
-            value={reflect.decisiveEvidence ?? ''}
-            onChange={(event) => onUpdate({ decisiveEvidence: event.target.value })}
-            placeholder={t('reflect.decisiveEvidencePlaceholder')}
-            rows={3}
-          />
-        </div>
-
-        <div>
-          <label
-            htmlFor={remainingUncertaintyId}
-            className="mb-1.5 block text-sm font-medium text-foreground"
-          >
-            {t('reflect.remainingUncertainty')}
-          </label>
-          <Textarea
-            id={remainingUncertaintyId}
-            value={reflect.remainingUncertainty ?? ''}
-            onChange={(event) => onUpdate({ remainingUncertainty: event.target.value })}
-            placeholder={t('reflect.remainingUncertaintyPlaceholder')}
-            rows={3}
-          />
+          <div>
+            <label htmlFor={confidenceId} className="mb-2 block text-[13px] font-semibold text-foreground">
+              {t('reflect.finalConfidence')}
+            </label>
+            <ConfidenceSelector
+              id={confidenceId}
+              describedBy={confidenceHintId}
+              value={reflect.finalConfidence}
+              onChange={(value) => onUpdate({ finalConfidence: value })}
+            />
+            <p id={confidenceHintId} className="mt-2 text-[12.5px] text-muted-foreground">
+              {t('think.confidenceHint')}
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="space-y-5 rounded-2xl border border-border bg-surface p-5 shadow-soft sm:p-6">
-        <h2 className="font-serif text-2xl text-foreground">{t('reflect.sectionForward')}</h2>
+      <section className="border-t border-border p-5 sm:p-7">
+        <h2 className="font-serif text-[1.65rem] leading-tight text-foreground">
+          {t('reflect.sectionChanged')}
+        </h2>
 
-        <FieldBlock label={t('reflect.transferOpportunities')} help={t('reflect.transferOpportunitiesHelp')}>
-          <ListEditor
-            items={reflect.transferOpportunities ?? []}
-            onChange={(items) => onUpdate({ transferOpportunities: items })}
-            placeholder={t('reflect.transferOpportunitiesPlaceholder')}
-            addLabel={t('reflect.addItem')}
-            itemLabel={t('reflect.transferOpportunities')}
-          />
-        </FieldBlock>
+        <div className="mt-5 grid gap-6">
+          <Field label={t('reflect.keyInsights')} help={t('reflect.keyInsightsHelp')}>
+            <ListEditor
+              items={reflect.keyInsights ?? []}
+              onChange={(items) => onUpdate({ keyInsights: items })}
+              placeholder={t('reflect.keyInsightsPlaceholder')}
+              addLabel={t('reflect.addItem')}
+              itemLabel={t('reflect.keyInsights')}
+            />
+          </Field>
 
-        <FieldBlock label={t('reflect.nextQuestions')} help={t('reflect.nextQuestionsHelp')}>
-          <ListEditor
-            items={reflect.nextQuestions ?? []}
-            onChange={(items) => onUpdate({ nextQuestions: items })}
-            placeholder={t('reflect.nextQuestionsPlaceholder')}
-            addLabel={t('reflect.addItem')}
-            itemLabel={t('reflect.nextQuestions')}
-          />
-        </FieldBlock>
+          <Field label={t('reflect.assumptionsChanged')} help={t('reflect.assumptionsChangedHelp')}>
+            <ListEditor
+              items={reflect.assumptionsChanged ?? []}
+              onChange={(items) => onUpdate({ assumptionsChanged: items })}
+              placeholder={t('reflect.assumptionsChangedPlaceholder')}
+              addLabel={t('reflect.addItem')}
+              itemLabel={t('reflect.assumptionsChanged')}
+            />
+          </Field>
+
+          <Field label={t('reflect.decisiveEvidence')} htmlFor={decisiveEvidenceId}>
+            <Textarea
+              id={decisiveEvidenceId}
+              ruled
+              value={reflect.decisiveEvidence ?? ''}
+              onChange={(event) => onUpdate({ decisiveEvidence: event.target.value })}
+              placeholder={t('reflect.decisiveEvidencePlaceholder')}
+              rows={3}
+            />
+          </Field>
+
+          <Field label={t('reflect.remainingUncertainty')} htmlFor={remainingUncertaintyId}>
+            <Textarea
+              id={remainingUncertaintyId}
+              ruled
+              value={reflect.remainingUncertainty ?? ''}
+              onChange={(event) => onUpdate({ remainingUncertainty: event.target.value })}
+              placeholder={t('reflect.remainingUncertaintyPlaceholder')}
+              rows={3}
+            />
+          </Field>
+        </div>
       </section>
-    </div>
-  )
-}
 
-function FieldBlock({
-  label,
-  help,
-  children,
-}: {
-  label: string
-  help?: string
-  children: React.ReactNode
-}) {
-  return (
-    <div>
-      <h3 className="text-sm font-medium text-foreground">{label}</h3>
-      {help ? <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{help}</p> : null}
-      <div className="mt-2.5">{children}</div>
+      <section className="border-t border-border bg-violet-tint/40 p-5 sm:p-7">
+        <h2 className="font-serif text-[1.65rem] leading-tight text-foreground">
+          {t('reflect.sectionForward')}
+        </h2>
+
+        <div className="mt-5 grid gap-6">
+          <Field label={t('reflect.transferOpportunities')} help={t('reflect.transferOpportunitiesHelp')}>
+            <ListEditor
+              items={reflect.transferOpportunities ?? []}
+              onChange={(items) => onUpdate({ transferOpportunities: items })}
+              placeholder={t('reflect.transferOpportunitiesPlaceholder')}
+              addLabel={t('reflect.addItem')}
+              itemLabel={t('reflect.transferOpportunities')}
+            />
+          </Field>
+
+          <Field label={t('reflect.nextQuestions')} help={t('reflect.nextQuestionsHelp')}>
+            <ListEditor
+              items={reflect.nextQuestions ?? []}
+              onChange={(items) => onUpdate({ nextQuestions: items })}
+              placeholder={t('reflect.nextQuestionsPlaceholder')}
+              addLabel={t('reflect.addItem')}
+              itemLabel={t('reflect.nextQuestions')}
+            />
+          </Field>
+        </div>
+      </section>
     </div>
   )
 }

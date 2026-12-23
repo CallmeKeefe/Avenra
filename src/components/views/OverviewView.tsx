@@ -2,34 +2,35 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Brain, PenLine, RotateCcw, Search } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import AppShell from '@/components/AppShell'
+import { Badge } from '@/components/Badge'
 import { buttonStyles } from '@/components/Button'
-import { InquiryForm } from '@/components/InquiryForm'
+import { LoadingState } from '@/components/EmptyState'
+import { InquiryDesk } from '@/components/InquiryDesk'
+import { SectionIntro } from '@/components/SectionIntro'
 import { StageJourney } from '@/components/StageJourney'
 import { TemporaryNotice } from '@/components/TemporaryNotice'
 import { getAllSessions } from '@/lib/db'
 import { formatRelative } from '@/lib/format'
+import { STAGE_TONE } from '@/lib/stage-tones'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
 import type { SessionMetadata } from '@/types/session'
 
-const OUTCOMES = [
+const PRACTICES = [
   {
-    icon: Brain,
-    tint: 'bg-violet-tint text-accent-strong',
+    tone: STAGE_TONE.encounter.color,
     titleKey: 'overview.outcomeIndependentTitle',
     bodyKey: 'overview.outcomeIndependentBody',
   },
   {
-    icon: Search,
-    tint: 'bg-teal-tint text-teal',
+    tone: STAGE_TONE.investigate.color,
     titleKey: 'overview.outcomeEvidenceTitle',
     bodyKey: 'overview.outcomeEvidenceBody',
   },
   {
-    icon: RotateCcw,
-    tint: 'bg-sand text-accent-strong',
+    tone: STAGE_TONE.challenge.color,
     titleKey: 'overview.outcomeReflectTitle',
     bodyKey: 'overview.outcomeReflectBody',
   },
@@ -59,116 +60,108 @@ export default function OverviewView() {
 
   return (
     <AppShell>
-      <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-10 lg:pt-12">
-        {/* Hero */}
-        <section className="grid gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-14">
-          <div>
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-accent-strong">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+      <div className="mx-auto w-full max-w-[1180px] px-4 pb-10 pt-6 sm:px-7 sm:pt-10 lg:px-12 lg:pb-16 lg:pt-14">
+        {/* Hero: editorial statement opposite the ink inquiry desk */}
+        <section
+          className="grid gap-9 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-12 xl:gap-16"
+          aria-labelledby="overview-headline"
+        >
+          <div className="rise">
+            <p className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-strong">
+              <span className="h-px w-6 bg-accent" aria-hidden="true" />
               {t('overview.eyebrow')}
             </p>
-            <h1 className="mt-5 text-balance font-serif text-[2.65rem] leading-[1.03] text-foreground sm:text-6xl lg:text-[4.25rem]">
+            <h1
+              id="overview-headline"
+              className="mt-5 text-balance font-serif text-[2.45rem] leading-[0.97] text-foreground min-[380px]:text-[3rem] sm:text-[3.8rem] xl:text-[4.5rem]"
+            >
               {t('overview.headline')}
             </h1>
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-[34rem] text-pretty text-[16.5px] leading-relaxed text-muted-foreground sm:text-[17.5px]">
               {t('overview.lead')}
             </p>
-            <div className="mt-8 flex items-center gap-3 text-sm italic text-muted-foreground">
-              <span className="h-px w-10 bg-border-strong" aria-hidden="true" />
-              <span className="font-serif text-base">{t('app.tagline')}</span>
-            </div>
           </div>
 
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 hidden translate-x-3 translate-y-3 rounded-[2rem] bg-sand sm:block"
-            />
-            <div className="relative rounded-[2rem] border border-border bg-surface p-5 shadow-lift sm:p-7">
-              <InquiryForm />
-            </div>
-          </div>
+          <InquiryDesk className="rise rise-1" />
         </section>
 
-        {/* Learning outcomes */}
-        <section className="mt-20" aria-labelledby="outcomes-heading">
-          <div className="max-w-2xl">
-            <h2 id="outcomes-heading" className="text-2xl text-foreground sm:text-3xl">
-              {t('overview.outcomesTitle')}
-            </h2>
-            <p className="mt-2 text-pretty text-base leading-relaxed text-muted-foreground">
-              {t('overview.outcomesSubtitle')}
-            </p>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {OUTCOMES.map((outcome) => {
-              const Icon = outcome.icon
-              return (
-                <article
-                  key={outcome.titleKey}
-                  className="rounded-2xl border border-border bg-surface p-6 shadow-soft"
+        {/* The seven-stage method */}
+        <section className="mt-16 sm:mt-20 lg:mt-28" aria-labelledby="journey-heading">
+          <SectionIntro
+            eyebrow={t('overview.methodEyebrow')}
+            headingId="journey-heading"
+            title={t('overview.journeyTitle')}
+            description={t('overview.journeySubtitle')}
+            action={
+              <Link href="/think" className={buttonStyles({ variant: 'quiet', size: 'sm', className: '-ml-3' })}>
+                {t('overview.journeyAction')}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            }
+          />
+          <StageJourney className="mt-9" />
+        </section>
+
+        {/* What the practice builds — an editorial triptych, not icon cards */}
+        <section className="mt-16 sm:mt-20 lg:mt-28" aria-labelledby="outcomes-heading">
+          <SectionIntro
+            eyebrow={t('overview.practicesEyebrow')}
+            headingId="outcomes-heading"
+            title={t('overview.outcomesTitle')}
+            description={t('overview.outcomesSubtitle')}
+          />
+          <div className="mt-8 grid border-t border-border-strong sm:grid-cols-3">
+            {PRACTICES.map((item, index) => (
+              <article
+                key={item.titleKey}
+                className={cn(
+                  'flex flex-col py-6 sm:py-8',
+                  index > 0 && 'border-t border-border sm:border-l sm:border-t-0',
+                  index === 0 && 'sm:pr-7',
+                  index === 1 && 'sm:px-7',
+                  index === 2 && 'sm:pl-7'
+                )}
+              >
+                <span
+                  className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                  style={{ color: item.tone }}
+                  aria-hidden="true"
                 >
-                  <span
-                    className={cn('inline-flex h-11 w-11 items-center justify-center rounded-xl', outcome.tint)}
-                    aria-hidden="true"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-5 text-xl leading-snug text-foreground">{t(outcome.titleKey)}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {t(outcome.bodyKey)}
-                  </p>
-                </article>
-              )
-            })}
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: item.tone }} />
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-3.5 text-balance font-serif text-[1.55rem] leading-[1.12] text-foreground">
+                  {t(item.titleKey)}
+                </h3>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted-foreground">
+                  {t(item.bodyKey)}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* Seven-stage journey */}
-        <section className="mt-20 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14" aria-labelledby="journey-heading">
-          <div>
-            <h2 id="journey-heading" className="text-2xl text-foreground sm:text-3xl">
-              {t('overview.journeyTitle')}
-            </h2>
-            <p className="mt-3 text-pretty text-base leading-relaxed text-muted-foreground">
-              {t('overview.journeySubtitle')}
-            </p>
-            <Link
-              href="/think"
-              className={buttonStyles({ variant: 'quiet', size: 'sm', className: 'mt-5 -ml-2' })}
-            >
-              {t('overview.journeyAction')}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <StageJourney />
-        </section>
+        {/* Recent sessions as a ledger */}
+        <section className="mt-16 sm:mt-20 lg:mt-28" aria-labelledby="recent-heading">
+          <SectionIntro
+            eyebrow={t('overview.recentEyebrow')}
+            headingId="recent-heading"
+            title={t('overview.recentTitle')}
+            description={t('overview.recentSubtitle')}
+            action={
+              <Link href="/library" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
+                {t('common.viewAll')}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            }
+          />
 
-        {/* Recent sessions */}
-        <section className="mt-20" aria-labelledby="recent-heading">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="recent-heading" className="text-2xl text-foreground sm:text-3xl">
-                {t('overview.recentTitle')}
-              </h2>
-              <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-                {t('overview.recentSubtitle')}
-              </p>
-            </div>
-            <Link href="/library" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
-              {t('common.viewAll')}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="mt-5">
+          <div className="mt-8">
             {status === 'loading' ? (
-              <p role="status" className="rounded-2xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted-foreground">
-                {t('common.loading')}
-              </p>
+              <LoadingState label={t('common.loading')} rows={2} />
             ) : status === 'error' ? (
-              <div className="rounded-2xl border border-border bg-surface px-5 py-8 text-center">
-                <p className="text-sm text-muted-foreground">{t('common.errorTitle')}</p>
+              <div className="rounded-[18px] border border-border bg-surface px-5 py-8 text-center shadow-paper">
+                <p className="text-[14px] text-muted-foreground">{t('common.errorTitle')}</p>
                 <button
                   type="button"
                   onClick={() => void loadSessions()}
@@ -178,60 +171,73 @@ export default function OverviewView() {
                 </button>
               </div>
             ) : recentSessions.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-border-strong bg-surface-muted px-5 py-10 text-center">
-                <span
-                  className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sand text-accent-strong"
-                  aria-hidden="true"
-                >
-                  <PenLine className="h-5 w-5" />
-                </span>
-                <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+              <div className="relative overflow-hidden rounded-[22px] bg-ink px-6 py-9 text-ink-foreground shadow-desk sm:px-10 sm:py-11">
+                <p className="max-w-xl text-balance font-serif text-[1.75rem] leading-[1.14] text-ink-foreground sm:text-[2.2rem]">
                   {t('overview.recentEmpty')}
                 </p>
                 <Link
                   href="/workspace/new"
-                  className={buttonStyles({ variant: 'secondary', size: 'sm', className: 'mt-5' })}
+                  className={buttonStyles({ variant: 'primary', size: 'lg', className: 'mt-7' })}
                 >
                   {t('overview.recentStart')}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             ) : (
-              <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
-                <ul className="divide-y divide-border">
-                  {recentSessions.map((session) => (
-                    <li key={session.id}>
+              <ul className="overflow-hidden rounded-[20px] border border-border bg-surface shadow-paper">
+                {recentSessions.map((session, index) => {
+                  const tone = STAGE_TONE[session.currentStage]
+                  return (
+                    <li key={session.id} className={cn(index > 0 && 'border-t border-border')}>
                       <Link
                         href={`/workspace/${session.id}`}
-                        className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                        className="group flex items-center gap-3.5 px-4 py-4 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:gap-4 sm:px-6 sm:py-5"
                       >
-                        <span className="min-w-0">
-                          <span className="block truncate font-medium text-foreground">
+                        <span
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-[14px] tabular-nums"
+                          style={{ backgroundColor: tone.soft, color: tone.color }}
+                          aria-hidden="true"
+                        >
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[15px] font-medium text-foreground sm:text-[16px]">
                             {session.title}
                           </span>
-                          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                            <span>{t(`stages.${session.currentStage}`)}</span>
+                          <span className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-muted-foreground">
+                            <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
+                              <span
+                                className="h-1.5 w-1.5 rounded-full"
+                                style={{ backgroundColor: tone.color }}
+                                aria-hidden="true"
+                              />
+                              {t(`stages.${session.currentStage}`)}
+                            </span>
                             <span aria-hidden="true">·</span>
                             <span>{formatRelative(session.updatedAt, language)}</span>
                             {session.completed ? (
-                              <span className="inline-flex items-center rounded-full border border-[hsl(var(--evidence-supported-border))] bg-teal-tint px-2 py-0.5 font-medium text-teal">
+                              <Badge variant="teal" size="sm">
                                 {t('common.completed')}
-                              </span>
+                              </Badge>
                             ) : null}
                           </span>
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent-strong">
-                          {t('overview.recentResume')}
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-accent-strong">
+                          <span className="hidden sm:inline">{t('overview.recentResume')}</span>
+                          <ArrowUpRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
                         </span>
                       </Link>
                     </li>
-                  ))}
-                </ul>
-              </div>
+                  )
+                })}
+              </ul>
             )}
           </div>
 
-          <TemporaryNotice className="mt-5" />
+          <TemporaryNotice className="mt-6" />
         </section>
       </div>
     </AppShell>

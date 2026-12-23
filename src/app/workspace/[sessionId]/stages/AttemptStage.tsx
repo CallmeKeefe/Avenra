@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { Field } from '@/components/Field'
 import { Textarea } from '@/components/Textarea'
 import { StageFrame } from '@/components/stage/StageFrame'
 import { useTranslation } from '@/lib/i18n/use-translation'
@@ -40,41 +41,33 @@ export default function AttemptStage({ session, onUpdate, onComplete }: AttemptS
       onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
       onContinue={handleContinue}
     >
-      <div>
-        <label htmlFor={`${baseId}-attempt`} className="mb-1.5 block text-sm font-medium text-foreground">
-          {t('attempt.attempt')}
-        </label>
+      <Field label={t('attempt.attempt')} htmlFor={`${baseId}-attempt`}>
         <Textarea
           id={`${baseId}-attempt`}
+          ruled
           value={attempt}
           onChange={(event) => {
             setAttempt(event.target.value)
             onUpdate({ attempt: event.target.value })
           }}
           placeholder={t('attempt.attemptPlaceholder')}
-          rows={6}
+          rows={7}
         />
-      </div>
+      </Field>
 
-      <div>
-        <label
-          htmlFor={`${baseId}-uncertainty`}
-          className="mb-1.5 block text-sm font-medium text-foreground"
-        >
-          {t('attempt.uncertainty')}
-        </label>
+      <Field label={t('attempt.uncertainty')} htmlFor={`${baseId}-uncertainty`}>
         <Textarea
           id={`${baseId}-uncertainty`}
+          ruled
           value={uncertainty}
           onChange={(event) => {
             setUncertainty(event.target.value)
             onUpdate({ uncertainty: event.target.value })
           }}
           placeholder={t('attempt.uncertaintyPlaceholder')}
-          rows={2}
-          className="min-h-[88px]"
+          rows={3}
         />
-      </div>
+      </Field>
     </StageFrame>
   )
 }

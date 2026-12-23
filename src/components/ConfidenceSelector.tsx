@@ -32,27 +32,36 @@ export function ConfidenceSelector({ value, onChange, id, describedBy }: Confide
   }
 
   const band = getBand(value)
+  const percent = value === '' ? 0 : value
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-baseline gap-2">
-          <span className="font-serif text-3xl leading-none text-foreground" aria-hidden="true">
+    <div className="rounded-[14px] border border-border bg-surface p-4 shadow-[0_1px_0_0_hsl(var(--border)/0.5)] sm:p-5">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-end gap-3">
+          <span
+            className="font-serif text-[2.9rem] leading-[0.85] tabular-nums text-foreground"
+            aria-hidden="true"
+          >
             {value === '' ? '—' : value}
           </span>
-          <span className="text-sm text-muted-foreground">/ 100</span>
-          <span
-            className={cn(
-              'ml-2 inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium',
-              value === ''
-                ? 'border-border bg-surface-muted text-muted-foreground'
-                : 'border-border-strong bg-violet-tint text-accent-strong'
-            )}
-          >
-            {band}
-          </span>
+          <div className="pb-0.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground" aria-hidden="true">
+              / 100
+            </p>
+            <p
+              className={cn(
+                'mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium',
+                value === ''
+                  ? 'bg-surface-muted text-muted-foreground'
+                  : 'bg-violet-tint text-accent-strong'
+              )}
+              aria-hidden="true"
+            >
+              {band}
+            </p>
+          </div>
         </div>
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
+        <label className="flex items-center">
           <span className="sr-only">{t('confidence.label')}</span>
           <input
             id={id}
@@ -65,7 +74,7 @@ export function ConfidenceSelector({ value, onChange, id, describedBy }: Confide
             onChange={(event) => handleNumberChange(event.target.value)}
             placeholder="0–100"
             aria-describedby={describedBy}
-            className="h-10 w-20 rounded-lg border border-border bg-surface px-3 py-2 text-right text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="h-11 w-[4.9rem] rounded-[10px] border border-border bg-surface px-2.5 text-right font-serif text-[22px] leading-none text-foreground placeholder:font-sans placeholder:text-[13px] placeholder:text-muted-foreground/65 focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           />
         </label>
       </div>
@@ -79,9 +88,15 @@ export function ConfidenceSelector({ value, onChange, id, describedBy }: Confide
         onChange={(event) => onChange(Math.round(Number(event.target.value)))}
         aria-label={t('confidence.label')}
         aria-valuetext={t('confidence.valueLabel', { value: value === '' ? '—' : value, band })}
-        className="mt-4 h-2 w-full cursor-pointer accent-accent"
+        className="confidence-range mt-5"
+        style={{
+          background: `linear-gradient(to right, hsl(var(--accent)) ${percent}%, hsl(var(--border)) ${percent}%)`,
+        }}
       />
-      <div className="mt-1.5 flex justify-between text-xs text-muted-foreground" aria-hidden="true">
+      <div
+        className="mt-2.5 flex justify-between text-[11px] font-medium uppercase tracking-[0.06em] text-muted-foreground"
+        aria-hidden="true"
+      >
         <span>0 · {t('confidence.low')}</span>
         <span>50 · {t('confidence.medium')}</span>
         <span>100 · {t('confidence.high')}</span>

@@ -6,6 +6,8 @@
   },
   "navigation": {
     "label": "Navigasi utama",
+    "index": "Indeks",
+    "more": "Lainnya",
     "overview": "Ikhtisar",
     "think": "Pikirkan",
     "investigate": "Telusuri",
@@ -44,6 +46,9 @@
   },
   "overview": {
     "eyebrow": "Mode Berpikir Mandiri",
+    "methodEyebrow": "Metode",
+    "practicesEyebrow": "Latihan",
+    "recentEyebrow": "Pekerjaan Anda",
     "headline": "Beri ruang untuk pertanyaan yang lebih baik.",
     "lead": "Avenra adalah ruang terpandu yang tenang untuk memikirkan sesuatu secara mendalam. Anda menetapkan pandangan awal, meneliti bukti dan argumen tandingan, lalu merefleksikan bagaimana pemikiran Anda berubah.",
     "inquiryLabel": "Apa yang ingin Anda pikirkan?",
@@ -164,7 +169,10 @@
     "completedBody": "Anda telah menyelesaikan refleksi. Semua tahap tetap terbuka jika Anda ingin meninjau penalaran atau bukti.",
     "openGuided": "Buka tahap refleksi terpandu",
     "finalPositionLabel": "Posisi akhir",
-    "finalConfidenceLabel": "Keyakinan akhir"
+    "finalConfidenceLabel": "Keyakinan akhir",
+    "confidenceTitle": "Keyakinan, dulu dan kini",
+    "confidenceChange": "{delta} poin",
+    "confidenceSame": "Tidak berubah"
   },
   "libraryPage": {
     "eyebrow": "Penelusuran Anda",

@@ -49,8 +49,9 @@ export function countSources(session: LearningSession): number {
   ).length
 }
 
-export function countFilledStages(session: LearningSession): number {
-  const filled: Record<StageId, boolean> = {
+/** Per-stage record of whether the learner has put anything into that stage. */
+export function getStageCompletion(session: LearningSession): Record<StageId, boolean> {
+  return {
     encounter: Boolean(
       session.encounter.topic?.trim() || session.encounter.claim?.trim() || session.encounter.question?.trim()
     ),
@@ -64,6 +65,10 @@ export function countFilledStages(session: LearningSession): number {
     verify: Boolean(session.verify.claimLabel && session.verify.justification?.trim()),
     reflect: Boolean(session.reflect.finalPosition?.trim() || (session.reflect.keyInsights ?? []).length > 0),
   }
+}
+
+export function countFilledStages(session: LearningSession): number {
+  const filled = getStageCompletion(session)
   return STAGE_ORDER.filter((stage) => filled[stage]).length
 }
 

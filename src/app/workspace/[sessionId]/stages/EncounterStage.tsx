@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Field } from '@/components/Field'
 import { Input } from '@/components/Input'
 import { Textarea } from '@/components/Textarea'
 import { StageFrame } from '@/components/stage/StageFrame'
@@ -41,12 +42,10 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
       onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
       onContinue={handleContinue}
     >
-      <div>
-        <label htmlFor="encounter-topic" className="mb-1.5 block text-sm font-medium text-foreground">
-          {t('encounter.label')}
-        </label>
+      <Field label={t('encounter.label')} htmlFor="encounter-topic">
         <Textarea
           id="encounter-topic"
+          ruled
           value={topic}
           onChange={(event) => {
             setTopic(event.target.value)
@@ -55,13 +54,10 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
           placeholder={t('encounter.placeholder')}
           rows={4}
         />
-      </div>
+      </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="encounter-claim" className="mb-1.5 block text-sm font-medium text-foreground">
-            {t('encounter.claim')}
-          </label>
+        <Field label={t('encounter.claim')} htmlFor="encounter-claim">
           <Input
             id="encounter-claim"
             value={claim}
@@ -71,11 +67,8 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
             }}
             placeholder={t('encounter.claimPlaceholder')}
           />
-        </div>
-        <div>
-          <label htmlFor="encounter-source" className="mb-1.5 block text-sm font-medium text-foreground">
-            {t('encounter.source')}
-          </label>
+        </Field>
+        <Field label={t('encounter.source')} htmlFor="encounter-source">
           <Input
             id="encounter-source"
             value={source}
@@ -85,7 +78,7 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
             }}
             placeholder={t('encounter.sourcePlaceholder')}
           />
-        </div>
+        </Field>
       </div>
     </StageFrame>
   )

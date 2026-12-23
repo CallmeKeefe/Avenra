@@ -3,52 +3,69 @@
 @tailwind utilities;
 
 /*
- * Avenra — Warm Interactive Editorial
- * Warm ivory paper, muted violet and soft teal ink, editorial serif headings.
- * All color tokens are HSL channels consumed through Tailwind's hsl(var(--token)).
+ * Avenra — Warm Interactive Editorial, v2 ("Field Journal").
+ * Warm ivory paper, aubergine ink, muted violet, soft teal and sand.
+ * Every color token is an HSL channel consumed through hsl(var(--token)).
  */
 :root {
-  --background: 43 30% 95%;
-  --background-deep: 43 26% 92%;
-  --sidebar: 45 33% 98%;
-  --surface: 0 0% 100%;
-  --surface-muted: 43 24% 96%;
-  --foreground: 257 8% 17%;
-  --muted-foreground: 267 6% 42%;
-  --secondary: 267 6% 42%;
-  --secondary-foreground: 257 8% 17%;
-  --border: 37 23% 89%;
-  --border-strong: 35 18% 80%;
-  --input: 0 0% 100%;
-  --ring: 256 28% 52%;
-  --accent: 256 28% 52%;
-  --accent-hover: 256 30% 44%;
-  --accent-strong: 256 34% 38%;
-  --accent-foreground: 0 0% 100%;
-  --muted: 43 24% 96%;
-  --subtle: 43 24% 96%;
-  --violet: 256 28% 52%;
-  --violet-tint: 262 48% 95%;
-  --teal: 164 42% 26%;
-  --teal-tint: 161 37% 90%;
-  --sand: 35 52% 90%;
-  --sand-deep: 33 40% 78%;
-  --primary: 257 8% 17%;
-  --primary-foreground: 0 0% 100%;
+  --background: 40 42% 92%;
+  --background-deep: 39 30% 86%;
+  --sidebar: 42 45% 95%;
+  --surface: 44 50% 97%;
+  --surface-muted: 41 28% 89%;
+  --foreground: 258 22% 14%;
+  --muted-foreground: 258 10% 38%;
+  --secondary: 258 10% 38%;
+  --secondary-foreground: 258 22% 14%;
+  --border: 39 24% 82%;
+  --border-strong: 36 18% 67%;
+  --input: 44 50% 97%;
+  --ring: 258 42% 46%;
+  --accent: 258 42% 46%;
+  --accent-hover: 258 44% 39%;
+  --accent-strong: 258 46% 32%;
+  --accent-foreground: 44 50% 98%;
+  --muted: 41 28% 89%;
+  --subtle: 41 28% 89%;
+  --violet: 258 42% 46%;
+  --violet-tint: 258 42% 94%;
+  --violet-soft: 258 34% 86%;
+  --teal: 168 44% 28%;
+  --teal-tint: 168 36% 90%;
+  --sand: 36 48% 85%;
+  --sand-deep: 34 34% 68%;
+  --primary: 258 22% 14%;
+  --primary-foreground: 44 50% 98%;
 
-  /* Provisional evidence labels — always paired with a text label, never color alone */
-  --evidence-supported-bg: 161 37% 90%;
-  --evidence-supported-text: 164 46% 24%;
-  --evidence-supported-border: 163 32% 70%;
-  --evidence-contradicted-bg: 8 62% 94%;
-  --evidence-contradicted-text: 4 56% 36%;
-  --evidence-contradicted-border: 6 52% 82%;
-  --evidence-mixed-bg: 35 60% 90%;
-  --evidence-mixed-text: 28 55% 34%;
-  --evidence-mixed-border: 33 45% 74%;
-  --evidence-insufficient-bg: 45 15% 90%;
-  --evidence-insufficient-text: 267 10% 32%;
-  --evidence-insufficient-border: 40 12% 76%;
+  /* Ink instrument surfaces — the inquiry desk, ledger panels, tactile keys */
+  --ink: 258 24% 13%;
+  --ink-soft: 258 21% 20%;
+  --ink-foreground: 42 40% 93%;
+  --ink-muted: 258 14% 72%;
+  --ink-line: 258 16% 25%;
+
+  /* Seven-stage tone set derived from violet, teal and sand */
+  --stage-encounter: 258 44% 46%;
+  --stage-think: 262 36% 40%;
+  --stage-attempt: 184 42% 30%;
+  --stage-investigate: 168 46% 27%;
+  --stage-challenge: 34 58% 34%;
+  --stage-verify: 24 50% 36%;
+  --stage-reflect: 258 30% 30%;
+
+  /* Evidence labels — always paired with text, never color alone */
+  --evidence-supported-bg: 168 36% 89%;
+  --evidence-supported-text: 168 46% 22%;
+  --evidence-supported-border: 168 30% 58%;
+  --evidence-contradicted-bg: 8 58% 94%;
+  --evidence-contradicted-text: 6 54% 36%;
+  --evidence-contradicted-border: 8 42% 74%;
+  --evidence-mixed-bg: 38 62% 90%;
+  --evidence-mixed-text: 30 58% 30%;
+  --evidence-mixed-border: 36 44% 66%;
+  --evidence-insufficient-bg: 44 16% 90%;
+  --evidence-insufficient-text: 258 12% 34%;
+  --evidence-insufficient-border: 42 12% 70%;
 }
 
 @layer base {
@@ -58,10 +75,14 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: hsl(var(--background));
+    /* Very fine paper grain, kept below the content rather than over it */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
+    background-blend-mode: multiply;
     color: hsl(var(--foreground));
     min-height: 100vh;
     overflow-x: hidden;
@@ -73,10 +94,10 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+    font-family: var(--font-dm-serif), Georgia, 'Times New Roman', serif;
     font-weight: 400;
-    line-height: 1.12;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
     color: hsl(var(--foreground));
   }
 
@@ -99,14 +120,69 @@
   }
 
   ::selection {
-    background-color: hsl(var(--violet-tint));
+    background-color: hsl(var(--violet-soft));
     color: hsl(var(--foreground));
   }
 }
 
 @layer components {
   .scrim {
-    background-color: hsl(var(--foreground) / 0.36);
+    background-color: hsl(var(--ink) / 0.5);
+  }
+
+  /* Notebook writing surface: hairline rules aligned to a 28px baseline */
+  .ruled-paper {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      hsl(var(--border) / 0.62) 27px,
+      hsl(var(--border) / 0.62) 28px
+    );
+    background-position: 0 12px;
+    background-attachment: local;
+    line-height: 28px;
+  }
+
+  .confidence-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .confidence-range:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 6px;
+  }
+
+  .confidence-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 26px;
+    width: 26px;
+    margin-top: -9px;
+    border-radius: 999px;
+    background: hsl(var(--surface));
+    border: 2px solid hsl(var(--accent));
+    box-shadow:
+      0 1px 0 hsl(var(--background-deep)),
+      0 6px 14px -6px hsl(var(--ink) / 0.55);
+    cursor: grab;
+  }
+
+  .confidence-range::-moz-range-thumb {
+    height: 24px;
+    width: 24px;
+    border-radius: 999px;
+    background: hsl(var(--surface));
+    border: 2px solid hsl(var(--accent));
+    box-shadow:
+      0 1px 0 hsl(var(--background-deep)),
+      0 6px 14px -6px hsl(var(--ink) / 0.55);
+    cursor: grab;
   }
 
   .evidence-supported {
@@ -134,7 +210,62 @@
   }
 }
 
-/* Scrollbar styling — subtle, warm neutral */
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Purposeful entrance motion — staggered reveals for editorial sections */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rise {
+  animation: rise 0.65s cubic-bezier(0.22, 0.75, 0.2, 1) both;
+}
+
+.rise-1 {
+  animation-delay: 70ms;
+}
+
+.rise-2 {
+  animation-delay: 140ms;
+}
+
+.rise-3 {
+  animation-delay: 210ms;
+}
+
+.fade-in {
+  animation: fade 0.35s ease-out both;
+}
+
+/* Scrollbar styling — subtle, warm hairline */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -155,6 +286,10 @@
 
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
@@ -164,5 +299,3 @@
     scroll-behavior: auto !important;
   }
 }
-
-/* Tailwind utilities and components are compiled from this file. */

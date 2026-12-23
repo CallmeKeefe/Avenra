@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { Field } from '@/components/Field'
 import { Input } from '@/components/Input'
 import { Textarea } from '@/components/Textarea'
 import { EvidenceLabelPicker } from '@/components/stage/EvidenceLabelPicker'
@@ -50,10 +51,7 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
       onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
       onContinue={handleContinue}
     >
-      <div>
-        <label htmlFor={`${baseId}-claim`} className="mb-1.5 block text-sm font-medium text-foreground">
-          {t('verify.claim')}
-        </label>
+      <Field label={t('verify.claim')} htmlFor={`${baseId}-claim`}>
         <Input
           id={`${baseId}-claim`}
           value={claim}
@@ -63,13 +61,13 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
           }}
           placeholder={t('verify.claimPlaceholder')}
         />
-      </div>
+      </Field>
 
-      <div>
-        <h2 id={labelHeadingId} className="text-sm font-medium text-foreground">
+      <div className="border-t border-border pt-6 first:border-t-0 first:pt-0">
+        <h2 id={labelHeadingId} className="text-[13px] font-semibold text-foreground">
           {t('verify.label')}
         </h2>
-        <p id={labelHintId} className="mt-1 mb-3 text-sm leading-relaxed text-muted-foreground">
+        <p id={labelHintId} className="mt-1.5 mb-3 max-w-2xl text-[12.5px] leading-relaxed text-muted-foreground">
           {t('verify.labelHint')}
         </p>
         <EvidenceLabelPicker
@@ -83,12 +81,10 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
         />
       </div>
 
-      <div>
-        <label htmlFor={`${baseId}-justification`} className="mb-1.5 block text-sm font-medium text-foreground">
-          {t('verify.justify')}
-        </label>
+      <Field label={t('verify.justify')} htmlFor={`${baseId}-justification`}>
         <Textarea
           id={`${baseId}-justification`}
+          ruled
           value={justification}
           onChange={(event) => {
             setJustification(event.target.value)
@@ -97,11 +93,11 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
           placeholder={t('verify.justifyPlaceholder')}
           rows={4}
         />
-      </div>
+      </Field>
 
-      <div>
-        <h2 className="text-sm font-medium text-foreground">{t('verify.sourcesVerified')}</h2>
-        <p className="mt-1 mb-3 text-sm leading-relaxed text-muted-foreground">
+      <div className="border-t border-border pt-6">
+        <h2 className="text-[13px] font-semibold text-foreground">{t('verify.sourcesVerified')}</h2>
+        <p className="mt-1.5 mb-3 max-w-2xl text-[12.5px] leading-relaxed text-muted-foreground">
           {t('verify.sourcesVerifiedHelp')}
         </p>
         <ListEditor

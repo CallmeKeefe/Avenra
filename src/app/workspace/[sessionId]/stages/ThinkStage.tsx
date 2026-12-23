@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react'
 import { ConfidenceSelector } from '@/components/ConfidenceSelector'
+import { Field } from '@/components/Field'
 import { Textarea } from '@/components/Textarea'
 import { StageFrame } from '@/components/stage/StageFrame'
 import { useTranslation } from '@/lib/i18n/use-translation'
@@ -45,12 +46,10 @@ export default function ThinkStage({ session, onUpdate, onComplete }: ThinkStage
       onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
       onContinue={handleContinue}
     >
-      <div>
-        <label htmlFor={`${baseId}-position`} className="mb-1.5 block text-sm font-medium text-foreground">
-          {t('think.position')}
-        </label>
+      <Field label={t('think.position')} htmlFor={`${baseId}-position`}>
         <Textarea
           id={`${baseId}-position`}
+          ruled
           value={position}
           onChange={(event) => {
             setPosition(event.target.value)
@@ -59,14 +58,12 @@ export default function ThinkStage({ session, onUpdate, onComplete }: ThinkStage
           placeholder={t('think.positionPlaceholder')}
           rows={3}
         />
-      </div>
+      </Field>
 
-      <div>
-        <label htmlFor={`${baseId}-rationale`} className="mb-1.5 block text-sm font-medium text-foreground">
-          {t('think.rationale')}
-        </label>
+      <Field label={t('think.rationale')} htmlFor={`${baseId}-rationale`}>
         <Textarea
           id={`${baseId}-rationale`}
+          ruled
           value={rationale}
           onChange={(event) => {
             setRationale(event.target.value)
@@ -75,10 +72,10 @@ export default function ThinkStage({ session, onUpdate, onComplete }: ThinkStage
           placeholder={t('think.rationalePlaceholder')}
           rows={3}
         />
-      </div>
+      </Field>
 
       <div>
-        <label htmlFor={`${baseId}-confidence`} className="mb-1.5 block text-sm font-medium text-foreground">
+        <label htmlFor={`${baseId}-confidence`} className="mb-2 block text-[13px] font-semibold text-foreground">
           {t('think.confidence')}
         </label>
         <ConfidenceSelector
@@ -90,20 +87,15 @@ export default function ThinkStage({ session, onUpdate, onComplete }: ThinkStage
             onUpdate({ confidence: value })
           }}
         />
-        <p id={confidenceHintId} className="mt-2 text-xs text-muted-foreground">
+        <p id={confidenceHintId} className="mt-2 text-[12.5px] text-muted-foreground">
           {t('think.confidenceHint')}
         </p>
       </div>
 
-      <div>
-        <label
-          htmlFor={`${baseId}-change-mind`}
-          className="mb-1.5 block text-sm font-medium text-foreground"
-        >
-          {t('think.evidenceForChange')}
-        </label>
+      <Field label={t('think.evidenceForChange')} htmlFor={`${baseId}-change-mind`}>
         <Textarea
           id={`${baseId}-change-mind`}
+          ruled
           value={whatWouldChangeMind}
           onChange={(event) => {
             setWhatWouldChangeMind(event.target.value)
@@ -111,9 +103,8 @@ export default function ThinkStage({ session, onUpdate, onComplete }: ThinkStage
           }}
           placeholder={t('think.evidenceForChangePlaceholder')}
           rows={2}
-          className="min-h-[88px]"
         />
-      </div>
+      </Field>
     </StageFrame>
   )
 }

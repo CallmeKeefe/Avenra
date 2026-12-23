@@ -48,20 +48,19 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
       {session.completed ? (
         <div
           role="status"
-          className="rounded-2xl border border-[hsl(var(--evidence-supported-border))] bg-teal-tint p-5"
+          className="rounded-[16px] border border-[hsl(var(--evidence-supported-border))] bg-[hsl(var(--evidence-supported-bg))] p-5 sm:p-6"
         >
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
             <div>
-              <h2 className="font-serif text-xl text-foreground">{t('reflect.completedTitle')}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <h2 className="font-serif text-[1.4rem] leading-tight text-[hsl(var(--evidence-supported-text))]">
+                {t('reflect.completedTitle')}
+              </h2>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[hsl(var(--evidence-supported-text))]/85">
                 {t('reflect.completedBody')}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link
-                  href="/reflect"
-                  className={buttonStyles({ variant: 'secondary', size: 'sm' })}
-                >
+                <Link href="/reflect" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
                   {t('reflect.openReflectionPage')}
                 </Link>
                 <Link href="/library" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>

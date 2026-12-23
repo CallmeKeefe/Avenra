@@ -6,6 +6,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   eslint: {
     // Disable ESLint during production builds
     // TypeScript type checking (tsc --noEmit) provides type safety

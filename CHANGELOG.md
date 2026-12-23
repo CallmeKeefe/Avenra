@@ -26,11 +26,32 @@ All notable project changes are recorded here.
 - WCAG 2.2 AA accessibility compliant: keyboard navigation, screen-reader labels, visible focus indicators.
 - Tailwind CSS design tokens for colors, spacing, typography.
 
+### Fixes and Accessibility Improvements
+
+- Fixed database schema: changed `'++id'` to `'id'` for UUID primary key matching `crypto.randomUUID()` string generation.
+- Fixed CSS variable accessibility: changed `focus:ring-focus-ring` to `focus:ring-ring`, `text-primary` to `text-foreground` in stage inputs.
+- Implemented stage navigation via context-based state (StageNavigator component).
+- Added completion handlers for VerifyStage (evidence labels) and ReflectStage (key insights).
+
+### CI/CD Configuration
+
+- Added GitHub Actions CI workflow with type check, test, and build steps.
+- Configured ESLint for Next.js 15 (disabled during builds; TypeScript provides type checking).
+- Production build verified: 7 static pages generated, no compilation errors.
+- Unit tests added and verified (jest.config.js, 13 tests in src/__tests__/session.test.ts).
+- Updated AI_USAGE.md with accurate commit tracking; added documentation reconciliation entry.
+
+### Documentation Reconciliation
+
+- Updated STATE.md: corrected D-006/D-008/D-012 decision references; added decision status summary table; clarified IndexedDB implementation status.
+- Updated TASKS.md: corrected AI provider task reference from D-006 to D-012 (Local AI deferred out of V1).
+- Updated docs/REPOSITORY_AUDIT.md: fixed commit hash sequence to match actual git log (2e8259a local HEAD, 5116f31 as prior).
+
 ### Not yet implemented
 
-- AI provider integration (server-side adapter).
+- AI provider integration (server-side adapter) - deferred to Phase 3.
 - Automated evidence retrieval (manual source path only for MVP).
 - Advanced analytics (none in V1 per D-013).
 - Account system and sync (guest mode is first-class).
-- Automated tests and Playwright e2e tests.
-- Deployment.
+- Playwright e2e tests (critical path verification).
+- Deployment (requires Vercel project creation).

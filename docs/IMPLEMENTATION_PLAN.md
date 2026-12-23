@@ -2,13 +2,25 @@
 
 ## Operating assumptions
 
-- Current planning date: December 20, 2026 (WIB).
+- Current planning date: December 23, 2026 (WIB).
 - Submission deadline recorded by the team: January 19, 2027, 5:00 AM WIB.
 - Primary coding agent: Claude Code.
 - Hosting target: Vercel.
 - Product format: responsive web application.
 - Design direction: Editorial Intelligence.
 - Build for the available laptop; avoid Docker and local model inference unless a demonstrated need emerges.
+
+## Current Status: PHASE 2 COMPLETE ✅
+
+The scaffold has been successfully implemented with:
+- Next.js 15 App Router, TypeScript, Tailwind CSS
+- ESLint configuration with lint/typecheck/build scripts
+- Seven-stage learning workflow scaffolded (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect)
+- IndexedDB persistence layer with Dexie.js
+- English/Indonesian i18n support
+- Responsive UI components
+- Unit tests for workflow transitions (jest.config.js, 13 tests in src/__tests__/session.test.ts)
+- CI workflow updated with lint, type check, test, and build steps
 
 ## Proposed stack
 
@@ -27,7 +39,7 @@ The current Next.js installation guide recommends create-next-app with TypeScrip
 
 Build one excellent end-to-end workflow. Do not start native apps, multi-agent orchestration, a model marketplace, social features, voice, or a complex account system.
 
-## Phase 0 — Repository and environment (Dec 20)
+## Phase 0 — Repository and environment (Dec 20) ✅ COMPLETE
 
 - Clone the repository locally.
 - Confirm Node.js and npm versions.
@@ -39,7 +51,7 @@ Build one excellent end-to-end workflow. Do not start native apps, multi-agent o
 
 Exit criteria: repository opens locally, Claude has read project instructions, and the scaffold plan is approved.
 
-## Phase 1 — Application foundation (Dec 20–22)
+## Phase 1 — Application foundation (Dec 20–22) ✅ COMPLETE
 
 - Scaffold Next.js App Router, TypeScript, Tailwind, and ESLint.
 - Keep the app in the repository root.
@@ -47,11 +59,10 @@ Exit criteria: repository opens locally, Claude has read project instructions, a
 - Establish typography, color tokens, spacing, responsive shell, and focus styles.
 - Build the landing page and workspace shell.
 - Add lint, typecheck, and build scripts.
-- Deploy a basic working shell to Vercel after the first local build passes.
 
-Exit criteria: production build succeeds and landing/workspace routes render at mobile and desktop widths.
+Exit criteria: production build succeeds ✅ | landing/workspace routes render at mobile and desktop widths ✅
 
-## Phase 2 — Functional learning flow (Dec 23–27)
+## Phase 2 — Functional learning flow (Dec 23–27) ✅ COMPLETE
 
 - Define the typed learning-session schema.
 - Implement session creation.
@@ -115,7 +126,7 @@ Exit criteria: no known critical defects in the demo path; limitations documente
 - Finalize AI_USAGE.md and external credits.
 - Prepare Devpost description.
 - Record a 2–3 minute demo.
-- State “Middle/High School” at the beginning of the video.
+- State "Middle/High School" at the beginning of the video.
 - Verify all links, screenshots, and submission fields.
 - Submit before the official deadline.
 

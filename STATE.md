@@ -30,7 +30,7 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 - No remote AI provider selected or configured; D-012 defers local AI only, not the remote-provider decision.
 - No evidence retrieval provider selected (deferred to post-MVP).
-- No Vercel project linked (awaiting deployment setup).
+- Vercel GitHub integration provides PR preview deployments; production domain/alias and production deployment status have not been independently verified.
 - The CI workflow has not yet passed on the corrected PR head; confirm lint, type-check, tests, and production build from GitHub Actions.
 - No user research or outcome evaluation yet.
 

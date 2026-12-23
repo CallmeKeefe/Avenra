@@ -31,7 +31,7 @@ Foundation specification work and documentation reconciliation completed on 2026
 - No remote AI provider selected or configured; D-012 defers local AI only, not the remote-provider decision.
 - No evidence retrieval provider selected (deferred to post-MVP).
 - Vercel GitHub integration provides PR preview deployments; production domain/alias and production deployment status have not been independently verified.
-- The CI workflow has not yet passed on the corrected PR head; confirm lint, type-check, tests, and production build from GitHub Actions.
+- ESLint currently applies core rules to JavaScript configuration files; TypeScript/TSX are typechecked with tsc, but TypeScript-aware ESLint rules are not configured. Confirm the latest CI run passes all configured checks.
 - No user research or outcome evaluation yet.
 
 ## Next action ✅

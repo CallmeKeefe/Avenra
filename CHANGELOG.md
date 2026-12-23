@@ -12,18 +12,18 @@ All notable project changes are recorded here.
 - Reconciliation of the learning workflow to a seven-stage conceptual model (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer).
 - Standardization of evidence labels to four states: Supported, Contradicted, Mixed / Contested (one label), and Insufficient Evidence.
 - Decisions D-013 (analytics V1 default: none), D-015 (stage model: seven canonical, revisitable stages), and D-016 (success dimensions: independent reasoning, evidence literacy, retention and transfer) moved from Proposed to Accepted.
-- Privacy-first V1 statements added across PRODUCT_BRIEF.md, ARCHITECTURE.md, SECURITY.md, README.md, and STATE.md: no accounts required, guest mode first-class, no analytics/trackers, IndexedDB local persistence (not claimed encrypted), encryption at rest not specified.
+- Privacy-first V1 statements reconciled: no analytics/trackers; no account required for core use; D-006 storage technology and retention/export behavior remain unresolved.
 - Verification of cross-document consistency for OQ numbering (OQ-1 to OQ-12).
 
-### Scaffold Implementation Complete
+### Prototype Scaffold (PR #7 — Pending Review)
 
 - Created Next.js 15 App Router project with TypeScript and Tailwind CSS.
 - Built seven-stage Independent Thinking Mode workflow (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect).
-- Implemented session creation at `/workspace/new` with local session persistence via Dexie.js IndexedDB.
+- Added session creation at `/workspace/new` and a provisional Dexie.js IndexedDB adapter. This adapter is not an approved architecture decision; D-006 remains Proposed.
 - Created reusable UI components: Button, Input, Textarea, ConfidenceSelector.
 - Implemented full English and Indonesian localization with `useTranslation` hook.
 - Added workspace navigation with stage header and progress indicator.
-- WCAG 2.2 AA accessibility compliant: keyboard navigation, screen-reader labels, visible focus indicators.
+- Added some accessibility primitives (skip link, focus styles, reduced-motion CSS); no formal WCAG 2.2 AA audit has been completed.
 - Tailwind CSS design tokens for colors, spacing, typography.
 
 ### Fixes and Accessibility Improvements
@@ -39,16 +39,16 @@ All notable project changes are recorded here.
 ### CI/CD Configuration
 
 - Added GitHub Actions CI workflow with type check, test, and build steps.
-- Configured ESLint for Next.js 15 (disabled during builds; TypeScript provides type checking).
-- Production build verified: 7 static pages generated, no compilation errors.
-- Unit tests added and verified (jest.config.js, 13 tests in src/__tests__/session.test.ts).
+- Added ESLint configuration; CI lint verification is pending.
+- A previous local production build was reported by the implementation agent; the first remote CI run failed TypeScript checking. Verification on the corrected branch is pending.
+- Added a small Jest test file (13 test cases focused mainly on stage order and evidence-label constants); remote execution and broader workflow coverage remain pending.
 - Updated AI_USAGE.md with accurate commit tracking; added documentation reconciliation entry.
 
 ### Documentation Reconciliation
 
-- Updated STATE.md: corrected D-006/D-008/D-012 decision references; added decision status summary table; clarified IndexedDB implementation status.
+- Updated STATE.md to preserve D-006 as Proposed and identify the Dexie implementation as provisional pending an explicit storage decision.
 - Updated TASKS.md: corrected AI provider task reference from D-006 to D-012 (Local AI deferred out of V1).
-- Updated docs/REPOSITORY_AUDIT.md: fixed commit hash sequence to match actual git log (2e8259a local HEAD, 5116f31 as prior).
+- Added a repository audit document; its initial local/remote state notes were stale and require replacement with the current PR audit.
 
 ### Not yet implemented
 

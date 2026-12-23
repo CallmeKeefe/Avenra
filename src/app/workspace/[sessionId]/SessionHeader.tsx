@@ -72,23 +72,30 @@ export default function SessionHeader() {
       <nav className="border-b border-border px-4 py-2 md:px-8">
         <div className="flex items-center gap-4 overflow-x-auto pb-2">
           {STAGES.map((stage, index) => (
-            <div key={stage.id} className="flex items-center gap-2">
-              <div
+            <button
+              key={stage.id}
+              type="button"
+              onClick={() => setCurrentStage(stage.id)}
+              aria-current={stage.id === currentStage ? 'step' : undefined}
+              aria-label={`Go to ${t(`${stage.id}.title`)} stage`}
+              className="flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span
                 className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium transition-all
                   ${index === currentIndex ? 'bg-accent text-background' :
                     index < currentIndex ? 'bg-green-500/20 text-green-400' :
                     'bg-subtle text-secondary'}`}
               >
                 {index + 1}
-              </div>
+              </span>
               <span
                 className={`text-sm transition-colors
                   ${index === currentIndex ? 'text-accent font-medium' :
                     index < currentIndex ? 'text-green-400' : 'text-secondary'}`}
               >
-                {stage.label}
+                {t(`${stage.id}.title`)}
               </span>
-            </div>
+            </button>
           ))}
         </div>
       </nav>

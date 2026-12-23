@@ -7,9 +7,10 @@ import { type LearningSession } from '@/types/session'
 interface ThinkStageProps {
   session: LearningSession
   onUpdate: (updates: Partial<LearningSession['think']>) => void
+  onComplete: () => void
 }
 
-export default function ThinkStage({ session, onUpdate }: ThinkStageProps) {
+export default function ThinkStage({ session, onUpdate, onComplete }: ThinkStageProps) {
   const { t } = useTranslation()
   const [position, setPosition] = useState(session.think.initialPosition || '')
   const [rationale, setRationale] = useState(session.think.rationale || '')
@@ -38,6 +39,11 @@ export default function ThinkStage({ session, onUpdate }: ThinkStageProps) {
     if (value < 33) return t('confidence.low')
     if (value < 67) return t('confidence.medium')
     return t('confidence.high')
+  }
+
+  const handleContinue = () => {
+    if (!isValid) return
+    onComplete()
   }
 
   return (
@@ -127,7 +133,7 @@ export default function ThinkStage({ session, onUpdate }: ThinkStageProps) {
 
       <div className="flex justify-end gap-3">
         <button
-          onClick={() => {}}
+          onClick={handleContinue}
           disabled={!isValid}
           className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >

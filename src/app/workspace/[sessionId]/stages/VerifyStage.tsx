@@ -7,9 +7,10 @@ import { type LearningSession, type EvidenceLabel } from '@/types/session'
 interface VerifyStageProps {
   session: LearningSession
   onUpdate: (updates: Partial<LearningSession['verify']>) => void
+  onComplete: () => void
 }
 
-export default function VerifyStage({ session, onUpdate }: VerifyStageProps) {
+export default function VerifyStage({ session, onUpdate, onComplete }: VerifyStageProps) {
   const { t } = useTranslation()
   const [claimLabel, setClaimLabel] = useState<EvidenceLabel>(session.verify.claimLabel || 'Insufficient Evidence')
   const [sourcesVerified, setSourcesVerified] = useState(
@@ -17,6 +18,13 @@ export default function VerifyStage({ session, onUpdate }: VerifyStageProps) {
   )
 
   const evidenceLabels: EvidenceLabel[] = ['Supported', 'Contradicted', 'Mixed/Contested', 'Insufficient Evidence']
+
+  const isValid = sourcesVerified.trim()
+
+  const handleContinue = () => {
+    if (!isValid) return
+    onComplete()
+  }
 
   return (
     <section className="space-y-6">
@@ -72,8 +80,9 @@ export default function VerifyStage({ session, onUpdate }: VerifyStageProps) {
 
       <div className="flex justify-end gap-3">
         <button
-          onClick={() => {}}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
+          onClick={handleContinue}
+          disabled={!isValid}
+          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {t('buttons.continue')}
         </button>

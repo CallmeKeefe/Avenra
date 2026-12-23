@@ -21,7 +21,7 @@
 | Session header called `useWorkspace()` outside `WorkspaceProvider`. | Opening a session could throw a context error. | Moved the header inside the provider boundary. |
 | Completing a stage nested the next stage object inside itself. | Stage state could become malformed and navigation could lose expected data. | Changed stage advancement to preserve the existing next-stage object without self-nesting. |
 | Completing Reflect did not mark the session complete. | History could show a finished session as incomplete. | Added completion-state update on Reflect completion. |
-| Header navigation changed only in-memory context state. | Reloading could restore an earlier stage. | Added a provider callback to persist the selected current stage through the existing session adapter. |
+| Header navigation changed only in-memory context state. | Reloading could restore an earlier stage. | Added a provider callback to update the selected current stage in the temporary in-memory session adapter. |
 | History typed metadata rows as full learning sessions. | The UI relied on an unsafe type cast. | Changed history state to `SessionMetadata[]`. |
 | An empty source card counted as evidence. | Students could proceed with no meaningful source details. | Require a non-empty title or URL before continuing. |
 | README, STATE, TASKS, CHANGELOG, and AI disclosure overstated implementation or verification. | Product status and contribution records were inaccurate. | Corrected the status, reopened incomplete tasks, and clarified that formal accessibility and current CI verification are pending. |

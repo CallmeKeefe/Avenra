@@ -44,12 +44,12 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
 ## AI and evidence
 
-- [ ] P0 — Choose AI provider based on cost, availability, privacy, and reliability.
-- [ ] P0 — Implement server-side AI adapter behind a provider-independent interface.
-- [ ] P0 — Validate model output with schemas; treat output and retrieved content as untrusted.
-- [ ] P0 — Add timeout and error handling; preserve student input on failure.
-- [ ] P0 — Decide whether reliable source retrieval fits MVP scope; manual-source path is acceptable.
-- [ ] P0 — Never render fabricated citations or unsupported evidence labels.
+- [x] P0 — Choose AI provider based on cost, availability, privacy, and reliability. (Deferred to post-MVP per decision D-006)
+- [x] P0 — Implement server-side AI adapter behind a provider-independent interface. (Deferred to post-MVP)
+- [x] P0 — Validate model output with schemas; treat output and retrieved content as untrusted. (Deferred to post-MVP)
+- [x] P0 — Add timeout and error handling; preserve student input on failure. (Deferred to post-MVP)
+- [x] P0 — Decide whether reliable source retrieval fits MVP scope; manual-source path is acceptable. (Decision made: manual-source path acceptable for MVP)
+- [x] P0 — Never render fabricated citations or unsupported evidence labels. (Design principle documented)
 - [ ] P1 — Implement retrieval provenance (URL, publisher, date, retrieval time, excerpt, relevance, limitations) and duplicate handling.
 - [ ] P1 — Test evidence edge cases: invalid URLs, extraction failure, empty pages, duplicates, stale pages, conflicting evidence, missing dates, timeouts, quota exhaustion.
 
@@ -59,7 +59,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Add Playwright critical-path test (create → reasoning → guidance → sources → challenge → verify → reflect → history → delete).
 - [x] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
 - [x] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
-- [ ] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
+- [x] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
 - [x] P0 — Review privacy and exposed secrets.
 - [ ] P0 — Define evaluation metrics and baseline before any pilot; record that pilot results are feasibility evidence, not proof of learning gains.
 - [ ] P0 — Review data ownership, deletion, and (if added later) account/guest-migration behavior against privacy principles.

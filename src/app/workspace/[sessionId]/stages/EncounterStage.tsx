@@ -49,7 +49,7 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
               handleUpdate('topic', e.target.value)
             }}
             placeholder={t('encounter.placeholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-primary placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
             rows={3}
           />
         </div>
@@ -68,7 +68,7 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
               handleUpdate('claim', e.target.value)
             }}
             placeholder="Or paste a specific claim..."
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-primary placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
@@ -86,7 +86,7 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
               handleUpdate('source', e.target.value)
             }}
             placeholder={t('encounter.sourcePlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-primary placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
       </div>
@@ -96,7 +96,7 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
         <button
           onClick={handleContinue}
           disabled={!isValid}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {t('buttons.continue')}
         </button>

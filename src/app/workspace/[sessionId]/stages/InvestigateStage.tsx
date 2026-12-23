@@ -74,7 +74,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
               onUpdate({ investigableQuestions: e.target.value.split('\n').filter(q => q.trim()) })
             }}
             placeholder="What questions would help investigate this topic?"
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-primary placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
             rows={3}
           />
         </div>
@@ -85,7 +85,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
             <h3 className="text-lg font-medium">{t('investigate.sources')}</h3>
             <button
               onClick={addSource}
-              className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-black hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 transition-colors"
+              className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
             >
               {t('investigate.addSourceButton')}
             </button>
@@ -96,7 +96,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
               <p className="text-secondary mb-3">{t('feedback.empty')}</p>
               <button
                 onClick={addSource}
-                className="rounded-md bg-subtle px-3 py-1.5 text-sm hover:bg-border transition-colors"
+                className="rounded-md bg-subtle border border-border px-3 py-1.5 text-sm text-foreground hover:bg-border transition-colors"
               >
                 {t('investigate.addSource')}
               </button>
@@ -123,7 +123,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
                         value={source.url || ''}
                         onChange={(e) => updateSource(source.id!, 'url', e.target.value)}
                         placeholder="https://..."
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                       />
                     </div>
                     <div>
@@ -133,7 +133,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
                         value={source.title || ''}
                         onChange={(e) => updateSource(source.id!, 'title', e.target.value)}
                         placeholder="Source title"
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                       />
                     </div>
                     <div className="md:col-span-2">
@@ -142,7 +142,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
                         value={source.excerpt || ''}
                         onChange={(e) => updateSource(source.id!, 'excerpt', e.target.value)}
                         placeholder="Key excerpt from this source..."
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                         rows={2}
                       />
                     </div>
@@ -152,7 +152,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
                         value={source.relevance || ''}
                         onChange={(e) => updateSource(source.id!, 'relevance', e.target.value)}
                         placeholder="Why is this relevant?"
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                         rows={2}
                       />
                     </div>
@@ -168,7 +168,7 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
         <button
           onClick={handleContinue}
           disabled={!isValid}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {t('buttons.continue')}
         </button>

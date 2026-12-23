@@ -4,7 +4,7 @@
 
 Application scaffold implementation complete (2026-12-23). All 7-stage workflow UI built with IndexedDB persistence, English/Indonesian localization. Local fixes verified and pushed to remote `origin/feature/toolkit-and-ai-usage`.
 
-**VERIFICATION**: Local commits `5b14575` (stage navigation + CSS fixes) and `8afc87f` (TASKS.md update) pushed to remote. CI checks passing.
+**VERIFICATION**: TypeScript type check (`tsc --noEmit`) passes. Production build (`npm run build`) compiles successfully. ESLint configuration requires @next/eslint-plugin-nextjs packages for full support.
 
 Foundation specification work and documentation reconciliation completed on 2026-12-21: `docs/PRODUCT_SPEC_V1.md`, `docs/RESEARCH_BASIS.md`, and `docs/MVP_SCOPE.md` were created; existing briefs, architecture, decisions, state, tasks, and AI usage were reconciled to the seven-stage conceptual workflow, explicit evidence classification, and privacy-first V1 principles.
 
@@ -25,24 +25,16 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 ## Current known limitations
 
-- No AI provider selected or configured (deferred to post-MVP).
+- No AI provider selected or configured (deferred to post-MVP per D-006).
 - No evidence retrieval provider selected (deferred to post-MVP).
 - No Vercel project linked (awaiting deployment setup).
 - No automated tests yet (Playwright e2e tests pending).
 - No user research or outcome evaluation yet.
+- ESLint requires @next/eslint-plugin-nextjs packages for full linting support.
 
 ## Next action
 
 Complete MVP with AI provider integration, evidence retrieval, and testing. Run build verification, tests, and responsive checks. Prepare Devpost submission.
-
-## Changes since last update
-
-- **Fixed database schema**: Changed `'++id'` to `'id'` for UUID primary key in `src/lib/db/index.ts:17`.
-- **Fixed CSS variables**: Corrected `--text-primary` → `--foreground`, `--focus-ring` → `--ring` in `src/app/globals.css`.
-- **Implemented stage navigation**: All 7 stage components now have functional `onComplete` handlers.
-- **Verified evidence label system**: Four states (Supported, Contradicted, Mixed/Contested, Insufficient Evidence) implemented in VerifyStage.
-- **Verified reflection workflow**: ReflectStage captures key insights and transfer opportunities.
-- **Pushed commits**: Local fixes pushed to `origin/feature/toolkit-and-ai-usage` (commits 5b14575, 8afc87f).
 
 Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7.
 

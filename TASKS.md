@@ -34,20 +34,20 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Implement stage-aware questioning (all seven conceptual stages).
 - [ ] P0 — Add graduated hint ladder and explicit explanation-on-request behavior. (Deferred to Phase 3 - AI questioning)
 - [x] P0 — Add student investigation notes with source management.
-- [x] P0 — Add source/evidence panel with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence.
+- [ ] P0 — Complete source/evidence review with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence. Basic manual source entry exists; provenance and review behavior are incomplete.
 - [x] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
-- [x] P0 — Capture final position and confidence.
-- [x] P0 — Build reflection comparison (changes, continuities, reasons — no change/unchanged score).
-- [x] P0 — Persist sessions locally with clear privacy messaging and delete/export behavior.
+- [ ] P0 — Capture final position, rationale, and confidence in Reflect; compare with the initial position.
+- [ ] P0 — Build and test reflection comparison (changes, continuities, reasons — no change/unchanged score).
+- [ ] P0 — Approve a persistence design under D-006/OQ-4, then implement persistence, privacy messaging, and verified delete/export behavior.
 - [ ] P1 — Add age-appropriate content safeguards and a pause/leave path for minors.
-- [x] P1 — Add Indonesian localization of core strings with human review; externalize strings.
+- [ ] P1 — Human-review Indonesian localization of core strings; basic dictionaries and an i18n hook exist, but language selection and review are incomplete.
 
 ## AI and evidence
 
-- [x] P0 — Choose AI provider based on cost, availability, privacy, and reliability. (Deferred to post-MVP per decision D-012 - Local AI is deferred out of V1)
-- [x] P0 — Implement server-side AI adapter behind a provider-independent interface. (Deferred to post-MVP)
-- [x] P0 — Validate model output with schemas; treat output and retrieved content as untrusted. (Deferred to post-MVP)
-- [x] P0 — Add timeout and error handling; preserve student input on failure. (Deferred to post-MVP)
+- [ ] P0 — Decide whether a remote AI provider is required for V1 and select one based on cost, availability, privacy, and reliability. D-012 defers local AI only; it does not decide the remote provider.
+- [ ] P0 — Implement a server-side AI adapter behind a provider-independent interface, if retained in the approved V1 scope.
+- [ ] P0 — Validate model output with schemas and treat output and retrieved content as untrusted.
+- [ ] P0 — Add timeout and error handling; preserve student input on failure.
 - [x] P0 — Decide whether reliable source retrieval fits MVP scope; manual-source path is acceptable. (Decision made: manual-source path acceptable for MVP)
 - [x] P0 — Never render fabricated citations or unsupported evidence labels. (Design principle documented)
 - [ ] P1 — Implement retrieval provenance (URL, publisher, date, retrieval time, excerpt, relevance, limitations) and duplicate handling.
@@ -55,12 +55,12 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
 ## Quality and submission
 
-- [x] P0 — Configure ESLint for Next.js 15 (ESLint disabled during builds; TypeScript provides type checking).
+- [ ] P0 — Configure and verify ESLint for the selected Next.js version; CI lint step must pass independently.
 - [x] P0 — Add CI workflow for type check, test, and build verification.
-- [x] P0 — Add unit tests for workflow transitions and validation.
-- [x] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
-- [x] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
-- [x] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
+- [ ] P0 — Add meaningful unit tests for persistence, stage transitions, validation, and error states. Current tests cover only a small subset of static workflow constants.
+- [ ] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
+- [ ] P0 — Audit keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
+- [ ] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
 - [x] P0 — Review privacy and exposed secrets.
 - [ ] P0 — Define evaluation metrics and baseline before any pilot; record that pilot results are feasibility evidence, not proof of learning gains.
 - [ ] P0 — Review data ownership, deletion, and (if added later) account/guest-migration behavior against privacy principles.

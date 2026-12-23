@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Avenra",
-    "description": "Agen pengayakan belajar berbasis AI untuk berpikir secara independen"
+    "description": "Prototipe pendamping belajar berbantuan AI untuk mengembangkan kemandirian berpikir"
   },
   "navigation": {
     "about": "Tentang",
@@ -122,7 +122,7 @@
   },
   "about": {
     "title": "Tentang Avenra",
-    "description": "Avenra adalah agen pengayakan belajar berbasis AI yang membantu siswa mengembangkan berpikir secara independen, penalaran kritis, literasi bukti, dan metakognisi.",
+    "description": "Avenra sedang dikembangkan sebagai pendamping belajar berbantuan AI untuk kemandirian berpikir, penalaran kritis, literasi bukti, dan metakognisi. Fitur AI belum terhubung dalam prototipe ini.",
     "howItWorks": "Cara Kerja",
     "privacy": "Privasi",
     "aiUsage": "Pemakaian AI",

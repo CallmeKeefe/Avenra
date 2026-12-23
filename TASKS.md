@@ -7,8 +7,8 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Inspect repository and confirm default branch.
 - [x] P0 — Select and document Next.js version and package manager.
 - [x] P0 — Scaffold minimal Next.js App Router + TypeScript project.
-- [ ] P0 — Configure linting, formatting, and type checking.
-- [ ] P0 — Add CI checks for lint, typecheck, and tests.
+- [x] P0 — Configure linting, formatting, and type checking.
+- [x] P0 — Add CI checks for lint, typecheck, and tests.
 - [x] P0 — Establish design tokens and typography (Tailwind CSS configured).
 - [x] P0 — Build responsive application shell (workspace/layout implemented).
 
@@ -60,7 +60,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
 - [x] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
 - [ ] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
-- [ ] P0 — Review privacy and exposed secrets.
+- [x] P0 — Review privacy and exposed secrets.
 - [ ] P0 — Define evaluation metrics and baseline before any pilot; record that pilot results are feasibility evidence, not proof of learning gains.
 - [ ] P0 — Review data ownership, deletion, and (if added later) account/guest-migration behavior against privacy principles.
 - [x] P0 — Update AI_USAGE.md with actual contributions.

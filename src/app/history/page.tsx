@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { getAllSessions, deleteSession, type LearningSession } from '@/lib/db'
+import { getAllSessions, deleteSession } from '@/lib/db'
+import type { SessionMetadata } from '@/types/session'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { formatDistanceToNow } from 'date-fns'
 
 export default function HistoryPage() {
   const { t } = useTranslation()
-  const [sessions, setSessions] = useState<LearningSession[]>([])
+  const [sessions, setSessions] = useState<SessionMetadata[]>([])
   const [loading, setLoading] = useState(true)
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
@@ -20,14 +21,14 @@ export default function HistoryPage() {
     setLoading(true)
     try {
       const data = await getAllSessions()
-      setSessions(data as LearningSession[])
+      setSessions(data)
     } catch (error) {
       console.error('Failed to load sessions:', error)
     }
     setLoading(false)
   }
 
-  async function handleDelete(id: string, title: string) {
+  async function handleDelete(id: string) {
     if (!confirm(`${t('feedback.deleteConfirm')}`)) return
 
     setDeletingId(id)
@@ -90,7 +91,7 @@ export default function HistoryPage() {
                     {t('buttons.view')}
                   </Link>
                   <button
-                    onClick={() => handleDelete(session.id, session.title)}
+                    onClick={() => handleDelete(session.id)}
                     disabled={deletingId === session.id}
                     className="rounded-md bg-red-900/20 px-3 py-1 text-sm text-red-400 hover:bg-red-900/30 disabled:opacity-50 transition-colors"
                   >

@@ -39,12 +39,12 @@ Foundation specification work and documentation reconciliation completed on 2026
 - [x] CI workflow includes lint, type-check, test, and build steps.
 - [x] Added a small unit-test file for stage order and evidence-label constants; coverage of actual persistence and UI flows is still missing.
 - [x] Corrected Jest type inclusion and several workflow-state defects during PR audit.
-- [ ] Obtain an explicit D-006 storage decision before accepting the Dexie/IndexedDB implementation.
+- [ ] Obtain an explicit D-006 storage decision before implementing any persistent session adapter.
 - [ ] Complete persistence, source validation, reflection comparison, localization controls, accessibility, and responsive acceptance checks.
 - [ ] Prepare demo recording for Devpost submission.
 - [ ] Verify Devpost division, links, credits, and submission requirements.
 
-Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note: D-006 (Local-first initial persistence) remains Proposed; no storage technology is approved. Dexie/IndexedDB in PR #7 is provisional and must not be merged as an accepted architecture decision. OQ-4 remains unresolved.
+Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note: D-006 (Local-first initial persistence) remains Proposed; no storage technology is approved. The provisional Dexie/IndexedDB implementation was removed; no storage technology is approved. OQ-4 remains unresolved.
 
 ## Decision Status Summary
 

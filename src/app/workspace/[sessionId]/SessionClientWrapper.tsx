@@ -74,7 +74,17 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
       const currentIndex = STAGE_ORDER.indexOf(stage)
       if (currentIndex < STAGE_ORDER.length - 1) {
         const nextStage = STAGE_ORDER[currentIndex + 1]
-        updateStage(nextStage, { [nextStage]: { ...s[nextStage], stage: nextStage } } as StageUpdates)
+        // Preserve the next stage's existing data; do not nest it inside itself.
+        void updateStage(nextStage, {})
+        return
+      }
+
+      if (stage === 'reflect') {
+        const completedAt = new Date().toISOString()
+        setSession((current) =>
+          current ? { ...current, completed: true, updatedAt: completedAt } : current
+        )
+        void updateSession(sessionId, { completed: true })
       }
     }
 

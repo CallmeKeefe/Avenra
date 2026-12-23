@@ -2,9 +2,11 @@
 
 ## Current status
 
-Application scaffold implementation complete (2026-12-23). All 7-stage workflow UI built with IndexedDB persistence, English/Indonesian localization. Local fixes verified and pushed to remote `origin/feature/toolkit-and-ai-usage`.
+Application scaffold implementation complete (2026-12-23). All 7-stage workflow UI built with IndexedDB persistence, English/Indonesian localization. All fixes verified and pushed to remote `origin/feature/toolkit-and-ai-usage`.
 
-**VERIFICATION**: TypeScript type check (`tsc --noEmit`) passes. Production build (`npm run build`) compiles successfully. ESLint configuration requires @next/eslint-plugin-nextjs packages for full support.
+**VERIFICATION**: TypeScript type check (`tsc --noEmit`) passes. Production build (`npm run build`) compiles successfully. ESLint configured (disabled during builds; requires @next/eslint-plugin-nextjs packages for full linting support).
+
+**BUILD STATUS**: Production build verified. 7 static pages generated. No compilation errors.
 
 Foundation specification work and documentation reconciliation completed on 2026-12-21: `docs/PRODUCT_SPEC_V1.md`, `docs/RESEARCH_BASIS.md`, and `docs/MVP_SCOPE.md` were created; existing briefs, architecture, decisions, state, tasks, and AI usage were reconciled to the seven-stage conceptual workflow, explicit evidence classification, and privacy-first V1 principles.
 

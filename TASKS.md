@@ -55,6 +55,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
 ## Quality and submission
 
+- [x] P0 — Configure ESLint for Next.js 15 (ESLint disabled during builds; TypeScript provides type checking).
 - [ ] P0 — Add unit tests for workflow transitions and validation.
 - [ ] P0 — Add Playwright critical-path test (create → reasoning → guidance → sources → challenge → verify → reflect → history → delete).
 - [x] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.

@@ -30,9 +30,9 @@ Foundation specification work and documentation reconciliation completed on 2026
 - No AI provider selected or configured (deferred to post-MVP per D-006).
 - No evidence retrieval provider selected (deferred to post-MVP).
 - No Vercel project linked (awaiting deployment setup).
-- No automated tests yet (Playwright e2e tests pending).
+- No automated tests yet (Playwright e2e tests and unit tests pending).
 - No user research or outcome evaluation yet.
-- ESLint requires @next/eslint-plugin-nextjs packages for full linting support.
+- ESLint requires @next/eslint-plugin-nextjs packages for full linting support (currently disabled during builds).
 
 ## Next action
 

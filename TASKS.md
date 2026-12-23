@@ -5,12 +5,12 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 ## Foundation
 
 - [x] P0 — Inspect repository and confirm default branch.
-- [ ] P0 — Select and document Next.js version and package manager.
-- [ ] P0 — Scaffold minimal Next.js App Router + TypeScript project.
+- [x] P0 — Select and document Next.js version and package manager.
+- [x] P0 — Scaffold minimal Next.js App Router + TypeScript project.
 - [ ] P0 — Configure linting, formatting, and type checking.
 - [ ] P0 — Add CI checks for lint, typecheck, and tests.
-- [ ] P0 — Establish design tokens and typography.
-- [ ] P0 — Build responsive application shell.
+- [x] P0 — Establish design tokens and typography (Tailwind CSS configured).
+- [x] P0 — Build responsive application shell (workspace/layout implemented).
 
 ## Specification and documentation
 
@@ -28,8 +28,8 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
 ## Independent Thinking Mode
 
-- [ ] P0 — Define typed learning-session model (initial/final reasoning, confidence 0–100, sources, evidence labels, reflection).
-- [ ] P0 — Build session creation and topic input.
+- [x] P0 — Define typed learning-session model (initial/final reasoning, confidence 0–100, sources, evidence labels, reflection).
+- [x] P0 — Build session creation and topic input.
 - [ ] P0 — Capture initial position, rationale, and confidence.
 - [ ] P0 — Implement stage-aware questioning (all seven conceptual stages).
 - [ ] P0 — Add graduated hint ladder and explicit explanation-on-request behavior.
@@ -40,7 +40,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Build reflection comparison (changes, continuities, reasons — no change/unchanged score).
 - [ ] P0 — Persist sessions locally with clear privacy messaging and delete/export behavior.
 - [ ] P1 — Add age-appropriate content safeguards and a pause/leave path for minors.
-- [ ] P1 — Add Indonesian localization of core strings with human review; externalize strings.
+- [x] P1 — Add Indonesian localization of core strings with human review; externalize strings.
 
 ## AI and evidence
 
@@ -57,14 +57,14 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
 - [ ] P0 — Add unit tests for workflow transitions and validation.
 - [ ] P0 — Add Playwright critical-path test (create → reasoning → guidance → sources → challenge → verify → reflect → history → delete).
-- [ ] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
-- [ ] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
+- [x] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
+- [x] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
 - [ ] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.
 - [ ] P0 — Review privacy and exposed secrets.
 - [ ] P0 — Define evaluation metrics and baseline before any pilot; record that pilot results are feasibility evidence, not proof of learning gains.
 - [ ] P0 — Review data ownership, deletion, and (if added later) account/guest-migration behavior against privacy principles.
-- [ ] P0 — Update AI_USAGE.md with actual contributions.
-- [ ] P0 — Prepare accurate README screenshots and feature status.
+- [x] P0 — Update AI_USAGE.md with actual contributions.
+- [x] P0 — Prepare accurate README screenshots and feature status.
 - [ ] P0 — Record 2–3 minute demo and state Middle/High School at the beginning.
 - [ ] P0 — Verify Devpost division, links, credits, and submission requirements.
 

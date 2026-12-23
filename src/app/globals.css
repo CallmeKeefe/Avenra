@@ -71,7 +71,7 @@ html {
 
 body {
   background-color: var(--background);
-  color: var(--text-primary);
+  color: var(--foreground);
   min-height: 100vh;
 }
 
@@ -84,7 +84,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: ui-serif, Georgia, serif;
   font-weight: 500;
   line-height: 1.2;
-  color: var(--text-primary);
+  color: var(--foreground);
 }
 
 h1 { font-size: 2.5rem; }
@@ -99,7 +99,7 @@ p {
 
 /* Focus styles */
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -128,7 +128,7 @@ p {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--focus-ring);
+  background: var(--ring);
 }
 
 /* Selection highlight */

@@ -14,7 +14,7 @@ class AvenraDB extends Dexie {
   constructor() {
     super('AvenraDB');
     this.version(1).stores({
-      sessions: '++id, title, createdAt, updatedAt, language, completed, currentStage'
+      sessions: 'id, title, createdAt, updatedAt, language, completed, currentStage'
     });
   }
 }

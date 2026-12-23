@@ -7,14 +7,20 @@ import { type LearningSession } from '@/types/session'
 interface AttemptStageProps {
   session: LearningSession
   onUpdate: (updates: Partial<LearningSession['attempt']>) => void
+  onComplete: () => void
 }
 
-export default function AttemptStage({ session, onUpdate }: AttemptStageProps) {
+export default function AttemptStage({ session, onUpdate, onComplete }: AttemptStageProps) {
   const { t } = useTranslation()
   const [attempt, setAttempt] = useState(session.attempt.attempt || '')
   const [uncertainty, setUncertainty] = useState(session.attempt.uncertainty || '')
 
   const isValid = attempt.trim()
+
+  const handleContinue = () => {
+    if (!isValid) return
+    onComplete()
+  }
 
   return (
     <section className="space-y-6">
@@ -63,7 +69,7 @@ export default function AttemptStage({ session, onUpdate }: AttemptStageProps) {
 
       <div className="flex justify-end gap-3">
         <button
-          onClick={() => {}}
+          onClick={handleContinue}
           disabled={!isValid}
           className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >

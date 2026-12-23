@@ -7,12 +7,20 @@ import { type LearningSession } from '@/types/session'
 interface ChallengeStageProps {
   session: LearningSession
   onUpdate: (updates: Partial<LearningSession['challenge']>) => void
+  onComplete: () => void
 }
 
-export default function ChallengeStage({ session, onUpdate }: ChallengeStageProps) {
+export default function ChallengeStage({ session, onUpdate, onComplete }: ChallengeStageProps) {
   const { t } = useTranslation()
   const [counterarguments, setCounterarguments] = useState(session.challenge.counterarguments?.join('\n') || '')
   const [alternatives, setAlternatives] = useState(session.challenge.alternativeExplanations?.join('\n') || '')
+
+  const isValid = counterarguments.trim() || alternatives.trim()
+
+  const handleContinue = () => {
+    if (!isValid) return
+    onComplete()
+  }
 
   return (
     <section className="space-y-6">
@@ -61,8 +69,9 @@ export default function ChallengeStage({ session, onUpdate }: ChallengeStageProp
 
       <div className="flex justify-end gap-3">
         <button
-          onClick={() => {}}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
+          onClick={handleContinue}
+          disabled={!isValid}
+          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {t('buttons.continue')}
         </button>

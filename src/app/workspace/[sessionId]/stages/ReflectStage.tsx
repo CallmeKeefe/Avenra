@@ -7,9 +7,10 @@ import { type LearningSession } from '@/types/session'
 interface ReflectStageProps {
   session: LearningSession
   onUpdate: (updates: Partial<LearningSession['reflect']>) => void
+  onComplete: () => void
 }
 
-export default function ReflectStage({ session, onUpdate }: ReflectStageProps) {
+export default function ReflectStage({ session, onUpdate, onComplete }: ReflectStageProps) {
   const { t } = useTranslation()
   const [keyInsights, setKeyInsights] = useState(
     session.reflect.keyInsights?.join('\n') || ''
@@ -17,6 +18,13 @@ export default function ReflectStage({ session, onUpdate }: ReflectStageProps) {
   const [transferOpportunities, setTransferOpportunities] = useState(
     session.reflect.transferOpportunities?.join('\n') || ''
   )
+
+  const isValid = keyInsights.trim() || transferOpportunities.trim()
+
+  const handleFinish = () => {
+    if (!isValid) return
+    onComplete()
+  }
 
   return (
     <section className="space-y-6">
@@ -65,8 +73,9 @@ export default function ReflectStage({ session, onUpdate }: ReflectStageProps) {
 
       <div className="flex justify-end gap-3">
         <button
-          onClick={() => {}}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
+          onClick={handleFinish}
+          disabled={!isValid}
+          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {t('buttons.finish')}
         </button>

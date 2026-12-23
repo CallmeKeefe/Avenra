@@ -7,9 +7,10 @@ import { type LearningSession } from '@/types/session'
 interface EncounterStageProps {
   session: LearningSession
   onUpdate: (updates: Partial<LearningSession['encounter']>) => void
+  onComplete: () => void
 }
 
-export default function EncounterStage({ session, onUpdate }: EncounterStageProps) {
+export default function EncounterStage({ session, onUpdate, onComplete }: EncounterStageProps) {
   const { t } = useTranslation()
   const [topic, setTopic] = useState(session.encounter.topic || '')
   const [question, setQuestion] = useState(session.encounter.question || '')
@@ -22,9 +23,9 @@ export default function EncounterStage({ session, onUpdate }: EncounterStageProp
     onUpdate({ [field]: value })
   }
 
-  const handleSave = () => {
+  const handleContinue = () => {
     if (!isValid) return
-    // Save will be called by parent
+    onComplete()
   }
 
   return (
@@ -93,7 +94,7 @@ export default function EncounterStage({ session, onUpdate }: EncounterStageProp
       {/* Action Buttons */}
       <div className="flex justify-end gap-3">
         <button
-          onClick={handleSave}
+          onClick={handleContinue}
           disabled={!isValid}
           className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >

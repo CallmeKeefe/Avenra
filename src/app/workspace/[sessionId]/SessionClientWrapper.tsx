@@ -1,12 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import WorkspaceLayout from '@/app/workspace/layout'
 import { getSession, updateSession, type LearningSession } from '@/lib/db'
 import { useTranslation } from '@/lib/i18n/use-translation'
-import { type StageId } from '@/types/session'
-import { WorkspaceProvider } from './WorkspaceContext'
+import { type StageId, STAGE_ORDER } from '@/types/session'
+import { WorkspaceProvider, useWorkspace } from './WorkspaceContext'
 import EncounterStageComponent from './stages/EncounterStage'
 import ThinkStageComponent from './stages/ThinkStage'
 import AttemptStageComponent from './stages/AttemptStage'
@@ -44,21 +44,93 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
     setLoading(false)
   }
 
-  type StageData = LearningSession['encounter'] | LearningSession['think'] | LearningSession['attempt'] | LearningSession['investigate'] | LearningSession['challenge'] | LearningSession['verify'] | LearningSession['reflect']
-  type StageUpdates = Partial<Omit<StageData, 'stage'>> & { stage?: StageId }
+  const StageNavigator = () => {
+    const { currentStage, setCurrentStage } = useWorkspace()
+    const s = session
 
-  async function updateStage(stage: StageId, updates: StageUpdates) {
-    if (!session) return
+    if (!s) return null
 
-    const updatedSession = {
-      ...session,
-      [stage]: { ...(session[stage] as StageData), ...updates, stage },
-      currentStage: stage,
-      updatedAt: new Date().toISOString(),
-    } as LearningSession
+    type StageData = LearningSession['encounter'] | LearningSession['think'] | LearningSession['attempt'] | LearningSession['investigate'] | LearningSession['challenge'] | LearningSession['verify'] | LearningSession['reflect']
+    type StageUpdates = Partial<Omit<StageData, 'stage'>> & { stage?: StageId }
 
-    setSession(updatedSession)
-    await updateSession(sessionId, updatedSession)
+    async function updateStage(stage: StageId, updates: StageUpdates) {
+      if (!s) return
+
+      const updatedSession = {
+        ...s,
+        [stage]: { ...(s[stage] as StageData), ...updates, stage },
+        currentStage: stage,
+        updatedAt: new Date().toISOString(),
+      } as LearningSession
+
+      setSession(updatedSession)
+      await updateSession(sessionId, updatedSession)
+
+      // Update stage in context (which triggers re-render)
+      setCurrentStage(stage)
+    }
+
+    const handleStageComplete = (stage: StageId) => {
+      const currentIndex = STAGE_ORDER.indexOf(stage)
+      if (currentIndex < STAGE_ORDER.length - 1) {
+        const nextStage = STAGE_ORDER[currentIndex + 1]
+        updateStage(nextStage, { [nextStage]: { ...s[nextStage], stage: nextStage } } as StageUpdates)
+      }
+    }
+
+    return (
+      <>
+        {'encounter' === currentStage && (
+          <EncounterStageComponent
+            session={s}
+            onUpdate={(updates) => updateStage('encounter', updates)}
+            onComplete={() => handleStageComplete('encounter')}
+          />
+        )}
+        {'think' === currentStage && (
+          <ThinkStageComponent
+            session={s}
+            onUpdate={(updates) => updateStage('think', updates)}
+            onComplete={() => handleStageComplete('think')}
+          />
+        )}
+        {'attempt' === currentStage && (
+          <AttemptStageComponent
+            session={s}
+            onUpdate={(updates) => updateStage('attempt', updates)}
+            onComplete={() => handleStageComplete('attempt')}
+          />
+        )}
+        {'investigate' === currentStage && (
+          <InvestigateStageComponent
+            session={s}
+            onUpdate={(updates) => updateStage('investigate', updates)}
+            onComplete={() => handleStageComplete('investigate')}
+          />
+        )}
+        {'challenge' === currentStage && (
+          <ChallengeStageComponent
+            session={s}
+            onUpdate={(updates) => updateStage('challenge', updates)}
+            onComplete={() => handleStageComplete('challenge')}
+          />
+        )}
+        {'verify' === currentStage && (
+          <VerifyStageComponent
+            session={s}
+            onUpdate={(updates) => updateStage('verify', updates)}
+            onComplete={() => handleStageComplete('verify')}
+          />
+        )}
+        {'reflect' === currentStage && (
+          <ReflectStageComponent
+            session={s}
+            onUpdate={(updates) => updateStage('reflect', updates)}
+            onComplete={() => handleStageComplete('reflect')}
+          />
+        )}
+      </>
+    )
   }
 
   if (loading) {
@@ -80,48 +152,7 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
   return (
     <WorkspaceProvider initialStage={session.currentStage}>
       <WorkspaceLayout>
-        {session.currentStage === 'encounter' && (
-          <EncounterStageComponent
-            session={session}
-            onUpdate={(updates) => updateStage('encounter', updates)}
-          />
-        )}
-        {session.currentStage === 'think' && (
-          <ThinkStageComponent
-            session={session}
-            onUpdate={(updates) => updateStage('think', updates)}
-          />
-        )}
-        {session.currentStage === 'attempt' && (
-          <AttemptStageComponent
-            session={session}
-            onUpdate={(updates) => updateStage('attempt', updates)}
-          />
-        )}
-        {session.currentStage === 'investigate' && (
-          <InvestigateStageComponent
-            session={session}
-            onUpdate={(updates) => updateStage('investigate', updates)}
-          />
-        )}
-        {session.currentStage === 'challenge' && (
-          <ChallengeStageComponent
-            session={session}
-            onUpdate={(updates) => updateStage('challenge', updates)}
-          />
-        )}
-        {session.currentStage === 'verify' && (
-          <VerifyStageComponent
-            session={session}
-            onUpdate={(updates) => updateStage('verify', updates)}
-          />
-        )}
-        {session.currentStage === 'reflect' && (
-          <ReflectStageComponent
-            session={session}
-            onUpdate={(updates) => updateStage('reflect', updates)}
-          />
-        )}
+        <StageNavigator />
       </WorkspaceLayout>
     </WorkspaceProvider>
   )

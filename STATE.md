@@ -2,11 +2,11 @@
 
 ## Current status
 
-Application scaffold implementation complete (2026-12-23). All 7-stage workflow UI built with IndexedDB persistence, English/Indonesian localization. Local commits ready on `feature/toolkit-and-ai-usage` branch.
+Prototype scaffold under review in PR #7 (2026-12-23). The branch contains a seven-stage UI, session forms, basic manual source entry, and English/Indonesian dictionaries. It is not a complete or release-ready MVP.
 
-**VERIFICATION**: TypeScript type check (`tsc --noEmit`) passes. Production build (`npm run build`) compiles successfully, generating 7 static pages. ESLint configured (disabled during builds; requires @next/eslint-plugin-nextjs packages for full linting support).
+**VERIFICATION**: The initial GitHub Actions run failed TypeScript checking because Jest globals were excluded from `tsconfig.json`. The compiler configuration has been corrected to include Jest types. A fresh CI run is pending; do not claim the current branch passes until that run completes.
 
-**BUILD STATUS**: Production build verified locally. CI workflow updated with lint, type check, test, and build steps.
+**ARCHITECTURE**: Dexie.js/IndexedDB code exists in the PR branch, but D-006 remains Proposed and OQ-4 unresolved. The implementation is provisional and must not be treated as an approved storage decision.
 
 Foundation specification work and documentation reconciliation completed on 2026-12-21: `docs/PRODUCT_SPEC_V1.md`, `docs/RESEARCH_BASIS.md`, and `docs/MVP_SCOPE.md` were created; existing briefs, architecture, decisions, state, tasks, and AI usage were reconciled to the seven-stage conceptual workflow, explicit evidence classification, and privacy-first V1 principles.
 
@@ -31,25 +31,26 @@ Foundation specification work and documentation reconciliation completed on 2026
 - No AI provider selected or configured (deferred to post-MVP per D-012 Local AI deferred out of V1).
 - No evidence retrieval provider selected (deferred to post-MVP).
 - No Vercel project linked (awaiting deployment setup).
-- ESLint requires @next/eslint-plugin-nextjs packages for full linting support (currently disabled during builds).
+- The CI workflow has not yet passed on the corrected PR head; confirm lint, type-check, tests, and production build from GitHub Actions.
 - No user research or outcome evaluation yet.
 
 ## Next action ✅
 
-- [x] Linting and test steps added to CI workflow (commit 090b8b9)
-- [x] Unit tests added (13 tests in src/__tests__/session.test.ts)
-- [x] Fixed CSS variable format in globals.css (hex → HSL for Tailwind compatibility)
-- [x] Fixed button text color from `text-black` to `text-foreground` (invisible text bug)
-- [ ] Prepare demo recording for Devpost submission
-- [ ] Verify Devpost division, links, credits, and submission requirements
+- [x] CI workflow includes lint, type-check, test, and build steps.
+- [x] Added a small unit-test file for stage order and evidence-label constants; coverage of actual persistence and UI flows is still missing.
+- [x] Corrected Jest type inclusion and several workflow-state defects during PR audit.
+- [ ] Obtain an explicit D-006 storage decision before accepting the Dexie/IndexedDB implementation.
+- [ ] Complete persistence, source validation, reflection comparison, localization controls, accessibility, and responsive acceptance checks.
+- [ ] Prepare demo recording for Devpost submission.
+- [ ] Verify Devpost division, links, credits, and submission requirements.
 
-Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note: D-006 (Local-first initial persistence) remains Proposed pending decision on storage technology; D-008 (No account required) is Accepted for MVP; IndexedDB is implemented but export/delete behavior pending finalization.
+Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note: D-006 (Local-first initial persistence) remains Proposed; no storage technology is approved. Dexie/IndexedDB in PR #7 is provisional and must not be merged as an accepted architecture decision. OQ-4 remains unresolved.
 
 ## Decision Status Summary
 
 | Decision | Status | Notes |
 |----------|--------|-------|
-| D-006 Local-first initial persistence | Proposed | Storage technology pending (SQLite, Dexie.js/IndexedDB chosen); export/delete behavior unresolved |
+| D-006 Local-first initial persistence | Proposed | Storage technology, retention, export, and deletion behavior unresolved; Dexie/IndexedDB in PR #7 is not approved |
 | D-008 No account required | Accepted for MVP | Guest mode functioning correctly |
 | D-012 Local AI deferred | Accepted for V1 | Offline inference/model downloads phased to post-MVP |
 | D-013 No analytics/trackers | Accepted | Privacy-first default |

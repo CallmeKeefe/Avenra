@@ -36,8 +36,10 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 ## Next action ✅
 
-- [x] Lint and test steps added to CI workflow (commit 090b8b9)
+- [x] Linting and test steps added to CI workflow (commit 090b8b9)
 - [x] Unit tests added (13 tests in src/__tests__/session.test.ts)
+- [x] Fixed CSS variable format in globals.css (hex → HSL for Tailwind compatibility)
+- [x] Fixed button text color from `text-black` to `text-foreground` (invisible text bug)
 - [ ] Prepare demo recording for Devpost submission
 - [ ] Verify Devpost division, links, credits, and submission requirements
 

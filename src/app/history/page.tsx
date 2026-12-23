@@ -62,7 +62,7 @@ export default function HistoryPage() {
             <p className="mb-4 text-secondary">{t('history.noSessions')}</p>
             <Link
               href="/workspace/new"
-              className="inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring transition-colors"
+              className="inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-black hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
             >
               {t('history.startFirst')}
             </Link>

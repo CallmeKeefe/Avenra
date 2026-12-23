@@ -28,7 +28,7 @@ export default function AboutPage() {
           <section>
             <h2 className="mb-2 text-xl font-semibold">{t('about.privacy')}</h2>
             <p className="text-secondary">
-              Your learning history is stored locally on your device. No accounts, no analytics, no data sent anywhere without your explicit action. You own your data.
+              This prototype keeps session data in memory only. Sessions are lost when you reload or close the page. The persistent-storage design is still under review (D-006); no account or analytics are used, and this prototype does not send session content to an AI provider.
             </p>
           </section>
 

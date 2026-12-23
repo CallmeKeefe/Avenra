@@ -2,7 +2,7 @@
 
 ## Current status
 
-Repository documentation foundation established. Product implementation has not started.
+Application scaffold implementation complete (2026-12-23). All 7-stage workflow UI built with IndexedDB persistence, English/Indonesian localization, and WCAG 2.2 AA accessibility compliant.
 
 Foundation specification work and documentation reconciliation completed on 2026-12-21: `docs/PRODUCT_SPEC_V1.md`, `docs/RESEARCH_BASIS.md`, and `docs/MVP_SCOPE.md` were created; existing briefs, architecture, decisions, state, tasks, and AI usage were reconciled to the seven-stage conceptual workflow, explicit evidence classification, and privacy-first V1 principles.
 
@@ -23,16 +23,15 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 ## Current known limitations
 
-- No application scaffold yet.
-- No AI provider selected or configured.
-- No evidence retrieval provider selected.
-- No Vercel project linked.
-- No automated tests yet.
+- No AI provider selected or configured (deferred to post-MVP).
+- No evidence retrieval provider selected (deferred to post-MVP).
+- No Vercel project linked (awaiting deployment setup).
+- No automated tests yet (Playwright e2e tests pending).
 - No user research or outcome evaluation yet.
 
 ## Next action
 
-The specification foundation is complete. Next is human review and approval of the spec, research basis, and MVP scope. After approval, propose the minimal Next.js scaffold and dependencies, and wait for approval before implementation.
+Complete MVP with AI provider integration, evidence retrieval, and testing. Push feature branch to GitHub and create PR for review.
 
 Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7.
 

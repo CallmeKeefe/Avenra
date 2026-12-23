@@ -1,0 +1,164 @@
+{
+  "app": {
+    "title": "Avenra",
+    "description": "Prototype of an AI-assisted learning companion for independent thinking"
+  },
+  "navigation": {
+    "about": "About",
+    "history": "History",
+    "workspace": "Workspace",
+    "home": "Home"
+  },
+  "stages": {
+    "encounter": "Encounter",
+    "think": "Think",
+    "attempt": "Attempt",
+    "investigate": "Investigate",
+    "challenge": "Challenge",
+    "verify": "Verify",
+    "reflect": "Reflect and Transfer"
+  },
+  "encounter": {
+    "title": "Encounter",
+    "description": "Enter a topic, question, claim, or short material to investigate",
+    "placeholder": "What would you like to understand?",
+    "label": "Topic or Question",
+    "source": "Source (optional)",
+    "sourcePlaceholder": "URL or source title",
+    "startButton": "Start Investigation"
+  },
+  "think": {
+    "title": "Think",
+    "description": "Record your initial position and reasoning",
+    "position": "Initial Position",
+    "positionPlaceholder": "What do you currently believe?",
+    "rationale": "Rationale",
+    "rationalePlaceholder": "Why do you hold this position?",
+    "confidence": "Confidence (0-100%)",
+    "confidenceLabel": "What evidence would change your mind?",
+    "evidenceForChange": "Evidence for Change",
+    "evidenceForChangePlaceholder": "What would make you reconsider?",
+    "continueButton": "Continue"
+  },
+  "attempt": {
+    "title": "Attempt",
+    "description": "Make a first attempt at reasoning",
+    "attempt": "Your Reasoning",
+    "attemptPlaceholder": "Write out your reasoning step or explanation...",
+    "uncertainty": "Where are you uncertain?",
+    "uncertaintyPlaceholder": "Mark any parts you're unsure about",
+    "continueButton": "Continue"
+  },
+  "investigate": {
+    "title": "Investigate",
+    "description": "Find and inspect sources",
+    "questions": "Investigable Questions",
+    "sources": "Sources",
+    "addSource": "Add Source",
+    "addSourceButton": "Add Source Manually",
+    "url": "URL",
+    "title": "Title",
+    "excerpt": "Relevant Excerpt",
+    "relevance": "Why is this relevant?",
+    "limitations": "Limitations",
+    "notes": "Research Notes"
+  },
+  "challenge": {
+    "title": "Challenge",
+    "description": "Examine assumptions and alternative explanations",
+    "counterarguments": "Counterarguments",
+    "counterargumentsPlaceholder": "What arguments go against your position?",
+    "alternatives": "Alternative Explanations",
+    "alternativesPlaceholder": "What other explanations might fit?",
+    "addCounterargument": "Add Counterargument",
+    "addAlternative": "Add Alternative"
+  },
+  "verify": {
+    "title": "Verify",
+    "description": "Assess claims against evidence",
+    "claim": "Narrow Claim",
+    "claimPlaceholder": "What specific claim are you evaluating?",
+    "label": "Evidence Label",
+    "labelHint": "Select one label based on your evidence",
+    "evidenceLabel": "Evidence Label",
+    "sourcesVerified": "Sources Verified",
+    "sourcesVerifiedPlaceholder": "List URLs or sources you verified...",
+    "justify": "Justification",
+    "justifyPlaceholder": "Explain why you selected this label...",
+    "labels": {
+      "Supported": "Supported",
+      "Contradicted": "Contradicted",
+      "Mixed": "Mixed / Contested",
+      "Insufficient": "Insufficient Evidence"
+    }
+  },
+  "reflect": {
+    "title": "Reflect and Transfer",
+    "description": "Record final reasoning and apply to new task",
+    "keyInsights": "Key Insights",
+    "keyInsightsPlaceholder": "What did you learn about your thinking process?",
+    "transferOpportunities": "Transfer Opportunities",
+    "transferOpportunitiesPlaceholder": "How could this apply to other subjects or situations?",
+    "finalPosition": "Final Position",
+    "finalRationale": "Final Rationale",
+    "finalConfidence": "Final Confidence (0-100%)",
+    "decisiveEvidence": "Decisive Evidence",
+    "remainingUncertainty": "Remaining Uncertainty",
+    "nextQuestions": "Next Questions",
+    "comparison": "Comparison"
+  },
+  "workspace": {
+    "create": "Create New Investigation",
+    "history": "History",
+    "clearSession": "Clear This Session"
+  },
+  "history": {
+    "title": "Learning History",
+    "noSessions": "No learning sessions yet",
+    "startFirst": "Start your first investigation to build your learning history",
+    "delete": "Delete",
+    "view": "View",
+    "export": "Export"
+  },
+  "about": {
+    "title": "About Avenra",
+    "description": "Avenra is being developed as an AI-assisted learning companion for independent thinking, critical reasoning, evidence literacy, and metacognition. AI features are not connected in this prototype.",
+    "howItWorks": "How It Works",
+    "privacy": "Privacy",
+    "aiUsage": "AI Usage",
+    "independentThinking": "Independent Thinking Mode"
+  },
+  "feedback": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "empty": "No data yet",
+    "deleteConfirm": "Are you sure you want to delete this session?"
+  },
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "back": "Back",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "add": "Add",
+    "start": "Start",
+    "finish": "Finish"
+  },
+  "evidenceLabels": {
+    "Supported": "Supported",
+    "Contradicted": "Contradicted",
+    "Mixed/Contested": "Mixed / Contested",
+    "Insufficient Evidence": "Insufficient Evidence"
+  },
+  "confidence": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "focus": {
+    "skipToContent": "Skip to main content"
+  }
+}

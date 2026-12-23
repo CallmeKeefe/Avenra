@@ -64,3 +64,9 @@
 - DECISIONS.md
 - AI_USAGE.md
 - .claude/rules/avenra-competition.md
+
+## Git authorship and AI disclosure
+
+- Do not add `Co-Authored-By: Claude Code <noreply@anthropic.com>` (or any automatic AI co-author trailer) to commits in this repository.
+- Keep Git author and committer identities truthful; never rewrite a human or AI identity to misrepresent who authored work.
+- Record meaningful AI-generated and AI-assisted contributions accurately in `AI_USAGE.md`.

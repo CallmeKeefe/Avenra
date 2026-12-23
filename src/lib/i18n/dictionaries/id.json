@@ -1,0 +1,164 @@
+{
+  "app": {
+    "title": "Avenra",
+    "description": "Prototipe pendamping belajar berbantuan AI untuk mengembangkan kemandirian berpikir"
+  },
+  "navigation": {
+    "about": "Tentang",
+    "history": "Riwayat",
+    "workspace": "Ruang Kerja",
+    "home": "Beranda"
+  },
+  "stages": {
+    "encounter": "Temukan",
+    "think": "Fikirkan",
+    "attempt": "Coba",
+    "investigate": "Telusuri",
+    "challenge": "Cabar",
+    "verify": "Verifikasi",
+    "reflect": "Refleksi dan Transfer"
+  },
+  "encounter": {
+    "title": "Temukan",
+    "description": "Masukkan topik, soal, klaim, atau materi singkat untuk ditelusuri",
+    "placeholder": "Apa yang ingin Anda pahami?",
+    "label": "Topik atau Pertanyaan",
+    "source": "Sumber (opsional)",
+    "sourcePlaceholder": "URL atau judul sumber",
+    "startButton": "Mulai Penelitian"
+  },
+  "think": {
+    "title": "Fikirkan",
+    "description": "Catat posisi awal dan penalaran Anda",
+    "position": "Posisi Awalm",
+    "positionPlaceholder": "Apa yang Anda percaya sekarang?",
+    "rationale": "Alasan",
+    "rationalePlaceholder": "Mengapa Anda memegang posisi ini?",
+    "confidence": "Kepercayaan (0-100%)",
+    "confidenceLabel": "Apa peneroman yang akan mengubah pendapat Anda?",
+    "evidenceForChange": "Bukti untuk Perubahan",
+    "evidenceForChangePlaceholder": "Apa yang akan membuat Anda ragu?",
+    "continueButton": "Lanjutkan"
+  },
+  "attempt": {
+    "title": "Coba",
+    "description": "Buat percobaan pertama untuk penalaran",
+    "attempt": "Penalaran Anda",
+    "attemptPlaceholder": "Tuliskan langkah atau penjelasan penalaran Anda...",
+    "uncertainty": "Di mana Anda ragu?",
+    "uncertaintyPlaceholder": "Tandai bagian-bagian yang Anda tidak yakin",
+    "continueButton": "Lanjutkan"
+  },
+  "investigate": {
+    "title": "Telusuri",
+    "description": "Temukan dan telusuri sumber",
+    "questions": "Pertanyaan Penelitian",
+    "sources": "Sumber",
+    "addSource": "Tambah Sumber",
+    "addSourceButton": "Tambah Sumber Secara Manual",
+    "url": "URL",
+    "title": "Judul",
+    "excerpt": "Kutipan Relevan",
+    "relevance": "Mengapa relevan?",
+    "limitations": "Keterbatasan",
+    "notes": "Catatan Penelitian"
+  },
+  "challenge": {
+    "title": "Cabar",
+    "description": "Telusuri asumsi dan penjelasan alternatif",
+    "counterarguments": "Argumen Kontra",
+    "counterargumentsPlaceholder": "Apa argumen yang bertentangan dengan posisi Anda?",
+    "alternatives": "Penjelasan Alternatif",
+    "alternativesPlaceholder": "Apa penjelasan lain yang mungkin cocok?",
+    "addCounterargument": "Tambah Argumen Kontra",
+    "addAlternative": "Tambah Penjelasan Alternatif"
+  },
+  "verify": {
+    "title": "Verifikasi",
+    "description": "Nilai klaim melawan bukti",
+    "claim": "Klaim Spesifik",
+    "claimPlaceholder": "Apa klaim khusus yang Anda evaluasi?",
+    "label": "Label Bukti",
+    "labelHint": "Pilih satu label berdasarkan bukti Anda",
+    "evidenceLabel": "Label Bukti",
+    "sourcesVerified": "Sumber yang Diverifikasi",
+    "sourcesVerifiedPlaceholder": "Sebutkan URL atau sumber yang telah diverifikasi...",
+    "justify": "Alasan Justifikasi",
+    "justifyPlaceholder": "Jelaskan mengapa Anda memilih label ini...",
+    "labels": {
+      "Supported": "Didukung",
+      "Contradicted": "Dentong",
+      "Mixed": "Campuran / Diketegkan",
+      "Insufficient": "Bukti Tidak Cukup"
+    }
+  },
+  "reflect": {
+    "title": "Refleksi dan Transfer",
+    "description": "Catat penalaran akhir dan terapkan ke tugas baru",
+    "keyInsights": "Pemikiran Kunci",
+    "keyInsightsPlaceholder": "Apa yang Anda pelajari tentang proses berpikir Anda?",
+    "transferOpportunities": "Peluang Transfer",
+    "transferOpportunitiesPlaceholder": "Bagaimana ini bisa berlaku pada mata pelajaran lain atau situasi lain?",
+    "finalPosition": "Posisi Akhir",
+    "finalRationale": "Alasan Akhir",
+    "finalConfidence": "Kepercayaan Akhir (0-100%)",
+    "decisiveEvidence": "Bukti Penentu",
+    "remainingUncertainty": "Ketidakpastian yang Tersisa",
+    "nextQuestions": "Pertanyaan Berikutnya",
+    "comparison": "Perbandingan"
+  },
+  "workspace": {
+    "create": "Buat Penelitian Baru",
+    "history": "Riwayat",
+    "clearSession": "Bersihkan Sesi Ini"
+  },
+  "history": {
+    "title": "Riwayat Belajar",
+    "noSessions": "Belum ada sesi belajar",
+    "startFirst": "Mulai penelitian pertama Anda untuk membangun riwayat belajar",
+    "delete": "Hapus",
+    "view": "Lihat",
+    "export": "Eksport"
+  },
+  "about": {
+    "title": "Tentang Avenra",
+    "description": "Avenra sedang dikembangkan sebagai pendamping belajar berbantuan AI untuk kemandirian berpikir, penalaran kritis, literasi bukti, dan metakognisi. Fitur AI belum terhubung dalam prototipe ini.",
+    "howItWorks": "Cara Kerja",
+    "privacy": "Privasi",
+    "aiUsage": "Pemakaian AI",
+    "independentThinking": "Mode Pemikiran Independen"
+  },
+  "feedback": {
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "retry": "Coba Lagi",
+    "empty": "Belum ada data",
+    "deleteConfirm": "Anda yakin ingin menghapus sesi ini?"
+  },
+  "buttons": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "continue": "Lanjutkan",
+    "back": "Kembali",
+    "delete": "Hapus",
+    "edit": "Edit",
+    "view": "Lihat",
+    "add": "Tambah",
+    "start": "Mulai",
+    "finish": "Selesai"
+  },
+  "evidenceLabels": {
+    "supported": "Didukung",
+    "contradicted": "Dentong",
+    "mixed": "Campuran / Diketegkan",
+    "insufficient": "Bukti Tidak Cukup"
+  },
+  "confidence": {
+    "low": "Rendah",
+    "medium": "Sedang",
+    "high": "Tinggi"
+  },
+  "focus": {
+    "skipToContent": " Lewati ke konten utama"
+  }
+}

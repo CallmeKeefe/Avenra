@@ -1,139 +1,460 @@
 {
   "app": {
     "title": "Avenra",
-    "description": "Prototipe pendamping belajar berbantuan AI untuk mengembangkan kemandirian berpikir"
+    "tagline": "Berpikir mandiri. Belajar mendalam.",
+    "description": "Ruang belajar terpandu yang membantu siswa membentuk kesimpulan sendiri, menimbang bukti, dan menyadari bagaimana pemikiran mereka berubah."
   },
   "navigation": {
+    "label": "Navigasi utama",
+    "overview": "Ikhtisar",
+    "think": "Pikirkan",
+    "investigate": "Telusuri",
+    "library": "Pustaka",
+    "reflect": "Refleksi",
+    "preferences": "Preferensi",
     "about": "Tentang",
-    "history": "Riwayat",
-    "workspace": "Ruang Kerja",
-    "home": "Beranda"
+    "home": "Beranda",
+    "newInquiry": "Penelusuran baru",
+    "openMenu": "Buka menu navigasi",
+    "closeMenu": "Tutup menu navigasi",
+    "footerNote": "Sesi hanya tersimpan di tab ini."
+  },
+  "common": {
+    "loading": "Memuat…",
+    "temporary": "Sesi sementara",
+    "temporaryNote": "Sesi hanya disimpan di tab peramban ini dan akan hilang saat Anda memuat ulang atau menutup halaman.",
+    "temporaryShort": "Sesi hanya ada di tab ini.",
+    "current": "Saat ini",
+    "completed": "Selesai",
+    "inProgress": "Sedang berjalan",
+    "noAi": "Pendampingan AI belum terhubung pada versi ini. Pertanyaan yang Anda lihat adalah panduan tertulis, bukan jawaban yang dihasilkan AI.",
+    "stageOf": "Tahap {current} dari {total}",
+    "back": "Kembali",
+    "continue": "Lanjutkan",
+    "finish": "Selesaikan penelusuran",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "remove": "Hapus",
+    "savedInTab": "Tersimpan di tab ini",
+    "viewAll": "Lihat semua",
+    "retry": "Coba lagi",
+    "errorTitle": "Terjadi kesalahan",
+    "open": "Buka",
+    "add": "Tambah"
+  },
+  "overview": {
+    "eyebrow": "Mode Berpikir Mandiri",
+    "headline": "Beri ruang untuk pertanyaan yang lebih baik.",
+    "lead": "Avenra adalah ruang terpandu yang tenang untuk memikirkan sesuatu secara mendalam. Anda menetapkan pandangan awal, meneliti bukti dan argumen tandingan, lalu merefleksikan bagaimana pemikiran Anda berubah.",
+    "inquiryLabel": "Apa yang ingin Anda pikirkan?",
+    "inquiryPlaceholder": "Ajukan pertanyaan, sebutkan klaim, atau tempelkan kutipan singkat…",
+    "inquiryHint": "Sebuah pertanyaan, klaim, atau topik untuk ditelusuri. Anda dapat mempertajamnya nanti.",
+    "inquiryError": "Masukkan pertanyaan, topik, atau klaim untuk memulai.",
+    "inquiryAction": "Mulai belajar",
+    "inquiryNote": "Anda dapat memulai tanpa akun. Avenra menata cara Anda berpikir — bukan menjawab untuk Anda.",
+    "outcomesTitle": "Yang Anda latih di sini",
+    "outcomesSubtitle": "Tiga kebiasaan yang tetap Anda bawa setelah sesi berakhir.",
+    "outcomeIndependentTitle": "Berpikir mandiri",
+    "outcomeIndependentBody": "Bentuk posisi dan alasan Anda sendiri sebelum mencari jawaban.",
+    "outcomeEvidenceTitle": "Membaca bukti dengan cermat",
+    "outcomeEvidenceBody": "Tambahkan sumber, kutip dengan tepat, dan beri label pada klaim yang sempit dengan hati-hati.",
+    "outcomeReflectTitle": "Merefleksikan dan mentransfer",
+    "outcomeReflectBody": "Bandingkan titik awal dan akhir Anda, lalu bawa cara berpikir ini ke situasi lain.",
+    "journeyTitle": "Perjalanan tujuh tahap",
+    "journeySubtitle": "Tahap dapat dikunjungi kembali. Kembalilah, lompat ke depan, atau ulangi saat muncul gagasan baru.",
+    "recentTitle": "Sesi terkini",
+    "recentSubtitle": "Hanya sesi yang terbuka di tab ini yang tampil di sini.",
+    "recentEmpty": "Belum ada sesi. Penelusuran pertama Anda akan tampil di sini selama tab ini tetap terbuka.",
+    "recentStart": "Mulai penelusuran pertama Anda",
+    "recentResume": "Lanjutkan",
+    "journeyAction": "Jelajahi perjalanan terpandu"
+  },
+  "journey": {
+    "steps": {
+      "encounter": {
+        "short": "Sebutkan pertanyaan, klaim, atau materi."
+      },
+      "think": {
+        "short": "Tetapkan posisi awal dan tingkat keyakinan."
+      },
+      "attempt": {
+        "short": "Nalarkan sendiri sebelum mencari."
+      },
+      "investigate": {
+        "short": "Tambahkan sumber dan kutip dengan cermat."
+      },
+      "challenge": {
+        "short": "Uji asumsi dan penjelasan alternatif."
+      },
+      "verify": {
+        "short": "Beri label klaim berdasarkan bukti Anda."
+      },
+      "reflect": {
+        "short": "Bandingkan, sarikan, dan transfer."
+      }
+    }
   },
   "stages": {
     "encounter": "Temukan",
-    "think": "Fikirkan",
+    "think": "Pikirkan",
     "attempt": "Coba",
     "investigate": "Telusuri",
-    "challenge": "Cabar",
+    "challenge": "Tantang",
     "verify": "Verifikasi",
     "reflect": "Refleksi dan Transfer"
   },
-  "encounter": {
-    "title": "Temukan",
-    "description": "Masukkan topik, soal, klaim, atau materi singkat untuk ditelusuri",
-    "placeholder": "Apa yang ingin Anda pahami?",
-    "label": "Topik atau Pertanyaan",
-    "source": "Sumber (opsional)",
-    "sourcePlaceholder": "URL atau judul sumber",
-    "startButton": "Mulai Penelitian"
+  "thinkPage": {
+    "eyebrow": "Ruang belajar",
+    "title": "Satu pertanyaan, tujuh tahap yang disengaja.",
+    "lead": "Perjalanan terpandu menjaga Anda tetap bergerak antara membentuk pandangan sendiri, mengujinya dengan bukti, dan menyadari perubahannya.",
+    "continueTitle": "Lanjutkan dari posisi terakhir",
+    "continueAction": "Lanjutkan penelusuran",
+    "startTitle": "Mulai penelusuran baru",
+    "startSubtitle": "Mulailah dengan apa pun yang layak dipikirkan.",
+    "howTitle": "Cara perjalanan ini bekerja",
+    "howSubtitle": "Setiap tahap punya satu tugas. Anda dapat kembali ke tahap mana pun kapan saja.",
+    "aiNote": "Versi ini belum terhubung ke penyedia AI. Pertanyaan di setiap tahap adalah panduan tertulis, dan penalaran tetap milik Anda.",
+    "progressLabel": "{filled} dari {total} tahap sudah dimulai"
   },
-  "think": {
-    "title": "Fikirkan",
-    "description": "Catat posisi awal dan penalaran Anda",
-    "position": "Posisi Awalm",
-    "positionPlaceholder": "Apa yang Anda percaya sekarang?",
-    "rationale": "Alasan",
-    "rationalePlaceholder": "Mengapa Anda memegang posisi ini?",
-    "confidence": "Kepercayaan (0-100%)",
-    "confidenceLabel": "Apa peneroman yang akan mengubah pendapat Anda?",
-    "evidenceForChange": "Bukti untuk Perubahan",
-    "evidenceForChangePlaceholder": "Apa yang akan membuat Anda ragu?",
-    "continueButton": "Lanjutkan"
+  "investigatePage": {
+    "eyebrow": "Buku catatan penelitian",
+    "title": "Ruang kerja penelusuran",
+    "lead": "Buku catatan fleksibel untuk bagian penelusuran dalam pertanyaan Anda. Pertanyaan, sumber, argumen tandingan, dan penilaian bukti Anda tersusun berdampingan.",
+    "requiresSession": "Tidak ada penelusuran yang terbuka di tab ini",
+    "requiresSessionBody": "Ruang kerja penelusuran bekerja pada penelusuran yang sudah Anda mulai. Mulailah satu dan sumber serta catatan Anda akan tersimpan di sana — sementara, untuk tab ini.",
+    "startAction": "Mulai penelusuran",
+    "sessionLabel": "Sedang membahas",
+    "openJourney": "Buka perjalanan terpandu",
+    "questionsTitle": "Pertanyaan penelitian",
+    "questionsHelp": "Apa yang perlu Anda ketahui? Tambahkan satu pertanyaan setiap kali.",
+    "sourcesTitle": "Sumber",
+    "sourcesHelp": "Tambahkan sumber secara manual. Pengambilan otomatis tidak tersedia di versi ini — setiap sumber di sini Anda masukkan sendiri.",
+    "claimsTitle": "Klaim dan argumen tandingan",
+    "narrowClaim": "Klaim sempit",
+    "narrowClaimHelp": "Nyatakan klaim spesifik yang sedang Anda nilai, bukan seluruh topik atau seseorang.",
+    "counterarguments": "Argumen tandingan",
+    "counterargumentsHelp": "Apa yang akan dikatakan pengkritik yang cermat?",
+    "alternatives": "Penjelasan alternatif",
+    "alternativesHelp": "Apa lagi yang dapat menjelaskan bukti tersebut?",
+    "verifyTitle": "Bukti dan verifikasi",
+    "verifyHelp": "Pilih satu label sementara untuk klaim sempit tersebut dan pertanggungjawabkan dengan sumber yang Anda periksa.",
+    "reflectionTitle": "Refleksi",
+    "reflectionBody": "Refleksi memiliki ruang kerjanya sendiri. Gunakan untuk membandingkan pandangan awal dan akhir serta menentukan apa yang akan dibawa.",
+    "openReflection": "Buka refleksi"
   },
-  "attempt": {
-    "title": "Coba",
-    "description": "Buat percobaan pertama untuk penalaran",
-    "attempt": "Penalaran Anda",
-    "attemptPlaceholder": "Tuliskan langkah atau penjelasan penalaran Anda...",
-    "uncertainty": "Di mana Anda ragu?",
-    "uncertaintyPlaceholder": "Tandai bagian-bagian yang Anda tidak yakin",
-    "continueButton": "Lanjutkan"
+  "reflectPage": {
+    "eyebrow": "Refleksi dan transfer",
+    "title": "Apa yang berubah dalam pemikiran Anda?",
+    "lead": "Lihat kembali titik awal Anda, sebutkan apa yang bergeser, dan tentukan bagaimana cara berpikir ini dapat Anda gunakan lagi.",
+    "requiresSession": "Tidak ada penelusuran yang terbuka di tab ini",
+    "requiresSessionBody": "Refleksi melekat pada sebuah penelusuran. Mulailah satu dan Avenra akan menyandingkan titik awal Anda dengan refleksi akhir — hanya untuk tab ini.",
+    "startAction": "Mulai penelusuran",
+    "sessionLabel": "Merefleksikan",
+    "openJourney": "Buka perjalanan terpandu",
+    "comparisonTitle": "Titik awal",
+    "comparisonFinal": "Titik akhir",
+    "comparisonEmpty": "Anda belum mencatat posisi awal. Anda tetap dapat menyelesaikan refleksi dan kembali ke tahap Pikirkan nanti.",
+    "initialPosition": "Posisi awal",
+    "initialRationale": "Alasan awal",
+    "initialConfidence": "Keyakinan awal",
+    "noConfidence": "Belum dicatat",
+    "formTitle": "Refleksi Anda",
+    "formHelp": "Tulislah dengan bebas. Perubahan tersimpan di tab ini selama halaman tetap terbuka.",
+    "completedTitle": "Penelusuran selesai",
+    "completedBody": "Anda telah menyelesaikan refleksi. Semua tahap tetap terbuka jika Anda ingin meninjau penalaran atau bukti.",
+    "openGuided": "Buka tahap refleksi terpandu",
+    "finalPositionLabel": "Posisi akhir",
+    "finalConfidenceLabel": "Keyakinan akhir"
   },
-  "investigate": {
-    "title": "Telusuri",
-    "description": "Temukan dan telusuri sumber",
-    "questions": "Pertanyaan Penelitian",
-    "sources": "Sumber",
-    "addSource": "Tambah Sumber",
-    "addSourceButton": "Tambah Sumber Secara Manual",
-    "url": "URL",
-    "title": "Judul",
-    "excerpt": "Kutipan Relevan",
-    "relevance": "Mengapa relevan?",
-    "limitations": "Keterbatasan",
-    "notes": "Catatan Penelitian"
-  },
-  "challenge": {
-    "title": "Cabar",
-    "description": "Telusuri asumsi dan penjelasan alternatif",
-    "counterarguments": "Argumen Kontra",
-    "counterargumentsPlaceholder": "Apa argumen yang bertentangan dengan posisi Anda?",
-    "alternatives": "Penjelasan Alternatif",
-    "alternativesPlaceholder": "Apa penjelasan lain yang mungkin cocok?",
-    "addCounterargument": "Tambah Argumen Kontra",
-    "addAlternative": "Tambah Penjelasan Alternatif"
-  },
-  "verify": {
-    "title": "Verifikasi",
-    "description": "Nilai klaim melawan bukti",
-    "claim": "Klaim Spesifik",
-    "claimPlaceholder": "Apa klaim khusus yang Anda evaluasi?",
-    "label": "Label Bukti",
-    "labelHint": "Pilih satu label berdasarkan bukti Anda",
-    "evidenceLabel": "Label Bukti",
-    "sourcesVerified": "Sumber yang Diverifikasi",
-    "sourcesVerifiedPlaceholder": "Sebutkan URL atau sumber yang telah diverifikasi...",
-    "justify": "Alasan Justifikasi",
-    "justifyPlaceholder": "Jelaskan mengapa Anda memilih label ini...",
-    "labels": {
-      "Supported": "Didukung",
-      "Contradicted": "Dentong",
-      "Mixed": "Campuran / Diketegkan",
-      "Insufficient": "Bukti Tidak Cukup"
-    }
-  },
-  "reflect": {
-    "title": "Refleksi dan Transfer",
-    "description": "Catat penalaran akhir dan terapkan ke tugas baru",
-    "keyInsights": "Pemikiran Kunci",
-    "keyInsightsPlaceholder": "Apa yang Anda pelajari tentang proses berpikir Anda?",
-    "transferOpportunities": "Peluang Transfer",
-    "transferOpportunitiesPlaceholder": "Bagaimana ini bisa berlaku pada mata pelajaran lain atau situasi lain?",
-    "finalPosition": "Posisi Akhir",
-    "finalRationale": "Alasan Akhir",
-    "finalConfidence": "Kepercayaan Akhir (0-100%)",
-    "decisiveEvidence": "Bukti Penentu",
-    "remainingUncertainty": "Ketidakpastian yang Tersisa",
-    "nextQuestions": "Pertanyaan Berikutnya",
-    "comparison": "Perbandingan"
-  },
-  "workspace": {
-    "create": "Buat Penelitian Baru",
-    "history": "Riwayat",
-    "clearSession": "Bersihkan Sesi Ini"
-  },
-  "history": {
-    "title": "Riwayat Belajar",
-    "noSessions": "Belum ada sesi belajar",
-    "startFirst": "Mulai penelitian pertama Anda untuk membangun riwayat belajar",
+  "libraryPage": {
+    "eyebrow": "Penelusuran Anda",
+    "title": "Pustaka",
+    "lead": "Semua yang Anda mulai di tab ini dikumpulkan di sini. Sesi bersifat sementara dan hilang saat tab dimuat ulang atau ditutup.",
+    "loading": "Memuat sesi Anda…",
+    "emptyTitle": "Pustaka Anda masih kosong",
+    "emptyBody": "Mulailah sebuah penelusuran dan sesi itu akan tampil di sini selama tab ini tetap terbuka.",
+    "startAction": "Mulai penelusuran",
+    "open": "Buka",
     "delete": "Hapus",
-    "view": "Lihat",
-    "export": "Eksport"
+    "deleteConfirm": "Hapus penelusuran ini?",
+    "deleteCancel": "Simpan dulu",
+    "deleteError": "Sesi tidak dapat dihapus. Coba lagi.",
+    "updated": "Diperbarui",
+    "started": "Dimulai",
+    "completedBadge": "Refleksi selesai",
+    "temporaryTitle": "Sesi bersifat sementara",
+    "deleteDone": "Penelusuran dihapus.",
+    "errorTitle": "Sesi Anda tidak dapat dimuat"
+  },
+  "preferencesPage": {
+    "eyebrow": "Preferensi",
+    "title": "Cara Avenra bekerja untuk Anda",
+    "lead": "Bahasa, privasi, dan kejujuran tentang apa yang bisa dan belum bisa dilakukan versi ini.",
+    "languageTitle": "Bahasa",
+    "languageBody": "Pilih bahasa untuk label antarmuka dan panduan.",
+    "english": "English",
+    "indonesian": "Bahasa Indonesia",
+    "languageNote": "Teks bahasa Indonesia masih menunggu peninjauan penutur fasih dan dapat berubah.",
+    "storageTitle": "Penyimpanan dan privasi",
+    "storageBody": "Sesi tersimpan di memori dalam tab peramban ini. Sesi tidak ditulis ke basis data atau ke perangkat, dan hilang saat Anda memuat ulang atau menutup halaman. Penyimpanan permanen masih menjadi keputusan produk yang terbuka.",
+    "privacyTitle": "Privasi",
+    "privacyBody": "Tidak ada akun, analitik, atau pelacak pihak ketiga pada versi ini. Tidak ada yang Anda ketik dikirim ke server.",
+    "aiTitle": "Bantuan AI",
+    "aiBody": "Tidak ada penyedia AI yang terhubung pada versi ini. Pertanyaan dan panduan yang Anda lihat ditulis oleh tim proyek. Saat pendampingan AI ditambahkan, hal itu akan diungkapkan dan dirancang untuk mendukung penalaran Anda, bukan menggantikannya.",
+    "aiLink": "Baca pengungkapan penggunaan AI",
+    "motionTitle": "Gerak dan aksesibilitas",
+    "motionBody": "Animasi dibuat minimal dan otomatis dimatikan saat perangkat Anda meminta pengurangan gerak. Semua kontrol dapat dijangkau dengan papan ketik dan memiliki garis fokus yang terlihat."
+  },
+  "newInquiry": {
+    "eyebrow": "Penelusuran baru",
+    "title": "Apa yang ingin Anda pikirkan?",
+    "lead": "Mulailah dengan pertanyaan, klaim, atau topik. Anda dapat mempertajam fokusnya di tahap Temukan.",
+    "topicLabel": "Pertanyaan, klaim, atau topik",
+    "topicPlaceholder": "mis. Apakah pekerjaan rumah meningkatkan hasil belajar?",
+    "topicError": "Masukkan pertanyaan, klaim, atau topik untuk memulai.",
+    "claimLabel": "Klaim spesifik (opsional)",
+    "claimPlaceholder": "Pernyataan yang lebih sempit untuk diuji",
+    "sourceLabel": "Dari mana Anda menemukan ini? (opsional)",
+    "sourcePlaceholder": "Tautan, buku, artikel, atau diskusi kelas",
+    "submit": "Mulai belajar",
+    "submitting": "Membuka ruang kerja…",
+    "createError": "Penelusuran tidak dapat dibuat. Silakan coba lagi.",
+    "backToOverview": "Kembali ke ikhtisar",
+    "note": "Anda dapat meninjau dan merevisi tahap mana pun nanti. Tidak ada yang terkunci."
   },
   "about": {
     "title": "Tentang Avenra",
-    "description": "Avenra sedang dikembangkan sebagai pendamping belajar berbantuan AI untuk kemandirian berpikir, penalaran kritis, literasi bukti, dan metakognisi. Fitur AI belum terhubung dalam prototipe ini.",
-    "howItWorks": "Cara Kerja",
+    "description": "Avenra dikembangkan sebagai pendamping belajar untuk kemandirian berpikir, penalaran kritis, literasi bukti, dan metakognisi.",
+    "howItWorks": "Cara kerja",
+    "howItWorksBody": "Avenra memandu Anda melalui tujuh tahap yang dapat dikunjungi kembali: Temukan → Pikirkan → Coba → Telusuri → Tantang → Verifikasi → Refleksi dan Transfer. Di setiap tahap Anda mencatat penalaran sendiri. Pendampingan AI direncanakan tetapi belum terhubung pada versi ini.",
     "privacy": "Privasi",
-    "aiUsage": "Pemakaian AI",
-    "independentThinking": "Mode Pemikiran Independen"
+    "privacyBody": "Prototipe ini menyimpan data sesi di memori saja. Sesi hilang saat Anda memuat ulang atau menutup halaman. Penyimpanan permanen masih ditinjau; tidak ada akun dan tidak ada analitik, dan prototipe ini tidak mengirim konten sesi ke penyedia AI.",
+    "aiUsage": "Penggunaan AI",
+    "aiUsageBody": "Prototipe ini tidak terhubung ke penyedia AI dan tidak menghasilkan keluaran model. Bantuan AI di masa depan akan diungkapkan dan dirancang untuk mendukung — bukan menggantikan — penalaran Anda.",
+    "currentLimits": "Yang belum dilakukan versi ini",
+    "limitAi": "Belum ada penyedia AI yang terhubung; panduan ditulis oleh tim.",
+    "limitStorage": "Sesi hanya tersimpan di memori untuk tab ini.",
+    "limitRetrieval": "Sumber dimasukkan secara manual; pengambilan otomatis belum tersedia.",
+    "independentThinking": "Mode Berpikir Mandiri",
+    "independent1": "Anda membentuk dan mencatat posisi Anda sendiri.",
+    "independent2": "Prototipe saat ini tidak menggunakan jawaban yang dihasilkan AI.",
+    "independent3": "Refleksi lebih penting daripada kecepatan.",
+    "independent4": "Anda dapat menyelesaikan alur kerja tanpa penyedia AI.",
+    "aiLink": "Pengungkapan penggunaan AI di GitHub"
   },
-  "feedback": {
-    "loading": "Memuat...",
-    "error": "Terjadi kesalahan",
-    "retry": "Coba Lagi",
-    "empty": "Belum ada data",
-    "deleteConfirm": "Anda yakin ingin menghapus sesi ini?"
+  "stage": {
+    "eyebrow": "Tahap {current} dari {total}",
+    "promptsTitle": "Panduan untuk tahap ini",
+    "promptsHelp": "Pertanyaan untuk diingat saat Anda menulis.",
+    "completedBadge": "Refleksi selesai",
+    "back": "Kembali",
+    "continue": "Lanjutkan",
+    "finish": "Selesaikan penelusuran",
+    "invalidHint": "Lengkapi kolom wajib untuk melanjutkan.",
+    "required": "Wajib",
+    "goTo": "Buka tahap {stage}",
+    "journeyNav": "Tahap perjalanan"
+  },
+  "encounter": {
+    "title": "Temukan",
+    "description": "Sebutkan apa yang ingin Anda pahami. Mulailah dengan apa adanya — Anda dapat mempertajam pertanyaan nanti.",
+    "label": "Topik atau pertanyaan",
+    "placeholder": "Apa yang ingin Anda pahami?",
+    "claim": "Klaim spesifik (opsional)",
+    "claimPlaceholder": "Pernyataan yang lebih sempit untuk diuji",
+    "source": "Dari mana Anda menemukan ini? (opsional)",
+    "sourcePlaceholder": "URL, judul, atau konteks singkat",
+    "prompts": [
+      "Apa yang ingin Anda pahami?",
+      "Apakah ada klaim spesifik yang layak diuji?",
+      "Di mana Anda menemukan gagasan ini?"
+    ],
+    "hint": "Tambahkan topik, pertanyaan, atau klaim untuk melanjutkan."
+  },
+  "think": {
+    "title": "Pikirkan",
+    "description": "Catat posisi pertama Anda sebelum menelusuri. Ini sesuatu untuk diperiksa, bukan janji untuk dipertahankan.",
+    "position": "Posisi awal",
+    "positionPlaceholder": "Apa yang Anda yakini saat ini?",
+    "rationale": "Mengapa Anda memegang pandangan ini?",
+    "rationalePlaceholder": "Alasan atau pengalaman apa yang membawa Anda ke sana?",
+    "confidence": "Seberapa yakin Anda?",
+    "confidenceHint": "0 berarti sangat tidak yakin, 100 berarti pasti.",
+    "evidenceForChange": "Bukti apa yang akan mengubah pikiran Anda?",
+    "evidenceForChangePlaceholder": "Apa yang akan membuat Anda merevisi posisi?",
+    "prompts": [
+      "Apa yang Anda yakini sekarang, sebelum meneliti?",
+      "Apa yang membuat Anda berpikir demikian?",
+      "Apa yang harus benar agar Anda berubah pikiran?"
+    ],
+    "hint": "Catat posisi awal Anda untuk melanjutkan."
+  },
+  "attempt": {
+    "title": "Coba",
+    "description": "Nalarkan sendiri sebelum mencari apa pun. Penjelasan kasar menunjukkan di mana Anda perlu menelusuri.",
+    "attempt": "Penalaran Anda",
+    "attemptPlaceholder": "Tuliskan penalaran atau penjelasan pertama Anda…",
+    "uncertainty": "Di mana Anda ragu?",
+    "uncertaintyPlaceholder": "Bagian mana yang terasa tipis atau belum diperiksa?",
+    "prompts": [
+      "Bagaimana Anda menjelaskan ini dengan kata-kata sendiri?",
+      "Langkah mana dalam penalaran Anda yang paling tidak pasti?",
+      "Apa yang perlu Anda periksa lebih dulu?"
+    ],
+    "hint": "Tulis penalaran Anda untuk melanjutkan."
+  },
+  "investigate": {
+    "title": "Telusuri",
+    "description": "Tanyakan apa yang perlu Anda ketahui, lalu tambahkan sumber yang dapat Anda tunjuk. Versi ini hanya memakai sumber manual.",
+    "questions": "Pertanyaan untuk ditelusuri",
+    "questionsHelp": "Apa yang akan membantu Anda menilai pertanyaan? Tambahkan satu per satu.",
+    "questionsPlaceholder": "Tambahkan pertanyaan yang layak ditelusuri…",
+    "sources": "Sumber",
+    "sourcesHelp": "Pengambilan otomatis tidak tersedia di versi ini. Tambahkan sumber sendiri, cukup rinci agar dapat Anda temukan kembali.",
+    "addSource": "Tambah sumber",
+    "emptySources": "Belum ada sumber. Tambahkan satu yang benar-benar Anda baca atau rencanakan untuk diperiksa.",
+    "sourceLabel": "Sumber {n}",
+    "url": "URL",
+    "urlPlaceholder": "https://…",
+    "titleField": "Judul",
+    "titlePlaceholder": "Judul sumber",
+    "publisher": "Penerbit atau penulis",
+    "publisherPlaceholder": "Siapa yang menerbitkannya?",
+    "date": "Tanggal",
+    "datePlaceholder": "Tahun atau tanggal lengkap",
+    "excerpt": "Kutipan relevan",
+    "excerptPlaceholder": "Kutip kalimat yang penting dengan tepat.",
+    "relevance": "Mengapa penting",
+    "relevancePlaceholder": "Apa yang sumber ini bantu Anda nilai?",
+    "limitations": "Keterbatasan",
+    "limitationsPlaceholder": "Apa yang tidak dapat diberitahukan sumber ini?",
+    "removeSource": "Hapus sumber",
+    "notes": "Catatan kerja",
+    "notesHelp": "Pikiran lepas, pengingat, atau petunjuk untuk diikuti. Satu per entri.",
+    "addNote": "Tambah catatan",
+    "notePlaceholder": "Tulis catatan…",
+    "manualNote": "Hanya sumber manual — tidak ada yang diambil atau diverifikasi secara otomatis.",
+    "prompts": [
+      "Pertanyaan mana yang akan mengubah pandangan Anda?",
+      "Jenis sumber apa yang akan membantu menjawabnya?",
+      "Apa yang sebenarnya dikatakan sumber itu, dengan kata-katanya sendiri?"
+    ],
+    "hint": "Tambahkan setidaknya satu sumber dengan judul atau URL untuk melanjutkan."
+  },
+  "challenge": {
+    "title": "Tantang",
+    "description": "Cobalah membantah pandangan Anda sendiri. Pemikiran yang kuat bertahan menghadapi tekanan yang jujur.",
+    "counterarguments": "Argumen tandingan",
+    "counterargumentsHelp": "Apa yang akan dikatakan pengkritik yang cermat? Tambahkan satu per satu.",
+    "counterargumentsPlaceholder": "Tambahkan argumen tandingan…",
+    "addCounterargument": "Tambah argumen tandingan",
+    "alternatives": "Penjelasan alternatif",
+    "alternativesHelp": "Apa lagi yang dapat menjelaskan bukti? Tambahkan satu per satu.",
+    "alternativesPlaceholder": "Tambahkan penjelasan alternatif…",
+    "addAlternative": "Tambah penjelasan alternatif",
+    "prompts": [
+      "Apa argumen terkuat yang menentang pandangan Anda?",
+      "Bukti apa yang akan menantang asumsi Anda?",
+      "Bisakah hal lain menjelaskan fakta yang sama?"
+    ],
+    "hint": "Tambahkan argumen tandingan atau penjelasan alternatif untuk melanjutkan."
+  },
+  "verify": {
+    "title": "Verifikasi",
+    "description": "Nilai satu klaim sempit berdasarkan bukti yang Anda miliki, dan nyatakan dengan jelas mengapa Anda memilih label tersebut.",
+    "claim": "Klaim sempit",
+    "claimPlaceholder": "Klaim spesifik apa yang sedang Anda nilai?",
+    "label": "Label bukti",
+    "labelHint": "Pilih tepat satu label sementara. Label berlaku untuk klaim sempit, bukan untuk seseorang atau seluruh topik.",
+    "labels": {
+      "Supported": {
+        "title": "Didukung",
+        "description": "Bukti yang kredibel secara langsung mendukung klaim."
+      },
+      "Contradicted": {
+        "title": "Bertentangan",
+        "description": "Bukti yang kredibel bertentangan dengan klaim."
+      },
+      "Mixed/Contested": {
+        "title": "Campuran / Diperdebatkan",
+        "description": "Bukti yang kredibel mengarah ke dua sisi atau para ahli berbeda pendapat."
+      },
+      "Insufficient Evidence": {
+        "title": "Bukti Tidak Cukup",
+        "description": "Terlalu sedikit bukti andal untuk menilai ke salah satu arah."
+      }
+    },
+    "justify": "Justifikasi",
+    "justifyPlaceholder": "Mengapa bukti mendukung label ini?",
+    "sourcesVerified": "Sumber yang diperiksa",
+    "sourcesVerifiedHelp": "Sebutkan sumber yang benar-benar Anda periksa untuk penilaian ini.",
+    "sourcesVerifiedPlaceholder": "Tambahkan sumber yang Anda periksa…",
+    "addSourceVerified": "Tambah sumber",
+    "prompts": [
+      "Klaim persis apa yang Anda beri label?",
+      "Sumber mana yang benar-benar Anda periksa?",
+      "Mengapa label ini dan bukan label sebelahnya?"
+    ],
+    "hint": "Pilih label, tulis justifikasi, dan sebutkan setidaknya satu sumber yang diperiksa."
+  },
+  "evidenceLabels": {
+    "Supported": "Didukung",
+    "Contradicted": "Bertentangan",
+    "Mixed/Contested": "Campuran / Diperdebatkan",
+    "Insufficient Evidence": "Bukti Tidak Cukup"
+  },
+  "reflect": {
+    "title": "Refleksi dan Transfer",
+    "description": "Bandingkan titik awal dan titik akhir Anda, lalu tentukan bagaimana proses ini akan Anda gunakan lagi.",
+    "finalPosition": "Posisi akhir",
+    "finalPositionPlaceholder": "Apa yang Anda pikirkan sekarang?",
+    "finalRationale": "Alasan akhir",
+    "finalRationalePlaceholder": "Penalaran dan bukti apa yang membawa Anda ke sana?",
+    "finalConfidence": "Seberapa yakin Anda sekarang?",
+    "keyInsights": "Apa yang Anda pelajari?",
+    "keyInsightsHelp": "Tentang pertanyaannya, atau tentang cara Anda berpikir. Tambahkan satu per satu.",
+    "keyInsightsPlaceholder": "Tambahkan sesuatu yang Anda pelajari…",
+    "assumptionsChanged": "Asumsi mana yang berubah?",
+    "assumptionsChangedHelp": "Apa yang Anda yakini di awal dan kini Anda pertanyakan?",
+    "assumptionsChangedPlaceholder": "Tambahkan asumsi yang bergeser…",
+    "decisiveEvidence": "Bukti apa yang memengaruhi pemikiran Anda?",
+    "decisiveEvidencePlaceholder": "Sebutkan sumber atau rincian yang paling penting, dan mengapa.",
+    "remainingUncertainty": "Apa yang masih belum Anda pahami?",
+    "remainingUncertaintyPlaceholder": "Apa yang masih belum selesai atau belum jelas?",
+    "transferOpportunities": "Bagaimana Anda dapat menerapkannya di tempat lain?",
+    "transferOpportunitiesHelp": "Mata pelajaran, situasi, atau keputusan lain tempat cara berpikir ini akan membantu.",
+    "transferOpportunitiesPlaceholder": "Tambahkan tempat Anda dapat memakainya…",
+    "nextQuestions": "Apa yang ingin Anda tanyakan berikutnya?",
+    "nextQuestionsHelp": "Pertanyaan yang masih terbuka setelah penelusuran ini.",
+    "nextQuestionsPlaceholder": "Tambahkan pertanyaan untuk dibawa ke depan…",
+    "addItem": "Tambah",
+    "comparisonTitle": "Titik awal",
+    "initialLabel": "Posisi pertama Anda",
+    "finalLabel": "Posisi akhir Anda",
+    "initialConfidence": "Keyakinan awal",
+    "finalConfidenceValue": "Keyakinan akhir",
+    "noInitial": "Belum ada posisi awal yang dicatat.",
+    "prompts": [
+      "Apa yang berubah antara pandangan pertama dan akhir Anda?",
+      "Bukti mana yang membuat perbedaan?",
+      "Apa yang masih belum selesai?",
+      "Di mana lagi Anda dapat menggunakan proses ini?"
+    ],
+    "completedTitle": "Penelusuran selesai",
+    "completedBody": "Anda telah menyelesaikan refleksi. Semua tahap tetap terbuka jika Anda ingin meninjau penalaran atau bukti.",
+    "openReflectionPage": "Buka ruang refleksi",
+    "hint": "Catat posisi akhir atau setidaknya satu wawasan untuk menyelesaikan.",
+    "sectionPosition": "Titik akhir Anda",
+    "sectionChanged": "Apa yang bergeser",
+    "sectionForward": "Bawa ke depan"
+  },
+  "confidence": {
+    "label": "Keyakinan",
+    "low": "Rendah",
+    "medium": "Sedang",
+    "high": "Tinggi",
+    "notSet": "Belum diatur",
+    "valueLabel": "{value} dari 100, {band}"
   },
   "buttons": {
     "save": "Simpan",
@@ -147,18 +468,29 @@
     "start": "Mulai",
     "finish": "Selesai"
   },
-  "evidenceLabels": {
-    "supported": "Didukung",
-    "contradicted": "Dentong",
-    "mixed": "Campuran / Diketegkan",
-    "insufficient": "Bukti Tidak Cukup"
+  "history": {
+    "title": "Riwayat Belajar"
   },
-  "confidence": {
-    "low": "Rendah",
-    "medium": "Sedang",
-    "high": "Tinggi"
+  "feedback": {
+    "loading": "Memuat…",
+    "error": "Terjadi kesalahan",
+    "retry": "Coba lagi",
+    "empty": "Belum ada data",
+    "deleteConfirm": "Anda yakin ingin menghapus sesi ini?"
   },
   "focus": {
-    "skipToContent": " Lewati ke konten utama"
+    "skipToContent": "Lewati ke konten utama"
+  },
+  "errors": {
+    "notFoundTitle": "Halaman ini tidak ditemukan",
+    "notFoundBody": "Alamatnya mungkin salah, atau halaman telah dipindahkan. Kembali ke ikhtisar untuk terus berpikir.",
+    "backHome": "Kembali ke ikhtisar",
+    "sessionMissingTitle": "Penelusuran ini sudah tidak ada di tab ini",
+    "sessionMissingBody": "Sesi bersifat sementara: sesi dihapus saat halaman dimuat ulang atau ditutup. Anda dapat memulai penelusuran baru, atau melihat sesi yang masih terbuka di tab ini.",
+    "sessionMissingStart": "Mulai penelusuran baru",
+    "sessionMissingLibrary": "Buka pustaka",
+    "errorBoundaryTitle": "Terjadi gangguan pada halaman ini",
+    "errorBoundaryBody": "Terjadi kesalahan tak terduga. Sesi lain Anda di tab ini tidak terpengaruh — coba muat ulang tampilan ini.",
+    "tryAgain": "Coba lagi"
   }
 }

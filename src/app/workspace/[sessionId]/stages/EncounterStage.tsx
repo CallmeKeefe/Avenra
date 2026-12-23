@@ -1,8 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import { Input } from '@/components/Input'
+import { Textarea } from '@/components/Textarea'
+import { StageFrame } from '@/components/stage/StageFrame'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { getPreviousStage } from '@/lib/session-utils'
 import { type LearningSession } from '@/types/session'
+import { useWorkspace } from '../WorkspaceContext'
 
 interface EncounterStageProps {
   session: LearningSession
@@ -11,17 +16,14 @@ interface EncounterStageProps {
 }
 
 export default function EncounterStage({ session, onUpdate, onComplete }: EncounterStageProps) {
-  const { t } = useTranslation()
+  const { t, tList } = useTranslation()
+  const { setCurrentStage } = useWorkspace()
   const [topic, setTopic] = useState(session.encounter.topic || '')
-  const [question, setQuestion] = useState(session.encounter.question || '')
   const [claim, setClaim] = useState(session.encounter.claim || '')
   const [source, setSource] = useState(session.encounter.source || '')
 
-  const isValid = topic.trim() || question.trim() || claim.trim()
-
-  const handleUpdate = (field: keyof typeof session.encounter, value: string) => {
-    onUpdate({ [field]: value })
-  }
+  const isValid = Boolean(topic.trim() || claim.trim())
+  const previousStage = getPreviousStage('encounter')
 
   const handleContinue = () => {
     if (!isValid) return
@@ -29,78 +31,62 @@ export default function EncounterStage({ session, onUpdate, onComplete }: Encoun
   }
 
   return (
-    <section className="space-y-6">
+    <StageFrame
+      stage="encounter"
+      title={t('encounter.title')}
+      description={t('encounter.description')}
+      prompts={tList('encounter.prompts')}
+      hint={t('encounter.hint')}
+      continueDisabled={!isValid}
+      onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
+      onContinue={handleContinue}
+    >
       <div>
-        <h2 className="text-2xl font-bold mb-4">{t('encounter.title')}</h2>
-        <p className="text-secondary mb-4">{t('encounter.description')}</p>
+        <label htmlFor="encounter-topic" className="mb-1.5 block text-sm font-medium text-foreground">
+          {t('encounter.label')}
+        </label>
+        <Textarea
+          id="encounter-topic"
+          value={topic}
+          onChange={(event) => {
+            setTopic(event.target.value)
+            onUpdate({ topic: event.target.value })
+          }}
+          placeholder={t('encounter.placeholder')}
+          rows={4}
+        />
       </div>
 
-      <div className="space-y-4">
-        {/* Topic/Question Input */}
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="topic" className="block text-sm font-medium mb-1.5">
-            {t('encounter.label')}
+          <label htmlFor="encounter-claim" className="mb-1.5 block text-sm font-medium text-foreground">
+            {t('encounter.claim')}
           </label>
-          <textarea
-            id="topic"
-            value={topic}
-            onChange={(e) => {
-              setTopic(e.target.value)
-              handleUpdate('topic', e.target.value)
-            }}
-            placeholder={t('encounter.placeholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={3}
-          />
-        </div>
-
-        {/* Optional Claim Input */}
-        <div>
-          <label htmlFor="claim" className="block text-sm font-medium mb-1.5">
-            {t('encounter.claim') || 'Claim (optional)'}
-          </label>
-          <input
-            id="claim"
-            type="text"
+          <Input
+            id="encounter-claim"
             value={claim}
-            onChange={(e) => {
-              setClaim(e.target.value)
-              handleUpdate('claim', e.target.value)
+            onChange={(event) => {
+              setClaim(event.target.value)
+              onUpdate({ claim: event.target.value })
             }}
-            placeholder="Or paste a specific claim..."
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
+            placeholder={t('encounter.claimPlaceholder')}
           />
         </div>
-
-        {/* Optional Source */}
         <div>
-          <label htmlFor="source" className="block text-sm font-medium mb-1.5">
+          <label htmlFor="encounter-source" className="mb-1.5 block text-sm font-medium text-foreground">
             {t('encounter.source')}
           </label>
-          <input
-            id="source"
-            type="text"
+          <Input
+            id="encounter-source"
             value={source}
-            onChange={(e) => {
-              setSource(e.target.value)
-              handleUpdate('source', e.target.value)
+            onChange={(event) => {
+              setSource(event.target.value)
+              onUpdate({ source: event.target.value })
             }}
             placeholder={t('encounter.sourcePlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
       </div>
-
-      {/* Action Buttons */}
-      <div className="flex justify-end gap-3">
-        <button
-          onClick={handleContinue}
-          disabled={!isValid}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          {t('buttons.continue')}
-        </button>
-      </div>
-    </section>
+    </StageFrame>
   )
 }

@@ -2,142 +2,167 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design System Tokens - Editorial Intelligence (HSL for Tailwind compatibility) */
-
-/* Colors - using HSL values for Tailwind CSS compatibility */
+/*
+ * Avenra — Warm Interactive Editorial
+ * Warm ivory paper, muted violet and soft teal ink, editorial serif headings.
+ * All color tokens are HSL channels consumed through Tailwind's hsl(var(--token)).
+ */
 :root {
-  --background: 220 10% 4%;
-  --foreground: 0 0% 96%;
-  --primary: 240 82% 55%;
-  --primary-foreground: 0 0% 96%;
-  --secondary: 220 10% 60%;
-  --secondary-foreground: 0 0% 96%;
-  --muted: 220 10% 14%;
-  --muted-foreground: 220 10% 60%;
-  --accent: 240 82% 55%;
-  --accent-foreground: 0 0% 96%;
-  --accent-hover: 240 82% 50%;
-  --border: 220 10% 20%;
-  --input: 220 10% 14%;
-  --ring: 240 82% 55%;
-  --subtle: 220 10% 12%;
-  --surface: 220 10% 12%;
+  --background: 43 30% 95%;
+  --background-deep: 43 26% 92%;
+  --sidebar: 45 33% 98%;
+  --surface: 0 0% 100%;
+  --surface-muted: 43 24% 96%;
+  --foreground: 257 8% 17%;
+  --muted-foreground: 267 6% 42%;
+  --secondary: 267 6% 42%;
+  --secondary-foreground: 257 8% 17%;
+  --border: 37 23% 89%;
+  --border-strong: 35 18% 80%;
+  --input: 0 0% 100%;
+  --ring: 256 28% 52%;
+  --accent: 256 28% 52%;
+  --accent-hover: 256 30% 44%;
+  --accent-strong: 256 34% 38%;
+  --accent-foreground: 0 0% 100%;
+  --muted: 43 24% 96%;
+  --subtle: 43 24% 96%;
+  --violet: 256 28% 52%;
+  --violet-tint: 262 48% 95%;
+  --teal: 164 42% 26%;
+  --teal-tint: 161 37% 90%;
+  --sand: 35 52% 90%;
+  --sand-deep: 33 40% 78%;
+  --primary: 257 8% 17%;
+  --primary-foreground: 0 0% 100%;
 
-  /* Evidence labels */
-  --evidence-supported-bg: 174 79% 45%;
-  --evidence-supported-text: 0 85% 86%;
-  --evidence-supported-border: 174 79% 40%;
-
-  --evidence-contradicted-bg: 0 86% 51%;
-  --evidence-contradicted-text: 0 80% 95%;
-  --evidence-contradicted-border: 0 82% 60%;
-
-  --evidence-mixed-bg: 25 83% 52%;
-  --evidence-mixed-text: 45 100% 90%;
-  --evidence-mixed-border: 45 85% 55%;
-
-  --evidence-insufficient-bg: 220 12% 50%;
-  --evidence-insufficient-text: 0 0% 85%;
-  --evidence-insufficient-border: 220 12% 55%;
+  /* Provisional evidence labels — always paired with a text label, never color alone */
+  --evidence-supported-bg: 161 37% 90%;
+  --evidence-supported-text: 164 46% 24%;
+  --evidence-supported-border: 163 32% 70%;
+  --evidence-contradicted-bg: 8 62% 94%;
+  --evidence-contradicted-text: 4 56% 36%;
+  --evidence-contradicted-border: 6 52% 82%;
+  --evidence-mixed-bg: 35 60% 90%;
+  --evidence-mixed-text: 28 55% 34%;
+  --evidence-mixed-border: 33 45% 74%;
+  --evidence-insufficient-bg: 45 15% 90%;
+  --evidence-insufficient-text: 267 10% 32%;
+  --evidence-insufficient-border: 40 12% 76%;
 }
 
-/* Dark mode defaults */
-.dark {
-  --background: 220 10% 4%;
-  --foreground: 0 0% 96%;
-  --primary: 240 82% 55%;
-  --primary-foreground: 0 0% 96%;
-  --secondary: 220 10% 60%;
-  --secondary-foreground: 0 0% 96%;
-  --muted: 220 10% 14%;
-  --muted-foreground: 220 10% 60%;
-  --accent: 240 82% 55%;
-  --accent-foreground: 0 0% 96%;
-  --accent-hover: 240 82% 50%;
-  --border: 220 10% 20%;
-  --input: 220 10% 14%;
-  --ring: 240 82% 55%;
-  --subtle: 220 10% 12%;
-  --surface: 220 10% 12%;
-}
+@layer base {
+  html {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-/* Base typography */
-html {
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-}
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-  min-height: 100vh;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: hsl(var(--foreground));
+  }
 
-/* Prose styling for content */
-.max-w-prose {
-  max-width: 65ch;
-}
+  p {
+    margin-top: 0;
+    margin-bottom: 1em;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: ui-serif, Georgia, serif;
-  font-weight: 500;
-  line-height: 1.2;
-  color: hsl(var(--foreground));
-}
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
 
-h1 { font-size: 2.5rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
-h4 { font-size: 1.25rem; }
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
 
-p {
-  margin-top: 0;
-  margin-bottom: 1em;
-}
-
-/* Focus styles */
-:focus-visible {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: 2px;
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  ::selection {
+    background-color: hsl(var(--violet-tint));
+    color: hsl(var(--foreground));
   }
 }
 
-/* Scrollbar styling */
+@layer components {
+  .scrim {
+    background-color: hsl(var(--foreground) / 0.36);
+  }
+
+  .evidence-supported {
+    background-color: hsl(var(--evidence-supported-bg));
+    color: hsl(var(--evidence-supported-text));
+    border-color: hsl(var(--evidence-supported-border));
+  }
+
+  .evidence-contradicted {
+    background-color: hsl(var(--evidence-contradicted-bg));
+    color: hsl(var(--evidence-contradicted-text));
+    border-color: hsl(var(--evidence-contradicted-border));
+  }
+
+  .evidence-mixed {
+    background-color: hsl(var(--evidence-mixed-bg));
+    color: hsl(var(--evidence-mixed-text));
+    border-color: hsl(var(--evidence-mixed-border));
+  }
+
+  .evidence-insufficient {
+    background-color: hsl(var(--evidence-insufficient-bg));
+    color: hsl(var(--evidence-insufficient-text));
+    border-color: hsl(var(--evidence-insufficient-border));
+  }
+}
+
+/* Scrollbar styling — subtle, warm neutral */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--subtle));
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 4px;
+  background: hsl(var(--border-strong));
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--ring));
+  background: hsl(var(--muted-foreground) / 0.5);
 }
 
-/* Selection highlight */
-::selection {
-  background-color: hsl(var(--accent));
-  color: hsl(var(--background));
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Input styles */
-input, textarea, select {
-  font-family: inherit;
-  font-size: inherit;
-}
+/* Tailwind utilities and components are compiled from this file. */

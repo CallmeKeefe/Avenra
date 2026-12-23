@@ -1,11 +1,14 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
-import WorkspaceLayout from '@/app/workspace/layout'
+import { useCallback, useEffect, useState } from 'react'
+import Link from 'next/link'
+import { AlertCircle, FileQuestion, Plus } from 'lucide-react'
+import AppShell from '@/components/AppShell'
+import { Button, buttonStyles } from '@/components/Button'
 import SessionHeader from './SessionHeader'
 import { getSession, updateSession, type LearningSession } from '@/lib/db'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { isStageId } from '@/lib/session-utils'
 import { type StageId, STAGE_ORDER } from '@/types/session'
 import { WorkspaceProvider, useWorkspace } from './WorkspaceContext'
 import EncounterStageComponent from './stages/EncounterStage'
@@ -20,163 +23,243 @@ interface SessionClientWrapperProps {
   sessionId: string
 }
 
-export default function SessionClientWrapper({ sessionId }: SessionClientWrapperProps) {
-  const router = useRouter()
-  const { t } = useTranslation()
-  const [session, setSession] = useState<LearningSession | null>(null)
-  const [loading, setLoading] = useState(true)
+function readStageFromHash(): StageId | null {
+  if (typeof window === 'undefined') return null
+  const hash = window.location.hash.replace('#', '')
+  return isStageId(hash) ? hash : null
+}
 
-  const handleStageNavigation = useCallback((stage: StageId) => {
-    const updatedAt = new Date().toISOString()
-    setSession((current) =>
-      current ? { ...current, currentStage: stage, updatedAt } : current
-    )
-    void updateSession(sessionId, { currentStage: stage })
-  }, [sessionId])
+/**
+ * Stable component that renders the active stage. Keeping it at module scope
+ * prevents React from remounting stage inputs on every keystroke.
+ */
+function StageArea({
+  session,
+  setSession,
+}: {
+  session: LearningSession
+  setSession: React.Dispatch<React.SetStateAction<LearningSession>>
+}) {
+  const { setCurrentStage } = useWorkspace()
 
-  useEffect(() => {
-    loadSession()
-  }, [sessionId])
+  const updateStage = useCallback(
+    <T extends StageId>(stage: T, updates: Partial<LearningSession[T]>) => {
+      setSession((current) => {
+        const stageData = current[stage] as unknown as Record<string, unknown>
+        return {
+          ...current,
+          [stage]: { ...stageData, ...(updates as Record<string, unknown>), stage },
+          currentStage: stage,
+          updatedAt: new Date().toISOString(),
+        } as LearningSession
+      })
+    },
+    [setSession]
+  )
 
-  async function loadSession() {
-    setLoading(true)
-    try {
-      const data = await getSession(sessionId)
-      if (!data) {
-        router.push('/workspace/new')
-        return
-      }
-      setSession(data)
-    } catch (error) {
-      console.error('Failed to load session:', error)
-    }
-    setLoading(false)
-  }
-
-  const StageNavigator = () => {
-    const { currentStage, setCurrentStage } = useWorkspace()
-    const s = session
-
-    if (!s) return null
-
-    type StageData = LearningSession['encounter'] | LearningSession['think'] | LearningSession['attempt'] | LearningSession['investigate'] | LearningSession['challenge'] | LearningSession['verify'] | LearningSession['reflect']
-    type StageUpdates = Partial<Omit<StageData, 'stage'>> & { stage?: StageId }
-
-    async function updateStage(stage: StageId, updates: StageUpdates) {
-      if (!s) return
-
-      const updatedSession = {
-        ...s,
-        [stage]: { ...(s[stage] as StageData), ...updates, stage },
-        currentStage: stage,
-        updatedAt: new Date().toISOString(),
-      } as LearningSession
-
-      setSession(updatedSession)
-      await updateSession(sessionId, updatedSession)
-
-      // Update stage in context (which triggers re-render)
-      setCurrentStage(stage)
-    }
-
-    const handleStageComplete = (stage: StageId) => {
+  const handleStageComplete = useCallback(
+    (stage: StageId) => {
       const currentIndex = STAGE_ORDER.indexOf(stage)
       if (currentIndex < STAGE_ORDER.length - 1) {
         const nextStage = STAGE_ORDER[currentIndex + 1]
         // Preserve the next stage's existing data; do not nest it inside itself.
-        void updateStage(nextStage, {})
+        updateStage(nextStage, {})
+        setCurrentStage(nextStage)
         return
       }
 
       if (stage === 'reflect') {
-        const completedAt = new Date().toISOString()
-        setSession((current) =>
-          current ? { ...current, completed: true, updatedAt: completedAt } : current
-        )
-        void updateSession(sessionId, { completed: true })
+        setSession((current) => ({
+          ...current,
+          completed: true,
+          updatedAt: new Date().toISOString(),
+        }))
       }
-    }
+    },
+    [setCurrentStage, setSession, updateStage]
+  )
 
-    return (
-      <>
-        {'encounter' === currentStage && (
-          <EncounterStageComponent
-            session={s}
-            onUpdate={(updates) => updateStage('encounter', updates)}
-            onComplete={() => handleStageComplete('encounter')}
-          />
-        )}
-        {'think' === currentStage && (
-          <ThinkStageComponent
-            session={s}
-            onUpdate={(updates) => updateStage('think', updates)}
-            onComplete={() => handleStageComplete('think')}
-          />
-        )}
-        {'attempt' === currentStage && (
-          <AttemptStageComponent
-            session={s}
-            onUpdate={(updates) => updateStage('attempt', updates)}
-            onComplete={() => handleStageComplete('attempt')}
-          />
-        )}
-        {'investigate' === currentStage && (
-          <InvestigateStageComponent
-            session={s}
-            onUpdate={(updates) => updateStage('investigate', updates)}
-            onComplete={() => handleStageComplete('investigate')}
-          />
-        )}
-        {'challenge' === currentStage && (
-          <ChallengeStageComponent
-            session={s}
-            onUpdate={(updates) => updateStage('challenge', updates)}
-            onComplete={() => handleStageComplete('challenge')}
-          />
-        )}
-        {'verify' === currentStage && (
-          <VerifyStageComponent
-            session={s}
-            onUpdate={(updates) => updateStage('verify', updates)}
-            onComplete={() => handleStageComplete('verify')}
-          />
-        )}
-        {'reflect' === currentStage && (
-          <ReflectStageComponent
-            session={s}
-            onUpdate={(updates) => updateStage('reflect', updates)}
-            onComplete={() => handleStageComplete('reflect')}
-          />
-        )}
-      </>
-    )
+  switch (session.currentStage) {
+    case 'encounter':
+      return (
+        <EncounterStageComponent
+          session={session}
+          onUpdate={(updates) => updateStage('encounter', updates)}
+          onComplete={() => handleStageComplete('encounter')}
+        />
+      )
+    case 'think':
+      return (
+        <ThinkStageComponent
+          session={session}
+          onUpdate={(updates) => updateStage('think', updates)}
+          onComplete={() => handleStageComplete('think')}
+        />
+      )
+    case 'attempt':
+      return (
+        <AttemptStageComponent
+          session={session}
+          onUpdate={(updates) => updateStage('attempt', updates)}
+          onComplete={() => handleStageComplete('attempt')}
+        />
+      )
+    case 'investigate':
+      return (
+        <InvestigateStageComponent
+          session={session}
+          onUpdate={(updates) => updateStage('investigate', updates)}
+          onComplete={() => handleStageComplete('investigate')}
+        />
+      )
+    case 'challenge':
+      return (
+        <ChallengeStageComponent
+          session={session}
+          onUpdate={(updates) => updateStage('challenge', updates)}
+          onComplete={() => handleStageComplete('challenge')}
+        />
+      )
+    case 'verify':
+      return (
+        <VerifyStageComponent
+          session={session}
+          onUpdate={(updates) => updateStage('verify', updates)}
+          onComplete={() => handleStageComplete('verify')}
+        />
+      )
+    case 'reflect':
+      return (
+        <ReflectStageComponent
+          session={session}
+          onUpdate={(updates) => updateStage('reflect', updates)}
+          onComplete={() => handleStageComplete('reflect')}
+        />
+      )
+    default:
+      return null
   }
+}
 
-  if (loading) {
-    return (
-      <main id="main-content" className="flex min-h-screen flex-col items-center justify-center">
-        <p className="text-secondary">{t('feedback.loading')}</p>
-      </main>
-    )
-  }
+function StageFocusManager() {
+  const { currentStage } = useWorkspace()
 
-  if (!session) {
-    return (
-      <main id="main-content" className="flex min-h-screen flex-col items-center justify-center">
-        <p className="text-secondary">{t('feedback.error')}</p>
-      </main>
-    )
-  }
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0 })
+    document.getElementById(`stage-title-${currentStage}`)?.focus({ preventScroll: true })
+  }, [currentStage])
+
+  return null
+}
+
+function SessionWorkspace({
+  sessionId,
+  initialSession,
+  initialStage,
+}: {
+  sessionId: string
+  initialSession: LearningSession
+  initialStage: StageId
+}) {
+  const [session, setSession] = useState<LearningSession>(initialSession)
+
+  // Persist every change to the temporary in-memory adapter (lost on reload).
+  useEffect(() => {
+    void updateSession(sessionId, session)
+  }, [sessionId, session])
+
+  const handleStageNavigation = useCallback((stage: StageId) => {
+    setSession((current) => ({ ...current, currentStage: stage }))
+  }, [])
 
   return (
-    <WorkspaceProvider
-      initialStage={session.currentStage}
-      onStageChange={handleStageNavigation}
-    >
-      <SessionHeader />
-      <WorkspaceLayout>
-        <StageNavigator />
-      </WorkspaceLayout>
+    <WorkspaceProvider initialStage={initialStage} onStageChange={handleStageNavigation}>
+      <StageFocusManager />
+      <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-6 sm:px-6 lg:px-10 lg:pt-8">
+        <SessionHeader session={session} />
+        <div className="mt-10">
+          <StageArea session={session} setSession={setSession} />
+        </div>
+      </div>
     </WorkspaceProvider>
+  )
+}
+
+export default function SessionClientWrapper({ sessionId }: SessionClientWrapperProps) {
+  const { t } = useTranslation()
+  const [session, setSession] = useState<LearningSession | null>(null)
+  const [initialStage, setInitialStage] = useState<StageId>('encounter')
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
+
+  const loadSession = useCallback(async () => {
+    setLoading(true)
+    setLoadError(false)
+    try {
+      const data = await getSession(sessionId)
+      if (!data) {
+        setSession(null)
+        setLoading(false)
+        return
+      }
+      const hashStage = readStageFromHash()
+      const startingStage = hashStage ?? data.currentStage
+      setSession(hashStage && hashStage !== data.currentStage ? { ...data, currentStage: hashStage } : data)
+      setInitialStage(startingStage)
+    } catch (error) {
+      console.error('[v0] Failed to load session:', error)
+      setLoadError(true)
+    }
+    setLoading(false)
+  }, [sessionId])
+
+  useEffect(() => {
+    void loadSession()
+  }, [loadSession])
+
+  return (
+    <AppShell>
+      {loading ? (
+        <div className="mx-auto flex min-h-[60vh] w-full max-w-3xl items-center justify-center px-4">
+          <p role="status" className="text-sm text-muted-foreground">
+            {t('common.loading')}
+          </p>
+        </div>
+      ) : loadError ? (
+        <div className="mx-auto flex min-h-[60vh] w-full max-w-xl flex-col items-center justify-center px-4 text-center">
+          <AlertCircle className="h-8 w-8 text-accent-strong" aria-hidden="true" />
+          <h1 className="mt-4 text-3xl">{t('common.errorTitle')}</h1>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            {t('errors.errorBoundaryBody')}
+          </p>
+          <Button variant="primary" className="mt-6" onClick={() => void loadSession()}>
+            {t('common.retry')}
+          </Button>
+        </div>
+      ) : !session ? (
+        <div className="mx-auto flex min-h-[60vh] w-full max-w-xl flex-col items-center justify-center px-4 py-12 text-center">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sand">
+            <FileQuestion className="h-7 w-7 text-accent-strong" aria-hidden="true" />
+          </span>
+          <h1 className="mt-5 text-balance text-3xl leading-tight">
+            {t('errors.sessionMissingTitle')}
+          </h1>
+          <p className="mt-4 text-pretty text-base leading-relaxed text-muted-foreground">
+            {t('errors.sessionMissingBody')}
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link href="/workspace/new" className={buttonStyles({ variant: 'primary', size: 'lg' })}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {t('errors.sessionMissingStart')}
+            </Link>
+            <Link href="/library" className={buttonStyles({ variant: 'secondary', size: 'lg' })}>
+              {t('errors.sessionMissingLibrary')}
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <SessionWorkspace sessionId={sessionId} initialSession={session} initialStage={initialStage} />
+      )}
+    </AppShell>
   )
 }

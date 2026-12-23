@@ -48,8 +48,8 @@ module.exports = {
         paper: '0 1px 0 rgba(40, 30, 24, 0.05), 0 22px 46px -30px rgba(40, 30, 24, 0.38)',
         lift: '0 2px 0 rgba(40, 30, 24, 0.05), 0 30px 60px -34px rgba(40, 30, 24, 0.42)',
         desk: '0 40px 80px -46px rgba(29, 24, 39, 0.85), 0 1px 0 0 rgba(255, 255, 255, 0.05) inset',
-        key: '0 3px 0 0 hsl(var(--accent-strong))',
-        'key-press': '0 1px 0 0 hsl(var(--accent-strong))',
+        key: '0 3px 0 0 hsl(var(--key-edge))',
+        'key-press': '0 1px 0 0 hsl(var(--key-edge))',
         'key-ink': '0 3px 0 0 hsl(var(--ink-soft))',
       },
       borderRadius: {

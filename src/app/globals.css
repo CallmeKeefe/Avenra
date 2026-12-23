@@ -25,6 +25,7 @@
   --accent-hover: 258 44% 39%;
   --accent-strong: 258 46% 32%;
   --accent-foreground: 44 50% 98%;
+  --key-edge: 258 46% 32%;
   --muted: 41 28% 89%;
   --subtle: 41 28% 89%;
   --violet: 258 42% 46%;
@@ -66,6 +67,71 @@
   --evidence-insufficient-bg: 44 16% 90%;
   --evidence-insufficient-text: 258 12% 34%;
   --evidence-insufficient-border: 42 12% 70%;
+}
+
+/*
+ * Dark theme — aubergine ink canvases, ivory text, a lifted violet accent.
+ * Contrast targets: body text ≥ 7:1 on background, secondary text ≥ 4.5:1,
+ * accent text ≥ 4.5:1 on tint surfaces. Toggle with class="dark" on <html>.
+ */
+.dark {
+  --background: 258 22% 9%;
+  --background-deep: 258 26% 6%;
+  --sidebar: 258 24% 11%;
+  --surface: 258 20% 14%;
+  --surface-muted: 258 18% 19%;
+  --foreground: 40 34% 92%;
+  --muted-foreground: 40 12% 71%;
+  --secondary: 40 12% 71%;
+  --secondary-foreground: 40 34% 92%;
+  --border: 258 14% 25%;
+  --border-strong: 258 12% 40%;
+  --input: 258 20% 14%;
+  --ring: 258 76% 80%;
+  --accent: 258 58% 70%;
+  --accent-hover: 258 64% 76%;
+  --accent-strong: 258 80% 85%;
+  --accent-foreground: 258 40% 10%;
+  --key-edge: 258 52% 40%;
+  --muted: 258 18% 19%;
+  --subtle: 258 18% 19%;
+  --violet: 258 58% 70%;
+  --violet-tint: 258 32% 23%;
+  --violet-soft: 258 30% 36%;
+  --teal: 168 52% 64%;
+  --teal-tint: 168 30% 20%;
+  --sand: 34 30% 24%;
+  --sand-deep: 34 34% 36%;
+  --primary: 40 34% 92%;
+  --primary-foreground: 258 24% 10%;
+
+  /* Ink instrument panels sit a step darker than the page in dark mode. */
+  --ink: 258 30% 5%;
+  --ink-soft: 258 22% 15%;
+  --ink-foreground: 42 36% 92%;
+  --ink-muted: 258 14% 68%;
+  --ink-line: 258 16% 22%;
+
+  --stage-encounter: 258 64% 72%;
+  --stage-think: 264 52% 66%;
+  --stage-attempt: 184 50% 58%;
+  --stage-investigate: 168 52% 60%;
+  --stage-challenge: 36 64% 64%;
+  --stage-verify: 24 60% 66%;
+  --stage-reflect: 272 44% 70%;
+
+  --evidence-supported-bg: 168 32% 18%;
+  --evidence-supported-text: 168 60% 82%;
+  --evidence-supported-border: 168 32% 40%;
+  --evidence-contradicted-bg: 8 38% 20%;
+  --evidence-contradicted-text: 8 74% 84%;
+  --evidence-contradicted-border: 8 36% 44%;
+  --evidence-mixed-bg: 38 34% 20%;
+  --evidence-mixed-text: 38 72% 82%;
+  --evidence-mixed-border: 36 34% 44%;
+  --evidence-insufficient-bg: 258 12% 23%;
+  --evidence-insufficient-text: 258 14% 84%;
+  --evidence-insufficient-border: 258 10% 42%;
 }
 
 @layer base {
@@ -263,6 +329,90 @@
 
 .fade-in {
   animation: fade 0.35s ease-out both;
+}
+
+/* Sheets and floating panels: slide in 240ms ease-out, transform + opacity only */
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes live-ring {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.sheet-in {
+  animation: sheet-up 0.24s cubic-bezier(0.22, 0.75, 0.2, 1) both;
+}
+
+.panel-in {
+  animation: panel-in 0.2s cubic-bezier(0.22, 0.75, 0.2, 1) both;
+}
+
+.skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    hsl(var(--surface-muted) / 0.75) 0%,
+    hsl(var(--surface) / 0.9) 50%,
+    hsl(var(--surface-muted) / 0.75) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.live-ring {
+  animation: live-ring 2.2s ease-out infinite;
+}
+
+/* Manual reduced-motion preference (Settings → Accessibility) */
+[data-motion='reduced'] {
+  scroll-behavior: auto;
+}
+
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* Scrollbar styling — subtle, warm hairline */

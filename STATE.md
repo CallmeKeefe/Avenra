@@ -2,7 +2,19 @@
 
 ## Current status
 
-Prototype scaffold under review in PR #7 (2026-12-23). The branch contains a seven-stage UI, session forms, basic manual source entry, English/Indonesian dictionaries, and a temporary in-memory session adapter. It is not a complete or release-ready MVP; sessions are lost on reload or page close.
+Design and product-area pass on `feature/warm-editorial-redesign` (PR #8 branch, 2026-12-23). The branch carries the "Field Journal" (Warm Interactive Editorial v2/v3) redesign of the seven-stage learning surfaces, plus honest, clearly labelled product surfaces for Companion (`/companion`), Live capture (`/live`), Model Library (`/models`), Knowledge Library (`/library`), Settings (`/preferences`), Privacy (`/privacy`) and Terms (`/terms`). Sessions remain in memory only and are lost on reload or page close; preferences (language, theme, motion) live in the browser's `localStorage`.
+
+**VERIFICATION (local, 2026-12-23):** `npx tsc --noEmit` passes, `npm run lint` passes with zero warnings, `npm test -- --ci` passes (4 suites, 44 tests), `npm run build` passes (Next.js 15 production build). Browser checks in the sandbox browser covered Overview, workspace creation and Encounter, Knowledge Library, Companion (message, agent-state preview with Allow, dialog focus), Model Library (filters, search, detail sheet), Live (capture permission/unavailable states), the voice panel, Settings (theme switching light/dark/system, tabs), Privacy, command menu (⌘K), the mobile drawer and viewports 390×844, 749×549 and 1366×900 with no console errors or horizontal overflow. Remote CI status for this branch has not been re-checked from here.
+
+**HONEST BOUNDARIES:** Companion has no AI provider connected (OQ-1 open) and returns a status note instead of generated text; its agent-state walkthrough is labelled "Scripted preview". Live capture is real browser capture (camera/mic/screen), with no model interpreting it, no recording and no upload; transcription is labelled not connected. The Model Library is a design preview — local AI remains deferred (D-012), downloads are disabled and there is no fake progress. Knowledge Library shows only real in-memory session data. Legal pages are starter documents pending human/legal review.
+
+## Design and product-area pass (2026-12-23)
+
+- Brand mark "The Rising Question" (SVG assets in `public/brand/`, favicon, manifest).
+- Dark theme tokens in `src/app/globals.css` plus `src/lib/preferences.tsx` (System/Light/Dark, manual reduced motion, pre-paint boot script).
+- New shared primitives: `Dialog`, `Tabs`, `Switch`, `Notice`, `Skeleton`, `CommandMenu`, page skeletons + `loading.tsx` routes.
+- Reference research and accessibility notes: `docs/REFERENCE_ANALYSIS.md`; future iOS spec: `docs/iOS_DESIGN_SPEC.md`; system: `DESIGN_SYSTEM.md`.
+- No accepted decision changed: D-006 remains Proposed (in-memory sessions only), D-012 local AI still deferred, D-013 no analytics/trackers, D-008 no accounts.
 
 **VERIFICATION**: The initial GitHub Actions run failed TypeScript checking because Jest globals were excluded from `tsconfig.json`. The compiler configuration has been corrected to include Jest types. A fresh CI run is pending; do not claim the current branch passes until that run completes.
 

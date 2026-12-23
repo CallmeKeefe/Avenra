@@ -4,6 +4,23 @@ All notable project changes are recorded here.
 
 ## [Unreleased]
 
+### Master redesign — Field Journal v2/v3 and product areas (2026-12-23, `feature/warm-editorial-redesign`, PR #8)
+
+- Rebuilt the interface on the "Field Journal" (Warm Interactive Editorial v2) system — warm ivory paper, aubergine ink instruments, muted violet/teal/sand, DM Serif Display + Inter — across Overview, the seven-stage workspace, Investigate, Reflect, Library, Preferences, About, error/not-found states and both dictionaries.
+- Added the Avenra "Rising Question" brand mark (inline vector component plus `public/brand/` SVG assets: monochrome, light, accent, app icon, lockup, wordmark), `src/app/icon.svg` favicon and a web manifest.
+- Added a dark theme (aubergine canvas, tested contrast) with System/Light/Dark preference, a pre-paint boot script, hydration-safe application, quick theme toggle in the shell, and a manual reduced-motion preference beside `prefers-reduced-motion`.
+- Added shared primitives: `Dialog` (panel / sheet / centered, focus trap, focus restore), `Tabs` (roving focus), `Switch`, `Notice`, `Skeleton` primitives, page-shaped route loading skeletons, and the ⌘K / Ctrl+K `CommandMenu`.
+- Added the AI Companion workspace (`/companion`): in-tab threads, context attachment, model selector showing no connected model, scripted agent-state preview with tool rows and a permission decision, honest non-AI system reply, IME-safe composer.
+- Added Live multimodal learning (`/live`): real same-origin microphone, camera and screen capture with explicit per-channel permission, ink session board, live level meter, camera/screen previews, mute vs stop, designed denied/unavailable/busy/insecure/unsupported/ended states, privacy checklist; nothing recorded or uploaded.
+- Added the Model Library design preview (`/models`): reference catalog of 11 open-weight models from `ollama.com/library` (snapshot checked 2026-12-23), search and capability/size filters, detail sheet with variants and labelled metadata, browser-reported hardware estimates, rough fit estimates, disabled downloads with a documented planned lifecycle.
+- Expanded the Knowledge Library (`/library`): search, type tabs with counts, a unified ledger of sessions, reflections, notes and sources derived only from in-memory session data, and a planned Collections card (D-006).
+- Expanded Settings (`/preferences`) into seven tabs: Appearance, Language, Accessibility, Companion & voice (planned, disabled), Models, Privacy & data (inventory, JSON export, clear sessions), Legal.
+- Added bilingual Privacy Policy (`/privacy`) and Terms of Service (`/terms`) starter documents that describe the current prototype accurately.
+- Added the floating voice control and voice panel (microphone level via Web Audio, designed transcript surface, permission and error states).
+- Updated `Permissions-Policy` to allow same-origin camera, microphone and display capture while keeping geolocation denied.
+- Added documentation: `docs/REFERENCE_ANALYSIS.md`, `docs/iOS_DESIGN_SPEC.md`, and updated `DESIGN_SYSTEM.md`.
+- Added unit tests for the model catalog, library aggregation, companion lifecycle and media error mapping (44 tests total).
+
 ### Added
 
 - Initial product and repository documentation.

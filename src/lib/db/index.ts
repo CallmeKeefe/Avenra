@@ -76,6 +76,11 @@ export async function getAllSessions(): Promise<SessionMetadata[]> {
     }))
 }
 
+/** Full session records for the Knowledge Library, newest first. Read-only. */
+export async function getAllSessionsDetailed(): Promise<LearningSession[]> {
+  return [...sessions.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+}
+
 /** The inquiry the learner most recently worked on in this tab. */
 export async function getMostRecentSession(): Promise<LearningSession | undefined> {
   return [...sessions.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]

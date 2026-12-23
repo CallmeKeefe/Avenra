@@ -69,10 +69,20 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Record 2–3 minute demo and state Middle/High School at the beginning.
 - [ ] P0 — Verify Devpost division, links, credits, and submission requirements.
 
+## Design and product-area pass (2026-12-23, PR #8 branch)
+
+- [x] P1 — Rebuild learning surfaces on the Field Journal design system with dark theme, brand mark, loading skeletons and shared primitives.
+- [x] P1 — Add clearly labelled preview surfaces: Companion, Live capture, Model Library, Knowledge Library upgrade, Settings, Privacy & Terms.
+- [x] P1 — Add reference analysis, design-system v3 and a future iOS design specification.
+- [ ] P1 — Owner review of the redesign, brand mark and legal starter copy (legal review by a qualified adult before public release).
+- [ ] P1 — Connect an approved AI provider (OQ-1) behind the transparent Companion states and permission prompts; keep previews truthful until then.
+- [ ] P1 — Re-check the current Apple HIG against `docs/iOS_DESIGN_SPEC.md` before any native work begins.
+- [ ] P2 — Decide storage (D-006); then persistent collections and session continuity.
+
 ## Deferred
 
-- [ ] P2 — Native mobile applications.
-- [ ] P2 — Voice interaction.
+- [ ] P2 — Native mobile applications (design spec exists in `docs/iOS_DESIGN_SPEC.md`; no native target).
+- [ ] P2 — Voice interaction beyond the in-browser capture preview (transcription and assistant voice are not connected).
 - [ ] P2 — Floating desktop assistant.
 - [ ] P2 — Social features.
-- [ ] P2 — Model marketplace.
+- [ ] P2 — Model marketplace (the Model Library is a design preview only; local AI remains deferred under D-012).

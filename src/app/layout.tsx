@@ -1,6 +1,7 @@
 import '@/app/globals.css'
 import type { Metadata, Viewport } from 'next'
 import { DM_Serif_Display, Inter } from 'next/font/google'
+import { PreferencesProvider, PREFERENCES_BOOT_SCRIPT } from '@/lib/preferences'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,14 +36,26 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F4EDE2',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F4EDE2' },
+    { media: '(prefers-color-scheme: dark)', color: '#14111C' },
+  ],
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${dmSerifDisplay.variable} bg-background`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${inter.variable} ${dmSerifDisplay.variable} bg-background`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PREFERENCES_BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <a
           href="#main-content"
@@ -50,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        {children}
+        <PreferencesProvider>{children}</PreferencesProvider>
       </body>
     </html>
   )

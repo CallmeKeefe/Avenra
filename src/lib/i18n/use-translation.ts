@@ -3,17 +3,40 @@
 /**
  * Lightweight i18n hook for Avenra.
  * The interface language preference is remembered in localStorage; session data is not.
+ * Extension dictionaries hold newer product areas and are deep-merged over the base files.
  */
 
 import { useCallback, useEffect, useState } from 'react'
 import en from './dictionaries/en.json'
 import id from './dictionaries/id.json'
+import enExtra from './dictionaries/en.extra.json'
+import idExtra from './dictionaries/id.extra.json'
 
 type Language = 'en' | 'id'
 
 type Dictionary = Record<string, unknown>
 
-const dictionaries: Record<Language, Dictionary> = { en, id }
+function isPlainObject(value: unknown): value is Dictionary {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function mergeDictionaries(base: Dictionary, extra: Dictionary): Dictionary {
+  const merged: Dictionary = { ...base }
+  for (const key of Object.keys(extra)) {
+    const incoming = extra[key]
+    const existing = merged[key]
+    merged[key] =
+      isPlainObject(incoming) && isPlainObject(existing)
+        ? mergeDictionaries(existing, incoming)
+        : incoming
+  }
+  return merged
+}
+
+const dictionaries: Record<Language, Dictionary> = {
+  en: mergeDictionaries(en as Dictionary, enExtra as Dictionary),
+  id: mergeDictionaries(id as Dictionary, idExtra as Dictionary),
+}
 
 const LANGUAGE_KEY = 'avenra-language'
 const listeners = new Set<() => void>()

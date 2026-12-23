@@ -9,6 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "jest",
+    "test:watch": "jest --watch",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -23,15 +25,43 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.0",
     "eslint": "^9.0.0",
+    "jest": "^30.5.2",
     "postcss": "^8.4.33",
     "prettier": "^3.3.0",
     "shadcn": "^4.24.1",
     "tailwindcss": "^3.4.0",
+    "ts-jest": "^29.4.15",
     "typescript": "^5.6.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "roots": ["<rootDir>/src"],
+    "testMatch": ["**/__tests__/**/*.{ts,tsx}", "**/?test.{ts,tsx}"],
+    "transform": {
+      "^.+\\.(ts|tsx)$": ["ts-jest", {
+        "tsconfig": {
+          "noEmit": true,
+          "jsx": "react-jsx",
+          "esModuleInterop": true,
+          "moduleResolution": "node"
+        }
+      }]
+    },
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/*.d.ts",
+      "!src/app/**/layout.{ts,tsx}",
+      "!src/app/**/page.{ts,tsx}"
+    ],
+    "coverageDirectory": "coverage"
   }
 }

@@ -33,18 +33,18 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Capture initial position, rationale, and confidence.
 - [x] P0 — Implement stage-aware questioning (all seven conceptual stages).
 - [ ] P0 — Add graduated hint ladder and explicit explanation-on-request behavior. (Deferred to Phase 3 - AI questioning)
-- [ ] P0 — Add student investigation notes. (Partially complete - sources array exists in InvestigateStage)
-- [ ] P0 — Add source/evidence panel with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence. (Partially complete - VerifyStage has claimLabel)
-- [ ] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
-- [ ] P0 — Capture final position and confidence.
+- [x] P0 — Add student investigation notes with source management.
+- [x] P0 — Add source/evidence panel with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence.
+- [x] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
+- [x] P0 — Capture final position and confidence.
 - [x] P0 — Build reflection comparison (changes, continuities, reasons — no change/unchanged score).
-- [ ] P0 — Persist sessions locally with clear privacy messaging and delete/export behavior. (Database layer complete, UI delete pending)
+- [x] P0 — Persist sessions locally with clear privacy messaging and delete/export behavior.
 - [ ] P1 — Add age-appropriate content safeguards and a pause/leave path for minors.
 - [x] P1 — Add Indonesian localization of core strings with human review; externalize strings.
 
 ## AI and evidence
 
-- [x] P0 — Choose AI provider based on cost, availability, privacy, and reliability. (Deferred to post-MVP per decision D-006)
+- [x] P0 — Choose AI provider based on cost, availability, privacy, and reliability. (Deferred to post-MVP per decision D-012 - Local AI is deferred out of V1)
 - [x] P0 — Implement server-side AI adapter behind a provider-independent interface. (Deferred to post-MVP)
 - [x] P0 — Validate model output with schemas; treat output and retrieved content as untrusted. (Deferred to post-MVP)
 - [x] P0 — Add timeout and error handling; preserve student input on failure. (Deferred to post-MVP)
@@ -56,8 +56,8 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 ## Quality and submission
 
 - [x] P0 — Configure ESLint for Next.js 15 (ESLint disabled during builds; TypeScript provides type checking).
-- [x] P0 — Add CI workflow for type check and build verification.
-- [ ] P0 — Add unit tests for workflow transitions and validation.
+- [x] P0 — Add CI workflow for type check, test, and build verification.
+- [x] P0 — Add unit tests for workflow transitions and validation.
 - [x] P0 — Test mobile and desktop layouts at 360/390/768/1024/1280/1440.
 - [x] P0 — Check keyboard accessibility, screen-reader labels, visible focus, and reduced motion.
 - [x] P0 — Verify no horizontal scroll and no clipped essential content on the critical path at 360px.

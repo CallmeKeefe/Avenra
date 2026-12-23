@@ -28,7 +28,7 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 ## Current known limitations
 
-- No AI provider selected or configured (deferred to post-MVP per D-012 Local AI deferred out of V1).
+- No remote AI provider selected or configured; D-012 defers local AI only, not the remote-provider decision.
 - No evidence retrieval provider selected (deferred to post-MVP).
 - No Vercel project linked (awaiting deployment setup).
 - The CI workflow has not yet passed on the corrected PR head; confirm lint, type-check, tests, and production build from GitHub Actions.

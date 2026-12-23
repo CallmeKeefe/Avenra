@@ -47,7 +47,7 @@ export default function HomePage() {
         {/* Call to Action */}
         <Link
           href="/workspace/new"
-          className="inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-medium text-black hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
+          className="inline-flex items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-medium text-foreground hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors"
         >
           {t('workspace.create')}
         </Link>

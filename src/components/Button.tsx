@@ -19,11 +19,11 @@ export function Button({
 
   const variants = {
     primary:
-      'bg-accent text-black hover:bg-accent-hover border-transparent',
+      'bg-accent text-foreground hover:bg-accent-hover border-transparent',
     secondary:
       'bg-subtle text-primary hover:bg-muted border-border',
     accent:
-      'bg-accent text-black hover:bg-accent-hover border-transparent',
+      'bg-accent text-foreground hover:bg-accent-hover border-transparent',
     ghost:
       'bg-transparent hover:bg-muted text-primary border-border',
   }

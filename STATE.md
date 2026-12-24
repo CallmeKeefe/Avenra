@@ -2,7 +2,69 @@
 
 ## Current status
 
-Prototype scaffold under review in PR #7 (2026-12-23). The branch contains a seven-stage UI, session forms, basic manual source entry, English/Indonesian dictionaries, and a temporary in-memory session adapter. It is not a complete or release-ready MVP; sessions are lost on reload or page close.
+Design and product-area pass on `feature/warm-editorial-redesign` (PR #8 branch, 2026-12-23). The branch carries the "Field Journal" (Warm Interactive Editorial v2/v3) redesign of the seven-stage learning surfaces, plus honest, clearly labelled product surfaces for Companion (`/companion`), Live capture (`/live`), Model Library (`/models`), Knowledge Library (`/library`), Settings (`/preferences`), Privacy (`/privacy`) and Terms (`/terms`). Sessions remain in memory only and are lost on reload or page close; preferences (language, theme, motion) live in the browser's `localStorage`.
+
+## V1 runtime boundary — 2026-12-25
+
+- **Guest-first:** account creation, sign-in and account sessions are disabled. `/account` is a labelled design prototype; `/sign-in` and `/sign-up` redirect to it. The auth API returns HTTP 410 and active routes do not initialise Better Auth or a database connection.
+- **Memory:** `/memory` is a labelled architecture preview using illustrative examples only. All memory collection, mutation, link and export API routes return HTTP 410. Companion has no authenticated-user resolver or database memory loader; its memory panel links to the preview and does not expose saved records.
+- **Removed implementation drafts:** unapproved Better Auth, Drizzle/Postgres, account-form and database-memory repository modules were removed from this branch. The related package-lock dependencies may remain unused pending a deliberate dependency cleanup; no runtime route imports or initialises them.
+- **Decisions:** D-019 approves the conceptual memory architecture only. D-006 (persistence/local-first implementation) and D-018 (accounts/database/sync) remain Proposed. No storage provider is selected. Guest sessions remain in browser memory and are lost on reload/close.
+- **Companion:** the server-side Vercel AI Gateway route remains available without accounts or persistent memory. Learner messages, trimmed chat history, explicitly attached inquiry context, and explicit preferences are sent to the configured remote provider when a learner uses Companion. The live Gateway request previously returned a billing-related 403; successful live generation is not verified. Provider terms and retention require review before public use by students.
+- **Privacy:** D-013 remains in force (no analytics, advertising or third-party tracking). Legal pages are starter copy and need qualified review before public launch.
+
+## Owner approval — D-019 memory architecture (2026-12-24)
+
+- The owner approved the **personal memory architecture proposal (D-019)** via chat. `DECISIONS.md` records D-019 as **Accepted**. The approved design covers opt-in source-linked memory layers, the record schema (provenance, timestamps, validity, confidence, scope, permission, expiry, relationships, correction history), learner controls (inspect, correct, exclude, expire, pause, review conflicts, export, delete), approval-gated compaction, Companion context rules (only explicitly permitted active records; abstain when memory is missing) and required LongMemEval-referenced evaluation before reliability claims.
+- **No code, schema or storage changed.** D-018 (accounts/database/sync), D-006 (local-first persistence) and D-020 (connectors) remain **Proposed**, no storage provider has been selected, and `/memory` remains a labelled prototype.
+- **Next gate:** choose a storage/persistence direction for memory (for example Neon + Better Auth under D-018, or browser-local under D-006) before implementing memory storage.
+
+## Phase 1 product evolution (2026-12-24; included in PR #8)
+
+- **Docs (Phase 0):** `docs/PRODUCT_AUDIT.md`, `docs/PRODUCT_RESEARCH.md`, `docs/PRODUCT_ROADMAP.md`, `docs/MEMORY_ARCHITECTURE.md`, `docs/CONNECTOR_CAPABILITIES.md`, `docs/PRIVACY_DATA_FLOW.md`, `docs/PHASE_1_QA.md`. Decisions D-018 (accounts/database/sync), D-019 (memory/knowledge graph) and D-020 (connector OAuth/retention) were recorded as **Proposed**, not accepted; D-019 was subsequently approved by the owner on 2026-12-24 (see the approval note above). D-018 and D-020 remain Proposed.
+- **Opinion Arena (`/arena`):** 10 curated questions with cited readings (real DOIs / no invented URLs), 4 modes (Independent First, Steelman Challenge, Social Pressure Simulator, FOMO Decision Lab), 6-step flow gated on the learner writing a position first, all four outcomes including "suspend judgement", and a Belief Revision panel that appends notes without rewriting earlier text. Writes into the existing `LearningSession` model (`origin: 'opinion-arena'`, `caseId`) so the Thinking Ledger shows it; never calls Companion.
+- **Media Detective (`/detective`):** four case files built from real publications (chocolate hoax; a real meta-analysis passage pulled out of context; "Is the Internet Becoming Artificial?" treating Dead Internet Theory as a hypothesis; popular opinion), source trail, evidence cards with four-state labels, timelines, technique practice with feedback; a text-only claim workbench with deterministic claim spotting and explicit "no browsing/video/audio/detector" boundaries; 14-technique library; 8 synthetic-media notes; 8 constructed "spot the technique" examples including credible/unclear items. Saved investigations write into the session model (`origin: 'media-detective'`).
+- **Teach Avenra How You Think (`/personalise`):** explicit goals, 9 allowlisted preference groups, optional 280-char own-words note, profile summary, reset, and a transparent preview of the instructions added to Companion. Stored only in `localStorage` (`avenra-companion-profile`). Companion (`/companion`) gained a temporary per-chat style selector, settings send-through, and an applied-style badge; `parseCompanionRequest` re-validates/sanitises preferences and mode on the server; `buildCompanionInstructions` appends the settings block after inquiry context, with temporary mode taking priority over conflicting saved preferences (never over accuracy rules).
+- **Personal Dashboard (`/dashboard`):** derives active inquiries, written open questions, recent Arena/Detective investigations, real thinking counts (sessions, recorded thinking, stages, assumptions, four position outcomes), personalisation and memory status from actual sessions + explicit profile. No scores, streaks or invented data.
+- **Labelled prototypes (design only):** `/memory` (layers, illustrative record, required controls, compaction workflow, evaluation plan; every control marked not implemented), `/connectors` (capability registry for 11 providers, disabled buttons, WhatsApp/WeChat marked unavailable for personal history), `/account` (11 preview screens with disabled fields). No memory, OAuth, accounts or imports exist.
+- **Session/Ledger extensions:** optional `origin`, `caseId`, `ResearchNote.label` (shown as "label: note" in the Ledger), `ReflectStage.revisits` (shown as "Revisited later"), fourth `PositionShift` value `suspended` (Reflect form + Ledger + Companion labels + en/id copy). Navigation adds Arena/Detective to Learn, a Personal group (Dashboard, Personalisation, Memory, Connectors) and Account under System; command menu and Think/Investigate pages link to the new practice areas.
+- **Preserved V1 boundary:** no active database, authentication, OAuth, sync, analytics, local-first persistence or memory storage; Gateway allowlist and context whitelist kept; curated cases are labelled as written and reviewed by Avenra (not live AI); Indonesian feature copy is AI-drafted pending review (D-010). The account/memory implementation drafts were subsequently disabled at the route boundary during the 2026-12-25 release-gate remediation.
+- **VERIFICATION (local, 2026-12-24, Phase 1):** `npx tsc --noEmit` passes; `npm run lint` passes (0 warnings); `npx jest --ci` passes (10 suites, 146 tests); `npm run build` passes (27 static pages). Sandbox browser QA covered the full Arena→Ledger flow (recorded video with .qa.json), belief revision, Media Detective case/workbench/practice, Teach Avenra → Companion style selector + provider-unavailable reply with style badge, Dashboard with real data + empty state, all three prototypes, Indonesian locale, keyboard tab order/focus rings, and 1366×900, 749×549 dark and 390×844 layouts with no horizontal overflow. Details and limits are in `docs/PHASE_1_QA.md`. Live Companion generation remains unverified (Gateway billing → 502 `provider_unavailable`).
+
+**VERIFICATION (local, 2026-12-23):** `npx tsc --noEmit` passes, `npm run lint` passes with zero warnings, `npm test -- --ci` passes (4 suites, 44 tests), `npm run build` passes (Next.js 15 production build). Browser checks in the sandbox browser covered Overview, workspace creation and Encounter, Knowledge Library, Companion (message, agent-state preview with Allow, dialog focus), Model Library (filters, search, detail sheet), Live (capture permission/unavailable states), the voice panel, Settings (theme switching light/dark/system, tabs), Privacy, command menu (⌘K), the mobile drawer and viewports 390×844, 749×549 and 1366×900 with no console errors or horizontal overflow. Remote CI status for this branch has not been re-checked from here.
+
+**VERIFICATION (local, 2026-12-24, Companion provider pass):** `npx tsc --noEmit`, `npm run lint` (zero warnings), `npm test -- --ci` (4 suites, 64 tests) and `npm run build` pass. The real `POST /api/companion` rejects invalid input with 400 and maps the current Gateway billing failure to a safe 502 `provider_unavailable` response (no provider detail leaked). In the sandbox browser: model switching, thread sheet, error + retry, stop generation, attached-inquiry context payload, light/dark themes and 390×844 layout were checked. Because the live model call is blocked by billing, the successful streaming path was exercised in the browser with a stubbed NDJSON response and separately in unit tests; it has not yet been confirmed against a billed Gateway call.
+
+## Thinking Ledger implementation notes (2026-12-24; subsequently included in PR #8)
+
+- Added a **Thinking Ledger** derived from the existing seven-stage session model (`src/lib/ledger.ts`, `src/components/ledger/ThinkingLedger.tsx`, `LedgerProgress.tsx`). It arranges the learner's own words as **My thinking before → What I discovered → My thinking now**, with a compact seven-stage progress strip, confidence comparison, side-by-side assumptions, one optional transfer question, and a clearly separated AI-coaching card that links to Companion.
+- Extended optional session fields rather than adding a parallel system: encounter `understanding`, `assumptions` and optional `confidence`; reflect `positionShift` (changed / refined / retained) and optional `transferResponse`. The Thinking Ledger is read-only toward learner text and copies notes verbatim; AI never rewrites or replaces them.
+- Integrated without new top-level navigation: a `Stage` / `Ledger` switch in the workspace header (keyboard-operable `aria-pressed` buttons, live recorded-stage count), a `#ledger` workspace hash, stage links that return to the matching stage, and the Reflect page now uses the Ledger in place of its older two-column comparison. `/reflect` and the workspace reuse the same component.
+- Updated Encounter (new optional prompts) and Reflect (position-shift radios and optional transfer answer) stages; extended `getStageCompletion` for the new fields. The Ledger counts only thinking actually recorded in Encounter (understanding, assumptions, confidence), not merely naming the inquiry.
+- Companion: extended the allowlisted attached-inquiry context with the new ledger fields (understanding, assumptions, position shift, decisive evidence, key insights, assumptions changed; still excludes sources/notes/session metadata) and refined the server coaching prompt — independent attempt first, progressive hints, at most one useful question, no interrogation, assumption naming, counterarguments, evidence/interpretation/speculation, source reliability, reconsideration, complete explanations on request, never rewriting learner notes.
+- English and Indonesian copy added for the Ledger and new stage fields. Indonesian strings are AI-drafted and await human review (D-010).
+- No new decision was made: D-006 (persistence) remains unresolved, sessions stay in memory; D-012 local AI deferred; D-013 no analytics; D-014/D-015/D-016 preserved. No commit was created, per the task's instruction.
+
+**VERIFICATION (local, 2026-12-24, Thinking Ledger):** `npx tsc --noEmit` passes, `npm run lint` passes with zero warnings, `npx jest --ci` passes (5 suites, 78 tests: 10 new ledger tests and 4 new Companion context/prompt tests), and `npm run build` passes (Next.js 15.5.31). Sandbox browser checks at 1366×900, 749×549 and 390×844 covered: full and partial ledger (all seven stages), empty ledger state, stage↔ledger switching, `Edit in …` stage navigation, transfer prompt switching from claim to topic, radio-group keyboard arrow selection, view-switch keyboard activation, light and dark themes, no horizontal overflow at 390px, and the Reflect page with the integrated Ledger and reflection form. Companion was checked with an attached inquiry: the request still fails closed with the visible provider-unavailable error and `Try again`; `POST /api/companion` with the new context fields returns 502 `provider_unavailable` because Gateway billing is still not enabled, so a live coached reply has not been verified.
+
+## Companion AI provider connection (2026-12-24)
+
+- Connected Companion to Vercel AI Gateway with the Vercel AI SDK (`ai` 7.1.20, server-side only). `src/app/api/companion/route.ts` delegates to `src/lib/companion-route.ts`, which validates requests, applies a best-effort per-instance rate limit, and streams newline-delimited `delta` events ending in `done` or `error`.
+- Allowlisted models (`src/lib/companion.ts`): Claude Haiku 5.5 (default), Claude Sonnet 5.5 and GPT 5.4 Mini. The model sheet lists the real provider and models; each assistant message is labelled with the model that answered.
+- A learning-coach system prompt (`src/lib/companion-ai.ts`) keeps replies Socratic, marks uncertainty, forbids invented citations or claims of browsing/tools, and wraps attached inquiry data as escaped JSON reference data. Only the whitelisted inquiry fields (`buildCompanionContext`) are sent; sources, notes and session metadata are never included.
+- The Companion UI now streams real replies with safe Markdown rendering (`react-markdown` + `remark-gfm`, no raw HTML), Stop, Try again, in-tab threads, attachment status and a live "How this reply runs" panel replacing the old scripted agent preview. English and Indonesian copy were updated; Indonesian strings are AI-drafted and await human review (D-010).
+- D-017 records the provider choice. OQ-1 is resolved for the prototype; D-006 (storage) and D-012 (local AI) are unchanged, and threads remain in memory only.
+- **Blocker:** Vercel AI Gateway rejects model requests from this workspace's Vercel team with HTTP 403: "To use free AI Gateway credit, add a credit card in the Vercel dashboard." The app fails closed and no generated reply is available until billing is enabled on the Vercel team (or a funded Gateway credential is supplied by the deployment).
+
+**HONEST BOUNDARIES:** Companion now streams replies from allowlisted models through Vercel AI Gateway (AI SDK 7), but live generation is blocked in this workspace: Gateway returns HTTP 403 asking the Vercel team to add a credit card before AI Gateway credit can be used, so the UI shows a labelled provider-unavailable error with retry. Companion has no web search, source reading or tools; its attachment panel lists exactly what is shared (thread messages plus the attached inquiry's title, stage and written notes). Threads remain in-tab memory only and clear on reload. Live capture is real browser capture (camera/mic/screen), with no model interpreting it, no recording and no upload; transcription is labelled not connected. The Model Library is a design preview — local AI remains deferred (D-012), downloads are disabled and there is no fake progress. Knowledge Library shows only real in-memory session data. Legal pages are starter documents pending human/legal review.
+
+## Design and product-area pass (2026-12-23)
+
+- Brand mark "The Rising Question" (SVG assets in `public/brand/`, favicon, manifest).
+- Dark theme tokens in `src/app/globals.css` plus `src/lib/preferences.tsx` (System/Light/Dark, manual reduced motion, pre-paint boot script).
+- New shared primitives: `Dialog`, `Tabs`, `Switch`, `Notice`, `Skeleton`, `CommandMenu`, page skeletons + `loading.tsx` routes.
+- Reference research and accessibility notes: `docs/REFERENCE_ANALYSIS.md`; future iOS spec: `docs/iOS_DESIGN_SPEC.md`; system: `DESIGN_SYSTEM.md`.
+- No accepted decision changed: D-006 remains Proposed (in-memory sessions only), D-012 local AI still deferred, D-013 no analytics/trackers, D-008 no accounts.
 
 **VERIFICATION**: The initial GitHub Actions run failed TypeScript checking because Jest globals were excluded from `tsconfig.json`. The compiler configuration has been corrected to include Jest types. A fresh CI run is pending; do not claim the current branch passes until that run completes.
 
@@ -28,7 +90,13 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 ## Current known limitations
 
-- No remote AI provider selected or configured; D-012 defers local AI only, not the remote-provider decision.
+- Sessions remain in memory only: Opinion Arena, Media Detective, belief-revision notes and Dashboard data are lost on reload (D-006 unresolved). Companion's explicit profile is browser-only (`localStorage`).
+- Curated Arena/Detective case content and long-form technique/library copy are English-only; Indonesian interface chrome on the new pages is AI-drafted and awaits review. A notice appears when the UI is Indonesian.
+- Media Detective cannot analyse screenshots, audio, video or links and does not use AI detectors; the claim workbench is a text-only reading aid. Practice and "missing context" posts are constructed teaching examples, labelled as such.
+- Memory, Connectors and Account are labelled design prototypes: no memory storage, OAuth, imports, authentication or accounts exist.
+- D-018/D-020 are proposed and unapproved; D-019 (memory architecture) is accepted (2026-12-24) but not implemented. No persistence provider has been selected.
+- Companion uses Vercel AI Gateway (D-017), but the Vercel team currently has no AI Gateway credit: model calls return HTTP 403 ("add a credit card") and the UI shows a provider-unavailable error until billing is enabled. Local AI remains deferred (D-012).
+- The Gateway rate limit on `/api/companion` is per server instance (in-memory), not a global quota; provider spend caps should also be configured in Vercel before public launch.
 - No evidence retrieval provider selected (deferred to post-MVP).
 - Vercel GitHub integration provides PR preview deployments; production domain/alias and production deployment status have not been independently verified.
 - ESLint currently applies core rules to JavaScript configuration files; TypeScript/TSX are typechecked with tsc, but TypeScript-aware ESLint rules are not configured. Confirm the latest CI run passes all configured checks.
@@ -36,6 +104,12 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 ## Next action ✅
 
+- [ ] Owner review of the Phase 1 pass: Opinion Arena, Media Detective, Teach Avenra, Dashboard, prototypes, the fourth position outcome and Ledger labelled notes/revisits.
+- [ ] Enable AI Gateway billing and confirm one live Companion reply that follows saved preferences and a temporary mode (currently 502 `provider_unavailable`).
+- [ ] Human review of AI-drafted Indonesian strings for the new screens (D-010).
+- [x] D-019 memory architecture approved by the owner (2026-12-24); recorded as Accepted in `DECISIONS.md`.
+- [ ] Choose the storage/persistence direction for memory (D-018 or D-006) before implementing the approved D-019 architecture.
+- [ ] Decide D-018 (accounts/database/sync) and D-020 (connectors) — still Proposed; nothing persistent may be implemented before approval.
 - [x] CI workflow includes lint, type-check, test, and build steps.
 - [x] Added a small unit-test file for stage order and evidence-label constants; coverage of actual persistence and UI flows is still missing.
 - [x] Corrected Jest type inclusion and several workflow-state defects during PR audit.
@@ -56,7 +130,11 @@ Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note:
 | D-013 No analytics/trackers | Accepted | Privacy-first default |
 | D-014 Seven-stage model | Accepted | Canonical workflow |
 | D-015 Hybrid interaction | Accepted | Guided + flexible notebook |
+| D-017 Vercel AI Gateway for Companion | Accepted for prototype | Server-side AI SDK 7 streaming with allowlisted models; live generation awaits Gateway billing |
 | D-016 Three-dimensional success | Accepted | Independent reasoning, evidence literacy, retention/transfer |
+| D-018 Account, database and sync architecture | **Proposed** | `/account` is a prototype only; no auth/database/sync exists |
+| D-019 Personal memory and knowledge graph | **Accepted (architecture; not implemented)** | Owner approved 2026-12-24; `/memory` is still a design prototype and nothing is stored or retrieved; a storage decision (D-018/D-006) is required before implementation |
+| D-020 Connector OAuth and imported-data retention | **Proposed** | `/connectors` is a capability registry/prototype; nothing connects |
 
 **Unresolved Canonical Questions:**
 
@@ -66,3 +144,21 @@ Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note:
 ## Update protocol
 
 After each meaningful work session, record what changed, the commit, tests actually run and results, known defects, and the next concrete task.
+
+
+## Repository engineering setup — 2026-12-25
+
+- Added a repository dev-container configuration for Node.js 22, locked dependency installation, VS Code recommendations, and port 3000 forwarding.
+- Added development and repository-structure documentation, EditorConfig, and standard npm verification scripts.
+- Updated CI triggers so pull requests targeting non-main branches also receive checks.
+- **Verification pending:** GitHub Actions must run against the resulting commit. A Codespace has not yet been created or tested. No local install, type check, unit test, production build, merge, or production deployment was performed in this configuration pass.
+- PR #8 contains the guest-first remediation described above. Account and database-backed memory implementation drafts remain dormant; D-018/D-006 are still Proposed and must not be enabled by environment configuration alone.
+
+
+## Release-gate remediation — 2026-12-25
+
+- Replaced the account and memory pages with explicit prototypes; disabled sign-in/sign-up and auth/memory APIs (HTTP 410).
+- Removed authentication and memory repository wiring from the active Companion page and route. No active application route resolves a user session or reads/writes persistent memory.
+- Reconciled privacy and contributor documentation; removed the [v0] runtime log prefix. The historical AI-use disclosure remains truthful and is not removed.
+- **Verification after remediation:** pending GitHub Actions and preview checks. Earlier test/build results describe the pre-remediation commit and must not be treated as verification of this state.
+- **Remaining release work:** review the actual student/community problem evidence, human-review Indonesian strings, qualified review of Privacy/Terms and remote-provider disclosures, and end-to-end accessibility/browser testing. A green build does not certify those items.

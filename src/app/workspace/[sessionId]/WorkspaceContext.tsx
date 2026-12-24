@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
 import { STAGE_ORDER, type StageId } from '@/types/session'
 
+export type WorkspaceView = 'stage' | 'ledger'
+
 interface WorkspaceContextValue {
   currentStage: StageId
   setCurrentStage: (stage: StageId) => void

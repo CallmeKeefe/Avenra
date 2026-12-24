@@ -1,17 +1,22 @@
 'use client'
 
-import { type TextareaHTMLAttributes } from 'react'
+import { type ComponentPropsWithRef } from 'react'
 import { cn } from '@/lib/utils'
 
-interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {}
+interface TextareaProps extends ComponentPropsWithRef<'textarea'> {
+  /** Adds the notebook ruling used for long-form writing surfaces. */
+  ruled?: boolean
+}
 
-export function Textarea({ className, ...props }: TextareaProps) {
+export function Textarea({ className, ruled = false, ...props }: TextareaProps) {
   return (
     <textarea
       className={cn(
-        'flex min-h-10 w-full rounded-md border border-border bg-subtle px-3 py-2 text-sm',
-        'placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+        'flex w-full resize-y rounded-[10px] border border-border bg-surface px-3.5 py-3 text-[15px] leading-relaxed text-foreground shadow-[0_1px_0_0_hsl(var(--border)/0.55)] transition-colors',
+        'placeholder:text-muted-foreground/65',
+        'hover:border-border-strong focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'disabled:cursor-not-allowed disabled:opacity-55 aria-[invalid=true]:border-[hsl(var(--evidence-contradicted-border))]',
+        ruled && 'ruled-paper',
         className
       )}
       {...props}

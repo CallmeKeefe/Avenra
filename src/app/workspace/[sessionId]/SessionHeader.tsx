@@ -1,104 +1,123 @@
 'use client'
 
 import Link from 'next/link'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Info } from 'lucide-react'
+import { Badge } from '@/components/Badge'
+import { StageRail } from '@/components/StageRail'
+import { getLedgerProgress } from '@/lib/ledger'
 import { useTranslation } from '@/lib/i18n/use-translation'
-import { useWorkspace } from './WorkspaceContext'
-import type { StageId } from '@/types/session'
+import { getSessionDisplayTitle, getStageCompletion } from '@/lib/session-utils'
+import { cn } from '@/lib/utils'
+import { STAGE_ORDER, type LearningSession, type StageId } from '@/types/session'
+import { useWorkspace, type WorkspaceView } from './WorkspaceContext'
 
-interface StageInfo {
-  id: StageId
-  label: string
+interface SessionHeaderProps {
+  session: LearningSession
+  view: WorkspaceView
+  onViewChange: (view: WorkspaceView) => void
 }
 
-const STAGES: StageInfo[] = [
-  { id: 'encounter', label: 'Encounter' },
-  { id: 'think', label: 'Think' },
-  { id: 'attempt', label: 'Attempt' },
-  { id: 'investigate', label: 'Investigate' },
-  { id: 'challenge', label: 'Challenge' },
-  { id: 'verify', label: 'Verify' },
-  { id: 'reflect', label: 'Reflect' },
-]
+function ViewSwitch({
+  view,
+  onViewChange,
+  recordedStages,
+}: {
+  view: WorkspaceView
+  onViewChange: (view: WorkspaceView) => void
+  recordedStages: number
+}) {
+  const { t } = useTranslation()
+  const base =
+    'inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[12.5px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+  const active = 'bg-ink text-ink-foreground'
+  const inactive = 'text-muted-foreground hover:bg-surface-muted hover:text-foreground'
 
-export default function SessionHeader() {
+  return (
+    <div
+      role="group"
+      aria-label={t('ledger.viewLabel')}
+      className="inline-flex items-center rounded-[10px] border border-border bg-surface p-0.5 shadow-[0_1px_0_0_hsl(var(--border))]"
+    >
+      <button
+        type="button"
+        aria-pressed={view === 'stage'}
+        onClick={() => onViewChange('stage')}
+        className={cn(base, view === 'stage' ? active : inactive)}
+      >
+        {t('ledger.tabStage')}
+      </button>
+      <button
+        type="button"
+        aria-pressed={view === 'ledger'}
+        onClick={() => onViewChange('ledger')}
+        className={cn(base, view === 'ledger' ? active : inactive)}
+      >
+        {t('ledger.tabLedger')}
+        <span
+          className={cn(
+            'font-mono text-[11px] tabular-nums',
+            view === 'ledger' ? 'text-ink-muted' : 'text-muted-foreground'
+          )}
+        >
+          {recordedStages}/{STAGE_ORDER.length}
+        </span>
+      </button>
+    </div>
+  )
+}
+
+export default function SessionHeader({ session, view, onViewChange }: SessionHeaderProps) {
   const { t } = useTranslation()
   const { currentStage, setCurrentStage } = useWorkspace()
-  const currentIndex = STAGES.findIndex(s => s.id === currentStage)
+  const title = getSessionDisplayTitle(session)
+  const completion = getStageCompletion(session)
+  const completedStages = STAGE_ORDER.filter((stage) => completion[stage])
+  const recordedStages = getLedgerProgress(session).recordedStages
 
-  const handlePrev = () => {
-    if (currentIndex > 0) {
-      setCurrentStage(STAGES[currentIndex - 1].id)
-    }
-  }
-
-  const handleNext = () => {
-    if (currentIndex < STAGES.length - 1) {
-      setCurrentStage(STAGES[currentIndex + 1].id)
-    }
+  const handleSelect = (stage: StageId) => {
+    onViewChange('stage')
+    setCurrentStage(stage)
   }
 
   return (
-    <>
-      {/* Header with Stage Progress */}
-      <header className="border-b border-border bg-surface/50">
-        <div className="mx-auto flex items-center justify-between px-4 py-3 md:px-8">
-          <Link href="/" className="text-sm text-secondary hover:text-primary transition-colors">
-            ← {t('navigation.home')}
-          </Link>
+    <header className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {t('navigation.overview')}
+        </Link>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handlePrev}
-              disabled={currentIndex === 0}
-              className="rounded-full bg-subtle p-1.5 hover:bg-border disabled:opacity-50 transition-colors"
-              aria-label="Previous stage"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              onClick={handleNext}
-              disabled={currentIndex === STAGES.length - 1}
-              className="rounded-full bg-subtle p-1.5 hover:bg-border disabled:opacity-50 transition-colors"
-              aria-label="Next stage"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <ViewSwitch view={view} onViewChange={onViewChange} recordedStages={recordedStages} />
+          {session.completed ? (
+            <Badge variant="teal" icon={<CheckCircle2 className="h-3.5 w-3.5" />}>
+              {t('common.completed')}
+            </Badge>
+          ) : null}
+          <Badge variant="outline" icon={<Info className="h-3.5 w-3.5" />}>
+            {t('common.temporary')}
+          </Badge>
         </div>
-      </header>
+      </div>
 
-      {/* Stage Indicator */}
-      <nav className="border-b border-border px-4 py-2 md:px-8">
-        <div className="flex items-center gap-4 overflow-x-auto pb-2">
-          {STAGES.map((stage, index) => (
-            <button
-              key={stage.id}
-              type="button"
-              onClick={() => setCurrentStage(stage.id)}
-              aria-current={stage.id === currentStage ? 'step' : undefined}
-              aria-label={`Go to ${t(`${stage.id}.title`)} stage`}
-              className="flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span
-                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium transition-all
-                  ${index === currentIndex ? 'bg-accent text-background' :
-                    index < currentIndex ? 'bg-green-500/20 text-green-400' :
-                    'bg-subtle text-secondary'}`}
-              >
-                {index + 1}
-              </span>
-              <span
-                className={`text-sm transition-colors
-                  ${index === currentIndex ? 'text-accent font-medium' :
-                    index < currentIndex ? 'text-green-400' : 'text-secondary'}`}
-              >
-                {t(`${stage.id}.title`)}
-              </span>
-            </button>
-          ))}
-        </div>
-      </nav>
-    </>
+      <div className="min-w-0">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-strong">
+          {t('thinkPage.eyebrow')}
+        </p>
+        <p className="mt-1.5 max-w-2xl break-words font-serif text-[1.7rem] leading-[1.15] text-foreground sm:text-[2.15rem]">
+          {title}
+        </p>
+      </div>
+
+      <StageRail
+        currentStage={currentStage}
+        completedStages={completedStages}
+        onSelectStage={handleSelect}
+        className="border-y border-border py-5"
+      />
+    </header>
   )
 }

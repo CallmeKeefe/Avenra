@@ -1,8 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import Link from 'next/link'
+import { CheckCircle2 } from 'lucide-react'
+import { buttonStyles } from '@/components/Button'
+import { ReflectionForm } from '@/components/stage/ReflectionForm'
+import { StageFrame } from '@/components/stage/StageFrame'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { getTransferPromptKey, getTransferPromptKind } from '@/lib/ledger'
+import { getPreviousStage } from '@/lib/session-utils'
 import { type LearningSession } from '@/types/session'
+import { useWorkspace } from '../WorkspaceContext'
 
 interface ReflectStageProps {
   session: LearningSession
@@ -11,15 +18,17 @@ interface ReflectStageProps {
 }
 
 export default function ReflectStage({ session, onUpdate, onComplete }: ReflectStageProps) {
-  const { t } = useTranslation()
-  const [keyInsights, setKeyInsights] = useState(
-    session.reflect.keyInsights?.join('\n') || ''
-  )
-  const [transferOpportunities, setTransferOpportunities] = useState(
-    session.reflect.transferOpportunities?.join('\n') || ''
-  )
+  const { t, tList } = useTranslation()
+  const { setCurrentStage } = useWorkspace()
+  const reflect = session.reflect
+  const previousStage = getPreviousStage('reflect')
+  const transferPrompt = t(getTransferPromptKey(getTransferPromptKind(session)))
 
-  const isValid = keyInsights.trim() || transferOpportunities.trim()
+  const isValid = Boolean(
+    reflect.finalPosition?.trim() ||
+      (reflect.keyInsights ?? []).some((item) => item.trim()) ||
+      (reflect.transferOpportunities ?? []).some((item) => item.trim())
+  )
 
   const handleFinish = () => {
     if (!isValid) return
@@ -27,59 +36,45 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
   }
 
   return (
-    <section className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold mb-4">{t('reflect.title')}</h2>
-        <p className="text-secondary mb-4">{t('reflect.description')}</p>
-      </div>
-
-      <div className="space-y-4">
-        {/* Key Insights */}
-        <div>
-          <label htmlFor="keyInsights" className="block text-sm font-medium mb-1.5">
-            {t('reflect.keyInsights')}
-          </label>
-          <textarea
-            id="keyInsights"
-            value={keyInsights}
-            onChange={(e) => {
-              setKeyInsights(e.target.value)
-              onUpdate({ keyInsights: e.target.value.split('\n').filter(i => i.trim()) })
-            }}
-            placeholder={t('reflect.keyInsightsPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={4}
-          />
-        </div>
-
-        {/* Transfer Opportunities */}
-        <div>
-          <label htmlFor="transferOpportunities" className="block text-sm font-medium mb-1.5">
-            {t('reflect.transferOpportunities')}
-          </label>
-          <textarea
-            id="transferOpportunities"
-            value={transferOpportunities}
-            onChange={(e) => {
-              setTransferOpportunities(e.target.value)
-              onUpdate({ transferOpportunities: e.target.value.split('\n').filter(t => t.trim()) })
-            }}
-            placeholder={t('reflect.transferOpportunitiesPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={3}
-          />
-        </div>
-      </div>
-
-      <div className="flex justify-end gap-3">
-        <button
-          onClick={handleFinish}
-          disabled={!isValid}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+    <StageFrame
+      stage="reflect"
+      title={t('reflect.title')}
+      description={t('reflect.description')}
+      prompts={tList('reflect.prompts')}
+      hint={t('reflect.hint')}
+      continueDisabled={!isValid}
+      isFinal
+      onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
+      onContinue={handleFinish}
+    >
+      {session.completed ? (
+        <div
+          role="status"
+          className="rounded-[16px] border border-[hsl(var(--evidence-supported-border))] bg-[hsl(var(--evidence-supported-bg))] p-5 sm:p-6"
         >
-          {t('buttons.finish')}
-        </button>
-      </div>
-    </section>
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+            <div>
+              <h2 className="font-serif text-[1.4rem] leading-tight text-[hsl(var(--evidence-supported-text))]">
+                {t('reflect.completedTitle')}
+              </h2>
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[hsl(var(--evidence-supported-text))]/85">
+                {t('reflect.completedBody')}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href="/reflect" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+                  {t('reflect.openReflectionPage')}
+                </Link>
+                <Link href="/library" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
+                  {t('libraryPage.title')}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <ReflectionForm reflect={reflect} onUpdate={onUpdate} transferPrompt={transferPrompt} />
+    </StageFrame>
   )
 }

@@ -1,8 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Info } from 'lucide-react'
+import { StageFrame } from '@/components/stage/StageFrame'
+import { ListEditor } from '@/components/stage/ListEditor'
+import { NotesEditor } from '@/components/stage/NotesEditor'
+import { SourceListEditor } from '@/components/stage/SourceListEditor'
 import { useTranslation } from '@/lib/i18n/use-translation'
-import { type LearningSession, type Source } from '@/types/session'
+import { getPreviousStage } from '@/lib/session-utils'
+import { type LearningSession, type ResearchNote, type Source } from '@/types/session'
+import { useWorkspace } from '../WorkspaceContext'
 
 interface InvestigateStageProps {
   session: LearningSession
@@ -10,43 +17,39 @@ interface InvestigateStageProps {
   onComplete: () => void
 }
 
+function StageSection({
+  headingId,
+  title,
+  help,
+  children,
+}: {
+  headingId: string
+  title: string
+  help: string
+  children: ReactNode
+}) {
+  return (
+    <section aria-labelledby={headingId} className="border-t border-border pt-6 first:border-t-0 first:pt-0">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id={headingId} className="font-serif text-[1.5rem] leading-tight text-foreground">
+          {title}
+        </h2>
+      </div>
+      <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">{help}</p>
+      <div className="mt-4">{children}</div>
+    </section>
+  )
+}
+
 export default function InvestigateStage({ session, onUpdate, onComplete }: InvestigateStageProps) {
-  const { t } = useTranslation()
-  const [questions, setQuestions] = useState(session.investigate.investigableQuestions?.join('\n') || '')
-  const [sources, setSources] = useState<Source[]>([...session.investigate.sources])
+  const { t, tList } = useTranslation()
+  const { setCurrentStage } = useWorkspace()
+  const [questions, setQuestions] = useState<string[]>(session.investigate.investigableQuestions ?? [])
+  const [sources, setSources] = useState<Source[]>(session.investigate.sources ?? [])
+  const [notes, setNotes] = useState<ResearchNote[]>(session.investigate.notes ?? [])
 
   const isValid = sources.some((source) => Boolean(source.title?.trim() || source.url?.trim()))
-
-  const addSource = () => {
-    const newSource: Source = {
-      id: crypto.randomUUID(),
-      url: '',
-      title: '',
-      publisher: '',
-      date: '',
-      excerpt: '',
-      relevance: '',
-      limitations: '',
-      isManual: true,
-    }
-    const updatedSources = [...sources, newSource]
-    setSources(updatedSources)
-    onUpdate({ sources: updatedSources })
-  }
-
-  const updateSource = (id: string, field: keyof Source, value: string) => {
-    const updatedSources = sources.map(s =>
-      s.id === id ? { ...s, [field]: value } : s
-    )
-    setSources(updatedSources)
-    onUpdate({ sources: updatedSources })
-  }
-
-  const removeSource = (id: string) => {
-    const updatedSources = sources.filter(s => s.id !== id)
-    setSources(updatedSources)
-    onUpdate({ sources: updatedSources })
-  }
+  const previousStage = getPreviousStage('investigate')
 
   const handleContinue = () => {
     if (!isValid) return
@@ -54,125 +57,66 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
   }
 
   return (
-    <section className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold mb-4">{t('investigate.title')}</h2>
-        <p className="text-secondary mb-4">{t('investigate.description')}</p>
-      </div>
-
-      <div className="space-y-4">
-        {/* Investigable Questions */}
-        <div>
-          <label htmlFor="questions" className="block text-sm font-medium mb-1.5">
-            {t('investigate.questions')}
-          </label>
-          <textarea
-            id="questions"
-            value={questions}
-            onChange={(e) => {
-              setQuestions(e.target.value)
-              onUpdate({ investigableQuestions: e.target.value.split('\n').filter(q => q.trim()) })
-            }}
-            placeholder="What questions would help investigate this topic?"
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={3}
-          />
-        </div>
-
-        {/* Sources */}
-        <div>
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-lg font-medium">{t('investigate.sources')}</h3>
-            <button
-              onClick={addSource}
-              className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-colors"
-            >
-              {t('investigate.addSourceButton')}
-            </button>
-          </div>
-
-          {sources.length === 0 ? (
-            <div className="rounded-lg bg-surface p-4 text-center">
-              <p className="text-secondary mb-3">{t('feedback.empty')}</p>
-              <button
-                onClick={addSource}
-                className="rounded-md bg-subtle border border-border px-3 py-1.5 text-sm text-foreground hover:bg-border transition-colors"
-              >
-                {t('investigate.addSource')}
-              </button>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {sources.map((source) => (
-                <div key={source.id} className="rounded-md bg-subtle border border-border p-3 space-y-3">
-                  <div className="flex justify-between items-start">
-                    <span className="text-xs text-secondary">Source {sources.indexOf(source) + 1}</span>
-                    <button
-                      onClick={() => removeSource(source.id!)}
-                      className="text-red-400 hover:text-red-300"
-                    >
-                      ✕
-                    </button>
-                  </div>
-
-                  <div className="grid gap-2 md:grid-cols-2">
-                    <div>
-                      <label className="block text-xs text-secondary mb-0.5">URL</label>
-                      <input
-                        type="text"
-                        value={source.url || ''}
-                        onChange={(e) => updateSource(source.id!, 'url', e.target.value)}
-                        placeholder="https://..."
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs text-secondary mb-0.5">Title</label>
-                      <input
-                        type="text"
-                        value={source.title || ''}
-                        onChange={(e) => updateSource(source.id!, 'title', e.target.value)}
-                        placeholder="Source title"
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-xs text-secondary mb-0.5">Excerpt</label>
-                      <textarea
-                        value={source.excerpt || ''}
-                        onChange={(e) => updateSource(source.id!, 'excerpt', e.target.value)}
-                        placeholder="Key excerpt from this source..."
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                        rows={2}
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-xs text-secondary mb-0.5">{t('investigate.relevance')}</label>
-                      <textarea
-                        value={source.relevance || ''}
-                        onChange={(e) => updateSource(source.id!, 'relevance', e.target.value)}
-                        placeholder="Why is this relevant?"
-                        className="w-full rounded-md bg-background border border-border px-2 py-1 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                        rows={2}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="flex justify-end gap-3">
-        <button
-          onClick={handleContinue}
-          disabled={!isValid}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+    <StageFrame
+      stage="investigate"
+      title={t('investigate.title')}
+      description={t('investigate.description')}
+      prompts={tList('investigate.prompts')}
+      hint={t('investigate.hint')}
+      continueDisabled={!isValid}
+      onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
+      onContinue={handleContinue}
+    >
+      <div className="space-y-7">
+        <StageSection
+          headingId="investigate-questions-heading"
+          title={t('investigate.questions')}
+          help={t('investigate.questionsHelp')}
         >
-          {t('buttons.continue')}
-        </button>
+          <ListEditor
+            items={questions}
+            onChange={(items) => {
+              setQuestions(items)
+              onUpdate({ investigableQuestions: items })
+            }}
+            placeholder={t('investigate.questionsPlaceholder')}
+            addLabel={t('common.add')}
+            itemLabel={t('investigate.questions')}
+          />
+        </StageSection>
+
+        <StageSection
+          headingId="investigate-sources-heading"
+          title={t('investigate.sources')}
+          help={t('investigate.sourcesHelp')}
+        >
+          <p className="mb-4 flex items-start gap-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-strong" aria-hidden="true" />
+            <span>{t('investigate.manualNote')}</span>
+          </p>
+          <SourceListEditor
+            sources={sources}
+            onChange={(nextSources) => {
+              setSources(nextSources)
+              onUpdate({ sources: nextSources })
+            }}
+          />
+        </StageSection>
+
+        <StageSection
+          headingId="investigate-notes-heading"
+          title={t('investigate.notes')}
+          help={t('investigate.notesHelp')}
+        >
+          <NotesEditor
+            notes={notes}
+            onChange={(nextNotes) => {
+              setNotes(nextNotes)
+              onUpdate({ notes: nextNotes })
+            }}
+          />
+        </StageSection>
       </div>
-    </section>
+    </StageFrame>
   )
 }

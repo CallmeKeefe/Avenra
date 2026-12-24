@@ -19,7 +19,7 @@ Design and product-area pass on `feature/warm-editorial-redesign` (PR #8 branch,
 - **No code, schema or storage changed.** D-018 (accounts/database/sync), D-006 (local-first persistence) and D-020 (connectors) remain **Proposed**, no storage provider has been selected, and `/memory` remains a labelled prototype.
 - **Next gate:** choose a storage/persistence direction for memory (for example Neon + Better Auth under D-018, or browser-local under D-006) before implementing memory storage.
 
-## Phase 1 product evolution (2026-12-24, `feature/warm-editorial-redesign`)
+## Phase 1 product evolution (2026-12-24; included in PR #8)
 
 - **Docs (Phase 0):** `docs/PRODUCT_AUDIT.md`, `docs/PRODUCT_RESEARCH.md`, `docs/PRODUCT_ROADMAP.md`, `docs/MEMORY_ARCHITECTURE.md`, `docs/CONNECTOR_CAPABILITIES.md`, `docs/PRIVACY_DATA_FLOW.md`, `docs/PHASE_1_QA.md`. Decisions D-018 (accounts/database/sync), D-019 (memory/knowledge graph) and D-020 (connector OAuth/retention) were recorded as **Proposed**, not accepted; D-019 was subsequently approved by the owner on 2026-12-24 (see the approval note above). D-018 and D-020 remain Proposed.
 - **Opinion Arena (`/arena`):** 10 curated questions with cited readings (real DOIs / no invented URLs), 4 modes (Independent First, Steelman Challenge, Social Pressure Simulator, FOMO Decision Lab), 6-step flow gated on the learner writing a position first, all four outcomes including "suspend judgement", and a Belief Revision panel that appends notes without rewriting earlier text. Writes into the existing `LearningSession` model (`origin: 'opinion-arena'`, `caseId`) so the Thinking Ledger shows it; never calls Companion.
@@ -35,7 +35,7 @@ Design and product-area pass on `feature/warm-editorial-redesign` (PR #8 branch,
 
 **VERIFICATION (local, 2026-12-24, Companion provider pass):** `npx tsc --noEmit`, `npm run lint` (zero warnings), `npm test -- --ci` (4 suites, 64 tests) and `npm run build` pass. The real `POST /api/companion` rejects invalid input with 400 and maps the current Gateway billing failure to a safe 502 `provider_unavailable` response (no provider detail leaked). In the sandbox browser: model switching, thread sheet, error + retry, stop generation, attached-inquiry context payload, light/dark themes and 390×844 layout were checked. Because the live model call is blocked by billing, the successful streaming path was exercised in the browser with a stubbed NDJSON response and separately in unit tests; it has not yet been confirmed against a billed Gateway call.
 
-## Thinking Ledger (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
+## Thinking Ledger implementation notes (2026-12-24; subsequently included in PR #8)
 
 - Added a **Thinking Ledger** derived from the existing seven-stage session model (`src/lib/ledger.ts`, `src/components/ledger/ThinkingLedger.tsx`, `LedgerProgress.tsx`). It arranges the learner's own words as **My thinking before → What I discovered → My thinking now**, with a compact seven-stage progress strip, confidence comparison, side-by-side assumptions, one optional transfer question, and a clearly separated AI-coaching card that links to Companion.
 - Extended optional session fields rather than adding a parallel system: encounter `understanding`, `assumptions` and optional `confidence`; reflect `positionShift` (changed / refined / retained) and optional `transferResponse`. The Thinking Ledger is read-only toward learner text and copies notes verbatim; AI never rewrites or replaces them.
@@ -152,7 +152,7 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added development and repository-structure documentation, EditorConfig, and standard npm verification scripts.
 - Updated CI triggers so pull requests targeting non-main branches also receive checks.
 - **Verification pending:** GitHub Actions must run against the resulting commit. A Codespace has not yet been created or tested. No local install, type check, unit test, production build, merge, or production deployment was performed in this configuration pass.
-- PR #8 remains under review. Account and database-backed memory code in that branch is still blocked by unresolved D-018/D-006 and the release gate; this repository setup does not approve those capabilities.
+- PR #8 contains the guest-first remediation described above. Account and database-backed memory implementation drafts remain dormant; D-018/D-006 are still Proposed and must not be enabled by environment configuration alone.
 
 
 ## Release-gate remediation — 2026-12-25

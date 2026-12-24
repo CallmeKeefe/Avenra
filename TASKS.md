@@ -36,8 +36,8 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Add student investigation notes with source management.
 - [ ] P0 — Complete source/evidence review with provenance and the four-state label: Supported, Contradicted, Mixed / Contested (one label), Insufficient Evidence. Basic manual source entry exists; provenance and review behavior are incomplete.
 - [x] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
-- [ ] P0 — Capture final position, rationale, and confidence in Reflect; compare with the initial position.
-- [ ] P0 — Build and test reflection comparison (changes, continuities, reasons — no change/unchanged score).
+- [x] P0 — Capture final position, rationale, and confidence in Reflect; compare with the initial position. (Reflect fields plus the Thinking Ledger comparison, 2026-12-24.)
+- [x] P0 — Build and test reflection comparison (changes, continuities, reasons — no change/unchanged score). (Thinking Ledger: before → discovered → now, confidence, assumptions, position shift, reasons, remaining uncertainty and optional transfer; unit tests added 2026-12-24.)
 - [ ] P0 — Approve a persistence design under D-006/OQ-4, then implement persistence, privacy messaging, and verified delete/export behavior.
 - [ ] P1 — Add age-appropriate content safeguards and a pause/leave path for minors.
 - [ ] P1 — Human-review Indonesian localization of core strings; basic dictionaries and an i18n hook exist, but language selection and review are incomplete.
@@ -80,6 +80,35 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P1 — Owner review of the Companion provider copy, model allowlist and Indonesian strings.
 - [ ] P1 — Re-check the current Apple HIG against `docs/iOS_DESIGN_SPEC.md` before any native work begins.
 - [ ] P2 — Decide storage (D-006); then persistent collections and session continuity.
+
+## Thinking Ledger (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
+
+- [x] P0 — Build the Thinking Ledger on the existing seven-stage session model: before → discovered → now columns, compact seven-stage progress, confidence comparison, assumptions side by side, optional transfer question, empty/partial/completed states.
+- [x] P0 — Integrate the Ledger into the workspace (Stage / Ledger switch, `#ledger`, stage return links) and Reflect page without adding top-level navigation; keep learner notes verbatim and read-only.
+- [x] P0 — Add optional Encounter (understanding, assumptions, confidence) and Reflect (position shift, transfer answer) fields without making any new reflection field mandatory.
+- [x] P0 — Refine Companion's coaching prompt and allowlisted ledger context (progressive hints, at most one question, assumption naming, counterarguments, evidence vs interpretation, source reliability, reconsideration, never rewriting notes).
+- [x] P0 — Add focused ledger and Companion tests; run tsc, ESLint, Jest (78 tests) and production build locally; verify light/dark, 1366/749/390 layouts and keyboard controls in the sandbox browser.
+- [ ] P1 — Human review of the new English and Indonesian Thinking Ledger copy (Indonesian is AI-drafted; D-010).
+- [ ] P0 — Confirm Companion's new coaching prompt and ledger context against a live Gateway reply once AI Gateway billing is enabled; generation still fails closed with 502 `provider_unavailable`.
+- [ ] P1 — Owner acceptance of this pass; no persistence or new decision was introduced (D-006 remains unresolved).
+
+## Phase 1 product evolution (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
+
+- [x] P0 — Audit the existing product and write `docs/PRODUCT_AUDIT.md`, `docs/PRODUCT_RESEARCH.md`, `docs/PRODUCT_ROADMAP.md`, `docs/MEMORY_ARCHITECTURE.md`, `docs/CONNECTOR_CAPABILITIES.md`, `docs/PRIVACY_DATA_FLOW.md`, `docs/PHASE_1_QA.md`.
+- [x] P0 — Build Opinion Arena: 10 curated questions, cited readings, 4 modes, 6-step gated flow, all four outcomes, belief revision; writes into the existing LearningSession model and Thinking Ledger; no AI calls.
+- [x] P0 — Build Media Detective: 4 investigation case files from real sources, source trail, evidence labels, timelines, technique feedback; text-only claim workbench with deterministic claim spotting; 14-technique library, synthetic-media guide, 8 constructed practice examples.
+- [x] P0 — Implement Teach Avenra (`/personalise`) with explicit goals/preferences/note in browser storage, summary, reset and transparent instruction preview; wire validated preferences + temporary mode through Companion's request, prompt and UI (style badge).
+- [x] P0 — Extend the Thinking Ledger integration: labelled working notes, "Revisited later" revisits, fourth position outcome `suspended`; Reflect form, Ledger and Companion labels updated.
+- [x] P0 — Build Personal Dashboard from real sessions + explicit profile with honest empty states; add labelled prototypes for Memory, Connectors and Account.
+- [x] P0 — Extend navigation (Learn: Arena/Detective; Personal: Dashboard/Personalisation/Memory/Connectors; System: Account), command menu, and Think/Investigate cross-links.
+- [x] P0 — Add 68 new tests (146 total); run `tsc --noEmit`, `npm run lint`, `npx jest --ci`, `npm run build`; perform browser QA (desktop/tablet-dark/mobile, light/dark, Indonesian locale, keyboard), record a QA video and screenshots.
+- [ ] P1 — Owner review and acceptance of the Phase 1 experience, copy, curated sources and design prototypes.
+- [ ] P1 — Human review of AI-drafted Indonesian copy for the new screens (D-010).
+- [ ] P0 — Enable AI Gateway billing and verify a live Companion reply that follows saved preferences and a temporary mode (currently fails closed with 502 `provider_unavailable`).
+- [x] P0 — D-019 memory architecture approved by the owner (2026-12-24); recorded as Accepted in `DECISIONS.md`.
+- [ ] P0 — Choose the storage/persistence direction for the approved memory architecture (D-018 server/database, D-006 browser-local, or another documented option) and obtain the matching decision approval before implementing memory storage.
+- [ ] P0 — Decide D-018 and D-020 before any account, connector or sync implementation.
+- [ ] P2 — Consider Indonesian translations of the curated cases (currently English-only with a notice) and full accessibility/screen-reader testing of the new surfaces.
 
 ## Deferred
 

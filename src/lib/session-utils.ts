@@ -49,21 +49,49 @@ export function countSources(session: LearningSession): number {
   ).length
 }
 
+function hasText(value: string | undefined): boolean {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
+function hasItems(items: string[] | undefined): boolean {
+  return (items ?? []).some((item) => hasText(item))
+}
+
 /** Per-stage record of whether the learner has put anything into that stage. */
 export function getStageCompletion(session: LearningSession): Record<StageId, boolean> {
   return {
-    encounter: Boolean(
-      session.encounter.topic?.trim() || session.encounter.claim?.trim() || session.encounter.question?.trim()
-    ),
-    think: Boolean(session.think.initialPosition?.trim()),
-    attempt: Boolean(session.attempt.attempt?.trim()),
-    investigate: countSources(session) > 0,
-    challenge: Boolean(
-      (session.challenge.counterarguments ?? []).some((item) => item.trim()) ||
-        (session.challenge.alternativeExplanations ?? []).some((item) => item.trim())
-    ),
-    verify: Boolean(session.verify.claimLabel && session.verify.justification?.trim()),
-    reflect: Boolean(session.reflect.finalPosition?.trim() || (session.reflect.keyInsights ?? []).length > 0),
+    encounter:
+      hasText(session.encounter.topic) ||
+      hasText(session.encounter.claim) ||
+      hasText(session.encounter.question) ||
+      hasText(session.encounter.understanding) ||
+      hasItems(session.encounter.assumptions) ||
+      typeof session.encounter.confidence === 'number',
+    think:
+      hasText(session.think.initialPosition) ||
+      hasText(session.think.rationale) ||
+      hasText(session.think.whatWouldChangeMind) ||
+      typeof session.think.confidence === 'number',
+    attempt: hasText(session.attempt.attempt) || hasText(session.attempt.uncertainty),
+    investigate:
+      countSources(session) > 0 ||
+      hasItems(session.investigate.investigableQuestions) ||
+      hasItems(session.investigate.notes?.map((note) => note.content)),
+    challenge:
+      hasItems(session.challenge.counterarguments) ||
+      hasItems(session.challenge.alternativeExplanations),
+    verify: Boolean(session.verify.claimLabel && hasText(session.verify.justification)),
+    reflect:
+      hasText(session.reflect.finalPosition) ||
+      hasText(session.reflect.finalRationale) ||
+      typeof session.reflect.finalConfidence === 'number' ||
+      Boolean(session.reflect.positionShift) ||
+      hasItems(session.reflect.keyInsights) ||
+      hasItems(session.reflect.assumptionsChanged) ||
+      hasText(session.reflect.remainingUncertainty) ||
+      hasItems(session.reflect.nextQuestions) ||
+      hasText(session.reflect.transferResponse) ||
+      hasItems(session.reflect.revisits?.map((revisit) => revisit.note)),
   }
 }
 

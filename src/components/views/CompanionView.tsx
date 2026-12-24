@@ -22,6 +22,7 @@ import {
   RotateCcw,
   Send,
   ShieldCheck,
+  SlidersHorizontal,
   Square,
   Trash2,
   X,
@@ -37,6 +38,7 @@ import { Textarea } from '@/components/Textarea'
 import { ActivityPanel } from '@/components/companion/ActivityPanel'
 import { AssistantMarkdown } from '@/components/companion/AssistantMarkdown'
 import { ContextPanel } from '@/components/companion/ContextPanel'
+import { MemoryPanel, type CompanionMemoryOption } from '@/components/companion/MemoryPanel'
 import {
   COMPANION_MODELS,
   COMPANION_PROVIDER_NAME,
@@ -53,9 +55,16 @@ import {
   type CompanionErrorCode,
   type CompanionStreamEvent,
 } from '@/lib/companion-ai'
+import {
+  COMPANION_MODES,
+  DEFAULT_COMPANION_PROFILE,
+  readStoredCompanionProfile,
+  type CompanionMode,
+  type CompanionProfile,
+} from '@/lib/companion-preferences'
 import { getMostRecentSession } from '@/lib/db'
 import { deriveSessionTitle, getSessionDisplayTitle } from '@/lib/session-utils'
-import { useTranslation } from '@/lib/i18n/use-translation'
+import { useFeatureText, useTranslation } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
 import type { LearningSession } from '@/types/session'
 
@@ -67,6 +76,8 @@ interface CompanionMessage {
   modelId?: CompanionModelId
   errorCode?: CompanionErrorCode
   stopped?: boolean
+  /** Which explicit style setting was sent with this reply (saved profile or temporary mode). */
+  appliedStyle?: string
 }
 
 interface CompanionThread {
@@ -107,13 +118,53 @@ function toChatHistory(messages: CompanionMessage[]): CompanionChatTurn[] {
   )
 }
 
-export default function CompanionView() {
+interface CompanionViewProps {
+  signedIn?: boolean
+  memoryOptions?: CompanionMemoryOption[]
+}
+
+export default function CompanionView({ signedIn = false, memoryOptions = [] }: CompanionViewProps) {
   const { t } = useTranslation()
+  const { copy: feature } = useFeatureText()
+  const [profile, setProfile] = useState<CompanionProfile>(() => ({
+    ...DEFAULT_COMPANION_PROFILE,
+    goals: [],
+  }))
+  const [modeOverride, setModeOverride] = useState<CompanionMode | ''>('')
+
+  useEffect(() => {
+    const sync = () => setProfile(readStoredCompanionProfile())
+    sync()
+    window.addEventListener('avenra:profile-changed', sync)
+    window.addEventListener('storage', sync)
+    return () => {
+      window.removeEventListener('avenra:profile-changed', sync)
+      window.removeEventListener('storage', sync)
+    }
+  }, [])
 
   const [threads, setThreads] = useState<CompanionThread[]>([])
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null)
   const [composer, setComposer] = useState('')
   const [modelId, setModelId] = useState<CompanionModelId>(DEFAULT_COMPANION_MODEL)
+  const [memoryEnabled, setMemoryEnabled] = useState(memoryOptions.length > 0)
+  const [selectedMemoryIds, setSelectedMemoryIds] = useState<string[]>(() =>
+    memoryOptions.map((memory) => memory.id)
+  )
+
+  const toggleMemory = useCallback((id: string) => {
+    setSelectedMemoryIds((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
+    )
+  }, [])
+
+  const includedMemoryIds = useCallback(
+    () =>
+      memoryEnabled
+        ? selectedMemoryIds.filter((id) => memoryOptions.some((memory) => memory.id === id))
+        : [],
+    [memoryEnabled, memoryOptions, selectedMemoryIds]
+  )
 
   const [sessionStatus, setSessionStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [session, setSession] = useState<LearningSession | undefined>(undefined)
@@ -195,8 +246,11 @@ export default function CompanionView() {
       history: CompanionChatTurn[]
       replyModelId: CompanionModelId
       context: ReturnType<typeof buildCompanionContext> | undefined
+      preferences: CompanionProfile
+      mode: CompanionMode | null
+      memoryIds: string[]
     }) => {
-      const { threadId, assistantId, history, replyModelId, context } = params
+      const { threadId, assistantId, history, replyModelId, context, preferences, mode, memoryIds } = params
       const controller = new AbortController()
       controllersRef.current.set(assistantId, controller)
 
@@ -223,6 +277,9 @@ export default function CompanionView() {
             modelId: replyModelId,
             messages: trimCompanionHistory(history),
             ...(context ? { context } : {}),
+            preferences,
+            ...(mode ? { mode } : {}),
+            ...(memoryIds.length > 0 ? { memoryIds } : {}),
           }),
           signal: controller.signal,
         })
@@ -308,12 +365,16 @@ export default function CompanionView() {
         text,
         status: 'complete',
       }
+      const appliedStyle = modeOverride
+        ? `${feature.modes[modeOverride]} · ${feature.companionStyle.label}`
+        : feature.companionStyle.savedDefault
       const assistantMessage: CompanionMessage = {
         id: newId(),
         role: 'assistant',
         text: '',
         status: 'streaming',
         modelId,
+        appliedStyle,
       }
 
       let threadId = activeThreadId
@@ -347,9 +408,27 @@ export default function CompanionView() {
         history,
         replyModelId: modelId,
         context,
+        preferences: profile,
+        mode: modeOverride || null,
+        memoryIds: includedMemoryIds(),
       })
     },
-    [activeThread, activeThreadId, attached, busy, modelId, session, streamReply, t]
+    [
+      activeThread,
+      activeThreadId,
+      attached,
+      busy,
+      feature.companionStyle.label,
+      feature.companionStyle.savedDefault,
+      feature.modes,
+      includedMemoryIds,
+      modeOverride,
+      modelId,
+      profile,
+      session,
+      streamReply,
+      t,
+    ]
   )
 
   const stopReply = useCallback(() => {
@@ -392,6 +471,9 @@ export default function CompanionView() {
         text: '',
         status: 'streaming',
         modelId: replyModelId,
+        appliedStyle: modeOverride
+          ? `${feature.modes[modeOverride]} · ${feature.companionStyle.label}`
+          : feature.companionStyle.savedDefault,
       }
       const context = attached && session ? buildCompanionContext(session) : undefined
 
@@ -407,9 +489,25 @@ export default function CompanionView() {
         history,
         replyModelId,
         context,
+        preferences: profile,
+        mode: modeOverride || null,
+        memoryIds: includedMemoryIds(),
       })
     },
-    [activeThread, attached, busy, modelId, session, streamReply]
+    [
+      activeThread,
+      attached,
+      busy,
+      feature.companionStyle.label,
+      feature.companionStyle.savedDefault,
+      feature.modes,
+      includedMemoryIds,
+      modeOverride,
+      modelId,
+      profile,
+      session,
+      streamReply,
+    ]
   )
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -610,6 +708,11 @@ export default function CompanionView() {
                                 {getCompanionModel(message.modelId).label}
                               </Badge>
                             ) : null}
+                            {message.appliedStyle ? (
+                              <Badge variant="outline" size="sm">
+                                {feature.companionStyle.appliedStyle.replace('{style}', message.appliedStyle)}
+                              </Badge>
+                            ) : null}
                           </p>
                           <div
                             aria-busy={message.status === 'streaming'}
@@ -682,6 +785,39 @@ export default function CompanionView() {
               onSubmit={handleSubmit}
               className="border-t border-border bg-surface px-4 py-4 sm:px-6"
             >
+              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <label
+                  htmlFor="companion-mode"
+                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground"
+                >
+                  {feature.companionStyle.label}
+                </label>
+                <select
+                  id="companion-mode"
+                  value={modeOverride}
+                  onChange={(event) => setModeOverride(event.target.value as CompanionMode | '')}
+                  aria-describedby="companion-mode-hint"
+                  className="h-8 rounded-[8px] border border-border bg-surface px-2.5 text-[12.5px] text-foreground hover:border-border-strong focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <option value="">{feature.companionStyle.savedDefault}</option>
+                  {COMPANION_MODES.map((mode) => (
+                    <option key={mode} value={mode}>
+                      {feature.modes[mode]}
+                    </option>
+                  ))}
+                </select>
+                <span id="companion-mode-hint" className="text-[11.5px] text-muted-foreground">
+                  {modeOverride ? feature.companionStyle.hint : feature.companionStyle.usingSaved}
+                </span>
+                <Link
+                  href="/personalise"
+                  className="inline-flex items-center gap-1 rounded-sm text-[12px] font-medium text-accent-strong underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
+                  {feature.companionStyle.editPreferences}
+                </Link>
+              </div>
+
               {attached && session ? (
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-violet-tint px-3 py-1.5 text-[12px] font-medium text-accent-strong">
@@ -772,6 +908,14 @@ export default function CompanionView() {
               session={session}
               attached={attached}
               onToggle={() => setAttached((value) => !value)}
+            />
+            <MemoryPanel
+              signedIn={signedIn}
+              memories={memoryOptions}
+              enabled={memoryEnabled}
+              onToggleEnabled={setMemoryEnabled}
+              selectedIds={selectedMemoryIds}
+              onToggleMemory={toggleMemory}
             />
           </aside>
         </div>

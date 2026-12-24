@@ -6,6 +6,7 @@ import { buttonStyles } from '@/components/Button'
 import { ReflectionForm } from '@/components/stage/ReflectionForm'
 import { StageFrame } from '@/components/stage/StageFrame'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { getTransferPromptKey, getTransferPromptKind } from '@/lib/ledger'
 import { getPreviousStage } from '@/lib/session-utils'
 import { type LearningSession } from '@/types/session'
 import { useWorkspace } from '../WorkspaceContext'
@@ -21,6 +22,7 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
   const { setCurrentStage } = useWorkspace()
   const reflect = session.reflect
   const previousStage = getPreviousStage('reflect')
+  const transferPrompt = t(getTransferPromptKey(getTransferPromptKind(session)))
 
   const isValid = Boolean(
     reflect.finalPosition?.trim() ||
@@ -72,7 +74,7 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
         </div>
       ) : null}
 
-      <ReflectionForm reflect={reflect} onUpdate={onUpdate} />
+      <ReflectionForm reflect={reflect} onUpdate={onUpdate} transferPrompt={transferPrompt} />
     </StageFrame>
   )
 }

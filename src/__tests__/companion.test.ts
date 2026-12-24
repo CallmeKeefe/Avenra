@@ -298,6 +298,45 @@ describe('companion inquiry context', () => {
       buildCompanionContext(BASE_SESSION)
     )
   })
+
+  it('shares the ledger fields the learner recorded and nothing else', () => {
+    const session: LearningSession = {
+      ...BASE_SESSION,
+      encounter: {
+        ...BASE_SESSION.encounter,
+        understanding: 'I think homework is repetition.',
+        assumptions: ['More time means more learning.'],
+      },
+      reflect: {
+        ...BASE_SESSION.reflect,
+        positionShift: 'refined',
+        decisiveEvidence: 'The primary-school studies.',
+        keyInsights: ['Quality matters.'],
+        assumptionsChanged: ['More time means more learning.'],
+      },
+    }
+
+    const context = buildCompanionContext(session)
+    expect(context).toMatchObject({
+      understanding: 'I think homework is repetition.',
+      assumptions: ['More time means more learning.'],
+      positionShift: 'refined',
+      decisiveEvidence: 'The primary-school studies.',
+      keyInsights: ['Quality matters.'],
+      assumptionsChanged: ['More time means more learning.'],
+    })
+    expect(JSON.stringify(context)).not.toContain('private-source')
+    expect(parseCompanionContext(context)).toEqual(context)
+  })
+
+  it('rejects a position shift outside the accepted values', () => {
+    expect(parseCompanionContext({ title: 'x', stage: 'reflect', positionShift: 'flipped' })).toBeNull()
+    expect(parseCompanionContext({ title: 'x', stage: 'reflect', positionShift: 'retained' })).toEqual({
+      title: 'x',
+      stage: 'reflect',
+      positionShift: 'retained',
+    })
+  })
 })
 
 describe('buildCompanionInstructions', () => {
@@ -319,6 +358,34 @@ describe('buildCompanionInstructions', () => {
     expect(instructions).toContain('\\u003c/inquiry_context\\u003e')
     expect((instructions.match(/<\/inquiry_context>/g) ?? []).length).toBe(1)
     expect(instructions).toContain('Stage: Challenge')
+  })
+
+  it('carries coaching behaviours that support the Thinking Ledger', () => {
+    const instructions = buildCompanionInstructions()
+    expect(instructions).toContain('Encourage an independent attempt before offering a solution')
+    expect(instructions).toContain('Offer hints progressively')
+    expect(instructions).toContain('Ask at most one useful question in a reply')
+    expect(instructions).toContain('Do not interrogate')
+    expect(instructions).toContain('without being dismissive')
+    expect(instructions).toContain('evidence, interpretation and speculation')
+    expect(instructions).toContain('reliable or unreliable')
+    expect(instructions).toContain('invite them to reconsider or refine their position')
+    expect(instructions).toContain('Give a complete explanation when the learner explicitly asks for one')
+    expect(instructions).toContain('Never rewrite or replace the learner')
+  })
+
+  it('includes the position shift, assumptions and insights from the attached inquiry', () => {
+    const instructions = buildCompanionInstructions({
+      title: 'Homework',
+      stage: 'reflect',
+      assumptions: ['More time means more learning.'],
+      positionShift: 'refined',
+      keyInsights: ['Quality matters.'],
+    })
+    expect(instructions).toContain('Assumptions the learner started with:')
+    expect(instructions).toContain("Whether the learner's position changed: refined")
+    expect(instructions).toContain('What the learner says they learned:')
+    expect(instructions).toContain('Never rewrite, overwrite or silently correct their notes')
   })
 })
 

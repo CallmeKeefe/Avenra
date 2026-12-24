@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, FlaskConical, Info, Sparkles } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Badge } from '@/components/Badge'
 import { buttonStyles } from '@/components/Button'
@@ -14,7 +14,7 @@ import { StageJourney } from '@/components/StageJourney'
 import { TemporaryNotice } from '@/components/TemporaryNotice'
 import { getMostRecentSession } from '@/lib/db'
 import { STAGE_TONE } from '@/lib/stage-tones'
-import { useTranslation } from '@/lib/i18n/use-translation'
+import { useFeatureText, useTranslation } from '@/lib/i18n/use-translation'
 import {
   countFilledStages,
   getSessionDisplayTitle,
@@ -25,6 +25,7 @@ import { STAGE_ORDER, type LearningSession } from '@/types/session'
 
 export default function ThinkView() {
   const { t } = useTranslation()
+  const { copy: feature } = useFeatureText()
   const [session, setSession] = useState<LearningSession | undefined>(undefined)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
 
@@ -152,6 +153,43 @@ export default function ThinkView() {
             completedStages={completedStages}
             className="mt-9"
           />
+        </section>
+
+        <section className="mt-16 grid gap-4 md:grid-cols-2" aria-label={feature.arena.eyebrow}>
+          <Link
+            href="/arena"
+            className="group flex flex-col rounded-[20px] border border-border bg-surface p-5 shadow-paper transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-6"
+          >
+            <span className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-accent-strong">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              {feature.arena.eyebrow}
+            </span>
+            <span className="mt-3 text-balance font-serif text-[1.55rem] leading-tight text-foreground">
+              {feature.arena.title}
+            </span>
+            <span className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{feature.arena.lead}</span>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-strong">
+              {feature.dashboard.openArena}
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+            </span>
+          </Link>
+          <Link
+            href="/detective"
+            className="group flex flex-col rounded-[20px] border border-border bg-surface p-5 shadow-paper transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-6"
+          >
+            <span className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-accent-strong">
+              <FlaskConical className="h-4 w-4" aria-hidden="true" />
+              {feature.detective.eyebrow}
+            </span>
+            <span className="mt-3 text-balance font-serif text-[1.55rem] leading-tight text-foreground">
+              {feature.detective.title}
+            </span>
+            <span className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{feature.detective.lead}</span>
+            <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-strong">
+              {feature.dashboard.openDetective}
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+            </span>
+          </Link>
         </section>
 
         <div className="mt-12 flex max-w-2xl items-start gap-3 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">

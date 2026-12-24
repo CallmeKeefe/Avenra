@@ -42,7 +42,8 @@
     "retry": "Coba lagi",
     "errorTitle": "Terjadi kesalahan",
     "open": "Buka",
-    "add": "Tambah"
+    "add": "Tambah",
+    "optional": "Opsional"
   },
   "overview": {
     "eyebrow": "Mode Berpikir Mandiri",
@@ -272,9 +273,19 @@
     "claimPlaceholder": "Pernyataan yang lebih sempit untuk diuji",
     "source": "Dari mana Anda menemukan ini? (opsional)",
     "sourcePlaceholder": "URL, judul, atau konteks singkat",
+    "understanding": "Apa yang sudah Anda pahami?",
+    "understandingHelp": "Dengan kata-kata Anda sendiri, sebelum mencari apa pun.",
+    "understandingPlaceholder": "Menurut Anda, apa yang sedang terjadi di sini?",
+    "assumptions": "Apa yang Anda asumsikan?",
+    "assumptionsHelp": "Keyakinan yang Anda bawa ke pertanyaan ini dan belum Anda periksa.",
+    "assumptionsPlaceholder": "Tambahkan asumsi…",
+    "addAssumption": "Tambah asumsi",
+    "understandingConfidence": "Seberapa yakin Anda dengan pemahaman Anda saat ini?",
+    "understandingConfidenceHint": "0 berarti sangat tidak yakin, 100 berarti yakin.",
     "prompts": [
       "Apa yang ingin Anda pahami?",
       "Apakah ada klaim spesifik yang layak diuji?",
+      "Apa yang sudah Anda asumsikan tentang ini?",
       "Di mana Anda menemukan gagasan ini?"
     ],
     "hint": "Tambahkan topik, pertanyaan, atau klaim untuk melanjutkan."
@@ -435,6 +446,18 @@
     "nextQuestions": "Apa yang ingin Anda tanyakan berikutnya?",
     "nextQuestionsHelp": "Pertanyaan yang masih terbuka setelah penelusuran ini.",
     "nextQuestionsPlaceholder": "Tambahkan pertanyaan untuk dibawa ke depan…",
+    "positionShift": "Dibanding posisi pertama Anda, apakah pemikiran Anda…",
+    "positionShiftHelp": "Opsional. Tidak ada jawaban yang benar — mempertahankan pandangan dengan alasan lebih baik juga berarti.",
+    "positionShiftOptions": {
+      "changed": "Berubah",
+      "refined": "Menjadi lebih tepat",
+      "retained": "Tetap sama, dengan alasan lebih baik",
+      "suspended": "Menangguhkan penilaian — buktinya belum cukup"
+    },
+    "positionShiftClear": "Hapus pilihan",
+    "transferResponse": "Coba di konteks lain",
+    "transferResponseHelp": "Satu pertanyaan opsional untuk menguji apakah gagasan ini dapat diterapkan di situasi baru.",
+    "transferResponsePlaceholder": "Tulis jawaban singkat…",
     "addItem": "Tambah",
     "comparisonTitle": "Titik awal",
     "initialLabel": "Posisi pertama Anda",

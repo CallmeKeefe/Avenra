@@ -42,7 +42,8 @@
     "retry": "Try again",
     "errorTitle": "Something went wrong",
     "open": "Open",
-    "add": "Add"
+    "add": "Add",
+    "optional": "Optional"
   },
   "overview": {
     "eyebrow": "Independent Thinking Mode",
@@ -272,9 +273,19 @@
     "claimPlaceholder": "A narrower statement you may want to test",
     "source": "Where did you encounter this? (optional)",
     "sourcePlaceholder": "URL, title, or brief context",
+    "understanding": "What do you already understand?",
+    "understandingHelp": "In your own words, before you look anything up.",
+    "understandingPlaceholder": "What do you think is going on here?",
+    "assumptions": "What are you assuming?",
+    "assumptionsHelp": "Beliefs you bring to the question that you have not checked yet.",
+    "assumptionsPlaceholder": "Add an assumption…",
+    "addAssumption": "Add assumption",
+    "understandingConfidence": "How confident are you in your current understanding?",
+    "understandingConfidenceHint": "0 means very unsure, 100 means certain.",
     "prompts": [
       "What are you trying to understand?",
       "Is there a specific claim worth testing?",
+      "What do you already assume about this?",
       "Where did you come across this idea?"
     ],
     "hint": "Add a topic, question, or claim to continue."
@@ -435,6 +446,18 @@
     "nextQuestions": "What would you ask next?",
     "nextQuestionsHelp": "Questions that remain open after this inquiry.",
     "nextQuestionsPlaceholder": "Add a question to carry forward…",
+    "positionShift": "Compared with your first position, has your thinking…",
+    "positionShiftHelp": "Optional. There is no right answer — keeping a view with better reasons counts.",
+    "positionShiftOptions": {
+      "changed": "Changed",
+      "refined": "Became more precise",
+      "retained": "Stayed the same, with better reasons",
+      "suspended": "Suspended judgment — the evidence is not enough yet"
+    },
+    "positionShiftClear": "Clear choice",
+    "transferResponse": "Try it in another context",
+    "transferResponseHelp": "One optional question to check whether this idea transfers to a new situation.",
+    "transferResponsePlaceholder": "Write a short answer…",
     "addItem": "Add",
     "comparisonTitle": "Starting point",
     "initialLabel": "Your first position",

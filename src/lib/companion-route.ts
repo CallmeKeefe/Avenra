@@ -11,6 +11,7 @@ import {
   type CompanionStreamEvent,
 } from './companion-ai'
 import { createRateLimiter, type RateLimiter } from './rate-limit'
+import type { MemoryCompanionItem } from './memory'
 
 type CompanionModel = Parameters<typeof streamText>[0]['model']
 
@@ -19,6 +20,10 @@ export interface CompanionRouteDeps {
   resolveModel?: (modelId: CompanionModelId) => CompanionModel
   limiter?: RateLimiter
   onProviderError?: (error: unknown) => void
+  /** Resolves the signed-in learner from request cookies; tests can stub this. */
+  resolveUserId?: (request: Request) => Promise<string | null>
+  /** Loads memories owned by the learner that are active, allowed and unexpired. */
+  loadMemories?: (userId: string, ids: string[]) => Promise<MemoryCompanionItem[]>
 }
 
 const RATE_LIMIT = { limit: 30, windowMs: 5 * 60 * 1000 }
@@ -59,6 +64,10 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     ((error: unknown) => {
       console.error('[companion] provider request failed', describeProviderError(error))
     })
+  // Defaults fail closed: without wired session and storage the route simply
+  // runs without memory context. The real route supplies both dependencies.
+  const resolveUserId = deps.resolveUserId ?? (async () => null)
+  const loadMemories = deps.loadMemories ?? (async () => [])
 
   return async function POST(request: Request): Promise<Response> {
     const decision = limiter.check(clientKey(request))
@@ -84,12 +93,29 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     const parsed = parseCompanionRequest(body)
     if (!parsed.ok) return jsonError(parsed.error, 400)
 
+    // Only a signed-in learner can attach memories, and only memories the
+    // database confirms they own, keep active and allow for Companion.
+    let memories: MemoryCompanionItem[] | undefined
+    if (parsed.value.memoryIds && parsed.value.memoryIds.length > 0) {
+      try {
+        const userId = await resolveUserId(request)
+        if (userId) memories = await loadMemories(userId, parsed.value.memoryIds)
+      } catch (error) {
+        console.error('[companion] memory lookup failed', error instanceof Error ? error.message : 'unknown error')
+      }
+    }
+
     let streamError: unknown = null
     let result: ReturnType<typeof streamText>
     try {
       result = streamText({
         model: resolveModel(parsed.value.modelId),
-        instructions: buildCompanionInstructions(parsed.value.context),
+        instructions: buildCompanionInstructions(
+          parsed.value.context,
+          parsed.value.preferences,
+          parsed.value.mode,
+          memories
+        ),
         messages: parsed.value.messages.map<ModelMessage>((turn) => ({
           role: turn.role,
           content: turn.text,

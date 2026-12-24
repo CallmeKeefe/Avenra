@@ -1,48 +1,21 @@
 'use client'
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { buttonStyles } from '@/components/Button'
-import { ConfidenceMeter } from '@/components/ConfidenceMeter'
 import { LoadingState } from '@/components/EmptyState'
 import { InquiryForm } from '@/components/InquiryForm'
+import { ThinkingLedger } from '@/components/ledger/ThinkingLedger'
 import { PageHeader } from '@/components/PageHeader'
 import { TemporaryNotice } from '@/components/TemporaryNotice'
 import { ReflectionForm } from '@/components/stage/ReflectionForm'
 import { getMostRecentSession, updateSession } from '@/lib/db'
-import { EVIDENCE_LABEL_CLASS } from '@/lib/evidence'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { getTransferPromptKey, getTransferPromptKind } from '@/lib/ledger'
 import { getSessionDisplayTitle } from '@/lib/session-utils'
-import { cn } from '@/lib/utils'
 import type { LearningSession, ReflectStage } from '@/types/session'
-
-function ComparisonItem({
-  label,
-  emphasized = false,
-  children,
-}: {
-  label: string
-  emphasized?: boolean
-  children: ReactNode
-}) {
-  return (
-    <div>
-      <dt className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-        {label}
-      </dt>
-      <dd
-        className={cn(
-          'mt-1.5 whitespace-pre-wrap break-words text-foreground',
-          emphasized ? 'font-serif text-[1.35rem] leading-[1.3]' : 'text-[14px] leading-relaxed'
-        )}
-      >
-        {children}
-      </dd>
-    </div>
-  )
-}
 
 export default function ReflectView() {
   const { t, tList } = useTranslation()
@@ -79,15 +52,7 @@ export default function ReflectView() {
     })
   }, [])
 
-  const initialConfidence = session ? session.think.confidence : ''
-  const finalConfidence = session ? session.reflect.finalConfidence : ''
-  const hasStartingPoint = session
-    ? Boolean(
-        session.think.initialPosition?.trim() ||
-          session.think.rationale?.trim() ||
-          session.think.confidence !== ''
-      )
-    : false
+  const transferPrompt = session ? t(getTransferPromptKey(getTransferPromptKind(session))) : ''
 
   return (
     <AppShell>
@@ -186,71 +151,14 @@ export default function ReflectView() {
               </div>
             ) : null}
 
-            {/* Then / now spread */}
-            <section
-              className="mt-8 overflow-hidden rounded-[20px] border border-border bg-surface shadow-paper"
-              aria-label={`${t('reflectPage.comparisonTitle')} → ${t('reflectPage.comparisonFinal')}`}
-            >
-              <div className="grid md:grid-cols-2">
-                <div className="p-5 sm:p-7">
-                  <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                    <span className="h-px w-5 bg-border-strong" aria-hidden="true" />
-                    {t('reflectPage.comparisonTitle')}
-                  </p>
-                  {hasStartingPoint ? (
-                    <dl className="mt-5 space-y-5">
-                      <ComparisonItem label={t('reflectPage.initialPosition')} emphasized>
-                        {session.think.initialPosition?.trim() || '—'}
-                      </ComparisonItem>
-                      <ComparisonItem label={t('reflectPage.initialRationale')}>
-                        {session.think.rationale?.trim() || '—'}
-                      </ComparisonItem>
-                      <ComparisonItem label={t('reflectPage.initialConfidence')}>
-                        {initialConfidence === ''
-                          ? t('reflectPage.noConfidence')
-                          : `${initialConfidence} / 100`}
-                      </ComparisonItem>
-                    </dl>
-                  ) : (
-                    <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">
-                      {t('reflectPage.comparisonEmpty')}
-                    </p>
-                  )}
-                </div>
-
-                <div className="border-t border-border bg-violet-tint/50 p-5 sm:p-7 md:border-l md:border-t-0">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-accent-strong">
-                      <span className="h-px w-5 bg-accent" aria-hidden="true" />
-                      {t('reflectPage.comparisonFinal')}
-                    </p>
-                    {session.verify.claimLabel ? (
-                      <span
-                        className={cn(
-                          'inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium',
-                          EVIDENCE_LABEL_CLASS[session.verify.claimLabel]
-                        )}
-                      >
-                        {t(`verify.labels.${session.verify.claimLabel}.title`)}
-                      </span>
-                    ) : null}
-                  </div>
-                  <dl className="mt-5 space-y-5">
-                    <ComparisonItem label={t('reflectPage.finalPositionLabel')} emphasized>
-                      {session.reflect.finalPosition?.trim() || '—'}
-                    </ComparisonItem>
-                    <ComparisonItem label={t('reflect.finalRationale')}>
-                      {session.reflect.finalRationale?.trim() || '—'}
-                    </ComparisonItem>
-                    <ComparisonItem label={t('reflectPage.finalConfidenceLabel')}>
-                      {finalConfidence === '' ? t('reflectPage.noConfidence') : `${finalConfidence} / 100`}
-                    </ComparisonItem>
-                  </dl>
-                </div>
-              </div>
-
-              <ConfidenceMeter initial={initialConfidence} final={finalConfidence} />
-            </section>
+            <div className="mt-8">
+              <ThinkingLedger
+                session={session}
+                headingId="reflection-ledger-heading"
+                headingLevel="h2"
+                reflectHref="#reflection-form-heading"
+              />
+            </div>
 
             <section className="mt-12" aria-labelledby="reflection-form-heading">
               <div className="flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-end sm:justify-between">
@@ -265,7 +173,11 @@ export default function ReflectView() {
                 </p>
               </div>
               <div className="mt-6">
-                <ReflectionForm reflect={session.reflect} onUpdate={updateReflection} />
+                <ReflectionForm
+                  reflect={session.reflect}
+                  onUpdate={updateReflection}
+                  transferPrompt={transferPrompt}
+                />
               </div>
             </section>
 

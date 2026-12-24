@@ -17,7 +17,7 @@ import { ListEditor } from '@/components/stage/ListEditor'
 import { NotesEditor } from '@/components/stage/NotesEditor'
 import { SourceListEditor } from '@/components/stage/SourceListEditor'
 import { getMostRecentSession, updateSession } from '@/lib/db'
-import { useTranslation } from '@/lib/i18n/use-translation'
+import { useFeatureText, useTranslation } from '@/lib/i18n/use-translation'
 import { getSessionDisplayTitle } from '@/lib/session-utils'
 import { cn } from '@/lib/utils'
 import type { LearningSession } from '@/types/session'
@@ -56,6 +56,7 @@ function NotebookSection({
 
 export default function InvestigateView() {
   const { t } = useTranslation()
+  const { copy: feature } = useFeatureText()
   const baseId = useId()
   const [session, setSession] = useState<LearningSession | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -111,7 +112,15 @@ export default function InvestigateView() {
           eyebrow={t('investigatePage.eyebrow')}
           title={t('investigatePage.title')}
           description={t('investigatePage.lead')}
-        />
+        >
+          <Link
+            href="/detective"
+            className={buttonStyles({ variant: 'secondary', size: 'md', className: 'mt-5' })}
+          >
+            {feature.dashboard.openDetective}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </PageHeader>
 
         {status === 'loading' ? (
           <LoadingState label={t('common.loading')} rows={3} className="mt-10 max-w-3xl" />

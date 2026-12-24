@@ -10,7 +10,9 @@ import {
   Boxes,
   Brain,
   Compass,
+  Database,
   FileText,
+  FlaskConical,
   Info,
   LayoutDashboard,
   Library,
@@ -19,11 +21,14 @@ import {
   Monitor,
   Moon,
   PenLine,
+  PlugZap,
   Plus,
   Search,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   Sun,
+  UserRound,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -45,8 +50,10 @@ interface NavItem {
 const LEARN_NAV: NavItem[] = [
   { href: '/', labelKey: 'navigation.overview', icon: LayoutDashboard, index: '01' },
   { href: '/think', labelKey: 'navigation.think', icon: Brain, index: '02' },
-  { href: '/investigate', labelKey: 'navigation.investigate', icon: Compass, index: '03' },
-  { href: '/reflect', labelKey: 'navigation.reflect', icon: PenLine, index: '04' },
+  { href: '/arena', labelKey: 'navigation.arena', icon: Sparkles, index: '03' },
+  { href: '/detective', labelKey: 'navigation.detective', icon: FlaskConical, index: '04' },
+  { href: '/investigate', labelKey: 'navigation.investigate', icon: Compass, index: '05' },
+  { href: '/reflect', labelKey: 'navigation.reflect', icon: PenLine, index: '06' },
 ]
 
 const ASSIST_NAV: NavItem[] = [
@@ -59,8 +66,16 @@ const EXPLORE_NAV: NavItem[] = [
   { href: '/library', labelKey: 'navigation.library', icon: Library },
 ]
 
+const PERSONAL_NAV: NavItem[] = [
+  { href: '/dashboard', labelKey: 'navigation.dashboard', icon: LayoutDashboard },
+  { href: '/personalise', labelKey: 'navigation.personalise', icon: SlidersHorizontal },
+  { href: '/memory', labelKey: 'navigation.memory', icon: Database },
+  { href: '/connectors', labelKey: 'navigation.connectors', icon: PlugZap },
+]
+
 const UTILITY_NAV: NavItem[] = [
   { href: '/preferences', labelKey: 'navigation.preferences', icon: SlidersHorizontal },
+  { href: '/account', labelKey: 'navigation.account', icon: UserRound },
   { href: '/about', labelKey: 'navigation.about', icon: Info },
 ]
 
@@ -76,7 +91,23 @@ const MOBILE_TABS: NavItem[] = [
   { href: '/library', labelKey: 'navigation.library', icon: Library },
 ]
 
-const MORE_PATHS = ['/investigate', '/reflect', '/live', '/models', '/preferences', '/about', '/privacy', '/terms']
+const MORE_PATHS = [
+  '/arena',
+  '/detective',
+  '/investigate',
+  '/reflect',
+  '/live',
+  '/models',
+  '/dashboard',
+  '/personalise',
+  '/memory',
+  '/connectors',
+  '/account',
+  '/preferences',
+  '/about',
+  '/privacy',
+  '/terms',
+]
 
 function isNavActive(href: string, pathname: string): boolean {
   if (href === '/') return pathname === '/'
@@ -231,6 +262,15 @@ function SidebarNav({ pathname, onNavigate }: { pathname: string; onNavigate?: (
         <GroupLabel>{t('navigation.explore')}</GroupLabel>
         <ul className="mt-2 space-y-0.5">
           {EXPLORE_NAV.map((item) => (
+            <NavRow key={item.href} item={item} pathname={pathname} onNavigate={onNavigate} variant={variant} />
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-3.5 border-t border-border pt-3">
+        <GroupLabel>{t('navigation.personal')}</GroupLabel>
+        <ul className="mt-2 space-y-0.5">
+          {PERSONAL_NAV.map((item) => (
             <NavRow key={item.href} item={item} pathname={pathname} onNavigate={onNavigate} variant={variant} />
           ))}
         </ul>

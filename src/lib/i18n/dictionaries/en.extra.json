@@ -1,6 +1,7 @@
 {
   "common": {
-    "close": "Close"
+    "close": "Close",
+    "optional": "Optional"
   },
   "command": {
     "title": "Quick jump",
@@ -19,7 +20,15 @@
     "learn": "Learn",
     "assist": "Assist",
     "explore": "Explore",
+    "personal": "Personal",
     "system": "System",
+    "arena": "Opinion Arena",
+    "detective": "Media Detective",
+    "dashboard": "Dashboard",
+    "personalise": "Personalisation",
+    "memory": "Memory",
+    "connectors": "Connectors",
+    "account": "Account",
     "companion": "Companion",
     "live": "Live",
     "models": "Models",
@@ -470,6 +479,121 @@
     "termsTitle": "The terms for using Avenra.",
     "termsLead": "A plain-language agreement for a learning prototype that is still being built."
   },
+  "ledger": {
+    "eyebrow": "Thinking Ledger",
+    "title": "How your thinking is developing",
+    "lead": "Your own words, kept as you wrote them: what you thought before, what you discovered, and how your thinking changed.",
+    "preservedNote": "Your notes are shown exactly as you wrote them. Avenra never rewrites learner notes.",
+    "learnerLabel": "Written by you",
+    "viewLabel": "Workspace view",
+    "tabStage": "Stage",
+    "tabLedger": "Ledger",
+    "progressLabel": "{count} of {total} stages have thinking recorded",
+    "stageRecorded": "{stage}: thinking recorded",
+    "stageNotRecorded": "{stage}: not recorded yet",
+    "completed": "Inquiry complete",
+    "editStage": "Edit in {stage}",
+    "editLinks": "Keep working in",
+    "columns": {
+      "before": {
+        "eyebrow": "Before",
+        "title": "My thinking before",
+        "empty": "No starting thinking recorded yet."
+      },
+      "discovered": {
+        "eyebrow": "Discovered",
+        "title": "What I discovered",
+        "empty": "No evidence or challenges recorded yet."
+      },
+      "now": {
+        "eyebrow": "Now",
+        "title": "My thinking now",
+        "empty": "No final thinking recorded yet."
+      }
+    },
+    "entries": {
+      "understanding": "What I understood at first",
+      "understandingConfidence": "Confidence in my understanding",
+      "initialPosition": "Initial position",
+      "rationale": "Why I thought so",
+      "confidence": "Initial confidence",
+      "whatWouldChangeMind": "What would change my mind",
+      "attempt": "My first attempt",
+      "uncertainty": "Where I was unsure",
+      "investigableQuestions": "Questions I wanted to investigate",
+      "notes": "Working notes",
+      "counterarguments": "Counterarguments considered",
+      "alternativeExplanations": "Alternative explanations",
+      "claim": "Narrow claim",
+      "evidenceLabel": "Evidence label",
+      "justification": "Why I chose this label",
+      "sourcesVerified": "Sources I checked",
+      "decisiveEvidence": "Evidence that mattered most",
+      "finalPosition": "Where I landed",
+      "finalRationale": "Why I landed there",
+      "finalConfidence": "Final confidence",
+      "positionShift": "Did my position change?",
+      "keyInsights": "What I learned",
+      "remainingUncertainty": "What still feels uncertain",
+      "nextQuestions": "What I would investigate next",
+      "revisits": "Revisited later"
+    },
+    "positionShift": {
+      "changed": "It changed",
+      "refined": "It became more precise",
+      "retained": "I kept it, with better reasons",
+      "suspended": "I suspended judgment — the evidence is not enough yet"
+    },
+    "sources": {
+      "title": "Sources I collected",
+      "count": "{count} sources",
+      "countOne": "1 source",
+      "empty": "No sources added yet. Add one in Investigate.",
+      "untitled": "Untitled source",
+      "publisherLabel": "Publisher",
+      "dateLabel": "Date",
+      "excerptLabel": "Relevant excerpt",
+      "relevanceLabel": "Why it matters",
+      "limitationsLabel": "Limitations",
+      "visitedLabel": "Open source"
+    },
+    "assumptions": {
+      "title": "Assumptions",
+      "help": "What you assumed at the start, beside what you now question.",
+      "initial": "What I assumed at the start",
+      "revised": "What changed",
+      "initialEmpty": "No starting assumptions recorded.",
+      "revisedEmpty": "No assumptions revised yet.",
+      "notChallenged": "Not every assumption has to change. Recording one you tested and kept is useful too."
+    },
+    "transfer": {
+      "eyebrow": "Transfer",
+      "title": "Try it in another context",
+      "optional": "Optional",
+      "promptLabel": "Avenra prompt",
+      "promptNote": "Written guidance — not AI-generated.",
+      "promptClaim": "Imagine you met a similar claim in a different subject or situation. What would you check first before accepting it?",
+      "promptTopic": "Imagine a friend brought a similar question in a different situation. How would you work it out, and what would you check first?",
+      "promptDefault": "Think of a different subject or situation where this way of thinking could help. What would you do the same way, and what would you check first?",
+      "responseLabel": "Your answer",
+      "responseEmpty": "Not answered yet — this is optional.",
+      "action": "Answer in Reflect",
+      "opportunitiesLabel": "Places I could apply this"
+    },
+    "companion": {
+      "eyebrow": "AI coaching",
+      "title": "Test this with Companion",
+      "body": "Companion is AI coaching. It only sees the inquiry fields you attach, and it cannot edit or replace your ledger. If the configured AI provider is unavailable, Companion says so instead of guessing.",
+      "action": "Open Companion",
+      "learner": "Your ledger is learner-authored",
+      "ai": "Companion replies are AI-generated"
+    },
+    "empty": {
+      "title": "Your ledger will fill in as you think.",
+      "body": "Record what you currently understand or assume in Encounter. As you reason, investigate and reflect, your own words appear here — before, discovered and now.",
+      "action": "Continue in Encounter"
+    }
+  },
   "skeletons": {
     "dashboard": "Loading your workspace…",
     "library": "Loading your library…",
@@ -481,5 +605,17 @@
     "reflect": "Loading reflection…",
     "workspace": "Loading inquiry…",
     "legal": "Loading document…"
+  },
+  "memoryPanel": {
+    "title": "Memory",
+    "body": "Only memories you marked as allowed can be shared. Choose which ones Companion may use in this conversation.",
+    "useToggle": "Use approved memories in this chat",
+    "selected": "{count} of {total} included",
+    "emptyTitle": "No approved memories",
+    "emptyBody": "Open Memory to write a note and allow Companion to use it. Nothing is remembered automatically.",
+    "signedOutTitle": "Sign in to use memory",
+    "signedOutBody": "Memories are saved to your account. Sign in to choose which notes Companion may use.",
+    "manage": "Manage memory",
+    "includedNote": "Included memories are sent as reference data with your next message. You can change this at any time."
   }
 }

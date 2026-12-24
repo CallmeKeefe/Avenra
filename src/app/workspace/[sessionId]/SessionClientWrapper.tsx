@@ -6,12 +6,13 @@ import { AlertCircle, FileQuestion, Plus } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button, buttonStyles } from '@/components/Button'
 import { LoadingState } from '@/components/EmptyState'
+import { ThinkingLedger } from '@/components/ledger/ThinkingLedger'
 import SessionHeader from './SessionHeader'
 import { getSession, updateSession, type LearningSession } from '@/lib/db'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { isStageId } from '@/lib/session-utils'
 import { type StageId, STAGE_ORDER } from '@/types/session'
-import { WorkspaceProvider, useWorkspace } from './WorkspaceContext'
+import { WorkspaceProvider, useWorkspace, type WorkspaceView } from './WorkspaceContext'
 import EncounterStageComponent from './stages/EncounterStage'
 import ThinkStageComponent from './stages/ThinkStage'
 import AttemptStageComponent from './stages/AttemptStage'
@@ -28,6 +29,11 @@ function readStageFromHash(): StageId | null {
   if (typeof window === 'undefined') return null
   const hash = window.location.hash.replace('#', '')
   return isStageId(hash) ? hash : null
+}
+
+function readViewFromHash(): WorkspaceView | null {
+  if (typeof window === 'undefined') return null
+  return window.location.hash.replace('#', '') === 'ledger' ? 'ledger' : null
 }
 
 /**
@@ -142,27 +148,71 @@ function StageArea({
   }
 }
 
-function StageFocusManager() {
+function StageFocusManager({ view }: { view: WorkspaceView }) {
   const { currentStage } = useWorkspace()
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0 })
-    document.getElementById(`stage-title-${currentStage}`)?.focus({ preventScroll: true })
-  }, [currentStage])
+    const targetId = view === 'ledger' ? 'ledger-title' : `stage-title-${currentStage}`
+    document.getElementById(targetId)?.focus({ preventScroll: true })
+  }, [currentStage, view])
 
   return null
+}
+
+function WorkspaceBody({
+  session,
+  setSession,
+  view,
+  setView,
+}: {
+  session: LearningSession
+  setSession: React.Dispatch<React.SetStateAction<LearningSession>>
+  view: WorkspaceView
+  setView: (view: WorkspaceView) => void
+}) {
+  const { setCurrentStage } = useWorkspace()
+
+  const handleGoToStage = useCallback(
+    (stage: StageId) => {
+      setCurrentStage(stage)
+      setView('stage')
+    },
+    [setCurrentStage, setView]
+  )
+
+  return (
+    <>
+      <StageFocusManager view={view} />
+      <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pb-12 lg:px-10 lg:pb-16 lg:pt-8">
+        <SessionHeader session={session} view={view} onViewChange={setView} />
+        <div className="mt-8">
+          {view === 'ledger' ? (
+            <div id="workspace-view-panel-ledger" className="fade-in">
+              <ThinkingLedger session={session} onGoToStage={handleGoToStage} headingLevel="h1" />
+            </div>
+          ) : (
+            <StageArea session={session} setSession={setSession} />
+          )}
+        </div>
+      </div>
+    </>
+  )
 }
 
 function SessionWorkspace({
   sessionId,
   initialSession,
   initialStage,
+  initialView,
 }: {
   sessionId: string
   initialSession: LearningSession
   initialStage: StageId
+  initialView: WorkspaceView
 }) {
   const [session, setSession] = useState<LearningSession>(initialSession)
+  const [view, setView] = useState<WorkspaceView>(initialView)
 
   // Persist every change to the temporary in-memory adapter (lost on reload).
   useEffect(() => {
@@ -175,13 +225,7 @@ function SessionWorkspace({
 
   return (
     <WorkspaceProvider initialStage={initialStage} onStageChange={handleStageNavigation}>
-      <StageFocusManager />
-      <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pb-12 lg:px-10 lg:pb-16 lg:pt-8">
-        <SessionHeader session={session} />
-        <div className="mt-9">
-          <StageArea session={session} setSession={setSession} />
-        </div>
-      </div>
+      <WorkspaceBody session={session} setSession={setSession} view={view} setView={setView} />
     </WorkspaceProvider>
   )
 }
@@ -190,6 +234,7 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
   const { t } = useTranslation()
   const [session, setSession] = useState<LearningSession | null>(null)
   const [initialStage, setInitialStage] = useState<StageId>('encounter')
+  const [initialView, setInitialView] = useState<WorkspaceView>('stage')
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState(false)
 
@@ -205,8 +250,10 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
       }
       const hashStage = readStageFromHash()
       const startingStage = hashStage ?? data.currentStage
+      const hashView = readViewFromHash()
       setSession(hashStage && hashStage !== data.currentStage ? { ...data, currentStage: hashStage } : data)
       setInitialStage(startingStage)
+      setInitialView(hashView ?? 'stage')
     } catch (error) {
       console.error('[v0] Failed to load session:', error)
       setLoadError(true)
@@ -261,7 +308,12 @@ export default function SessionClientWrapper({ sessionId }: SessionClientWrapper
           </div>
         </div>
       ) : (
-        <SessionWorkspace sessionId={sessionId} initialSession={session} initialStage={initialStage} />
+        <SessionWorkspace
+          sessionId={sessionId}
+          initialSession={session}
+          initialStage={initialStage}
+          initialView={initialView}
+        />
       )}
     </AppShell>
   )

@@ -73,7 +73,7 @@ export function ConfidenceMeter({ initial, final, className }: ConfidenceMeterPr
         : t('reflectPage.confidenceChange', { delta: `${delta > 0 ? '+' : ''}${delta}` })
 
   return (
-    <div className={cn('border-t border-border bg-violet-tint/40 px-5 py-5 sm:px-7', className)}>
+    <div className={cn('bg-violet-tint/40 px-5 py-5 sm:px-7', className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           {t('reflectPage.confidenceTitle')}

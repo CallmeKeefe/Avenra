@@ -1,6 +1,7 @@
 {
   "common": {
-    "close": "Tutup"
+    "close": "Tutup",
+    "optional": "Opsional"
   },
   "command": {
     "title": "Lompat cepat",
@@ -19,7 +20,15 @@
     "learn": "Belajar",
     "assist": "Bantuan",
     "explore": "Jelajahi",
+    "personal": "Pribadi",
     "system": "Sistem",
+    "arena": "Arena Opini",
+    "detective": "Detektif Media",
+    "dashboard": "Dasbor",
+    "personalise": "Personalisasi",
+    "memory": "Memori",
+    "connectors": "Konektor",
+    "account": "Akun",
     "companion": "Pendamping",
     "live": "Langsung",
     "models": "Model",
@@ -470,6 +479,121 @@
     "termsTitle": "Ketentuan penggunaan Avenra.",
     "termsLead": "Kesepakatan berbahasa sederhana untuk prototipe belajar yang masih dikembangkan."
   },
+  "ledger": {
+    "eyebrow": "Catatan Berpikir",
+    "title": "Bagaimana pemikiran Anda berkembang",
+    "lead": "Kata-kata Anda sendiri, disimpan seperti saat Anda menulisnya: apa yang Anda pikirkan sebelumnya, apa yang Anda temukan, dan bagaimana pemikiran Anda berubah.",
+    "preservedNote": "Catatan Anda ditampilkan persis seperti yang Anda tulis. Avenra tidak pernah menulis ulang catatan pelajar.",
+    "learnerLabel": "Ditulis oleh Anda",
+    "viewLabel": "Tampilan ruang kerja",
+    "tabStage": "Tahap",
+    "tabLedger": "Catatan",
+    "progressLabel": "{count} dari {total} tahap sudah memiliki catatan berpikir",
+    "stageRecorded": "{stage}: ada catatan berpikir",
+    "stageNotRecorded": "{stage}: belum ada catatan",
+    "completed": "Penelusuran selesai",
+    "editStage": "Ubah di {stage}",
+    "editLinks": "Lanjutkan bekerja di",
+    "columns": {
+      "before": {
+        "eyebrow": "Sebelum",
+        "title": "Pemikiran saya sebelumnya",
+        "empty": "Belum ada pemikiran awal yang dicatat."
+      },
+      "discovered": {
+        "eyebrow": "Ditemukan",
+        "title": "Apa yang saya temukan",
+        "empty": "Belum ada bukti atau tantangan yang dicatat."
+      },
+      "now": {
+        "eyebrow": "Sekarang",
+        "title": "Pemikiran saya sekarang",
+        "empty": "Belum ada pemikiran akhir yang dicatat."
+      }
+    },
+    "entries": {
+      "understanding": "Apa yang awalnya saya pahami",
+      "understandingConfidence": "Keyakinan pada pemahaman saya",
+      "initialPosition": "Posisi awal",
+      "rationale": "Mengapa saya berpikir begitu",
+      "confidence": "Keyakinan awal",
+      "whatWouldChangeMind": "Apa yang akan mengubah pikiran saya",
+      "attempt": "Upaya pertama saya",
+      "uncertainty": "Bagian yang membuat saya ragu",
+      "investigableQuestions": "Pertanyaan yang ingin saya selidiki",
+      "notes": "Catatan kerja",
+      "counterarguments": "Argumen tandingan yang dipertimbangkan",
+      "alternativeExplanations": "Penjelasan alternatif",
+      "claim": "Klaim sempit",
+      "evidenceLabel": "Label bukti",
+      "justification": "Mengapa saya memilih label ini",
+      "sourcesVerified": "Sumber yang saya periksa",
+      "decisiveEvidence": "Bukti yang paling berpengaruh",
+      "finalPosition": "Posisi saya sekarang",
+      "finalRationale": "Mengapa saya berakhir di sana",
+      "finalConfidence": "Keyakinan akhir",
+      "positionShift": "Apakah posisi saya berubah?",
+      "keyInsights": "Apa yang saya pelajari",
+      "remainingUncertainty": "Apa yang masih belum jelas",
+      "nextQuestions": "Apa yang ingin saya selidiki berikutnya",
+      "revisits": "Ditinjau kembali nanti"
+    },
+    "positionShift": {
+      "changed": "Berubah",
+      "refined": "Menjadi lebih tepat",
+      "retained": "Tetap, dengan alasan lebih baik",
+      "suspended": "Menangguhkan penilaian — buktinya belum cukup"
+    },
+    "sources": {
+      "title": "Sumber yang saya kumpulkan",
+      "count": "{count} sumber",
+      "countOne": "1 sumber",
+      "empty": "Belum ada sumber. Tambahkan di Telusuri.",
+      "untitled": "Sumber tanpa judul",
+      "publisherLabel": "Penerbit",
+      "dateLabel": "Tanggal",
+      "excerptLabel": "Kutipan relevan",
+      "relevanceLabel": "Mengapa ini penting",
+      "limitationsLabel": "Keterbatasan",
+      "visitedLabel": "Buka sumber"
+    },
+    "assumptions": {
+      "title": "Asumsi",
+      "help": "Apa yang Anda asumsikan di awal, di samping apa yang kini Anda pertanyakan.",
+      "initial": "Asumsi saya di awal",
+      "revised": "Apa yang berubah",
+      "initialEmpty": "Belum ada asumsi awal yang dicatat.",
+      "revisedEmpty": "Belum ada asumsi yang direvisi.",
+      "notChallenged": "Tidak semua asumsi harus berubah. Mencatat asumsi yang Anda uji dan pertahankan juga berguna."
+    },
+    "transfer": {
+      "eyebrow": "Transfer",
+      "title": "Coba di konteks lain",
+      "optional": "Opsional",
+      "promptLabel": "Pertanyaan Avenra",
+      "promptNote": "Panduan tertulis — bukan buatan AI.",
+      "promptClaim": "Bayangkan Anda menemukan klaim serupa di mata pelajaran atau situasi lain. Apa yang pertama kali Anda periksa sebelum menerimanya?",
+      "promptTopic": "Bayangkan seorang teman membawa pertanyaan serupa dalam situasi lain. Bagaimana Anda akan menelusurinya, dan apa yang pertama kali Anda periksa?",
+      "promptDefault": "Pikirkan mata pelajaran atau situasi lain tempat cara berpikir ini dapat membantu. Apa yang akan Anda lakukan dengan cara yang sama, dan apa yang akan Anda periksa lebih dulu?",
+      "responseLabel": "Jawaban Anda",
+      "responseEmpty": "Belum dijawab — ini opsional.",
+      "action": "Jawab di Refleksi",
+      "opportunitiesLabel": "Tempat saya dapat menerapkannya"
+    },
+    "companion": {
+      "eyebrow": "Pendampingan AI",
+      "title": "Uji ini bersama Companion",
+      "body": "Companion adalah pendamping AI. Ia hanya melihat bidang penelusuran yang Anda lampirkan, dan tidak dapat mengubah atau mengganti catatan Anda. Jika penyedia AI yang dikonfigurasi tidak tersedia, Companion akan mengatakannya daripada menebak.",
+      "action": "Buka Companion",
+      "learner": "Catatan Anda ditulis oleh Anda",
+      "ai": "Balasan Companion dihasilkan AI"
+    },
+    "empty": {
+      "title": "Catatan Anda akan terisi seiring Anda berpikir.",
+      "body": "Catat apa yang saat ini Anda pahami atau asumsikan di Tahap Temukan. Saat Anda bernalar, menyelidiki, dan merefleksikan, kata-kata Anda sendiri akan muncul di sini — sebelumnya, ditemukan, dan sekarang.",
+      "action": "Lanjutkan di Temukan"
+    }
+  },
   "skeletons": {
     "dashboard": "Memuat ruang kerja Anda…",
     "library": "Memuat pustaka Anda…",
@@ -481,5 +605,17 @@
     "reflect": "Memuat refleksi…",
     "workspace": "Memuat penelusuran…",
     "legal": "Memuat dokumen…"
+  },
+  "memoryPanel": {
+    "title": "Memori",
+    "body": "Hanya memori yang kamu tandai diizinkan yang dapat dibagikan. Pilih mana yang boleh dipakai Companion dalam percakapan ini.",
+    "useToggle": "Pakai memori yang disetujui di obrolan ini",
+    "selected": "{count} dari {total} disertakan",
+    "emptyTitle": "Belum ada memori yang disetujui",
+    "emptyBody": "Buka Memori untuk menulis catatan dan mengizinkan Companion memakainya. Tidak ada yang diingat secara otomatis.",
+    "signedOutTitle": "Masuk untuk memakai memori",
+    "signedOutBody": "Memori disimpan di akunmu. Masuk untuk memilih catatan mana yang boleh dipakai Companion.",
+    "manage": "Kelola memori",
+    "includedNote": "Memori yang disertakan dikirim sebagai data rujukan bersama pesanmu berikutnya. Kamu bisa mengubahnya kapan saja."
   }
 }

@@ -11,6 +11,7 @@ import en from './dictionaries/en.json'
 import id from './dictionaries/id.json'
 import enExtra from './dictionaries/en.extra.json'
 import idExtra from './dictionaries/id.extra.json'
+import { FEATURE_TEXT, type FeatureText } from './feature-text'
 
 type Language = 'en' | 'id'
 
@@ -113,6 +114,12 @@ export function useTranslation() {
   )
 
   return { t, tList, language, setLanguage }
+}
+
+/** Typed copy for the Phase 1 product areas (Opinion Arena, Media Detective, Personalisation, Dashboard, prototypes). */
+export function useFeatureText(): { copy: FeatureText; language: Language } {
+  const { language } = useTranslation()
+  return { copy: FEATURE_TEXT[language] ?? FEATURE_TEXT.en, language }
 }
 
 export type { Language }

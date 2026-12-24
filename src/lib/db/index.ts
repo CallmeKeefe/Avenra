@@ -34,6 +34,8 @@ export async function createSession(input: NewSessionInput = {}): Promise<Learni
     challenge: { stage: 'challenge' },
     verify: { stage: 'verify' },
     reflect: { stage: 'reflect', finalConfidence: '' },
+    ...(input.origin ? { origin: input.origin } : {}),
+    ...(input.caseId ? { caseId: input.caseId } : {}),
   }
 
   sessions.set(session.id, session)

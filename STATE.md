@@ -6,7 +6,18 @@ Design and product-area pass on `feature/warm-editorial-redesign` (PR #8 branch,
 
 **VERIFICATION (local, 2026-12-23):** `npx tsc --noEmit` passes, `npm run lint` passes with zero warnings, `npm test -- --ci` passes (4 suites, 44 tests), `npm run build` passes (Next.js 15 production build). Browser checks in the sandbox browser covered Overview, workspace creation and Encounter, Knowledge Library, Companion (message, agent-state preview with Allow, dialog focus), Model Library (filters, search, detail sheet), Live (capture permission/unavailable states), the voice panel, Settings (theme switching light/dark/system, tabs), Privacy, command menu (⌘K), the mobile drawer and viewports 390×844, 749×549 and 1366×900 with no console errors or horizontal overflow. Remote CI status for this branch has not been re-checked from here.
 
-**HONEST BOUNDARIES:** Companion has no AI provider connected (OQ-1 open) and returns a status note instead of generated text; its agent-state walkthrough is labelled "Scripted preview". Live capture is real browser capture (camera/mic/screen), with no model interpreting it, no recording and no upload; transcription is labelled not connected. The Model Library is a design preview — local AI remains deferred (D-012), downloads are disabled and there is no fake progress. Knowledge Library shows only real in-memory session data. Legal pages are starter documents pending human/legal review.
+**VERIFICATION (local, 2026-12-24, Companion provider pass):** `npx tsc --noEmit`, `npm run lint` (zero warnings), `npm test -- --ci` (4 suites, 64 tests) and `npm run build` pass. The real `POST /api/companion` rejects invalid input with 400 and maps the current Gateway billing failure to a safe 502 `provider_unavailable` response (no provider detail leaked). In the sandbox browser: model switching, thread sheet, error + retry, stop generation, attached-inquiry context payload, light/dark themes and 390×844 layout were checked. Because the live model call is blocked by billing, the successful streaming path was exercised in the browser with a stubbed NDJSON response and separately in unit tests; it has not yet been confirmed against a billed Gateway call.
+
+## Companion AI provider connection (2026-12-24)
+
+- Connected Companion to Vercel AI Gateway with the Vercel AI SDK (`ai` 7.1.20, server-side only). `src/app/api/companion/route.ts` delegates to `src/lib/companion-route.ts`, which validates requests, applies a best-effort per-instance rate limit, and streams newline-delimited `delta` events ending in `done` or `error`.
+- Allowlisted models (`src/lib/companion.ts`): Claude Haiku 5.5 (default), Claude Sonnet 5.5 and GPT 5.4 Mini. The model sheet lists the real provider and models; each assistant message is labelled with the model that answered.
+- A learning-coach system prompt (`src/lib/companion-ai.ts`) keeps replies Socratic, marks uncertainty, forbids invented citations or claims of browsing/tools, and wraps attached inquiry data as escaped JSON reference data. Only the whitelisted inquiry fields (`buildCompanionContext`) are sent; sources, notes and session metadata are never included.
+- The Companion UI now streams real replies with safe Markdown rendering (`react-markdown` + `remark-gfm`, no raw HTML), Stop, Try again, in-tab threads, attachment status and a live "How this reply runs" panel replacing the old scripted agent preview. English and Indonesian copy were updated; Indonesian strings are AI-drafted and await human review (D-010).
+- D-017 records the provider choice. OQ-1 is resolved for the prototype; D-006 (storage) and D-012 (local AI) are unchanged, and threads remain in memory only.
+- **Blocker:** Vercel AI Gateway rejects model requests from this workspace's Vercel team with HTTP 403: "To use free AI Gateway credit, add a credit card in the Vercel dashboard." The app fails closed and no generated reply is available until billing is enabled on the Vercel team (or a funded Gateway credential is supplied by the deployment).
+
+**HONEST BOUNDARIES:** Companion now streams replies from allowlisted models through Vercel AI Gateway (AI SDK 7), but live generation is blocked in this workspace: Gateway returns HTTP 403 asking the Vercel team to add a credit card before AI Gateway credit can be used, so the UI shows a labelled provider-unavailable error with retry. Companion has no web search, source reading or tools; its attachment panel lists exactly what is shared (thread messages plus the attached inquiry's title, stage and written notes). Threads remain in-tab memory only and clear on reload. Live capture is real browser capture (camera/mic/screen), with no model interpreting it, no recording and no upload; transcription is labelled not connected. The Model Library is a design preview — local AI remains deferred (D-012), downloads are disabled and there is no fake progress. Knowledge Library shows only real in-memory session data. Legal pages are starter documents pending human/legal review.
 
 ## Design and product-area pass (2026-12-23)
 
@@ -40,7 +51,8 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 ## Current known limitations
 
-- No remote AI provider selected or configured; D-012 defers local AI only, not the remote-provider decision.
+- Companion uses Vercel AI Gateway (D-017), but the Vercel team currently has no AI Gateway credit: model calls return HTTP 403 ("add a credit card") and the UI shows a provider-unavailable error until billing is enabled. Local AI remains deferred (D-012).
+- The Gateway rate limit on `/api/companion` is per server instance (in-memory), not a global quota; provider spend caps should also be configured in Vercel before public launch.
 - No evidence retrieval provider selected (deferred to post-MVP).
 - Vercel GitHub integration provides PR preview deployments; production domain/alias and production deployment status have not been independently verified.
 - ESLint currently applies core rules to JavaScript configuration files; TypeScript/TSX are typechecked with tsc, but TypeScript-aware ESLint rules are not configured. Confirm the latest CI run passes all configured checks.
@@ -68,6 +80,7 @@ Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note:
 | D-013 No analytics/trackers | Accepted | Privacy-first default |
 | D-014 Seven-stage model | Accepted | Canonical workflow |
 | D-015 Hybrid interaction | Accepted | Guided + flexible notebook |
+| D-017 Vercel AI Gateway for Companion | Accepted for prototype | Server-side AI SDK 7 streaming with allowlisted models; live generation awaits Gateway billing |
 | D-016 Three-dimensional success | Accepted | Independent reasoning, evidence literacy, retention/transfer |
 
 **Unresolved Canonical Questions:**

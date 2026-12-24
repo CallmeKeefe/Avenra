@@ -106,3 +106,9 @@ Evaluate Avenra through three dimensions:
 
 Engagement, session duration, and time spent are not learning-outcome metrics.
 Define future evaluation around demonstrated learning outcomes, not usage volume.
+
+## D-017 — Vercel AI Gateway for Companion (remote AI provider)
+
+**Status:** Accepted for the prototype (owner requested connecting an AI provider on 2026-12-24; owner review pending)
+
+Companion generates replies through Vercel AI Gateway using the Vercel AI SDK, server-side only, with an allowlisted set of models (Claude Haiku 5.5 default, Claude Sonnet 5.5, GPT 5.4 Mini). The deployed app authenticates with the Vercel deployment's OIDC token; no provider secret is exposed to the browser. Local AI remains deferred (D-012) and conversation storage remains unresolved (D-006), so threads stay in tab memory. Gateway billing must be enabled on the Vercel team before live replies can be generated; until then the API fails closed with a safe provider-unavailable error. This resolves OQ-1 for the prototype, not the longer-term provider comparison.

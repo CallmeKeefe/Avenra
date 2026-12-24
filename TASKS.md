@@ -75,7 +75,9 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P1 — Add clearly labelled preview surfaces: Companion, Live capture, Model Library, Knowledge Library upgrade, Settings, Privacy & Terms.
 - [x] P1 — Add reference analysis, design-system v3 and a future iOS design specification.
 - [ ] P1 — Owner review of the redesign, brand mark and legal starter copy (legal review by a qualified adult before public release).
-- [ ] P1 — Connect an approved AI provider (OQ-1) behind the transparent Companion states and permission prompts; keep previews truthful until then.
+- [x] P1 — Connect an approved AI provider (OQ-1) behind the transparent Companion states (2026-12-24: Vercel AI Gateway via AI SDK 7 with allowlisted models; no tools or fake states).
+- [ ] P0 — Enable AI Gateway billing on the Vercel team (or provide a funded Gateway credential) and confirm one live streamed reply end-to-end; calls currently return HTTP 403 "add a credit card".
+- [ ] P1 — Owner review of the Companion provider copy, model allowlist and Indonesian strings.
 - [ ] P1 — Re-check the current Apple HIG against `docs/iOS_DESIGN_SPEC.md` before any native work begins.
 - [ ] P2 — Decide storage (D-006); then persistent collections and session continuity.
 

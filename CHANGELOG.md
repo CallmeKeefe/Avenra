@@ -4,6 +4,14 @@ All notable project changes are recorded here.
 
 ## [Unreleased]
 
+### Companion connected to Vercel AI Gateway (2026-12-24, `feature/warm-editorial-redesign`)
+
+- Added `POST /api/companion` using the Vercel AI SDK and Vercel AI Gateway: server-side allowlisted models (Claude Haiku 5.5 default, Claude Sonnet 5.5, GPT 5.4 Mini), a learning-coach system prompt, strict request validation, a best-effort in-memory per-client rate limit, streamed newline-delimited responses and safe error mapping (no provider detail leaked).
+- Rebuilt the Companion conversation surface around real streaming replies: Stop, Try again, in-tab threads, model picker with provider status, safe Markdown rendering (`react-markdown` + `remark-gfm`, no raw HTML), per-message model labels and attached-inquiry context limited to whitelisted fields.
+- Replaced the scripted agent preview with a live "How this reply runs" panel that reports the real request state and an honest list of capabilities: no web search, no source reading, no persistence after reload.
+- Updated English and Indonesian Companion copy (AI-drafted Indonesian awaits human review), documentation (`STATE.md`, `TASKS.md`, `DECISIONS.md` D-017, `CHANGELOG.md`, `AI_USAGE.md`, `docs/PRODUCT_SPEC_V1.md` OQ-1) and tests (64 tests, including request validation, prompt/context framing, rate limiting and streaming route behaviour).
+- Known blocker: AI Gateway calls from this workspace return HTTP 403 asking the Vercel team to add a credit card for AI Gateway credit. The API fails closed with `provider_unavailable`; live replies require enabling Gateway billing.
+
 ### Master redesign — Field Journal v2/v3 and product areas (2026-12-23, `feature/warm-editorial-redesign`, PR #8)
 
 - Rebuilt the interface on the "Field Journal" (Warm Interactive Editorial v2) system — warm ivory paper, aubergine ink instruments, muted violet/teal/sand, DM Serif Display + Inter — across Overview, the seven-stage workspace, Investigate, Reflect, Library, Preferences, About, error/not-found states and both dictionaries.

@@ -15,14 +15,14 @@ import {
   Boxes,
   ChevronDown,
   History,
-  Laptop,
   LoaderCircle,
   Mic,
   Paperclip,
   Plus,
+  RotateCcw,
   Send,
-  Server,
   ShieldCheck,
+  Square,
   Trash2,
   X,
 } from 'lucide-react'
@@ -33,17 +33,26 @@ import { Dialog } from '@/components/Dialog'
 import { BrandMark } from '@/components/Logo'
 import { Notice } from '@/components/Notice'
 import { PageHeader } from '@/components/PageHeader'
-import { Skeleton } from '@/components/Skeleton'
 import { Textarea } from '@/components/Textarea'
 import { ActivityPanel } from '@/components/companion/ActivityPanel'
+import { AssistantMarkdown } from '@/components/companion/AssistantMarkdown'
 import { ContextPanel } from '@/components/companion/ContextPanel'
 import {
-  AGENT_SEQUENCE,
-  currentAgentStep,
-  isFinalStep,
-  isPermissionStep,
-  type PreviewPhase,
+  COMPANION_MODELS,
+  COMPANION_PROVIDER_NAME,
+  DEFAULT_COMPANION_MODEL,
+  getCompanionModel,
+  type CompanionActivityPhase,
+  type CompanionModelId,
 } from '@/lib/companion'
+import {
+  COMPANION_MAX_MESSAGE_CHARS,
+  buildCompanionContext,
+  trimCompanionHistory,
+  type CompanionChatTurn,
+  type CompanionErrorCode,
+  type CompanionStreamEvent,
+} from '@/lib/companion-ai'
 import { getMostRecentSession } from '@/lib/db'
 import { deriveSessionTitle, getSessionDisplayTitle } from '@/lib/session-utils'
 import { useTranslation } from '@/lib/i18n/use-translation'
@@ -52,8 +61,12 @@ import type { LearningSession } from '@/types/session'
 
 interface CompanionMessage {
   id: string
-  role: 'user' | 'system'
-  text?: string
+  role: 'user' | 'assistant'
+  text: string
+  status: 'complete' | 'streaming' | 'error'
+  modelId?: CompanionModelId
+  errorCode?: CompanionErrorCode
+  stopped?: boolean
 }
 
 interface CompanionThread {
@@ -69,12 +82,38 @@ const STARTER_KEYS = [
   'companion.starter4',
 ] as const
 
+const ERROR_COPY: Record<CompanionErrorCode, { title: string; body: string }> = {
+  invalid_request: { title: 'companion.errorInvalidTitle', body: 'companion.errorInvalidBody' },
+  rate_limited: { title: 'companion.errorRateTitle', body: 'companion.errorRateBody' },
+  provider_unavailable: { title: 'companion.errorProviderTitle', body: 'companion.errorProviderBody' },
+  network: { title: 'companion.errorNetworkTitle', body: 'companion.errorNetworkBody' },
+}
+
+function newId(): string {
+  return crypto.randomUUID()
+}
+
+function errorCodeFromStatus(status: number): CompanionErrorCode {
+  if (status === 429) return 'rate_limited'
+  if (status === 400 || status === 413) return 'invalid_request'
+  return 'provider_unavailable'
+}
+
+function toChatHistory(messages: CompanionMessage[]): CompanionChatTurn[] {
+  return trimCompanionHistory(
+    messages
+      .filter((message) => message.text.length > 0 && message.status === 'complete')
+      .map((message) => ({ role: message.role, text: message.text }))
+  )
+}
+
 export default function CompanionView() {
   const { t } = useTranslation()
 
   const [threads, setThreads] = useState<CompanionThread[]>([])
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null)
   const [composer, setComposer] = useState('')
+  const [modelId, setModelId] = useState<CompanionModelId>(DEFAULT_COMPANION_MODEL)
 
   const [sessionStatus, setSessionStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [session, setSession] = useState<LearningSession | undefined>(undefined)
@@ -83,15 +122,33 @@ export default function CompanionView() {
   const [threadsOpen, setThreadsOpen] = useState(false)
   const [modelOpen, setModelOpen] = useState(false)
 
-  const [phase, setPhase] = useState<PreviewPhase>('idle')
-  const [stepIndex, setStepIndex] = useState(0)
-
+  const controllersRef = useRef<Map<string, AbortController>>(new Map())
+  const followRef = useRef(true)
   const logRef = useRef<HTMLDivElement>(null)
   const composerRef = useRef<HTMLTextAreaElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
 
   const activeThread = threads.find((thread) => thread.id === activeThreadId) ?? null
   const messages = activeThread?.messages ?? []
+
+  const streamingMessage = messages.find((message) => message.status === 'streaming') ?? null
+  const busy = Boolean(streamingMessage)
+  const lastAssistant = [...messages].reverse().find((message) => message.role === 'assistant') ?? null
+
+  const activityPhase: CompanionActivityPhase = streamingMessage
+    ? streamingMessage.text
+      ? 'generating'
+      : 'thinking'
+    : lastAssistant?.status === 'error'
+      ? 'error'
+      : lastAssistant?.stopped
+        ? 'stopped'
+        : lastAssistant
+          ? 'complete'
+          : 'idle'
+
+  const selectedModel = getCompanionModel(modelId)
+  const activityModel = getCompanionModel(streamingMessage?.modelId ?? lastAssistant?.modelId ?? modelId)
 
   useEffect(() => {
     let cancelled = false
@@ -112,83 +169,252 @@ export default function CompanionView() {
   }, [])
 
   useEffect(() => {
-    if (phase !== 'running') return
-    const step = currentAgentStep(stepIndex)
-    if (step.id === 'waiting') {
-      setPhase('waiting')
-      return
+    const controllers = controllersRef.current
+    return () => {
+      controllers.forEach((controller) => controller.abort())
+      controllers.clear()
     }
-    if (isFinalStep(stepIndex)) {
-      const timer = window.setTimeout(() => setPhase('completed'), 650)
-      return () => window.clearTimeout(timer)
-    }
-    const delay = step.id === 'thinking' ? 1050 : 850
-    const timer = window.setTimeout(() => {
-      setStepIndex((index) => Math.min(index + 1, AGENT_SEQUENCE.length - 1))
-    }, delay)
-    return () => window.clearTimeout(timer)
-  }, [phase, stepIndex])
+  }, [])
 
   useEffect(() => {
     const log = logRef.current
+    if (!log || !followRef.current) return
+    log.scrollTop = log.scrollHeight
+  }, [messages, activeThreadId, activityPhase])
+
+  const handleLogScroll = () => {
+    const log = logRef.current
     if (!log) return
-    log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' })
-  }, [messages.length, phase, stepIndex])
+    followRef.current = log.scrollHeight - log.scrollTop - log.clientHeight < 96
+  }
 
-  const runPreview = useCallback(() => {
-    setStepIndex(0)
-    setPhase('running')
-  }, [])
+  const streamReply = useCallback(
+    async (params: {
+      threadId: string
+      assistantId: string
+      history: CompanionChatTurn[]
+      replyModelId: CompanionModelId
+      context: ReturnType<typeof buildCompanionContext> | undefined
+    }) => {
+      const { threadId, assistantId, history, replyModelId, context } = params
+      const controller = new AbortController()
+      controllersRef.current.set(assistantId, controller)
 
-  const stopPreview = useCallback(() => {
-    setPhase('idle')
-    setStepIndex(0)
-  }, [])
+      const patch = (updater: (message: CompanionMessage) => CompanionMessage) => {
+        setThreads((current) =>
+          current.map((thread) =>
+            thread.id === threadId
+              ? {
+                  ...thread,
+                  messages: thread.messages.map((message) =>
+                    message.id === assistantId ? updater(message) : message
+                  ),
+                }
+              : thread
+          )
+        )
+      }
 
-  const allowPreview = useCallback(() => {
-    setPhase('running')
-    setStepIndex(AGENT_SEQUENCE.findIndex((step) => step.id === 'reading'))
-  }, [])
+      try {
+        const response = await fetch('/api/companion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            modelId: replyModelId,
+            messages: trimCompanionHistory(history),
+            ...(context ? { context } : {}),
+          }),
+          signal: controller.signal,
+        })
 
-  const denyPreview = useCallback(() => {
-    setPhase('failed')
-  }, [])
+        if (!response.ok || !response.body) {
+          patch((message) => ({
+            ...message,
+            status: 'error',
+            errorCode: errorCodeFromStatus(response.status),
+          }))
+          return
+        }
+
+        const reader = response.body.getReader()
+        const decoder = new TextDecoder()
+        let buffer = ''
+        let finished = false
+
+        const handleLine = (line: string) => {
+          let event: CompanionStreamEvent
+          try {
+            event = JSON.parse(line) as CompanionStreamEvent
+          } catch {
+            return
+          }
+          if (event.type === 'delta') {
+            if (!event.text) return
+            patch((message) => ({ ...message, text: message.text + event.text }))
+          } else if (event.type === 'done') {
+            finished = true
+            patch((message) => ({ ...message, status: 'complete' }))
+          } else if (event.type === 'error') {
+            finished = true
+            patch((message) => ({ ...message, status: 'error', errorCode: event.error }))
+          }
+        }
+
+        while (true) {
+          const { value, done } = await reader.read()
+          if (done) break
+          buffer += decoder.decode(value, { stream: true })
+          let newlineIndex = buffer.indexOf('\n')
+          while (newlineIndex !== -1) {
+            const line = buffer.slice(0, newlineIndex).trim()
+            buffer = buffer.slice(newlineIndex + 1)
+            if (line) handleLine(line)
+            newlineIndex = buffer.indexOf('\n')
+          }
+        }
+        buffer += decoder.decode()
+        if (buffer.trim()) handleLine(buffer.trim())
+
+        if (!finished && !controller.signal.aborted) {
+          patch((message) =>
+            message.status === 'streaming'
+              ? { ...message, status: 'error', errorCode: 'provider_unavailable' }
+              : message
+          )
+        }
+      } catch (error) {
+        if (controller.signal.aborted) return
+        console.error('[v0] Companion request failed:', error)
+        patch((message) => ({ ...message, status: 'error', errorCode: 'network' }))
+      } finally {
+        controllersRef.current.delete(assistantId)
+      }
+    },
+    []
+  )
 
   const sendMessage = useCallback(
     (raw: string) => {
       const text = raw.trim()
-      if (!text) return
-      const newMessages: CompanionMessage[] = [
-        { id: crypto.randomUUID(), role: 'user', text },
-        { id: crypto.randomUUID(), role: 'system' },
-      ]
-      const hasActive = activeThreadId !== null && threads.some((thread) => thread.id === activeThreadId)
-      if (hasActive) {
+      if (!text || busy) return
+
+      const history = trimCompanionHistory([
+        ...toChatHistory(activeThread?.messages ?? []),
+        { role: 'user', text },
+      ])
+      const userMessage: CompanionMessage = {
+        id: newId(),
+        role: 'user',
+        text,
+        status: 'complete',
+      }
+      const assistantMessage: CompanionMessage = {
+        id: newId(),
+        role: 'assistant',
+        text: '',
+        status: 'streaming',
+        modelId,
+      }
+
+      let threadId = activeThreadId
+      if (activeThread && threadId) {
         setThreads((current) =>
           current.map((thread) =>
-            thread.id === activeThreadId
-              ? { ...thread, messages: [...thread.messages, ...newMessages] }
+            thread.id === threadId
+              ? { ...thread, messages: [...thread.messages, userMessage, assistantMessage] }
               : thread
           )
         )
       } else {
-        const id = crypto.randomUUID()
+        threadId = newId()
         const created: CompanionThread = {
-          id,
+          id: threadId,
           title: deriveSessionTitle(text, t('companion.threadUntitled')),
-          messages: newMessages,
+          messages: [userMessage, assistantMessage],
         }
         setThreads((current) => [created, ...current])
-        setActiveThreadId(id)
+        setActiveThreadId(threadId)
       }
+
+      followRef.current = true
       setComposer('')
       composerRef.current?.focus()
+
+      const context = attached && session ? buildCompanionContext(session) : undefined
+      void streamReply({
+        threadId,
+        assistantId: assistantMessage.id,
+        history,
+        replyModelId: modelId,
+        context,
+      })
     },
-    [activeThreadId, threads, t]
+    [activeThread, activeThreadId, attached, busy, modelId, session, streamReply, t]
+  )
+
+  const stopReply = useCallback(() => {
+    if (!activeThread) return
+    const streaming = activeThread.messages.find((message) => message.status === 'streaming')
+    if (!streaming) return
+    controllersRef.current.get(streaming.id)?.abort()
+    controllersRef.current.delete(streaming.id)
+    setThreads((current) =>
+      current.map((thread) =>
+        thread.id === activeThread.id
+          ? {
+              ...thread,
+              messages: thread.messages.map((message) =>
+                message.id === streaming.id ? { ...message, status: 'complete', stopped: true } : message
+              ),
+            }
+          : thread
+      )
+    )
+  }, [activeThread])
+
+  const retryReply = useCallback(
+    (failed: CompanionMessage) => {
+      if (!activeThread || busy) return
+      const index = activeThread.messages.findIndex((message) => message.id === failed.id)
+      if (index < 1) return
+
+      const before = activeThread.messages.slice(0, index)
+      const lastTurn = before[before.length - 1]
+      if (!lastTurn || lastTurn.role !== 'user') return
+
+      const history = toChatHistory(before)
+      if (history[history.length - 1]?.role !== 'user') return
+
+      const replyModelId = failed.modelId ?? modelId
+      const replacement: CompanionMessage = {
+        id: newId(),
+        role: 'assistant',
+        text: '',
+        status: 'streaming',
+        modelId: replyModelId,
+      }
+      const context = attached && session ? buildCompanionContext(session) : undefined
+
+      followRef.current = true
+      setThreads((current) =>
+        current.map((thread) =>
+          thread.id === activeThread.id ? { ...thread, messages: [...before, replacement] } : thread
+        )
+      )
+      void streamReply({
+        threadId: activeThread.id,
+        assistantId: replacement.id,
+        history,
+        replyModelId,
+        context,
+      })
+    },
+    [activeThread, attached, busy, modelId, session, streamReply]
   )
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (busy) return
     sendMessage(composer)
   }
 
@@ -199,10 +425,24 @@ export default function CompanionView() {
     formRef.current?.requestSubmit()
   }
 
+  const openThread = (threadId: string | null) => {
+    setActiveThreadId(threadId)
+    followRef.current = true
+    setThreadsOpen(false)
+    window.setTimeout(() => composerRef.current?.focus(), 0)
+  }
+
   const clearActiveThread = () => {
     if (!activeThreadId) return
+    const target = threads.find((thread) => thread.id === activeThreadId)
+    target?.messages.forEach((message) => {
+      if (message.status !== 'streaming') return
+      controllersRef.current.get(message.id)?.abort()
+      controllersRef.current.delete(message.id)
+    })
     setThreads((current) => current.filter((thread) => thread.id !== activeThreadId))
     setActiveThreadId(null)
+    followRef.current = true
   }
 
   const applyStarter = (text: string) => {
@@ -213,8 +453,6 @@ export default function CompanionView() {
   const openVoice = () => {
     window.dispatchEvent(new Event('avenra:open-voice'))
   }
-
-  const previewBusy = phase === 'running' || phase === 'waiting'
 
   return (
     <AppShell>
@@ -259,15 +497,18 @@ export default function CompanionView() {
                 <button
                   type="button"
                   onClick={() => setModelOpen(true)}
+                  aria-haspopup="dialog"
+                  aria-label={`${t('companion.modelLabel')}: ${selectedModel.label}`}
                   className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-surface px-3 text-[12.5px] font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Boxes className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                  <span className="max-w-[9.5rem] truncate">{t('companion.modelNone')}</span>
+                  <span className="max-w-[9.5rem] truncate">{selectedModel.label}</span>
                   <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setThreadsOpen(true)}
+                  aria-haspopup="dialog"
                   className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-[12.5px] font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <History className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
@@ -294,12 +535,13 @@ export default function CompanionView() {
 
             <div
               ref={logRef}
+              onScroll={handleLogScroll}
               role="log"
               aria-live="polite"
               aria-label={t('companion.logLabel')}
               className="max-h-[540px] min-h-[340px] overflow-y-auto px-4 py-5 sm:px-6"
             >
-              {messages.length === 0 && !previewBusy ? (
+              {messages.length === 0 ? (
                 <div className="relative overflow-hidden rounded-[20px] bg-ink px-5 py-6 text-ink-foreground shadow-desk sm:px-7 sm:py-7">
                   <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
                     {t('companion.startersTitle')}
@@ -319,7 +561,7 @@ export default function CompanionView() {
                           >
                             <span>{text}</span>
                             <ArrowUpRight
-                              className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                              className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
                               aria-hidden="true"
                             />
                           </button>
@@ -328,26 +570,31 @@ export default function CompanionView() {
                     })}
                   </ul>
                   <p className="mt-4 text-[11.5px] leading-relaxed text-ink-muted">
-                    {t('companion.previewFootnote')}
+                    {t('companion.emptyFootnote', { model: selectedModel.label })}
                   </p>
                 </div>
               ) : (
                 <ul className="space-y-4">
-                  {messages.map((message) =>
-                    message.role === 'user' ? (
-                      <li key={message.id} className="flex justify-end gap-2">
-                        <div className="max-w-[86%]">
-                          <p className="mb-1 text-right text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                            {t('companion.youLabel')}
-                          </p>
-                          <div className="rounded-[18px] rounded-br-[6px] bg-violet-tint px-4 py-3">
-                            <p className="mb-0 whitespace-pre-wrap break-words text-[14.5px] leading-relaxed text-foreground">
-                              {message.text}
+                  {messages.map((message) => {
+                    if (message.role === 'user') {
+                      return (
+                        <li key={message.id} className="flex justify-end gap-2">
+                          <div className="max-w-[86%]">
+                            <p className="mb-1 text-right text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                              {t('companion.youLabel')}
                             </p>
+                            <div className="rounded-[18px] rounded-br-[6px] bg-violet-tint px-4 py-3">
+                              <p className="mb-0 whitespace-pre-wrap break-words text-[14.5px] leading-relaxed text-foreground">
+                                {message.text}
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                      </li>
-                    ) : (
+                        </li>
+                      )
+                    }
+
+                    const errorCopy = message.errorCode ? ERROR_COPY[message.errorCode] : null
+                    return (
                       <li key={message.id} className="flex items-start gap-3">
                         <span
                           className="mt-6 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground"
@@ -355,80 +602,77 @@ export default function CompanionView() {
                         >
                           <BrandMark className="h-4 w-4" />
                         </span>
-                        <div className="min-w-0 max-w-[88%]">
+                        <div className="min-w-0 max-w-[88%] flex-1">
                           <p className="mb-1 flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                             {t('companion.companionLabel')}
-                            <Badge variant="neutral" size="sm">
-                              {t('companion.previewTag')}
-                            </Badge>
+                            {message.modelId ? (
+                              <Badge variant="neutral" size="sm">
+                                {getCompanionModel(message.modelId).label}
+                              </Badge>
+                            ) : null}
                           </p>
-                          <div className="rounded-[18px] rounded-bl-[6px] border border-border bg-surface-muted/70 px-4 py-3">
-                            <p className="text-[13.5px] font-semibold text-foreground">
-                              {t('companion.systemReplyTitle')}
-                            </p>
-                            <p className="mb-0 mt-1 text-[13px] leading-relaxed text-muted-foreground">
-                              {t('companion.systemReplyBody')}
-                            </p>
+                          <div
+                            aria-busy={message.status === 'streaming'}
+                            className="rounded-[18px] rounded-bl-[6px] border border-border bg-surface-muted/70 px-4 py-3"
+                          >
+                            {message.status === 'streaming' && !message.text ? (
+                              <p
+                                role="status"
+                                className="flex items-center gap-2 text-[12.5px] font-semibold text-accent-strong"
+                              >
+                                <LoaderCircle
+                                  className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none"
+                                  aria-hidden="true"
+                                />
+                                {t('companion.thinking')}
+                              </p>
+                            ) : null}
+
+                            {message.text ? <AssistantMarkdown text={message.text} /> : null}
+
+                            {message.stopped ? (
+                              <p
+                                className={cn(
+                                  'text-[12px] leading-relaxed text-muted-foreground',
+                                  message.text && 'mt-3 border-t border-border pt-2.5'
+                                )}
+                              >
+                                {message.text ? t('companion.stoppedNote') : t('companion.stoppedEmptyNote')}
+                              </p>
+                            ) : null}
+
+                            {message.status === 'error' ? (
+                              <div
+                                role="alert"
+                                className={cn(
+                                  'rounded-[14px] border border-[hsl(var(--evidence-contradicted-border))] bg-[hsl(var(--evidence-contradicted-bg))] px-3.5 py-3 text-[hsl(var(--evidence-contradicted-text))]',
+                                  message.text && 'mt-3'
+                                )}
+                              >
+                                <p className="text-[13px] font-semibold">
+                                  {t(errorCopy?.title ?? 'companion.errorProviderTitle')}
+                                </p>
+                                <p className="mt-1 text-[12.5px] leading-relaxed">
+                                  {t(errorCopy?.body ?? 'companion.errorProviderBody')}
+                                </p>
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="secondary"
+                                  className="mt-3"
+                                  onClick={() => retryReply(message)}
+                                  disabled={busy}
+                                >
+                                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                                  {t('companion.retry')}
+                                </Button>
+                              </div>
+                            ) : null}
                           </div>
                         </div>
                       </li>
                     )
-                  )}
-
-                  {previewBusy ? (
-                    <li className="flex items-start gap-3">
-                      <span
-                        className="mt-6 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground"
-                        aria-hidden="true"
-                      >
-                        <BrandMark className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0 max-w-[88%] flex-1">
-                        <p className="mb-1 flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                          {t('companion.companionLabel')}
-                          <Badge variant="sand" size="sm">
-                            {t('companion.previewTag')}
-                          </Badge>
-                        </p>
-                        <div className="rounded-[18px] rounded-bl-[6px] border border-border bg-surface-muted/70 px-4 py-3.5">
-                          <p className="flex items-center gap-2 text-[12px] font-semibold text-accent-strong">
-                            <LoaderCircle className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                            {t(currentAgentStep(stepIndex).labelKey)}
-                          </p>
-                          <div className="mt-3 space-y-2" aria-hidden="true">
-                            <Skeleton className="h-3.5 w-full" />
-                            <Skeleton className="h-3.5 w-11/12" />
-                            <Skeleton className="h-3.5 w-2/3" />
-                          </div>
-                          <p className="mb-0 mt-3 text-[12px] leading-relaxed text-muted-foreground">
-                            {t('companion.streamingLine1')} {t('companion.streamingLine2')}
-                          </p>
-
-                          {isPermissionStep(stepIndex) && phase === 'waiting' ? (
-                            <div className="mt-4 rounded-[14px] border border-[hsl(var(--evidence-mixed-border))] bg-[hsl(var(--evidence-mixed-bg))] p-4 text-[hsl(var(--evidence-mixed-text))]">
-                              <p className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-                                {t('companion.permissionPreview')}
-                              </p>
-                              <p className="mt-1.5 text-[14px] font-semibold">
-                                {t('companion.permissionTitle')}
-                              </p>
-                              <p className="mt-1 text-[12.5px] leading-relaxed">
-                                {t('companion.permissionBody')}
-                              </p>
-                              <div className="mt-3 flex flex-wrap gap-2">
-                                <Button size="sm" variant="primary" onClick={allowPreview}>
-                                  {t('companion.permissionAllow')}
-                                </Button>
-                                <Button size="sm" variant="secondary" onClick={denyPreview}>
-                                  {t('companion.permissionDeny')}
-                                </Button>
-                              </div>
-                            </div>
-                          ) : null}
-                        </div>
-                      </div>
-                    </li>
-                  ) : null}
+                  })}
                 </ul>
               )}
             </div>
@@ -463,6 +707,7 @@ export default function CompanionView() {
                 id="companion-composer"
                 rows={3}
                 value={composer}
+                maxLength={COMPANION_MAX_MESSAGE_CHARS}
                 onChange={(event) => setComposer(event.target.value)}
                 onKeyDown={handleComposerKeyDown}
                 placeholder={t('companion.composerPlaceholder')}
@@ -500,17 +745,28 @@ export default function CompanionView() {
                   <span id="companion-composer-hint" className="hidden text-[11.5px] text-muted-foreground sm:inline">
                     {t('companion.sendHint')}
                   </span>
-                  <Button type="submit" size="md" disabled={!composer.trim()}>
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    {t('companion.send')}
-                  </Button>
+                  {busy ? (
+                    <Button type="button" variant="secondary" size="md" onClick={stopReply}>
+                      <Square className="h-3.5 w-3.5" aria-hidden="true" />
+                      {t('companion.stop')}
+                    </Button>
+                  ) : (
+                    <Button type="submit" size="md" disabled={!composer.trim()}>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      {t('companion.send')}
+                    </Button>
+                  )}
                 </div>
               </div>
             </form>
           </section>
 
           <aside aria-label={t('companion.openContext')} className="space-y-6">
-            <ActivityPanel phase={phase} stepIndex={stepIndex} onRun={runPreview} onStop={stopPreview} />
+            <ActivityPanel
+              phase={activityPhase}
+              modelLabel={activityModel.label}
+              attached={attached && Boolean(session)}
+            />
             <ContextPanel
               status={sessionStatus}
               session={session}
@@ -533,11 +789,7 @@ export default function CompanionView() {
           variant="primary"
           size="md"
           className="w-full justify-between"
-          onClick={() => {
-            setActiveThreadId(null)
-            setThreadsOpen(false)
-            window.setTimeout(() => composerRef.current?.focus(), 0)
-          }}
+          onClick={() => openThread(null)}
         >
           <span className="inline-flex items-center gap-2">
             <Plus className="h-4 w-4" aria-hidden="true" />
@@ -559,14 +811,12 @@ export default function CompanionView() {
           <ul className="mt-5 space-y-2">
             {threads.map((thread) => {
               const active = thread.id === activeThreadId
+              const threadBusy = thread.messages.some((message) => message.status === 'streaming')
               return (
                 <li key={thread.id}>
                   <button
                     type="button"
-                    onClick={() => {
-                      setActiveThreadId(thread.id)
-                      setThreadsOpen(false)
-                    }}
+                    onClick={() => openThread(thread.id)}
                     aria-current={active ? 'true' : undefined}
                     className={cn(
                       'flex w-full items-center justify-between gap-3 rounded-[12px] border px-3.5 py-3 text-left text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -576,9 +826,16 @@ export default function CompanionView() {
                     )}
                   >
                     <span className="truncate">{thread.title}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
-                      {thread.messages.length}
-                    </span>
+                    {threadBusy ? (
+                      <LoaderCircle
+                        className="h-3.5 w-3.5 shrink-0 animate-spin motion-reduce:animate-none"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
+                        {thread.messages.filter((message) => message.role === 'user').length}
+                      </span>
+                    )}
                   </button>
                 </li>
               )
@@ -595,36 +852,77 @@ export default function CompanionView() {
         description={t('companion.modelSheetBody')}
         closeLabel={t('common.close')}
       >
-        <ul className="space-y-2.5">
-          <li className="flex items-start gap-3 rounded-[14px] border border-border bg-surface-muted/50 p-3.5">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-muted-foreground" aria-hidden="true">
-              <Server className="h-[18px] w-[18px]" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-foreground">
-                {t('companion.modelCloud')}
-                <Badge variant="neutral" size="sm">
-                  {t('settings.planned')}
-                </Badge>
-              </p>
-              <p className="mt-1 text-[12.5px] text-muted-foreground">{t('companion.modelCloudNote')}</p>
-            </div>
-          </li>
-          <li className="flex items-start gap-3 rounded-[14px] border border-border bg-surface-muted/50 p-3.5">
-            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-muted-foreground" aria-hidden="true">
-              <Laptop className="h-[18px] w-[18px]" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-foreground">
-                {t('companion.modelLocal')}
-                <Badge variant="neutral" size="sm">
-                  {t('settings.planned')}
-                </Badge>
-              </p>
-              <p className="mt-1 text-[12.5px] text-muted-foreground">{t('companion.modelLocalNote')}</p>
-            </div>
-          </li>
-        </ul>
+        <div className="flex items-start gap-3 rounded-[14px] border border-border bg-surface-muted/50 p-3.5">
+          <span
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-muted-foreground"
+            aria-hidden="true"
+          >
+            <Boxes className="h-[18px] w-[18px]" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              {t('companion.providerLabel')}
+            </p>
+            <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[14px] font-medium text-foreground">
+              {COMPANION_PROVIDER_NAME}
+              <Badge variant="violet" size="sm">
+                {t('companion.providerConnected')}
+              </Badge>
+            </p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
+              {t('companion.providerNote')}
+            </p>
+          </div>
+        </div>
+
+        <fieldset className="mt-4">
+          <legend className="sr-only">{t('companion.modelSheetTitle')}</legend>
+          <ul className="space-y-2.5">
+            {COMPANION_MODELS.map((model) => {
+              const selected = model.id === modelId
+              return (
+                <li key={model.id}>
+                  <label
+                    className={cn(
+                      'flex cursor-pointer items-start gap-3 rounded-[14px] border p-3.5 transition-colors',
+                      selected
+                        ? 'border-accent bg-violet-tint'
+                        : 'border-border bg-surface hover:bg-surface-muted'
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="companion-model"
+                      value={model.id}
+                      checked={selected}
+                      onChange={() => setModelId(model.id)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--accent-strong))]"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <span className="text-[14px] font-medium text-foreground">{model.label}</span>
+                        <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                          {model.vendor}
+                        </span>
+                        {selected ? (
+                          <Badge variant="violet" size="sm">
+                            {t('companion.modelCurrent')}
+                          </Badge>
+                        ) : null}
+                      </span>
+                      <span className="mt-1 block text-[12.5px] leading-relaxed text-muted-foreground">
+                        {t(model.noteKey)}
+                      </span>
+                    </span>
+                  </label>
+                </li>
+              )
+            })}
+          </ul>
+        </fieldset>
+
+        <p className="mt-4 text-[12px] leading-relaxed text-muted-foreground">{t('companion.modelChangeNote')}</p>
+
         <Link
           href="/models"
           onClick={() => setModelOpen(false)}

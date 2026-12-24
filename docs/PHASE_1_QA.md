@@ -1,6 +1,6 @@
 # Avenra — Phase 1 QA & Testing Record
 
-**Date:** 2026-12-24 · **Branch:** `feature/warm-editorial-redesign` (uncommitted; PR #8 preserved; not merged/deployed)
+**Date:** 2026-12-24 (historical pre-remediation snapshot) · **Branch:** `feature/warm-editorial-redesign` (PR #8; the branch was later committed and changed by the 2026-12-25 guest-first remediation).
 **Environment:** Vercel Sandbox workspace, Node v24.16.0, Next.js 15.5.31 dev server on `http://localhost:3000`; in-workspace `agent-browser` Chrome 153.
 
 ## 1. Automated checks (actually executed)

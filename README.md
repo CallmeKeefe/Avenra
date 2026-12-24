@@ -51,18 +51,13 @@ The MVP is intended to complete this learning loop. Features will only be descri
 
 ## Development status
 
-**Current state:** The Field Journal redesign and expanded product surfaces are under review in [PR #8](https://github.com/CallmeKeefe/Avenra/pull/8). The branch is a substantial prototype, not a production-ready release.
+**Current state:** Avenra is a substantial prototype under review in [PR #8](https://github.com/CallmeKeefe/Avenra/pull/8), built around the Field Journal design system and a seven-stage learning workspace. It is not yet a production-ready or validated learning intervention.
 
-The current branch includes:
-- Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS.
-- A seven-stage learning workspace and a flexible research notebook.
-- Opinion Arena, Media Detective, Thinking Ledger, and a learner dashboard.
-- Companion UI and a server-side Vercel AI Gateway integration. Live generation has not been verified because the configured Gateway currently returns a billing-related 403.
-- Account and database-backed memory code. **These runtime capabilities are release-gated:** D-018 (accounts/database/sync) and D-006 (persistence) remain Proposed. Their presence in this branch does not constitute product approval.
+The branch includes the seven-stage workspace, Opinion Arena, Media Detective, Thinking Ledger, learner dashboard, Companion, Live preview, Model Library, Knowledge Library, and bilingual interface foundations. Guest use is the V1 path.
 
-PR #8 must not be merged into `main` or promoted to production until its privacy, authentication, database, product-decision, and verification blockers are resolved. See [PR #9](https://github.com/CallmeKeefe/Avenra/pull/9) for the release gate. A successful build or preview deployment does not close those blockers.
+**V1 release boundaries:** account creation, sign-in, database-backed memory, persistent chat history, cloud sync and connectors are not enabled. Account and Memory are labelled design/architecture prototypes; their API routes are disabled. D-019 approves the memory concept only; D-006 and D-018 remain Proposed. Companion sends submitted messages, included chat history, explicitly attached inquiry context and explicit preferences to the configured server-side Vercel AI Gateway/provider. A previous live request returned a billing-related 403, so live generation is not verified.
 
-Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The competition submission must connect the product to a concrete, validated student or community learning problem.
+Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The submission must explain and validate a concrete local student or community learning problem; broad claims alone are insufficient.
 
 ## Responsible AI and disclosure
 

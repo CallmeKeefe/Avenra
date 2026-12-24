@@ -211,7 +211,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
         setSessionStatus('ready')
       })
       .catch((error) => {
-        console.error('[v0] Companion could not read the current inquiry:', error)
+        console.error('[companion] Companion could not read the current inquiry:', error)
         if (!cancelled) setSessionStatus('error')
       })
     return () => {
@@ -341,7 +341,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
         }
       } catch (error) {
         if (controller.signal.aborted) return
-        console.error('[v0] Companion request failed:', error)
+        console.error('[companion] Companion request failed:', error)
         patch((message) => ({ ...message, status: 'error', errorCode: 'network' }))
       } finally {
         controllersRef.current.delete(assistantId)

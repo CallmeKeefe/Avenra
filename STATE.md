@@ -2,7 +2,7 @@
 
 ## Current status
 
-Design and product-area pass on `feature/warm-editorial-redesign` (PR #8 branch, 2026-12-23). The branch carries the "Field Journal" (Warm Interactive Editorial v2/v3) redesign of the seven-stage learning surfaces, plus honest, clearly labelled product surfaces for Companion (`/companion`), Live capture (`/live`), Model Library (`/models`), Knowledge Library (`/library`), Settings (`/preferences`), Privacy (`/privacy`) and Terms (`/terms`). Sessions remain in memory only and are lost on reload or page close; preferences (language, theme, motion) live in the browser's `localStorage`.
+The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Sessions remain in browser memory and are lost on reload or page close; explicit preferences live in browser localStorage.
 
 ## V1 runtime boundary — 2026-12-25
 
@@ -151,8 +151,8 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added a repository dev-container configuration for Node.js 22, locked dependency installation, VS Code recommendations, and port 3000 forwarding.
 - Added development and repository-structure documentation, EditorConfig, and standard npm verification scripts.
 - Updated CI triggers so pull requests targeting non-main branches also receive checks.
-- **Verification pending:** GitHub Actions must run against the resulting commit. A Codespace has not yet been created or tested. No local install, type check, unit test, production build, merge, or production deployment was performed in this configuration pass.
-- PR #8 contains the guest-first remediation described above. Account and database-backed memory implementation drafts remain dormant; D-018/D-006 are still Proposed and must not be enabled by environment configuration alone.
+- **Verification:** PR #11 CI passed on its exact commit (ESLint, TypeScript, 168 Jest tests across 11 suites, and Next.js production build). The Vercel preview reached READY and critical route smoke checks passed. A Codespace has not yet been created or tested. No manual production promotion occurred.
+- PR #11 is merged to main. Account and database-backed memory implementation drafts were removed from the active source tree; D-018/D-006 remain Proposed and must not be enabled by environment configuration alone.
 
 
 ## Release-gate remediation — 2026-12-25
@@ -160,5 +160,12 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Replaced the account and memory pages with explicit prototypes; disabled sign-in/sign-up and auth/memory APIs (HTTP 410).
 - Removed authentication and memory repository wiring from the active Companion page and route. No active application route resolves a user session or reads/writes persistent memory.
 - Reconciled privacy and contributor documentation; removed the [v0] runtime log prefix. The historical AI-use disclosure remains truthful and is not removed.
-- **Verification after remediation:** pending GitHub Actions and preview checks. Earlier test/build results describe the pre-remediation commit and must not be treated as verification of this state.
+- **Verification after remediation:** completed on PR #11. CI passed (lint, TypeScript, 168 tests / 11 suites, production build); Vercel preview reached READY. Smoke checks confirmed home, workspace, Think, Arena, Detective, Reflect, Dashboard, Companion, Live, Models, Library, Preferences, Account and Memory routes return HTTP 200; auth/memory API GET checks return HTTP 410; sign-in/sign-up issue redirects to /account. These checks verify routing and build behavior, not every interactive flow.
 - **Remaining release work:** review the actual student/community problem evidence, human-review Indonesian strings, qualified review of Privacy/Terms and remote-provider disclosures, and end-to-end accessibility/browser testing. A green build does not certify those items.
+
+
+## Merge and deployment record — 2026-12-24
+
+- PR #11 was squash-merged into main as `2b8eff029db91f178cde00cea7f09381eee55388`.
+- The merge commit author is Steven Keefe (`CallmeKeefe`); no v0-authored commit was carried into main's history. Original v0-generated work remains truthfully disclosed in AI_USAGE.md and preserved in the closed PR #8 history.
+- Vercel automatically queued production deployments for both connected projects after the main merge. Both in-progress production builds were canceled; no production promotion was performed. The verified preview remains available separately.

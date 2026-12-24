@@ -87,8 +87,13 @@ Screenshots saved under `/vercel/share/artifacts/phase-1/` (desktop/tablet-dark/
 - Practice examples and the "missing context" social post are constructed teaching examples, labelled as such; only sources and quoted study findings are real.
 - Allen et al. (2020) and Bastani et al. (2024) are cited without links/DOIs (no verified URL captured); Bastani is a working paper.
 - No automated component/DOM tests (no React Testing Library installed); no Playwright E2E suite; no screen-reader audit.
-- Work remains uncommitted per task instruction; PR #8 was not modified, merged or deployed.
+- This QA snapshot describes the pre-remediation state. On 2026-12-25, account and memory runtime routes were disabled and the Memory/Account pages were changed to prototypes; this changed runtime requires fresh browser verification.
 
 ## 5. QA video
 - Raw: `/tmp/v0-workspace/browser/screenshots/phase1-flow.mp4` (24.8 s) + `.qa.json`.
 - Edited/presented: `/vercel/share/artifacts/phase-1/opinion-arena-to-ledger.mp4` + `.qa.json` (4 checks, all passed).
+
+
+## 6. Post-remediation verification status (2026-12-25)
+
+The guest-first remediation changed route composition and API behavior after the browser QA described above. The following must be re-run against the new commit: sign-in/sign-up redirects, Account and Memory prototype rendering, HTTP 410 responses for auth and all memory APIs, Companion request without auth/database dependencies, the seven-stage learning flow, and responsive/keyboard checks. GitHub Actions and the Vercel preview are pending. Do not reuse the earlier screenshots or tests as evidence for this revision.

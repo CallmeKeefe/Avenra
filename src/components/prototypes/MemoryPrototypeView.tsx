@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ArrowUpRight, Database, ShieldCheck } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Badge } from '@/components/Badge'
-import { buttonStyles } from '@/components/Button'
 import { Notice } from '@/components/Notice'
 import { PageHeader } from '@/components/PageHeader'
 import { MEMORY_LAYERS } from '@/lib/memory-prototype'
@@ -47,8 +46,8 @@ export default function MemoryPrototypeView() {
         </section>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/companion" className={buttonStyles({ variant: 'primary', size: 'md' })}>Open Companion</Link>
-          <Link href="/preferences" className={buttonStyles({ variant: 'secondary', size: 'md' })}>
+          <Link href="/companion" className="inline-flex min-h-10 items-center justify-center rounded-[12px] bg-ink px-4 py-2.5 text-[13px] font-medium text-ink-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Open Companion</Link>
+          <Link href="/preferences" className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[12px] border border-border bg-surface px-4 py-2.5 text-[13px] font-medium text-foreground transition hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             Review preferences <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

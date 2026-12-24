@@ -21,26 +21,26 @@ All notable project changes are recorded here.
 - Updated CI to use Node.js 22 and run on pull requests regardless of target branch, including maintenance branches.
 - Updated the README to reflect the current PR #8 review state and unresolved release gates. No runtime application code or product architecture was changed.
 
-### Memory search (2026-12-24, `feature/warm-editorial-redesign`)
+### Memory search implementation draft (2026-12-24; inactive in V1)
 
-- **`/memory` search box:** signed-in learners can filter saved memories by words in the memory text, case-insensitively. Multi-word queries require every word to appear in any order. Search combines with the All/Active/Paused filter, shows a live match count, supports clear-button and Escape-to-clear, and shows a dedicated no-match empty state with a clear action. English and Indonesian copy added.
-- **Tests:** 4 new `memoryMatchesQuery` unit tests; memory suite and `tsc --noEmit` pass. Browser-verified with three test memories (search, no-result state, clear button and Escape-to-clear).
+- A search/filter interaction was implemented in the database-backed memory draft. That draft is now disabled at the route boundary; `/memory` is a static architecture preview in V1 and no saved records can be searched or retrieved.
+- The pure `memoryMatchesQuery` helper and its unit tests remain in the repository as dormant domain work; they do not imply that persistent memory is enabled.
 
-### Learner-controlled memory + accounts — D-018/D-019 mounted (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
+### Historical account and memory implementation draft — disabled 2026-12-25
 
-- **Accounts (Better Auth + Neon Postgres, D-018 mounted on owner request):** email + password sign-up/sign-in/sign-out at `/sign-up`, `/sign-in` and `/account` (server components + shared client form). Better Auth tables live in Neon; development cookies use `SameSite=None; Secure` so the v0 preview iframe keeps the session. `/account` replaces the old prototype with the signed-in learner, member-since date and sign-out. Practice sessions (`src/lib/db/index.ts`) remain in memory.
-- **Functional `/memory` (D-019):** signed-in learners add notes (3–500 chars, explicit type), allow or block each note for Companion (blocked by default), pause/resume (`status = excluded`), edit wording with correction history (`memory_corrections` reason optional), link related notes (`memory_links`, live kinds) and export JSON. Every query filters by the verified `userId`; request validation mirrors the live CHECK constraints. The old `MemoryPrototypeView` was removed.
-- **Memory API:** `/api/memories` (GET/POST), `/api/memories/[id]` (PATCH/DELETE), `/api/memories/links` (POST), `/api/memories/links/[id]` (DELETE), `/api/memories/export` (GET). Returns 401 when signed out, 404 for foreign ids, 400 on malformed input, 409 at the 200-memory cap, with a per-user write limiter and `no-store` cache headers.
-- **Companion memory:** `/companion` lists the learner's approved memories (`active`, `companion_allowed`, unexpired). The Memory panel has a master switch and per-note checkboxes, all on by default. Requests carry only `memoryIds`; the server reloads them from the database and appends a JSON-escaped `<learner_memory>` reference block. Signed-out or blocked requests never receive memory. `createCompanionPost` now accepts injectable `resolveUserId`/`loadMemories` dependencies and fails closed without them; `/api/companion` wires the real session and repository.
-- **Tests:** `src/__tests__/memory.test.ts` covers allowlists, update rules, ids, expiry, prompt-injection escaping, prompt caps, export shape and route memory wiring. Full suite: 164 tests pass; `tsc --noEmit` clean. Verified in the browser and by API checks (401 signed out, 404 cross-user, 400 malformed).
+- **Unapproved account draft (not V1):** the branch briefly contained Better Auth email/password and Neon/Postgres integration code. This did not accept D-018. The auth API and session resolution were disabled on 2026-12-25; `/sign-in` and `/sign-up` now redirect to the Account prototype. No account session or database connection is active.
+- **Unapproved persistent-memory draft (not V1):** the branch briefly contained memory CRUD, permissions, correction history, links and export code. D-019 approved the architecture only; D-006/D-018 remain Proposed. All memory API routes were disabled on 2026-12-25 and `/memory` is again a static architecture preview.
+- **API state after remediation:** auth and memory endpoints return HTTP 410 and do not initialise Better Auth, a database client, or a memory repository. Their earlier functional behavior is historical and must not be treated as deployed capability.
+- **Companion boundary after remediation:** Companion has no authenticated identity resolver or database memory loader. Its memory panel links to the static architecture preview and cannot load or send saved records.
+- **Historical tests:** `src/__tests__/memory.test.ts` covers the pure memory-domain rules and earlier draft route behavior. These tests do not verify the disabled V1 routes; post-remediation CI is recorded separately.
 
-### Owner approval — D-019 memory architecture (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
+### Owner approval — D-019 memory architecture (2026-12-24)
 
 - Owner approved the personal memory architecture proposal (D-019) via chat. `DECISIONS.md` records D-019 as **Accepted**: opt-in source-linked memory layers, provenance/permission record schema, learner controls, approval-gated compaction, scoped Companion context, and LongMemEval-referenced evaluation.
 - Documentation reconciled in `docs/MEMORY_ARCHITECTURE.md`, `docs/PRODUCT_ROADMAP.md`, `docs/PRIVACY_DATA_FLOW.md`, `docs/PRODUCT_AUDIT.md`, `STATE.md`, `TASKS.md` and `AI_USAGE.md`.
 - No code, schema, dependency or storage change. D-018 (accounts/database/sync), D-006 (local-first persistence) and D-020 (connectors) remain Proposed; no storage provider has been selected. `/memory` is still a labelled prototype and nothing is stored or sent to Companion as memory.
 
-### Phase 1 — Opinion Arena, Media Detective, Teach Avenra, Dashboard, prototypes (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
+### Phase 1 — Opinion Arena, Media Detective, Teach Avenra, Dashboard, prototypes (2026-12-24; included in PR #8)
 
 - **Phase 0 docs:** added `docs/PRODUCT_AUDIT.md`, `PRODUCT_RESEARCH.md`, `PRODUCT_ROADMAP.md`, `MEMORY_ARCHITECTURE.md`, `CONNECTOR_CAPABILITIES.md`, `PRIVACY_DATA_FLOW.md`, `PHASE_1_QA.md`; recorded D-018/D-019/D-020 as **Proposed** in `DECISIONS.md` (not accepted).
 - **Opinion Arena (`/arena`):** 10 curated questions (4 modes: Independent First, Steelman Challenge, Social Pressure Simulator, FOMO Decision Lab), 20 checked readings with real DOIs where verified, a six-step flow gated on the learner writing a position first, four outcomes (retain / refine / change / suspend judgement), a recorded summary linking to the Thinking Ledger, and a Belief Revision panel. Uses the existing in-memory session store (`origin: 'opinion-arena'`) and never calls Companion.
@@ -50,9 +50,9 @@ All notable project changes are recorded here.
 - **Prototypes (design only):** `/memory`, `/connectors`, `/account` clearly labelled with disabled controls and no storage/OAuth/authentication; connector registry covers 11 providers and marks WhatsApp Business/WeChat unavailable for personal chat history.
 - **Session/Ledger model:** optional `origin`, `caseId`, `ResearchNote.label`, `ReflectStage.revisits`; fourth `PositionShift` value `suspended`; Ledger shows labelled notes, revisits and the new outcome; Reflect form grid adjusted; Companion shift labels extended. Navigation adds Arena/Detective (Learn), Dashboard/Personalisation/Memory/Connectors (Personal), Account (System); command menu and Think/Investigate cross-links updated. Bilingual UI copy added (Indonesian AI-drafted, pending review).
 - **Tests:** 68 new unit tests across 5 suites (146 total). `npx tsc --noEmit`, `npm run lint`, `npx jest --ci` and `npm run build` pass locally. Browser QA recorded in `docs/PHASE_1_QA.md`; QA video at `/vercel/share/artifacts/phase-1/opinion-arena-to-ledger.mp4` with `.qa.json`.
-- **Preserved boundaries:** no database, auth, OAuth, sync, analytics or long-term memory; no new dependencies; AI Gateway billing blocker unchanged (live Companion reply still unverified, 502 `provider_unavailable`). Not committed, not merged, not deployed.
+- **Original Phase 1 boundary at the time:** no database, auth, OAuth, sync, analytics or long-term memory; no new dependencies; AI Gateway billing blocker unchanged. Account/memory code was added in a later draft and was subsequently disabled by the 2026-12-25 guest-first remediation. Live Companion reply remains unverified.
 
-### Thinking Ledger (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
+### Thinking Ledger (2026-12-24; included in PR #8)
 
 - Added the Thinking Ledger (`src/lib/ledger.ts`, `src/components/ledger/`): the learner's own words arranged as **My thinking before → What I discovered → My thinking now**, with a compact seven-stage progress strip, confidence comparison, side-by-side assumptions, one optional transfer question with a context-sensitive prompt, and a clearly separated AI-coaching card linking to Companion. Learner notes are rendered verbatim and never rewritten.
 - Extended optional session fields: Encounter `understanding`, `assumptions`, optional `confidence`; Reflect `positionShift` (`changed` / `refined` / `retained`) and optional `transferResponse`. `getStageCompletion` now recognises the new fields.

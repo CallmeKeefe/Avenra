@@ -126,10 +126,11 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] Remove auth and database-memory wiring from Companion; do not load or send stored memory.
 - [x] Reconcile README, STATE, DEVELOPMENT and PRIVACY_DATA_FLOW with the actual guest-first runtime.
 - [x] Preserve truthful AI-use disclosure and historical commit authorship; remove the [v0] runtime log prefix without rewriting history.
-- [ ] Verify post-remediation GitHub Actions (lint, typecheck, Jest, production build).
-- [ ] Verify the latest Vercel preview and critical routes (home, workspace, Companion, Memory prototype, Account prototype, disabled API responses).
+- [x] Verify post-remediation GitHub Actions (lint, typecheck, Jest, production build) on PR #11.
+- [x] Verify the Vercel preview is READY and smoke-test home, workspace, Think, Arena, Detective, Reflect, Dashboard, Companion, Live, Models, Library, Preferences, Memory and Account; auth/memory API GET checks return HTTP 410.
 - [ ] Complete human review of English/Indonesian privacy copy, provider age/retention/region terms, and qualified legal/privacy review before public student use.
 - [ ] Complete screen-reader, contrast, reduced-motion and automated accessibility checks.
+- [ ] Review and remediate the 21 npm audit findings reported during dependency installation (19 moderate, 2 high); inspect dependency paths and update lockfiles without blind or force upgrades.
 
 ## Repository engineering and contributor experience
 
@@ -140,4 +141,4 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] Configure CI to run on pull requests targeting any branch and use Node.js 22.
 - [ ] Verify the new CI run on the repository-professionalization branch.
 - [ ] Create a Codespace and verify dependency installation, port forwarding, and the development server.
-- [ ] Complete the PR #8 privacy, authentication, persistence, and product-decision release gate before merge to `main`.
+- [x] Complete the guest-first code release gate before merge to `main` via PR #11. Remaining public-launch privacy/provider, accessibility, localization and local-problem validation tasks stay open above.

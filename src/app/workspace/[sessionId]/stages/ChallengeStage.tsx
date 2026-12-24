@@ -1,8 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { StageFrame } from '@/components/stage/StageFrame'
+import { ListEditor } from '@/components/stage/ListEditor'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { getPreviousStage } from '@/lib/session-utils'
 import { type LearningSession } from '@/types/session'
+import { useWorkspace } from '../WorkspaceContext'
 
 interface ChallengeStageProps {
   session: LearningSession
@@ -10,12 +14,42 @@ interface ChallengeStageProps {
   onComplete: () => void
 }
 
-export default function ChallengeStage({ session, onUpdate, onComplete }: ChallengeStageProps) {
-  const { t } = useTranslation()
-  const [counterarguments, setCounterarguments] = useState(session.challenge.counterarguments?.join('\n') || '')
-  const [alternatives, setAlternatives] = useState(session.challenge.alternativeExplanations?.join('\n') || '')
+function ChallengeSection({
+  headingId,
+  title,
+  help,
+  children,
+}: {
+  headingId: string
+  title: string
+  help: string
+  children: ReactNode
+}) {
+  return (
+    <section aria-labelledby={headingId} className="border-t border-border pt-6 first:border-t-0 first:pt-0">
+      <h2 id={headingId} className="font-serif text-[1.5rem] leading-tight text-foreground">
+        {title}
+      </h2>
+      <p className="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">{help}</p>
+      <div className="mt-4">{children}</div>
+    </section>
+  )
+}
 
-  const isValid = counterarguments.trim() || alternatives.trim()
+export default function ChallengeStage({ session, onUpdate, onComplete }: ChallengeStageProps) {
+  const { t, tList } = useTranslation()
+  const { setCurrentStage } = useWorkspace()
+  const [counterarguments, setCounterarguments] = useState<string[]>(
+    session.challenge.counterarguments ?? []
+  )
+  const [alternatives, setAlternatives] = useState<string[]>(
+    session.challenge.alternativeExplanations ?? []
+  )
+
+  const isValid = Boolean(
+    counterarguments.some((item) => item.trim()) || alternatives.some((item) => item.trim())
+  )
+  const previousStage = getPreviousStage('challenge')
 
   const handleContinue = () => {
     if (!isValid) return
@@ -23,59 +57,51 @@ export default function ChallengeStage({ session, onUpdate, onComplete }: Challe
   }
 
   return (
-    <section className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold mb-4">{t('challenge.title')}</h2>
-        <p className="text-secondary mb-4">{t('challenge.description')}</p>
-      </div>
-
-      <div className="space-y-4">
-        {/* Counterarguments */}
-        <div>
-          <label htmlFor="counterarguments" className="block text-sm font-medium mb-1.5">
-            {t('challenge.counterarguments')}
-          </label>
-          <textarea
-            id="counterarguments"
-            value={counterarguments}
-            onChange={(e) => {
-              setCounterarguments(e.target.value)
-              onUpdate({ counterarguments: e.target.value.split('\n').filter(c => c.trim()) })
+    <StageFrame
+      stage="challenge"
+      title={t('challenge.title')}
+      description={t('challenge.description')}
+      prompts={tList('challenge.prompts')}
+      hint={t('challenge.hint')}
+      continueDisabled={!isValid}
+      onBack={previousStage ? () => setCurrentStage(previousStage) : undefined}
+      onContinue={handleContinue}
+    >
+      <div className="space-y-7">
+        <ChallengeSection
+          headingId="challenge-counter-heading"
+          title={t('challenge.counterarguments')}
+          help={t('challenge.counterargumentsHelp')}
+        >
+          <ListEditor
+            items={counterarguments}
+            onChange={(items) => {
+              setCounterarguments(items)
+              onUpdate({ counterarguments: items })
             }}
             placeholder={t('challenge.counterargumentsPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={4}
+            addLabel={t('challenge.addCounterargument')}
+            itemLabel={t('challenge.counterarguments')}
           />
-        </div>
+        </ChallengeSection>
 
-        {/* Alternative Explanations */}
-        <div>
-          <label htmlFor="alternatives" className="block text-sm font-medium mb-1.5">
-            {t('challenge.alternatives')}
-          </label>
-          <textarea
-            id="alternatives"
-            value={alternatives}
-            onChange={(e) => {
-              setAlternatives(e.target.value)
-              onUpdate({ alternativeExplanations: e.target.value.split('\n').filter(a => a.trim()) })
+        <ChallengeSection
+          headingId="challenge-alternatives-heading"
+          title={t('challenge.alternatives')}
+          help={t('challenge.alternativesHelp')}
+        >
+          <ListEditor
+            items={alternatives}
+            onChange={(items) => {
+              setAlternatives(items)
+              onUpdate({ alternativeExplanations: items })
             }}
             placeholder={t('challenge.alternativesPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={3}
+            addLabel={t('challenge.addAlternative')}
+            itemLabel={t('challenge.alternatives')}
           />
-        </div>
+        </ChallengeSection>
       </div>
-
-      <div className="flex justify-end gap-3">
-        <button
-          onClick={handleContinue}
-          disabled={!isValid}
-          className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-foreground hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          {t('buttons.continue')}
-        </button>
-      </div>
-    </section>
+    </StageFrame>
   )
 }

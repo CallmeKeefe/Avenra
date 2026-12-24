@@ -1,13 +1,104 @@
 {
   "app": {
     "title": "Avenra",
-    "description": "Prototype of an AI-assisted learning companion for independent thinking"
+    "tagline": "Think independently. Learn deeply.",
+    "description": "A guided thinking workspace that helps students form their own conclusions, weigh evidence, and notice how their thinking changes."
   },
   "navigation": {
+    "label": "Primary navigation",
+    "index": "Index",
+    "more": "More",
+    "overview": "Overview",
+    "think": "Think",
+    "investigate": "Investigate",
+    "library": "Library",
+    "reflect": "Reflect",
+    "preferences": "Preferences",
     "about": "About",
-    "history": "History",
-    "workspace": "Workspace",
-    "home": "Home"
+    "home": "Home",
+    "newInquiry": "New inquiry",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "footerNote": "Sessions live in this tab only."
+  },
+  "common": {
+    "loading": "Loading…",
+    "temporary": "Temporary session",
+    "temporaryNote": "Sessions are kept in this browser tab only and are cleared when you reload or close the page.",
+    "temporaryShort": "Sessions live in this tab only.",
+    "current": "Current",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "noAi": "AI coaching is not connected in this version. The prompts you see are written guidance, not generated answers.",
+    "stageOf": "Stage {current} of {total}",
+    "back": "Back",
+    "continue": "Continue",
+    "finish": "Finish inquiry",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "remove": "Remove",
+    "savedInTab": "Saved in this tab",
+    "viewAll": "View all",
+    "retry": "Try again",
+    "errorTitle": "Something went wrong",
+    "open": "Open",
+    "add": "Add",
+    "optional": "Optional"
+  },
+  "overview": {
+    "eyebrow": "Independent Thinking Mode",
+    "methodEyebrow": "The method",
+    "practicesEyebrow": "Practice",
+    "recentEyebrow": "Your work",
+    "headline": "Make room for better questions.",
+    "lead": "Avenra is a quiet, guided workspace for thinking things through. You commit to a first view, examine evidence and counterarguments, and reflect on how your thinking changed.",
+    "inquiryLabel": "What do you want to think through?",
+    "inquiryPlaceholder": "Ask a question, name a claim, or paste a short passage…",
+    "inquiryHint": "A question, a claim, or a topic to investigate. You can refine it as you go.",
+    "inquiryError": "Enter a question, topic, or claim to begin.",
+    "inquiryAction": "Begin learning",
+    "inquiryNote": "You start without an account. Avenra structures your thinking — it does not answer for you.",
+    "outcomesTitle": "What you practise here",
+    "outcomesSubtitle": "Three habits that stay with you after the session ends.",
+    "outcomeIndependentTitle": "Think independently",
+    "outcomeIndependentBody": "Form your own position and reasons before you look for an answer.",
+    "outcomeEvidenceTitle": "Read evidence carefully",
+    "outcomeEvidenceBody": "Add sources, quote them precisely, and label narrow claims with care.",
+    "outcomeReflectTitle": "Reflect and transfer",
+    "outcomeReflectBody": "Compare where you started and where you landed, then carry the method elsewhere.",
+    "journeyTitle": "The seven-stage journey",
+    "journeySubtitle": "Stages are revisitable. Move back, skip ahead, or return when something new occurs to you.",
+    "recentTitle": "Recent sessions",
+    "recentSubtitle": "Only sessions open in this tab appear here.",
+    "recentEmpty": "No sessions yet. Your first inquiry will appear here while this tab stays open.",
+    "recentStart": "Start your first inquiry",
+    "recentResume": "Continue",
+    "journeyAction": "Explore the guided journey"
+  },
+  "journey": {
+    "steps": {
+      "encounter": {
+        "short": "Name the question, claim, or material."
+      },
+      "think": {
+        "short": "Commit to a first position and confidence."
+      },
+      "attempt": {
+        "short": "Reason it out before searching."
+      },
+      "investigate": {
+        "short": "Add sources and quote them carefully."
+      },
+      "challenge": {
+        "short": "Test assumptions and alternatives."
+      },
+      "verify": {
+        "short": "Label the claim against your evidence."
+      },
+      "reflect": {
+        "short": "Compare, distill, and transfer."
+      }
+    }
   },
   "stages": {
     "encounter": "Encounter",
@@ -18,122 +109,383 @@
     "verify": "Verify",
     "reflect": "Reflect and Transfer"
   },
-  "encounter": {
-    "title": "Encounter",
-    "description": "Enter a topic, question, claim, or short material to investigate",
-    "placeholder": "What would you like to understand?",
-    "label": "Topic or Question",
-    "source": "Source (optional)",
-    "sourcePlaceholder": "URL or source title",
-    "startButton": "Start Investigation"
+  "thinkPage": {
+    "eyebrow": "Learning workspace",
+    "title": "One question, seven deliberate stages.",
+    "lead": "The guided journey keeps you moving between forming your own view, testing it against evidence, and noticing how it changes.",
+    "continueTitle": "Continue where you left off",
+    "continueAction": "Continue inquiry",
+    "startTitle": "Start a new inquiry",
+    "startSubtitle": "Begin with anything worth thinking about.",
+    "howTitle": "How the journey works",
+    "howSubtitle": "Each stage has one job. You can revisit any of them at any time.",
+    "aiNote": "This version does not connect to an AI provider. The prompts in each stage are written guidance, and your reasoning stays yours.",
+    "progressLabel": "{filled} of {total} stages started"
   },
-  "think": {
-    "title": "Think",
-    "description": "Record your initial position and reasoning",
-    "position": "Initial Position",
-    "positionPlaceholder": "What do you currently believe?",
-    "rationale": "Rationale",
-    "rationalePlaceholder": "Why do you hold this position?",
-    "confidence": "Confidence (0-100%)",
-    "confidenceLabel": "What evidence would change your mind?",
-    "evidenceForChange": "Evidence for Change",
-    "evidenceForChangePlaceholder": "What would make you reconsider?",
-    "continueButton": "Continue"
-  },
-  "attempt": {
-    "title": "Attempt",
-    "description": "Make a first attempt at reasoning",
-    "attempt": "Your Reasoning",
-    "attemptPlaceholder": "Write out your reasoning step or explanation...",
-    "uncertainty": "Where are you uncertain?",
-    "uncertaintyPlaceholder": "Mark any parts you're unsure about",
-    "continueButton": "Continue"
-  },
-  "investigate": {
-    "title": "Investigate",
-    "description": "Find and inspect sources",
-    "questions": "Investigable Questions",
-    "sources": "Sources",
-    "addSource": "Add Source",
-    "addSourceButton": "Add Source Manually",
-    "url": "URL",
-    "title": "Title",
-    "excerpt": "Relevant Excerpt",
-    "relevance": "Why is this relevant?",
-    "limitations": "Limitations",
-    "notes": "Research Notes"
-  },
-  "challenge": {
-    "title": "Challenge",
-    "description": "Examine assumptions and alternative explanations",
+  "investigatePage": {
+    "eyebrow": "Research notebook",
+    "title": "Investigation workspace",
+    "lead": "A flexible notebook for the investigative part of your inquiry. Questions, sources, counterarguments, and your evidence judgment sit side by side.",
+    "requiresSession": "No inquiry is open in this tab",
+    "requiresSessionBody": "The investigation workspace works on an inquiry you have started. Begin one and your sources and notes will live there — temporarily, for this tab.",
+    "startAction": "Begin an inquiry",
+    "sessionLabel": "Working on",
+    "openJourney": "Open guided journey",
+    "questionsTitle": "Research questions",
+    "questionsHelp": "What would you need to find out? Add one question at a time.",
+    "sourcesTitle": "Sources",
+    "sourcesHelp": "Add sources manually. Automatic retrieval is not available in this version — every source here is one you entered.",
+    "claimsTitle": "Claims and counterarguments",
+    "narrowClaim": "Narrow claim",
+    "narrowClaimHelp": "State the specific claim you are evaluating, not a whole topic or a person.",
     "counterarguments": "Counterarguments",
-    "counterargumentsPlaceholder": "What arguments go against your position?",
-    "alternatives": "Alternative Explanations",
-    "alternativesPlaceholder": "What other explanations might fit?",
-    "addCounterargument": "Add Counterargument",
-    "addAlternative": "Add Alternative"
+    "counterargumentsHelp": "What would a careful critic say?",
+    "alternatives": "Alternative explanations",
+    "alternativesHelp": "What else could explain the evidence?",
+    "verifyTitle": "Evidence and verification",
+    "verifyHelp": "Choose one provisional label for the narrow claim and justify it with the sources you checked.",
+    "reflectionTitle": "Reflection",
+    "reflectionBody": "Reflection lives in its own workspace. Use it to compare your first and final views and decide what to carry forward.",
+    "openReflection": "Open reflection"
   },
-  "verify": {
-    "title": "Verify",
-    "description": "Assess claims against evidence",
-    "claim": "Narrow Claim",
-    "claimPlaceholder": "What specific claim are you evaluating?",
-    "label": "Evidence Label",
-    "labelHint": "Select one label based on your evidence",
-    "evidenceLabel": "Evidence Label",
-    "sourcesVerified": "Sources Verified",
-    "sourcesVerifiedPlaceholder": "List URLs or sources you verified...",
-    "justify": "Justification",
-    "justifyPlaceholder": "Explain why you selected this label...",
-    "labels": {
-      "Supported": "Supported",
-      "Contradicted": "Contradicted",
-      "Mixed": "Mixed / Contested",
-      "Insufficient": "Insufficient Evidence"
-    }
+  "reflectPage": {
+    "eyebrow": "Reflection and transfer",
+    "title": "What changed in your thinking?",
+    "lead": "Look back at where you started, name what shifted, and decide how you would use this way of thinking again.",
+    "requiresSession": "No inquiry is open in this tab",
+    "requiresSessionBody": "Reflection belongs to an inquiry. Start one and Avenra will keep your starting point beside your final reflection — for this tab only.",
+    "startAction": "Begin an inquiry",
+    "sessionLabel": "Reflecting on",
+    "openJourney": "Open guided journey",
+    "comparisonTitle": "Starting point",
+    "comparisonFinal": "Where you landed",
+    "comparisonEmpty": "You have not recorded an initial position yet. You can still complete your reflection and return to the Think stage later.",
+    "initialPosition": "Initial position",
+    "initialRationale": "Initial rationale",
+    "initialConfidence": "Initial confidence",
+    "noConfidence": "Not recorded",
+    "formTitle": "Your reflection",
+    "formHelp": "Write freely. Changes are kept in this tab for as long as the page stays open.",
+    "completedTitle": "Inquiry complete",
+    "completedBody": "You finished the reflection. Every stage stays open if you want to revisit your reasoning or evidence.",
+    "openGuided": "Open guided reflection stage",
+    "finalPositionLabel": "Final position",
+    "finalConfidenceLabel": "Final confidence",
+    "confidenceTitle": "Confidence, then and now",
+    "confidenceChange": "{delta} points",
+    "confidenceSame": "Unchanged"
   },
-  "reflect": {
-    "title": "Reflect and Transfer",
-    "description": "Record final reasoning and apply to new task",
-    "keyInsights": "Key Insights",
-    "keyInsightsPlaceholder": "What did you learn about your thinking process?",
-    "transferOpportunities": "Transfer Opportunities",
-    "transferOpportunitiesPlaceholder": "How could this apply to other subjects or situations?",
-    "finalPosition": "Final Position",
-    "finalRationale": "Final Rationale",
-    "finalConfidence": "Final Confidence (0-100%)",
-    "decisiveEvidence": "Decisive Evidence",
-    "remainingUncertainty": "Remaining Uncertainty",
-    "nextQuestions": "Next Questions",
-    "comparison": "Comparison"
-  },
-  "workspace": {
-    "create": "Create New Investigation",
-    "history": "History",
-    "clearSession": "Clear This Session"
-  },
-  "history": {
-    "title": "Learning History",
-    "noSessions": "No learning sessions yet",
-    "startFirst": "Start your first investigation to build your learning history",
+  "libraryPage": {
+    "eyebrow": "Your inquiries",
+    "title": "Library",
+    "lead": "Everything you start in this tab is collected here. Sessions are temporary and disappear when the tab reloads or closes.",
+    "loading": "Loading your sessions…",
+    "emptyTitle": "Nothing in your library yet",
+    "emptyBody": "Start an inquiry and it will appear here while this tab stays open.",
+    "startAction": "Start an inquiry",
+    "open": "Open",
     "delete": "Delete",
-    "view": "View",
-    "export": "Export"
+    "deleteConfirm": "Delete this inquiry?",
+    "deleteCancel": "Keep it",
+    "deleteError": "The session could not be deleted. Try again.",
+    "updated": "Updated",
+    "started": "Started",
+    "completedBadge": "Reflection complete",
+    "temporaryTitle": "Sessions are temporary",
+    "deleteDone": "Inquiry deleted.",
+    "errorTitle": "Your sessions could not be loaded"
+  },
+  "preferencesPage": {
+    "eyebrow": "Preferences",
+    "title": "How Avenra works for you",
+    "lead": "Language, privacy, and honesty about what this version can and cannot do.",
+    "languageTitle": "Language",
+    "languageBody": "Choose the language used for interface labels and guidance.",
+    "english": "English",
+    "indonesian": "Bahasa Indonesia",
+    "languageNote": "Indonesian copy is still awaiting review by a fluent speaker and may change.",
+    "storageTitle": "Storage and privacy",
+    "storageBody": "Sessions live in memory inside this browser tab. They are not written to a database or kept after you reload or close the page. Persistent storage is still an open product decision.",
+    "privacyTitle": "Privacy",
+    "privacyBody": "No accounts, no analytics, and no third-party trackers are used in this version. Nothing you type is sent to a server.",
+    "aiTitle": "AI assistance",
+    "aiBody": "No AI provider is connected in this version. The questions and prompts you see were written by the project team. When AI coaching is added, it will be disclosed and designed to support your reasoning rather than replace it.",
+    "aiLink": "Read the AI usage disclosure",
+    "motionTitle": "Motion and accessibility",
+    "motionBody": "Animations are minimal and are switched off automatically when your device requests reduced motion. All controls are reachable by keyboard with visible focus outlines."
+  },
+  "newInquiry": {
+    "eyebrow": "New inquiry",
+    "title": "What do you want to think through?",
+    "lead": "Start with a question, a claim, or a topic. You can refine the focus in the Encounter stage.",
+    "topicLabel": "Question, claim, or topic",
+    "topicPlaceholder": "e.g. Does homework improve learning outcomes?",
+    "topicError": "Enter a question, claim, or topic to begin.",
+    "claimLabel": "Specific claim (optional)",
+    "claimPlaceholder": "A narrower statement you want to test",
+    "sourceLabel": "Where did you encounter this? (optional)",
+    "sourcePlaceholder": "A link, book, article, or class discussion",
+    "submit": "Begin learning",
+    "submitting": "Opening workspace…",
+    "createError": "The inquiry could not be created. Please try again.",
+    "backToOverview": "Back to overview",
+    "note": "You can revisit and revise any stage later. Nothing is locked in."
   },
   "about": {
     "title": "About Avenra",
-    "description": "Avenra is being developed as an AI-assisted learning companion for independent thinking, critical reasoning, evidence literacy, and metacognition. AI features are not connected in this prototype.",
-    "howItWorks": "How It Works",
+    "description": "Avenra is being developed as a learning companion for independent thinking, critical reasoning, evidence literacy, and metacognition.",
+    "howItWorks": "How it works",
+    "howItWorksBody": "Avenra guides you through seven revisitable stages: Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer. At each stage you record your own reasoning. AI coaching is planned but not connected in this version.",
     "privacy": "Privacy",
-    "aiUsage": "AI Usage",
-    "independentThinking": "Independent Thinking Mode"
+    "privacyBody": "This prototype keeps session data in memory only. Sessions are lost when you reload or close the page. Persistent storage is still under review; no account and no analytics are used, and this prototype does not send session content to an AI provider.",
+    "aiUsage": "AI usage",
+    "aiUsageBody": "This prototype does not connect to an AI provider or generate model output. Future AI assistance will be disclosed and designed to support — not replace — your reasoning.",
+    "currentLimits": "What this version does not do yet",
+    "limitAi": "No AI provider is connected; prompts are written guidance.",
+    "limitStorage": "Sessions are kept in memory for this tab only.",
+    "limitRetrieval": "Sources are entered manually; automatic retrieval is not available.",
+    "independentThinking": "Independent Thinking Mode",
+    "independent1": "You form and record your own positions.",
+    "independent2": "The current prototype does not use AI-generated answers.",
+    "independent3": "Reflection matters more than speed.",
+    "independent4": "You can complete the workflow without an AI provider.",
+    "aiLink": "AI usage disclosure on GitHub"
   },
-  "feedback": {
-    "loading": "Loading...",
-    "error": "Something went wrong",
-    "retry": "Retry",
-    "empty": "No data yet",
-    "deleteConfirm": "Are you sure you want to delete this session?"
+  "stage": {
+    "eyebrow": "Stage {current} of {total}",
+    "promptsTitle": "Prompts for this stage",
+    "promptsHelp": "Questions to keep in mind while you write.",
+    "completedBadge": "Reflection complete",
+    "back": "Back",
+    "continue": "Continue",
+    "finish": "Complete inquiry",
+    "invalidHint": "Complete the required field to continue.",
+    "required": "Required",
+    "goTo": "Go to the {stage} stage",
+    "journeyNav": "Journey stages"
+  },
+  "encounter": {
+    "title": "Encounter",
+    "description": "Name what you are trying to understand. Start messy — you can sharpen the question later.",
+    "label": "Topic or question",
+    "placeholder": "What would you like to understand?",
+    "claim": "Specific claim (optional)",
+    "claimPlaceholder": "A narrower statement you may want to test",
+    "source": "Where did you encounter this? (optional)",
+    "sourcePlaceholder": "URL, title, or brief context",
+    "understanding": "What do you already understand?",
+    "understandingHelp": "In your own words, before you look anything up.",
+    "understandingPlaceholder": "What do you think is going on here?",
+    "assumptions": "What are you assuming?",
+    "assumptionsHelp": "Beliefs you bring to the question that you have not checked yet.",
+    "assumptionsPlaceholder": "Add an assumption…",
+    "addAssumption": "Add assumption",
+    "understandingConfidence": "How confident are you in your current understanding?",
+    "understandingConfidenceHint": "0 means very unsure, 100 means certain.",
+    "prompts": [
+      "What are you trying to understand?",
+      "Is there a specific claim worth testing?",
+      "What do you already assume about this?",
+      "Where did you come across this idea?"
+    ],
+    "hint": "Add a topic, question, or claim to continue."
+  },
+  "think": {
+    "title": "Think",
+    "description": "Record your first position before you investigate. It is something to examine, not a commitment to defend.",
+    "position": "Initial position",
+    "positionPlaceholder": "What do you currently believe?",
+    "rationale": "Why do you hold this view?",
+    "rationalePlaceholder": "What reasons or experiences lead you there?",
+    "confidence": "How confident are you?",
+    "confidenceHint": "0 means very unsure, 100 means certain.",
+    "evidenceForChange": "What evidence would change your mind?",
+    "evidenceForChangePlaceholder": "What would make you revise your position?",
+    "prompts": [
+      "What do you believe right now, before researching?",
+      "What makes you think so?",
+      "What would have to be true for you to change your mind?"
+    ],
+    "hint": "Record your initial position to continue."
+  },
+  "attempt": {
+    "title": "Attempt",
+    "description": "Reason it out before you look anything up. A rough explanation shows you where to investigate.",
+    "attempt": "Your reasoning",
+    "attemptPlaceholder": "Write out your reasoning or a first explanation…",
+    "uncertainty": "Where are you uncertain?",
+    "uncertaintyPlaceholder": "Which parts feel thin or unexamined?",
+    "prompts": [
+      "How would you explain this in your own words?",
+      "Which step in your reasoning feels least certain?",
+      "What would you need to check first?"
+    ],
+    "hint": "Write your reasoning attempt to continue."
+  },
+  "investigate": {
+    "title": "Investigate",
+    "description": "Ask what you need to know, then add sources you can point to. This version uses manual sources only.",
+    "questions": "Questions to investigate",
+    "questionsHelp": "What would help you judge the question? Add one at a time.",
+    "questionsPlaceholder": "Add a question worth investigating…",
+    "sources": "Sources",
+    "sourcesHelp": "Automatic retrieval is not available in this version. Add sources yourself, with enough detail that you could find them again.",
+    "addSource": "Add a source",
+    "emptySources": "No sources yet. Add one you have actually read or plan to examine.",
+    "sourceLabel": "Source {n}",
+    "url": "URL",
+    "urlPlaceholder": "https://…",
+    "titleField": "Title",
+    "titlePlaceholder": "Source title",
+    "publisher": "Publisher or author",
+    "publisherPlaceholder": "Who published it?",
+    "date": "Date",
+    "datePlaceholder": "Year or full date",
+    "excerpt": "Relevant excerpt",
+    "excerptPlaceholder": "Quote the exact words that matter.",
+    "relevance": "Why it matters",
+    "relevancePlaceholder": "What does this source help you judge?",
+    "limitations": "Limitations",
+    "limitationsPlaceholder": "What can this source not tell you?",
+    "removeSource": "Remove source",
+    "notes": "Working notes",
+    "notesHelp": "Loose thoughts, reminders, or leads to follow. One per entry.",
+    "addNote": "Add a note",
+    "notePlaceholder": "Write a note…",
+    "manualNote": "Manual sources only — nothing is fetched or verified automatically.",
+    "prompts": [
+      "Which questions would change your view?",
+      "What kind of source would help you answer them?",
+      "What did the source actually say, in its own words?"
+    ],
+    "hint": "Add at least one source with a title or URL to continue."
+  },
+  "challenge": {
+    "title": "Challenge",
+    "description": "Try to disprove your own view. Strong thinking survives honest pressure.",
+    "counterarguments": "Counterarguments",
+    "counterargumentsHelp": "What would a careful critic say? Add one at a time.",
+    "counterargumentsPlaceholder": "Add a counterargument…",
+    "addCounterargument": "Add counterargument",
+    "alternatives": "Alternative explanations",
+    "alternativesHelp": "What else could explain the evidence? Add one at a time.",
+    "alternativesPlaceholder": "Add an alternative explanation…",
+    "addAlternative": "Add alternative explanation",
+    "prompts": [
+      "What is the strongest argument against your view?",
+      "What evidence would challenge your assumptions?",
+      "Could something else explain the same facts?"
+    ],
+    "hint": "Add a counterargument or alternative explanation to continue."
+  },
+  "verify": {
+    "title": "Verify",
+    "description": "Assess one narrow claim against the evidence you have, and say plainly why you chose the label.",
+    "claim": "Narrow claim",
+    "claimPlaceholder": "What specific claim are you evaluating?",
+    "label": "Evidence label",
+    "labelHint": "Choose exactly one provisional label. It applies to the narrow claim, not to a person or a whole topic.",
+    "labels": {
+      "Supported": {
+        "title": "Supported",
+        "description": "Credible evidence directly backs the claim."
+      },
+      "Contradicted": {
+        "title": "Contradicted",
+        "description": "Credible evidence conflicts with the claim."
+      },
+      "Mixed/Contested": {
+        "title": "Mixed / Contested",
+        "description": "Credible evidence points both ways or experts disagree."
+      },
+      "Insufficient Evidence": {
+        "title": "Insufficient Evidence",
+        "description": "There is too little reliable evidence to judge either way."
+      }
+    },
+    "justify": "Justification",
+    "justifyPlaceholder": "Why does the evidence support this label?",
+    "sourcesVerified": "Sources checked",
+    "sourcesVerifiedHelp": "List the sources you actually examined for this judgment.",
+    "sourcesVerifiedPlaceholder": "Add a source you checked…",
+    "addSourceVerified": "Add source",
+    "prompts": [
+      "What exact claim are you labeling?",
+      "Which sources did you actually check?",
+      "Why this label and not a neighbouring one?"
+    ],
+    "hint": "Choose a label, write a justification, and list at least one checked source."
+  },
+  "evidenceLabels": {
+    "Supported": "Supported",
+    "Contradicted": "Contradicted",
+    "Mixed/Contested": "Mixed / Contested",
+    "Insufficient Evidence": "Insufficient Evidence"
+  },
+  "reflect": {
+    "title": "Reflect and Transfer",
+    "description": "Compare where you started with where you landed, and decide how you would use this process again.",
+    "finalPosition": "Final position",
+    "finalPositionPlaceholder": "What do you think now?",
+    "finalRationale": "Final rationale",
+    "finalRationalePlaceholder": "What reasoning and evidence lead you there?",
+    "finalConfidence": "How confident are you now?",
+    "keyInsights": "What did you learn?",
+    "keyInsightsHelp": "About the question, or about how you think. Add one at a time.",
+    "keyInsightsPlaceholder": "Add something you learned…",
+    "assumptionsChanged": "Which assumptions changed?",
+    "assumptionsChangedHelp": "What did you believe at the start that you now question?",
+    "assumptionsChangedPlaceholder": "Add an assumption that shifted…",
+    "decisiveEvidence": "What evidence influenced your thinking?",
+    "decisiveEvidencePlaceholder": "Name the source or detail that mattered most, and why.",
+    "remainingUncertainty": "What do you still not understand?",
+    "remainingUncertaintyPlaceholder": "What is still unresolved or unclear?",
+    "transferOpportunities": "How could you apply this elsewhere?",
+    "transferOpportunitiesHelp": "Another subject, situation, or decision where this way of thinking would help.",
+    "transferOpportunitiesPlaceholder": "Add a place you could use this…",
+    "nextQuestions": "What would you ask next?",
+    "nextQuestionsHelp": "Questions that remain open after this inquiry.",
+    "nextQuestionsPlaceholder": "Add a question to carry forward…",
+    "positionShift": "Compared with your first position, has your thinking…",
+    "positionShiftHelp": "Optional. There is no right answer — keeping a view with better reasons counts.",
+    "positionShiftOptions": {
+      "changed": "Changed",
+      "refined": "Became more precise",
+      "retained": "Stayed the same, with better reasons",
+      "suspended": "Suspended judgment — the evidence is not enough yet"
+    },
+    "positionShiftClear": "Clear choice",
+    "transferResponse": "Try it in another context",
+    "transferResponseHelp": "One optional question to check whether this idea transfers to a new situation.",
+    "transferResponsePlaceholder": "Write a short answer…",
+    "addItem": "Add",
+    "comparisonTitle": "Starting point",
+    "initialLabel": "Your first position",
+    "finalLabel": "Your final position",
+    "initialConfidence": "Initial confidence",
+    "finalConfidenceValue": "Final confidence",
+    "noInitial": "No starting position recorded yet.",
+    "prompts": [
+      "What changed between your first and final view?",
+      "Which evidence made the difference?",
+      "What is still unresolved?",
+      "Where else could you use this process?"
+    ],
+    "completedTitle": "Inquiry complete",
+    "completedBody": "You finished the reflection. Every stage stays open if you want to revisit your reasoning or evidence.",
+    "openReflectionPage": "Open reflection workspace",
+    "hint": "Record your final position or at least one insight to finish.",
+    "sectionPosition": "Where you landed",
+    "sectionChanged": "What shifted",
+    "sectionForward": "Carry it forward"
+  },
+  "confidence": {
+    "label": "Confidence",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "notSet": "Not set",
+    "valueLabel": "{value} of 100, {band}"
   },
   "buttons": {
     "save": "Save",
@@ -147,18 +499,29 @@
     "start": "Start",
     "finish": "Finish"
   },
-  "evidenceLabels": {
-    "Supported": "Supported",
-    "Contradicted": "Contradicted",
-    "Mixed/Contested": "Mixed / Contested",
-    "Insufficient Evidence": "Insufficient Evidence"
+  "history": {
+    "title": "Learning History"
   },
-  "confidence": {
-    "low": "Low",
-    "medium": "Medium",
-    "high": "High"
+  "feedback": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "empty": "No data yet",
+    "deleteConfirm": "Are you sure you want to delete this session?"
   },
   "focus": {
     "skipToContent": "Skip to main content"
+  },
+  "errors": {
+    "notFoundTitle": "This page could not be found",
+    "notFoundBody": "The address may be wrong, or the page may have moved. Return to the overview to keep thinking.",
+    "backHome": "Back to overview",
+    "sessionMissingTitle": "This inquiry is no longer in this tab",
+    "sessionMissingBody": "Sessions are temporary: they are cleared when the page reloads or closes. You can start a new inquiry, or browse the sessions still open in this tab.",
+    "sessionMissingStart": "Start a new inquiry",
+    "sessionMissingLibrary": "Open library",
+    "errorBoundaryTitle": "Something interrupted this page",
+    "errorBoundaryBody": "An unexpected error occurred. Your other sessions in this tab are unaffected — try loading this view again.",
+    "tryAgain": "Try again"
   }
 }

@@ -5,27 +5,37 @@
  * D-006/OQ-4 remain unresolved; do not replace this with a persistent storage
  * technology until the project owner approves a documented decision.
  */
-import type { LearningSession, SessionMetadata } from '../../types/session'
+import type { LearningSession, NewSessionInput, SessionMetadata } from '../../types/session'
+import { deriveSessionTitle } from '../session-utils'
 
 const sessions = new Map<string, LearningSession>()
 
-export async function createSession(): Promise<LearningSession> {
+export async function createSession(input: NewSessionInput = {}): Promise<LearningSession> {
   const now = new Date().toISOString()
+  const titleSeed = input.title ?? input.topic ?? input.question ?? input.claim ?? ''
   const session: LearningSession = {
     id: crypto.randomUUID(),
-    title: 'New Investigation',
+    title: deriveSessionTitle(titleSeed),
     createdAt: now,
     updatedAt: now,
-    language: 'en',
+    language: input.language ?? 'en',
     completed: false,
     currentStage: 'encounter',
-    encounter: { stage: 'encounter' },
+    encounter: {
+      stage: 'encounter',
+      ...(input.topic ? { topic: input.topic } : {}),
+      ...(input.question ? { question: input.question } : {}),
+      ...(input.claim ? { claim: input.claim } : {}),
+      ...(input.source ? { source: input.source } : {}),
+    },
     think: { stage: 'think', confidence: '' },
     attempt: { stage: 'attempt' },
     investigate: { stage: 'investigate', sources: [] },
     challenge: { stage: 'challenge' },
     verify: { stage: 'verify' },
     reflect: { stage: 'reflect', finalConfidence: '' },
+    ...(input.origin ? { origin: input.origin } : {}),
+    ...(input.caseId ? { caseId: input.caseId } : {}),
   }
 
   sessions.set(session.id, session)
@@ -66,6 +76,16 @@ export async function getAllSessions(): Promise<SessionMetadata[]> {
       completed,
       currentStage,
     }))
+}
+
+/** Full session records for the Knowledge Library, newest first. Read-only. */
+export async function getAllSessionsDetailed(): Promise<LearningSession[]> {
+  return [...sessions.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+}
+
+/** The inquiry the learner most recently worked on in this tab. */
+export async function getMostRecentSession(): Promise<LearningSession | undefined> {
+  return [...sessions.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
 }
 
 export async function clearAllSessions(): Promise<void> {

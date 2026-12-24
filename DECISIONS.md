@@ -106,3 +106,52 @@ Evaluate Avenra through three dimensions:
 
 Engagement, session duration, and time spent are not learning-outcome metrics.
 Define future evaluation around demonstrated learning outcomes, not usage volume.
+
+## D-017 — Vercel AI Gateway for Companion (remote AI provider)
+
+**Status:** Accepted for the prototype (owner requested connecting an AI provider on 2026-12-24; owner review pending)
+
+Companion generates replies through Vercel AI Gateway using the Vercel AI SDK, server-side only, with an allowlisted set of models (Claude Haiku 5.5 default, Claude Sonnet 5.5, GPT 5.4 Mini). The deployed app authenticates with the Vercel deployment's OIDC token; no provider secret is exposed to the browser. Local AI remains deferred (D-012) and conversation storage remains unresolved (D-006), so threads stay in tab memory. Gateway billing must be enabled on the Vercel team before live replies can be generated; until then the API fails closed with a safe provider-unavailable error. This resolves OQ-1 for the prototype, not the longer-term provider comparison.
+
+## D-019 — Personal memory and knowledge graph
+
+**Status:** Accepted (owner approved the architecture on 2026-12-24 via chat; implementation not started). Storage/account architecture (D-018) and local-first persistence (D-006) remain Proposed; no storage provider is selected and no memory is stored yet.
+
+Avenra's personal memory is an explicit, opt-in, source-linked knowledge layer — never a hidden neural replica, fine-tune, or inferred personality model. The approved architecture in `docs/MEMORY_ARCHITECTURE.md` covers:
+
+- **Layers:** explicit preferences, working context, episodic, semantic, project and learner-approved summaries — all source-linked.
+- **Record schema:** ID, content, type, source and source reference, created/last-confirmed timestamps, validity status, confidence/uncertainty, scope, permission (`companion_allowed` / `companion_blocked`), expiry, relationships and correction history.
+- **Controls:** inspect, correct, exclude from Companion, mark outdated, set expiry, pause automatic memory, inspect conflicts, review summaries, inspect sources, export, and verified deletion.
+- **Compaction:** structured summaries proposed for approval, originals kept where permitted, no invented details, unsourced sentences rejected or flagged.
+- **Companion context rules:** only explicitly permitted, active records in scope; abstain when memory is missing; never send the whole knowledge graph.
+- **Evaluation before reliability claims:** LongMemEval-referenced tests for retrieval, temporal reasoning, changed preferences, contradictions, project separation, abstention, source attribution, excluded and deleted records.
+
+**What this approval does not do:** it does not approve D-018 (accounts/database/sync), D-020 (connectors) or D-006 (local-first persistence), does not select a storage technology, and does not make `/memory` functional. Implementing it requires a separate approved storage/persistence decision and privacy review.
+
+---
+
+## Decisions proposed for owner approval (NOT accepted)
+
+The 2026-12-24 Phase 1 pass designed prototype screens for these areas but implemented none of the underlying systems. D-018 and D-020 remain proposals; D-019 was accepted by the owner on 2026-12-24 and recorded above.
+
+### D-018 — Account, database and sync architecture (Proposed)
+
+**Status:** Proposed — not approved; no provider selected.
+
+Guest use remains first-class. A future account layer would require an explicit choice of authentication and database provider(s), a documented data model (see `docs/MEMORY_ARCHITECTURE.md` §3), retention/deletion behaviour, export format, child-privacy review and security review. Trade-offs such as browser-only IndexedDB/Dexie (not approved), server PostgreSQL, Supabase or local Markdown files are listed in `docs/MEMORY_ARCHITECTURE.md` §8. `/account` is a disabled design prototype only. This proposal does not resolve D-006/OQ-4.
+
+### D-020 — Connector OAuth and imported-data retention (Proposed)
+
+**Status:** Proposed — not approved; no connector is wired.
+
+Start with user-initiated exports (ChatGPT/Claude/Gemini) and Markdown/document files; OAuth providers (Gmail, Drive, GitHub, Discord) require minimum scopes, explicit consent, revocation and retention rules; WhatsApp Business and WeChat are documented as unavailable for personal chat history; no credential collection, scraping or hidden background collection. Full matrix in `docs/CONNECTOR_CAPABILITIES.md`. `/connectors` is a capability registry and design prototype only.
+
+---
+
+## Implementation notes (not new product decisions)
+
+- **Fourth position outcome ("suspended judgement"):** `PositionShift` gained `suspended` (alongside changed/refined/retained) so Opinion Arena can record "the evidence is not enough yet" honestly. Reflect form, Ledger, Companion labels and en/id copy were updated. This extends D-014's existing reflection step; it does not replace the seven-stage model.
+- **Session provenance fields:** optional `origin`, `caseId`, `ResearchNote.label` and `ReflectStage.revisits` were added to the existing `LearningSession` model so Opinion Arena / Media Detective can feed the existing Thinking Ledger without a parallel store. Older sessions without these fields behave unchanged.
+- **Explicit Companion settings:** the `localStorage` profile (`avenra-companion-profile`) is an explicit learner preference, re-validated on the server, not an account or psychological profile; D-006/D-008/D-013 are unchanged.
+- **Ledger/AI separation:** Opinion Arena and Media Detective never call an AI model; Companion's preference block is appended after escaped inquiry context and cannot override accuracy rules. Live generation still awaits Gateway billing (D-017).
+- **Disabled account/memory implementation drafts (2026-12-25):** Better Auth, Drizzle/Postgres and database-backed memory code appeared in the PR #8 branch before D-018 and D-006 were approved. The unapproved auth, database and repository modules have been removed from the branch; account and memory API stubs return HTTP 410, Account and Memory are labelled prototypes, sign-in/sign-up redirect to the Account preview, and Companion has no authenticated identity or memory loader. This is an implementation safeguard, not acceptance of D-018 or D-006. D-019 remains approval of the conceptual memory architecture only; no storage provider is selected and no personal memory is stored.

@@ -1,10 +1,7 @@
-import { getRequestUserId } from '@/lib/auth-session'
 import { createCompanionPost } from '@/lib/companion-route'
-import { loadCompanionMemories } from '@/lib/memory-repo'
 
 export const maxDuration = 30
 
-export const POST = createCompanionPost({
-  resolveUserId: getRequestUserId,
-  loadMemories: loadCompanionMemories,
-})
+// V1 is guest-first. Companion accepts only the current request context and
+// explicit preferences; it has no account or persistent-memory dependency.
+export const POST = createCompanionPost()

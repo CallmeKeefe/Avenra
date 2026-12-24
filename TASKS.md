@@ -117,3 +117,15 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P2 — Floating desktop assistant.
 - [ ] P2 — Social features.
 - [ ] P2 — Model marketplace (the Model Library is a design preview only; local AI remains deferred under D-012).
+
+
+## Repository engineering and contributor experience
+
+- [x] Add a Node.js 22 dev-container configuration for GitHub Codespaces.
+- [x] Add shared VS Code extension recommendations and EditorConfig.
+- [x] Document local development, Codespaces startup, source-tree responsibilities, and naming conventions.
+- [x] Add `npm run typecheck` and `npm run check` scripts.
+- [x] Configure CI to run on pull requests targeting any branch and use Node.js 22.
+- [ ] Verify the new CI run on the repository-professionalization branch.
+- [ ] Create a Codespace and verify dependency installation, port forwarding, and the development server.
+- [ ] Complete the PR #8 privacy, authentication, persistence, and product-decision release gate before merge to `main`.

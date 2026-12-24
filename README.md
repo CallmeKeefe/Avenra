@@ -39,6 +39,8 @@ The MVP is intended to complete this learning loop. Features will only be descri
 - [Product spec V1](docs/PRODUCT_SPEC_V1.md) — goals, users, journey, requirements, privacy, architecture, risks, open questions.
 - [Research basis](docs/RESEARCH_BASIS.md) — established findings, product hypotheses, and assumptions; no invented evidence.
 - [MVP scope](docs/MVP_SCOPE.md) — prioritized MVP scope, exclusions, and acceptance contract.
+- [Development setup](docs/DEVELOPMENT.md) — local setup, Codespaces, commands, and environment boundaries.
+- [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source-tree responsibilities and code organization.
 
 ## Planned systems
 
@@ -49,47 +51,38 @@ The MVP is intended to complete this learning loop. Features will only be descri
 
 ## Development status
 
-**Status:** Prototype scaffold under review in PR #7. It is not yet a complete or release-ready MVP; several product acceptance criteria and verification steps remain open.
+**Current state:** The Field Journal redesign and expanded product surfaces are under review in [PR #8](https://github.com/CallmeKeefe/Avenra/pull/8). The branch is a substantial prototype, not a production-ready release.
 
-Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The initial target is a focused, responsive web application—not separate native mobile and desktop apps.
+The current branch includes:
+- Next.js 15 App Router, React 19, TypeScript, and Tailwind CSS.
+- A seven-stage learning workspace and a flexible research notebook.
+- Opinion Arena, Media Detective, Thinking Ledger, and a learner dashboard.
+- Companion UI and a server-side Vercel AI Gateway integration. Live generation has not been verified because the configured Gateway currently returns a billing-related 403.
+- Account and database-backed memory code. **These runtime capabilities are release-gated:** D-018 (accounts/database/sync) and D-006 (persistence) remain Proposed. Their presence in this branch does not constitute product approval.
 
-### Prototype scaffold in PR #7 (subject to review)
+PR #8 must not be merged into `main` or promoted to production until its privacy, authentication, database, product-decision, and verification blockers are resolved. See [PR #9](https://github.com/CallmeKeefe/Avenra/pull/9) for the release gate. A successful build or preview deployment does not close those blockers.
 
-- [x] Next.js 15 App Router with TypeScript and Tailwind CSS
-- [x] Seven-stage workflow scaffold and stage forms (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect); full MVP behavior and acceptance testing remain incomplete.
-- [ ] Persistent session storage is deferred pending D-006/OQ-4. The current prototype uses an in-memory adapter; sessions are lost on reload or page close.
-- [x] English and Indonesian localization with `useTranslation` hook
-- [x] Reusable UI components: Button, Input, Textarea, ConfidenceSelector
-- [x] Session creation flow and workspace navigation
-- [ ] Formal accessibility audit: focus and reduced-motion styles exist, but WCAG 2.2 AA compliance has not been verified.
-
-### Not yet implemented or not yet verified
-
-- AI provider integration (server-side adapter; no AI calls are implemented).
-- Automated evidence retrieval, source comparison, and source-quality evaluation.
-- Final reasoning comparison, full retention/export behavior, and formal learning-outcome evaluation.
-- Account system and sync (out of scope for V1; guest mode remains the intended path).
-
-## Technology direction
-
-The proposed stack is Next.js App Router, React, TypeScript, Tailwind CSS, accessible reusable UI components, server-side AI integration, source-backed evidence retrieval, Vercel deployment, and Playwright testing.
-
-These are planned choices, not a claim that the stack has already been implemented. Final dependencies and architecture will be recorded as they are selected.
+Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The competition submission must connect the product to a concrete, validated student or community learning problem.
 
 ## Responsible AI and disclosure
 
 AI tools may assist with research, planning, implementation, debugging, testing, and documentation. Their use will be disclosed accurately in [AI_USAGE.md](AI_USAGE.md). Generated code must be reviewed and tested before it is treated as complete.
 
-## Privacy principles
+## Privacy and release boundaries
 
-- Collect only data necessary for the learning experience.
-- Storage technology and retention/export behavior remain undecided under D-006/OQ-4. The provisional Dexie implementation has been removed; the current prototype is memory-only.
-- Clearly disclose when information is sent to an external AI or evidence provider.
-- Do not introduce background recording or surveillance.
-- Keep API credentials on the server.
-- Avoid presenting AI output as authoritative or infallible.
+- D-013: no analytics, advertising, or third-party tracking in V1.
+- D-012: local AI remains outside V1.
+- D-019: the personal-memory architecture is accepted, but storage implementation is not automatically approved.
+- D-006 and D-018 remain Proposed. Do not enable persistent sessions, account creation, database-backed memory, or sync without a separate approved decision and privacy review.
+- The PR #8 branch currently contains account and database-backed memory code. Treat these as release blockers until implementation, consent, retention, deletion, security, and privacy documentation are reconciled.
+- Companion sends learner messages and explicitly attached inquiry context to the configured server-side AI provider. Do not describe provider processing as local or claim live generation works until verified.
+- Keep credentials server-side and never commit environment files or secrets.
 
-Accepted decisions: no analytics or third-party trackers in V1 (D-013); stage flexibility / seven canonical stages (D-015); independent reasoning, evidence literacy, retention and transfer as success dimensions (D-016).
+## Development environment
+
+[Open this branch in GitHub Codespaces](https://github.com/codespaces/new?repo=CallmeKeefe/Avenra&ref=chore/repository-professionalization) · [Read the development guide](docs/DEVELOPMENT.md)
+
+The repository includes a dev container configuration. Creating a Codespace is a separate action in GitHub; the configuration installs locked npm dependencies and forwards the Next.js development port.
 
 ## Repository guide
 

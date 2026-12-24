@@ -119,6 +119,18 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P2 — Model marketplace (the Model Library is a design preview only; local AI remains deferred under D-012).
 
 
+## Guest-first V1 release gate — 2026-12-25
+
+- [x] Disable unapproved account registration, session resolution and auth API routes (HTTP 410); retain the Account screen as a labelled prototype.
+- [x] Disable persistent-memory collection, mutation, links and export APIs (HTTP 410); retain Memory as a static architecture preview.
+- [x] Remove auth and database-memory wiring from Companion; do not load or send stored memory.
+- [x] Reconcile README, STATE, DEVELOPMENT and PRIVACY_DATA_FLOW with the actual guest-first runtime.
+- [x] Preserve truthful AI-use disclosure and historical commit authorship; remove the [v0] runtime log prefix without rewriting history.
+- [ ] Verify post-remediation GitHub Actions (lint, typecheck, Jest, production build).
+- [ ] Verify the latest Vercel preview and critical routes (home, workspace, Companion, Memory prototype, Account prototype, disabled API responses).
+- [ ] Complete human review of English/Indonesian privacy copy, provider age/retention/region terms, and qualified legal/privacy review before public student use.
+- [ ] Complete screen-reader, contrast, reduced-motion and automated accessibility checks.
+
 ## Repository engineering and contributor experience
 
 - [x] Add a Node.js 22 dev-container configuration for GitHub Codespaces.

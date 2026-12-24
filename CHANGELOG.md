@@ -11,7 +11,7 @@ All notable project changes are recorded here.
 - Removed account and persistent-memory wiring from Companion; its memory panel now links to the static architecture preview.
 - Added an explicit Memory architecture preview and corrected privacy/data-flow, development, README and project-state documentation.
 - Preserved historical AI-use disclosure and commit authorship; removed the [v0] runtime log prefix without altering Git history.
-- Post-remediation CI, preview and browser verification are pending; earlier test results do not certify this revision.
+- Post-remediation CI passed (ESLint, TypeScript, 168 Jest tests across 11 suites, production build); Vercel preview reached READY and critical route smoke checks passed. PR #11 was squash-merged into main. Vercel's automatically queued production builds were canceled; no production promotion was performed.
 
 ### Repository engineering
 

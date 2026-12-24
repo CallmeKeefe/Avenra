@@ -6,7 +6,7 @@ All notable project changes are recorded here.
 
 ### Guest-first V1 release-gate remediation
 
-- Disabled account registration, sign-in/session resolution, and persistent-memory APIs; disabled endpoints return HTTP 410 without initialising auth or database clients.
+- Disabled account registration, sign-in/session resolution, and persistent-memory APIs; disabled endpoints return HTTP 410 without initialising auth or database clients. Removed the unused Better Auth, Drizzle/Postgres, account-form and memory-repository source modules from the active branch.
 - Replaced Account and Memory runtime pages with labelled design/architecture prototypes and redirected sign-in/sign-up to the Account preview.
 - Removed account and persistent-memory wiring from Companion; its memory panel now links to the static architecture preview.
 - Added an explicit Memory architecture preview and corrected privacy/data-flow, development, README and project-state documentation.

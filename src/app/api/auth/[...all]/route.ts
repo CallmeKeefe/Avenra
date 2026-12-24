@@ -1,4 +1,8 @@
-import { auth } from '@/lib/auth'
-import { toNextJsHandler } from 'better-auth/next-js'
+const disabled = () =>
+  Response.json(
+    { error: 'accounts_not_enabled' },
+    { status: 410, headers: { 'Cache-Control': 'no-store' } }
+  )
 
-export const { GET, POST } = toNextJsHandler(auth)
+export const GET = disabled
+export const POST = disabled

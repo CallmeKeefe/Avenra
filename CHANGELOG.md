@@ -4,6 +4,14 @@ All notable project changes are recorded here.
 
 ## [Unreleased]
 
+### Repository engineering
+
+- Added a Node.js 22 dev-container configuration for GitHub Codespaces, shared VS Code extension recommendations, and EditorConfig defaults.
+- Documented local setup, Codespaces startup, environment boundaries, source-tree responsibilities, and code organization conventions.
+- Added `npm run typecheck` and `npm run check` for a consistent local verification workflow.
+- Updated CI to use Node.js 22 and run on pull requests regardless of target branch, including maintenance branches.
+- Updated the README to reflect the current PR #8 review state and unresolved release gates. No runtime application code or product architecture was changed.
+
 ### Memory search (2026-12-24, `feature/warm-editorial-redesign`)
 
 - **`/memory` search box:** signed-in learners can filter saved memories by words in the memory text, case-insensitively. Multi-word queries require every word to appear in any order. Search combines with the All/Active/Paused filter, shows a live match count, supports clear-button and Escape-to-clear, and shows a dedicated no-match empty state with a clear action. English and Indonesian copy added.

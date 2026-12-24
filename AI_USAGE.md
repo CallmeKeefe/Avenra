@@ -36,6 +36,8 @@ This file records AI tools used in the development of Avenra and the nature of t
 
 | 2026-12-24 | v0 (Vercel AI agent) | Owner approval recorded for D-019 memory architecture | Documentation only: `DECISIONS.md` (D-019 moved from Proposed to Accepted, with scope and limits), `docs/MEMORY_ARCHITECTURE.md`, `docs/PRODUCT_ROADMAP.md`, `docs/PRIVACY_DATA_FLOW.md`, `docs/PRODUCT_AUDIT.md`, `STATE.md`, `TASKS.md`, `CHANGELOG.md`. | Project owner explicitly approved the memory architecture proposal via chat on 2026-12-24; the approval is the human decision and the AI recorded it and clarified scope. No storage provider selected: D-006, D-018 and D-020 remain Proposed; no memory is stored or implemented. | `feature/warm-editorial-redesign`, v0 workspace, no commit created |
 
+| 2026-12-25 | ChatGPT (GPT-6) | Repository engineering and Codespaces setup | AI-generated developer-environment and documentation changes: repository dev-container configuration, VS Code extension recommendations, EditorConfig, development and source-structure guides, package check scripts, CI Node.js/trigger alignment, and README/CHANGELOG/STATE/TASKS updates. | Project owner requested professional repository structure, Codespaces readiness, and accurate AI-use records. No product architecture decision was changed. The owner retains responsibility for review and acceptance. | GitHub branch `chore/repository-professionalization`; CI and Codespaces verification pending. No local install, test, build, Codespace creation, merge, or production deployment was performed in this pass. |
+
 ## Contribution categories
 
 - **AI-generated:** content or code substantially produced by an AI tool.

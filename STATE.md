@@ -144,3 +144,12 @@ Decisions requiring a choice are tracked in `docs/PRODUCT_SPEC_V1.md` §7. Note:
 ## Update protocol
 
 After each meaningful work session, record what changed, the commit, tests actually run and results, known defects, and the next concrete task.
+
+
+## Repository engineering setup — 2026-12-25
+
+- Added a repository dev-container configuration for Node.js 22, locked dependency installation, VS Code recommendations, and port 3000 forwarding.
+- Added development and repository-structure documentation, EditorConfig, and standard npm verification scripts.
+- Updated CI triggers so pull requests targeting non-main branches also receive checks.
+- **Verification pending:** GitHub Actions must run against the resulting commit. A Codespace has not yet been created or tested. No local install, type check, unit test, production build, merge, or production deployment was performed in this configuration pass.
+- PR #8 remains under review. Account and database-backed memory code in that branch is still blocked by unresolved D-018/D-006 and the release gate; this repository setup does not approve those capabilities.

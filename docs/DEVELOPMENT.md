@@ -1,6 +1,6 @@
 # Development setup
 
-This guide describes the supported local and GitHub Codespaces workflow for the current Avenra repository.
+This guide describes the guest-first Avenra V1 prototype and its supported local workflow.
 
 ## Requirements
 
@@ -17,51 +17,49 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000.
 
-Run the complete verification sequence before opening a pull request:
+Run the verification sequence before opening a pull request:
 
 ```bash
 npm run check
 ```
 
-The individual checks are `npm run lint`, `npm run typecheck`, `npm test -- --ci`, and `npm run build`.
+This runs ESLint, TypeScript, Jest and the Next.js production build.
 
 ## GitHub Codespaces
 
-The repository includes [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json).
+The repository includes the .devcontainer/devcontainer.json configuration.
 
 1. Open the repository and select **Code → Codespaces → Create codespace on this branch**.
-2. Wait for the dev container setup to finish. It runs `npm ci`.
-3. Start the application with `npm run dev -- --hostname 0.0.0.0`.
+2. Wait for the dev container setup to finish. It runs npm ci.
+3. Start the application with npm run dev -- --hostname 0.0.0.0.
 4. Open the forwarded port 3000 preview.
 
-The configuration provides Node.js 22, shared VS Code recommendations, and port forwarding. It does not create a Codespace automatically; creating one is a separate action in GitHub. Existing Codespaces may need a rebuild after dev-container changes.
+The configuration provides Node.js 22, shared VS Code recommendations, and port forwarding. It does not create a Codespace automatically.
 
-## Environment and release-gated services
+## V1 runtime and environment boundaries
 
-Do not copy production environment variables into a Codespace or commit local environment files.
+Avenra is guest-first. No database or account environment variables are required for the core learning flow.
 
-The PR #8 branch currently contains Better Auth, PostgreSQL/Drizzle, account routes, and database-backed memory routes. However, D-018 (accounts/database/sync) and D-006 (persistence) remain Proposed. Code presence is not approval to collect student data or enable those services.
+- Account registration, sign-in and session resolution are disabled. /account is a prototype and /sign-in and /sign-up redirect to it.
+- Auth endpoints return HTTP 410. Memory collection, mutation, link and export endpoints also return HTTP 410.
+- /memory is a static architecture preview. No personal memory is stored or loaded by Companion.
+- Better Auth, Drizzle/Postgres and memory repository modules remain dormant drafts. Do not activate them by adding secrets or environment variables.
+- Companion uses a server-side Vercel AI Gateway integration. Messages, included chat history, explicitly attached inquiry context and explicit preferences are sent to the configured remote provider when the learner submits a request. Review current provider terms, retention, training settings, region and age eligibility before public student use.
+- Live Gateway generation previously returned a billing-related 403. A build or stubbed stream does not establish live provider availability.
+- Do not commit .env files, database URLs, auth secrets or provider credentials.
 
-Until the owner approves the relevant decisions and the release gate is closed:
-
-- Do not connect a personal or production database.
-- Do not enable account registration or persistent learner memory for real users.
-- Do not commit database URLs, auth secrets, or provider credentials.
-- Treat account and memory runtime behavior as unverified in a clean Codespaces environment.
-- Keep the guest-first learning flow as the intended V1 path.
-
-Companion uses a server-side provider integration. A successful build or stubbed stream does not prove live provider generation. See `AI_USAGE.md` and [PR #9](https://github.com/CallmeKeefe/Avenra/pull/9).
+D-019 approves the memory architecture concept only. D-006 (persistence) and D-018 (accounts/database/sync) remain Proposed. Code drafts are not approval to collect learner data.
 
 ## Contribution workflow
 
 - Create a focused branch from the correct base.
-- Keep changes small and reviewable.
-- Add or update tests for behavior changes.
-- Run `npm run check` before opening a pull request.
-- Update `AI_USAGE.md` for meaningful AI-assisted work.
+- Keep changes reviewable and add tests for behavior changes.
+- Run npm run check before opening a pull request.
+- Update AI_USAGE.md for meaningful AI-assisted work.
 - Change product decisions only after explicit owner approval.
-- Never commit secrets, generated build output, or local environment files.
+- Preserve truthful authorship and AI-use disclosures; do not add false co-authors or rewrite existing Git history.
+- Never commit secrets, generated build output or local environment files.
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md) and [SECURITY.md](../SECURITY.md).
+See CONTRIBUTING.md and SECURITY.md.

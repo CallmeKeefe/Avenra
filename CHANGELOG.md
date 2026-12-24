@@ -4,6 +4,15 @@ All notable project changes are recorded here.
 
 ## [Unreleased]
 
+### Guest-first V1 release-gate remediation
+
+- Disabled account registration, sign-in/session resolution, and persistent-memory APIs; disabled endpoints return HTTP 410 without initialising auth or database clients.
+- Replaced Account and Memory runtime pages with labelled design/architecture prototypes and redirected sign-in/sign-up to the Account preview.
+- Removed account and persistent-memory wiring from Companion; its memory panel now links to the static architecture preview.
+- Added an explicit Memory architecture preview and corrected privacy/data-flow, development, README and project-state documentation.
+- Preserved historical AI-use disclosure and commit authorship; removed the [v0] runtime log prefix without altering Git history.
+- Post-remediation CI, preview and browser verification are pending; earlier test results do not certify this revision.
+
 ### Repository engineering
 
 - Added a Node.js 22 dev-container configuration for GitHub Codespaces, shared VS Code extension recommendations, and EditorConfig defaults.

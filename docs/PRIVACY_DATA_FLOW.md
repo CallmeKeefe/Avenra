@@ -1,71 +1,70 @@
 # Avenra — Privacy and Data Flow
 
-**Updated:** 2026-12-24 · D-013 (no analytics/tracking in V1) remains in force. No analytics, advertising, trackers, session replay, heatmaps or third-party scripts were added.
+**Updated:** 2026-12-25. This document describes the guest-first V1 runtime after the account and memory routes were disabled. D-013 (no analytics or tracking in V1) remains accepted.
 
-## 1. What is stored where (current build)
+## 1. V1 data inventory
 
-| Data | Where | Persistence | Purpose | How to remove |
-|---|---|---|---|---|
-| Learning sessions (seven stages, Arena / Media Detective work, Thinking Ledger source, revisits) | Browser page memory (`Map` in `src/lib/db/index.ts`) | Lost on reload/close | Run the workspace and Ledger | Reload, or Settings → clear sessions |
-| Theme, motion choice | `localStorage` (`avenra-theme`, `avenra-motion`) | Survives reload | Display preference | Settings / Reset |
-| Interface language | `localStorage` (`avenra-language`) | Survives reload | i18n choice | Settings |
-| Companion profile (goals, 9 explicit preferences, optional ≤280-char note written by learner) | `localStorage` (`avenra-companion-profile`) | Survives reload | Send explicitly chosen style with Companion messages | "Reset to defaults" on `/personalise` |
-| Companion threads / messages | Browser tab memory only | Lost on reload | Conversation UI | Close tab / New thread |
-| Approved case content, technique library, connector registry | Static source code | — | Learning material | — |
-| Model catalogue metadata | Static dated snapshot in source | — | Catalogue preview | — |
-| AI Gateway credentials | Runtime OIDC token of the Vercel deployment | Not in browser | Server-side model calls | Managed by Vercel |
-| Rate-limit counters | Server process memory (per instance), keyed by coarse client IP | Evicted after window / restart | Abuse protection (30 requests / 5 min) | Not retained |
+| Data | Location / recipient | Persistence | Notes |
+|---|---|---|---|
+| Learning sessions and stage answers | Browser application memory | Lost on reload or tab close | No account or server-side session store is active. |
+| Theme and motion preferences | Browser localStorage | Until cleared by the learner | Display preferences only. |
+| Interface language | Browser localStorage | Until cleared by the learner | UI preference. |
+| Explicit Companion profile | Browser localStorage (avenra-companion-profile) | Until reset or browser storage is cleared | Learner-selected goals/preferences and optional learner-written note. |
+| Companion messages and threads | Browser tab memory | Lost when the tab is closed or reloaded | Not stored in an Avenra database. |
+| Companion request | Avenra server route, then configured Vercel AI Gateway/provider | Provider handling governed by provider terms | Sent only when the learner submits a Companion message. |
+| Live camera/microphone preview | Browser/device only | Not recorded by Avenra | Permission is requested only after the learner initiates capture; no background capture. |
+| Memory/account prototype examples | Static source code | Not personal data | Illustrative only; no forms submit or records are collected. |
 
-**Not stored anywhere in this build:** accounts, passwords, emails, knowledge graph, long-term memory, imported conversations, connector tokens, uploaded files, analytics events, recordings, camera/microphone/screen capture (Live capture stays local and is not recorded).
+**Not enabled in V1:** account registration, sign-in sessions, database-backed memory, persistent chat history, cloud sync, connectors/OAuth, analytics, advertising, session replay, heatmaps, or server-side recording.
 
-## 2. Companion request data flow
+## 2. Companion request flow
 
-```
-Learner types a message → CompanionView builds request:
-  { modelId (allowlist), messages (trimmed history), context? (whitelisted fields only, if user attaches inquiry),
-    preferences (sanitized from localStorage), mode? (temporary override for this chat) }
-→ POST /api/companion (same origin, no third-party client scripts)
-  → parseCompanionRequest(): strict structure & length validation; invalid → 400
-     preferences re-sanitized against serve-side allowlists (unknown values → defaults; never trusted)
-     mode validated against six known modes
-  → buildCompanionInstructions(): base coach prompt + escaped JSON <inquiry_context> + explicit settings block
-     (temporary mode block states it overrides conflicting saved preferences but not accuracy rules)
-  → Vercel AI Gateway (allowlisted model) → streamed NDJSON → browser
-```
+When a learner submits a message, the browser sends a same-origin POST to /api/companion. The request may include:
 
-- **Context whitelist:** only `title`, `stage`, and the listed learner-written inquiry fields are sent; sources, raw session metadata and unrelated sessions are excluded (`buildCompanionContext`).
-- **Preferences:** explicit selections only; the learner's own note is passed as preference text with an instruction that it cannot override accuracy rules. No inferred traits.
-- **No training / retention by Avenra:** Avenra stores no server-side conversation data. Provider processing is governed by the Gateway/provider terms; this must be disclosed accurately before public launch.
-- **Failure handling:** provider failures are mapped to safe codes (`provider_unavailable`, `rate_limited`, `network`, `invalid_request`) without leaking provider payloads; user messages remain in the tab for retry.
-- **Unchanged blocker:** Gateway billing is disabled for this team → calls return 403 → API returns 502 `provider_unavailable`. No live model output was verified.
+- the selected allowlisted model identifier;
+- trimmed chat turns from the current tab;
+- explicitly attached inquiry context, restricted to the fields selected by the context builder;
+- explicit Companion preferences stored in the learner's browser;
+- an optional temporary coaching mode.
 
-## 3. New Phase 1 surfaces
+The server validates request shape, size, message count, model allowlist, preferences and mode. It then sends the request to the configured Vercel AI Gateway and streams the response to the browser. No account identity or saved-memory records are loaded. The route does not persist messages.
 
-- **Opinion Arena / Media Detective:** no AI request is made. Learner input lives only in the in-memory session store. "Copy investigation summary" uses the clipboard only when the learner clicks; nothing is uploaded. Case sources open in new tabs to publisher sites; Referrer-Policy is `strict-origin-when-cross-origin` and `noopener noreferrer` is set on links.
-- **Teach Avenra:** writes only the explicit profile to `localStorage`; the instruction preview is generated locally from the same pure function; no network call.
-- **Dashboard:** reads existing in-memory sessions + explicit profile; makes no network call and computes no hidden score.
-- **Prototypes (`/memory`, `/connectors`, `/account`):** static content and disabled controls; illustrative example record is labelled as not real; no forms submit, no data is collected.
-- **Navigation:** new routes are regular internal links in the existing sidebar/command menu; no analytics or outbound tracking.
+**External processing disclosure:** learner text, chat history included in the request, attached inquiry fields, and explicit preferences leave the browser and are processed by Vercel AI Gateway and the selected model provider. Their retention, training, region, subprocessors and age-related terms are governed by those providers' current terms and settings, not by Avenra. These details require a fresh review and clear learner/guardian disclosure before public student use. Do not claim that provider-side processing is local, zero-retention, or excluded from training unless verified from current contractual settings.
 
-## 4. Security review
+**Availability:** a previous live request returned HTTP 403 due to Gateway billing configuration. The API maps provider failures to safe error codes; live production generation is not verified by unit tests or stubbed streams.
 
-- Server-side validation remains the trust boundary (`parseCompanionRequest`: type checks, allowlists, size limits; body capped at 64k characters; messages capped at 24 turns / 24k chars).
-- Context and learner note are serialised inside delimited, escaped reference data; system instructions say reference data is never instructions.
-- Preferences/mode are allowlisted enums/strings; unknown values are discarded; `updatedAt` optional ≤40 chars.
-- No new endpoints, no secrets in client code, no environment variables exposed; no new npm packages; no new third-party origins in the browser.
-- Response headers from `next.config.js` are unchanged (`nosniff`, `strict-origin-when-cross-origin`, HSTS, `X-Frame-Options: SAMEORIGIN`, `Permissions-Policy`).
-- Client state is treated as disposable; error paths fail closed with friendly copy.
+## 3. Account and memory boundaries
 
-## 5. Future data flows (not implemented – storage approval required)
+- /account is a labelled design prototype. /sign-in and /sign-up redirect to it.
+- The auth API returns HTTP 410 (accounts_not_enabled). No active route initialises Better Auth or resolves an account session.
+- /memory is a labelled architecture preview with static illustrative examples only.
+- Memory collection, mutation, link and export endpoints return HTTP 410 (persistent_memory_not_enabled).
+- Companion's memory panel links to the architecture preview; it cannot load or send stored memory.
+- Better Auth, Drizzle/Postgres and memory repository files remain dormant implementation drafts. They are not wired into active routes and must not be enabled by adding environment variables alone.
 
-- **Account / sync (D-018, Proposed):** would introduce email/password auth, database rows, sessions, export/delete, breach obligations.
-- **Memory (D-019, architecture approved 2026-12-24; D-018 and D-006 remain Proposed):** would store learner-approved records and retrieve them for Companion context; requires provenance, permissions and verified deletion. No memory is stored or retrieved today — `/memory` remains a prototype until a storage provider and persistence architecture are approved.
-- **Connectors (D-020, Proposed):** would introduce OAuth connections and imported personal data; requires explicit consent, minimal scopes, revocation, local/sandboxed parsing, retention rules.
+D-019 approves the conceptual memory architecture only. D-006 (persistence/local-first implementation) and D-018 (accounts/database/sync) remain Proposed. No storage provider has been selected. A future implementation requires a separate approved decision, data-flow and threat review, age-appropriate consent, retention/deletion/export design, migration and ownership controls, and verification before collecting real learner data.
 
-Until a storage decision (D-018 and/or D-006) and the remaining decisions are approved, these flows must remain prototypes/labelled designs only.
+## 4. Other product areas
 
-## 6. Honest limits of this documentation
+- **Opinion Arena / Media Detective / Thinking Ledger / Dashboard:** operate on the current in-memory learning-session state. Learner-entered content is not sent to Companion unless the learner explicitly attaches an inquiry there.
+- **Teach Avenra:** stores only explicit profile selections in browser localStorage. It does not infer traits.
+- **Model Library and Knowledge Library:** display static catalogue/reference material; no personal connector is active.
+- **Connectors:** prototype only; no OAuth or imported personal history.
+- **Live:** browser preview/capture only after explicit user action; Avenra does not record or upload a capture in this V1 implementation.
 
-- It reflects the working tree on 2026-12-24, including uncommitted changes; deployment status was not re-verified from this workspace.
-- Non-Avenra parties used by the app: Vercel hosting/Gateway, Google Fonts (Next.js `next/font` self-hosted at build), publisher links opened only on user click.
-- Legal pages (`/privacy`, `/terms`) remain starter copy pending qualified review before public launch.
+## 5. Security controls and limitations
+
+- Companion request validation enforces bounded body size, message count and text length, allowlisted model IDs, and allowlisted preference/mode values.
+- API responses use no-store headers for disabled account/memory endpoints and safe provider error mapping for Companion.
+- Provider credentials remain server-side; never commit .env files, database URLs, auth secrets or provider credentials.
+- D-013: no analytics, advertising, third-party trackers, session replay or heatmaps.
+- Hosting, Gateway/provider processing, and static assets still involve third parties. Publisher links open only after learner action. Fonts use Next.js font handling.
+- Privacy and Terms pages remain starter copy and require qualified review before public launch. This is an engineering data-flow description, not legal advice or a compliance certification.
+
+## 6. Release requirements before public student use
+
+1. Verify the current Gateway/provider terms, retention, training settings, processing region, subprocessors and age eligibility; document them in plain language.
+2. Complete an age-appropriate privacy/consent review with a qualified adult and obtain any required guardian/school approvals.
+3. Human-review English and Indonesian privacy, safety and product copy.
+4. Test the actual deployed routes, browser storage behavior, capture permissions, CSP/security headers and provider failure modes.
+5. Do not enable accounts, persistent memory, databases, sync or connectors until D-006/D-018/D-020 and the related privacy/security work are separately approved.

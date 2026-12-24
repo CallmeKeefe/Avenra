@@ -40,7 +40,7 @@ The server validates request shape, size, message count, model allowlist, prefer
 - /memory is a labelled architecture preview with static illustrative examples only.
 - Memory collection, mutation, link and export endpoints return HTTP 410 (persistent_memory_not_enabled).
 - Companion's memory panel links to the architecture preview; it cannot load or send stored memory.
-- Better Auth, Drizzle/Postgres and memory repository files remain dormant implementation drafts. They are not wired into active routes and must not be enabled by adding environment variables alone.
+- The unapproved Better Auth, Drizzle/Postgres, account-form and database-memory repository modules were removed from the active source tree. Related packages may remain unused in the lockfile until dependency cleanup; no route initialises them.
 
 D-019 approves the conceptual memory architecture only. D-006 (persistence/local-first implementation) and D-018 (accounts/database/sync) remain Proposed. No storage provider has been selected. A future implementation requires a separate approved decision, data-flow and threat review, age-appropriate consent, retention/deletion/export design, migration and ownership controls, and verification before collecting real learner data.
 

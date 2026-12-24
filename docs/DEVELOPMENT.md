@@ -45,7 +45,7 @@ Avenra is guest-first. No database or account environment variables are required
 - Account registration, sign-in and session resolution are disabled. /account is a prototype and /sign-in and /sign-up redirect to it.
 - Auth endpoints return HTTP 410. Memory collection, mutation, link and export endpoints also return HTTP 410.
 - /memory is a static architecture preview. No personal memory is stored or loaded by Companion.
-- Better Auth, Drizzle/Postgres and memory repository modules remain dormant drafts. Do not activate them by adding secrets or environment variables.
+- Unapproved Better Auth, Drizzle/Postgres and database-memory source modules have been removed. Related packages may remain unused in the lockfile pending dependency cleanup; do not add secrets or environment variables to enable these systems.
 - Companion uses a server-side Vercel AI Gateway integration. Messages, included chat history, explicitly attached inquiry context and explicit preferences are sent to the configured remote provider when the learner submits a request. Review current provider terms, retention, training settings, region and age eligibility before public student use.
 - Live Gateway generation previously returned a billing-related 403. A build or stubbed stream does not establish live provider availability.
 - Do not commit .env files, database URLs, auth secrets or provider credentials.

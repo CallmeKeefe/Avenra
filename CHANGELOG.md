@@ -4,6 +4,11 @@ All notable project changes are recorded here.
 
 ## [Unreleased]
 
+### Memory search (2026-12-24, `feature/warm-editorial-redesign`)
+
+- **`/memory` search box:** signed-in learners can filter saved memories by words in the memory text, case-insensitively. Multi-word queries require every word to appear in any order. Search combines with the All/Active/Paused filter, shows a live match count, supports clear-button and Escape-to-clear, and shows a dedicated no-match empty state with a clear action. English and Indonesian copy added.
+- **Tests:** 4 new `memoryMatchesQuery` unit tests; memory suite and `tsc --noEmit` pass. Browser-verified with three test memories (search, no-result state, clear button and Escape-to-clear).
+
 ### Learner-controlled memory + accounts — D-018/D-019 mounted (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
 
 - **Accounts (Better Auth + Neon Postgres, D-018 mounted on owner request):** email + password sign-up/sign-in/sign-out at `/sign-up`, `/sign-in` and `/account` (server components + shared client form). Better Auth tables live in Neon; development cookies use `SameSite=None; Secure` so the v0 preview iframe keeps the session. `/account` replaces the old prototype with the signed-in learner, member-since date and sign-out. Practice sessions (`src/lib/db/index.ts`) remain in memory.

@@ -8,12 +8,15 @@ import {
   Download,
   MessagesSquare,
   RefreshCw,
+  Search,
   ShieldCheck,
+  X,
 } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Button, buttonStyles } from '@/components/Button'
 import { Dialog } from '@/components/Dialog'
 import { EmptyState } from '@/components/EmptyState'
+import { Input } from '@/components/Input'
 import { Notice } from '@/components/Notice'
 import { PageHeader } from '@/components/PageHeader'
 import { Textarea } from '@/components/Textarea'
@@ -22,6 +25,7 @@ import { MemoryComposer } from '@/components/memory/MemoryComposer'
 import {
   MEMORY_LINK_KINDS,
   MEMORY_CONTENT_MAX,
+  memoryMatchesQuery,
   type CreateMemoryInput,
   type MemoryCorrectionRecord,
   type MemoryLinkKind,
@@ -83,6 +87,7 @@ export default function MemoryView({
   const [entries, setEntries] = useState<MemoryEntry[]>(initialMemories)
   const [links, setLinks] = useState<MemoryLinkRecord[]>(initialLinks)
   const [filter, setFilter] = useState<MemoryFilter>('all')
+  const [query, setQuery] = useState('')
   const [composerPending, setComposerPending] = useState(false)
   const [composerError, setComposerError] = useState<string | null>(null)
   const [pendingId, setPendingId] = useState<string | null>(null)
@@ -117,13 +122,16 @@ export default function MemoryView({
     [entries]
   )
 
-  const visibleEntries = entries.filter((entry) =>
-    filter === 'all'
-      ? true
-      : filter === 'active'
-        ? entry.memory.status === 'active'
-        : entry.memory.status !== 'active'
-  )
+  const isSearching = query.trim().length > 0
+  const visibleEntries = entries.filter((entry) => {
+    const matchesStatus =
+      filter === 'all'
+        ? true
+        : filter === 'active'
+          ? entry.memory.status === 'active'
+          : entry.memory.status !== 'active'
+    return matchesStatus && memoryMatchesQuery(entry.memory.content, query)
+  })
 
   const errorText = (code: string, status: number) => {
     if (status === 401 || code === 'unauthorized') return text.errorUnauthorized
@@ -425,12 +433,75 @@ export default function MemoryView({
                 </div>
               </div>
 
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="relative w-full sm:max-w-sm">
+                  <label htmlFor="memory-search" className="sr-only">
+                    {text.searchLabel}
+                  </label>
+                  <Search
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <Input
+                    id="memory-search"
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Escape' && query) {
+                        event.preventDefault()
+                        setQuery('')
+                      }
+                    }}
+                    placeholder={text.searchPlaceholder}
+                    autoComplete="off"
+                    className="pl-10 pr-10 [&::-webkit-search-cancel-button]:hidden"
+                  />
+                  {query ? (
+                    <button
+                      type="button"
+                      onClick={() => setQuery('')}
+                      aria-label={text.searchClear}
+                      className="absolute right-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  ) : null}
+                </div>
+                {isSearching ? (
+                  <p role="status" aria-live="polite" className="text-[12.5px] text-muted-foreground">
+                    {visibleEntries.length === 1
+                      ? text.searchResultsOne
+                      : text.searchResults.replace('{count}', String(visibleEntries.length))}
+                  </p>
+                ) : null}
+              </div>
+
               {visibleEntries.length === 0 ? (
                 <div className="mt-4">
                   <EmptyState
                     icon={Database}
-                    title={entries.length === 0 ? text.emptyTitle : text.emptyFiltered}
-                    body={entries.length === 0 ? text.emptyBody : text.pausedNote}
+                    title={
+                      entries.length === 0
+                        ? text.emptyTitle
+                        : isSearching
+                          ? text.searchEmptyTitle
+                          : text.emptyFiltered
+                    }
+                    body={
+                      entries.length === 0
+                        ? text.emptyBody
+                        : isSearching
+                          ? text.searchEmptyBody
+                          : text.pausedNote
+                    }
+                    action={
+                      isSearching && entries.length > 0 ? (
+                        <Button variant="secondary" size="sm" onClick={() => setQuery('')}>
+                          {text.searchClear}
+                        </Button>
+                      ) : undefined
+                    }
                   />
                 </div>
               ) : (

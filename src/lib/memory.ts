@@ -325,6 +325,17 @@ export function parseCreateLinkInput(input: unknown): MemoryValidationResult<Cre
   return { ok: true, value: { fromMemoryId: input.fromMemoryId, toMemoryId: input.toMemoryId, kind: input.kind } }
 }
 
+/**
+ * Case-insensitive search over learner-written memory text. When a query has
+ * several words, each word must appear somewhere in the content.
+ */
+export function memoryMatchesQuery(content: string, query: string): boolean {
+  const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  if (tokens.length === 0) return true
+  const haystack = content.toLowerCase()
+  return tokens.every((token) => haystack.includes(token))
+}
+
 /** A memory is usable by Companion only when active, explicitly allowed and not expired. */
 export function isMemoryUsableByCompanion(
   memory: Pick<MemoryRecord, 'status' | 'permission' | 'expiresAt'>,

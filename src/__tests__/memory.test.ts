@@ -20,6 +20,7 @@ import {
   buildMemoryExport,
   buildMemoryPromptBlock,
   isMemoryUsableByCompanion,
+  memoryMatchesQuery,
   parseCreateLinkInput,
   parseCreateMemoryInput,
   parseMemoryIds,
@@ -114,6 +115,29 @@ describe('memory validation', () => {
     expect(isMemoryUsableByCompanion({ ...base, status: 'expired' })).toBe(false)
     expect(isMemoryUsableByCompanion({ ...base, permission: 'companion_blocked' })).toBe(false)
     expect(isMemoryUsableByCompanion({ ...base, expiresAt: '2020-01-01T00:00:00.000Z' })).toBe(false)
+  })
+})
+
+describe('memory search matching', () => {
+  const content = 'I prefer to attempt a problem before seeing a worked solution.'
+
+  it('matches everything when the query is blank', () => {
+    expect(memoryMatchesQuery(content, '')).toBe(true)
+    expect(memoryMatchesQuery(content, '   ')).toBe(true)
+  })
+
+  it('matches case-insensitively and ignores surrounding whitespace', () => {
+    expect(memoryMatchesQuery(content, '  WORKED solution  ')).toBe(true)
+    expect(memoryMatchesQuery(content, 'attempt a problem')).toBe(true)
+  })
+
+  it('requires every word in a multi-word query to appear, in any order', () => {
+    expect(memoryMatchesQuery(content, 'solution attempt')).toBe(true)
+    expect(memoryMatchesQuery(content, 'solution lecture')).toBe(false)
+  })
+
+  it('returns false when the text does not contain the query', () => {
+    expect(memoryMatchesQuery(content, 'flashcards')).toBe(false)
   })
 })
 

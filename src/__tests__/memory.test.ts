@@ -28,7 +28,7 @@ import {
   type MemoryCompanionItem,
   type MemoryRecord,
 } from '../lib/memory'
-import { buildCompanionInstructions, parseCompanionRequest } from '../lib/companion-ai'
+import { buildCompanionInstructions } from '../lib/companion-ai'
 import { createCompanionPost } from '../lib/companion-route'
 import { createRateLimiter } from '../lib/rate-limit'
 

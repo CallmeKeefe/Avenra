@@ -19,12 +19,13 @@
 ## 2. Companion request boundary
 
 The active route:
-1. Applies a best-effort per-instance rate limit.
-2. Requires `Content-Type: application/json`.
-3. Reads the request body through a bounded stream (64 KB maximum), then parses JSON. A declared oversized Content-Length is rejected before reading.
-4. Validates the message list, model identifier, attached inquiry context, preferences, and temporary coaching mode.
-5. Calls the allowlisted model through Vercel AI Gateway from the server.
-6. Streams text deltas and a terminal event; maps provider failures to safe error codes.
+1. Resolves the client key from Vercel's injected `x-vercel-forwarded-for` header in production; generic forwarding headers are only used during local development.
+2. Applies a best-effort per-instance rate limit.
+3. Requires `Content-Type: application/json`.
+4. Reads the request body through a bounded stream (64 KB maximum), then parses JSON. A declared oversized Content-Length is rejected before reading.
+5. Validates the message list, model identifier, attached inquiry context, preferences, and temporary coaching mode.
+6. Calls the allowlisted model through Vercel AI Gateway from the server.
+7. Streams text deltas and a terminal event; maps provider failures to safe error codes.
 
 The browser cannot choose an arbitrary provider/model or supply a server identity. A client-supplied `memoryIds` field is not used. The route has no identity resolver and no memory repository dependency.
 

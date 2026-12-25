@@ -197,3 +197,12 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added configuration validation and tests for overflow sharing and expiry pruning.
 - No new storage provider or infrastructure was added; the limiter remains per-process.
 - GitHub Actions CI passed on implementation head `932306001f3d569bede507c85284e772078465ce`: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. The PR audit is pending; no local tests or production deployment were performed.
+
+
+## Trusted Companion client identity — 2026-12-25
+
+- Production rate-limit keys now use only Vercel's injected `x-vercel-forwarded-for` address.
+- Generic `x-forwarded-for` and `x-real-ip` fallbacks are restricted to non-production development.
+- Added regression tests for trusted-header precedence, production fallback behavior, local proxy support, and the Companion `Retry-After` response.
+- No infrastructure, provider, or persistent storage changes were introduced.
+- CI and PR review are pending.

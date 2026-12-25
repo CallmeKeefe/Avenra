@@ -120,11 +120,11 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     const contentType = request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase()
     if (contentType !== 'application/json') return jsonError('invalid_request', 415)
 
-    const body = await readBoundedBody(request)
-    if (!body.ok) {
-      return jsonError('invalid_request', body.reason === 'too_large' ? 413 : 400)
+    const boundedBody = await readBoundedBody(request)
+    if (!boundedBody.ok) {
+      return jsonError('invalid_request', boundedBody.reason === 'too_large' ? 413 : 400)
     }
-    const raw = body.text
+    const raw = boundedBody.text
 
     let body: unknown
     try {

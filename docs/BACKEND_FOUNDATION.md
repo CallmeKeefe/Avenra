@@ -8,7 +8,7 @@
 |---|---|---|
 | Companion API | `POST /api/companion` | Only active application API that invokes an external model |
 | Model provider | Vercel AI Gateway through the AI SDK, server-side | Live generation has not been verified; prior request failed because Gateway billing was not enabled |
-| Request validation | Bounded JSON body, message/history limits, model allowlist, validated preferences and stage context | Unknown top-level fields are ignored; they do not grant capabilities |
+| Request validation | Streaming byte-bounded JSON body, message/history limits, model allowlist, validated preferences and stage context | Unknown top-level fields are ignored; they do not grant capabilities |
 | Response | Newline-delimited JSON stream (`delta`, `done`, `error`) | Provider errors are mapped to safe public codes |
 | Abuse guard | Fixed-window in-memory rate limiter | Per process/instance only; not a global quota |
 | Learning sessions | In-process `Map` in `src/lib/db/index.ts` | Ephemeral; no durability, cross-instance consistency, or database |
@@ -21,7 +21,7 @@
 The active route:
 1. Applies a best-effort per-instance rate limit.
 2. Requires `Content-Type: application/json`.
-3. Reads and bounds the request body, then parses JSON.
+3. Reads the request body through a bounded stream (64 KB maximum), then parses JSON. A declared oversized Content-Length is rejected before reading.
 4. Validates the message list, model identifier, attached inquiry context, preferences, and temporary coaching mode.
 5. Calls the allowlisted model through Vercel AI Gateway from the server.
 6. Streams text deltas and a terminal event; maps provider failures to safe error codes.

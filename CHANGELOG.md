@@ -4,7 +4,9 @@
 
 - Removed inactive account identity and persistent-memory loading hooks from the Companion API path.
 - Added an explicit JSON content-type requirement before request parsing/provider invocation.
-- Added regression coverage for guest-only Companion context and unsupported content types.
+- Replaced unbounded `request.text()` buffering with a 64 KB streaming byte limit; declared oversized Content-Length values are rejected before reading.
+- Added regression coverage for guest-only Companion context, unsupported content types, and oversized request bodies.
+- Verified ESLint, TypeScript, 167 Jest tests across 11 suites, and the Next.js production build in GitHub Actions.
 - Documented the current ephemeral session adapter, process-local rate limiter, and persistence decision gates.
 - No database, authentication, durable storage, analytics, or deployment configuration was added.
 

@@ -222,6 +222,16 @@ describe('guest-first Companion backend boundary', () => {
     )
   }
 
+  function postRaw(handler: ReturnType<typeof createCompanionPost>, raw: string, contentType = 'application/json') {
+    return handler(
+      new Request('http://localhost/api/companion', {
+        method: 'POST',
+        headers: { 'content-type': contentType },
+        body: raw,
+      })
+    )
+  }
+
   beforeEach(() => {
     mockStreamTextCalls.length = 0
   })
@@ -238,6 +248,20 @@ describe('guest-first Companion backend boundary', () => {
 
     expect(response.status).toBe(200)
     expect(mockStreamTextCalls[0]?.instructions).not.toContain('<learner_memory>')
+  })
+
+  it('rejects oversized request bodies while reading, before provider invocation', async () => {
+    const handler = createCompanionPost({
+      limiter: createRateLimiter({ limit: 100, windowMs: 60_000 }),
+      onProviderError: jest.fn(),
+    })
+    const response = await postRaw(
+      handler,
+      JSON.stringify({ messages: [{ role: 'user', text: 'x'.repeat(64_001) }] })
+    )
+
+    expect(response.status).toBe(413)
+    expect(mockStreamTextCalls).toHaveLength(0)
   })
 
   it('rejects non-JSON content types before calling the model provider', async () => {

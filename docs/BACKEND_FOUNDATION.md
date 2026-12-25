@@ -10,7 +10,7 @@
 | Model provider | Vercel AI Gateway through the AI SDK, server-side | Live generation has not been verified; prior request failed because Gateway billing was not enabled |
 | Request validation | Streaming byte-bounded JSON body, message/history limits, model allowlist, validated preferences and stage context | Unknown top-level fields are ignored; they do not grant capabilities |
 | Response | Newline-delimited JSON stream (`delta`, `done`, `error`) | Provider errors are mapped to safe public codes |
-| Abuse guard | Fixed-window in-memory rate limiter with bounded key storage and a shared overflow bucket | Per process/instance only; not a global quota; new client keys share the overflow bucket after capacity is reached |
+| Abuse guard | Fixed-window in-memory rate limiter with bounded key storage, a shared overflow bucket, and Vercel-managed client identity in production | Per process/instance only; not a global quota; new client keys share the overflow bucket after capacity is reached |
 | Learning sessions | In-process `Map` in `src/lib/db/index.ts` | Ephemeral; no durability, cross-instance consistency, or database |
 | Authentication | Disabled; auth API returns HTTP 410 | No accounts, sessions, or identity resolution |
 | Personal memory | Architecture documented under D-019 | No memory storage, retrieval, or Companion injection |
@@ -20,7 +20,7 @@
 
 The active route:
 1. Resolves the client key from Vercel's injected `x-vercel-forwarded-for` header in production; generic forwarding headers are only used during local development.
-2. Applies a best-effort per-instance rate limit.
+2. Applies a best-effort per-instance rate limit and returns `Retry-After` when the request budget is exhausted.
 3. Requires `Content-Type: application/json`.
 4. Reads the request body through a bounded stream (64 KB maximum), then parses JSON. A declared oversized Content-Length is rejected before reading.
 5. Validates the message list, model identifier, attached inquiry context, preferences, and temporary coaching mode.

@@ -126,10 +126,11 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] Remove auth and database-memory wiring from Companion; do not load or send stored memory.
 - [x] Reconcile README, STATE, DEVELOPMENT and PRIVACY_DATA_FLOW with the actual guest-first runtime.
 - [x] Preserve truthful AI-use disclosure and historical commit authorship; remove the [v0] runtime log prefix without rewriting history.
-- [ ] Verify post-remediation GitHub Actions (lint, typecheck, Jest, production build).
-- [ ] Verify the latest Vercel preview and critical routes (home, workspace, Companion, Memory prototype, Account prototype, disabled API responses).
+- [x] Verify post-remediation GitHub Actions (lint, typecheck, Jest, production build) on PR #11.
+- [x] Verify the Vercel preview is READY and smoke-test home, workspace, Think, Arena, Detective, Reflect, Dashboard, Companion, Live, Models, Library, Preferences, Memory and Account; auth/memory API GET checks return HTTP 410.
 - [ ] Complete human review of English/Indonesian privacy copy, provider age/retention/region terms, and qualified legal/privacy review before public student use.
 - [ ] Complete screen-reader, contrast, reduced-motion and automated accessibility checks.
+- [ ] Review and remediate the 21 npm audit findings reported during dependency installation (19 moderate, 2 high); inspect dependency paths and update lockfiles without blind or force upgrades.
 
 ## Repository engineering and contributor experience
 
@@ -140,4 +141,50 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] Configure CI to run on pull requests targeting any branch and use Node.js 22.
 - [ ] Verify the new CI run on the repository-professionalization branch.
 - [ ] Create a Codespace and verify dependency installation, port forwarding, and the development server.
-- [ ] Complete the PR #8 privacy, authentication, persistence, and product-decision release gate before merge to `main`.
+- [x] Complete the guest-first code release gate before merge to `main` via PR #11. Remaining public-launch privacy/provider, accessibility, localization and local-problem validation tasks stay open above.
+
+
+## Backend foundation — guest-first hardening (2026-12-25)
+
+- [x] P0 — Remove inactive account-identity and memory-loading hooks from the Companion request path; keep D-019 architecture separate from runtime behavior.
+- [x] P0 — Reject non-JSON Companion requests before parsing or provider invocation.
+- [x] P0 — Add regression coverage for ignored client-supplied memory IDs and unsupported content types.
+- [x] P0 — Document the actual backend boundary, including the process-local session Map and process-local rate limiter.
+- [x] P0 — Verify and merge guest-first backend hardening via PR #13 (ESLint, TypeScript, 167 Jest tests across 11 suites, Next.js production build; merge `b72711fa27e87cf2639169aa0ae16e7f465a1eab`).
+- [ ] P0 — Review the 21 outstanding npm audit findings and remove unused auth/database packages only with a lockfile-safe, tested dependency update.
+- [ ] P1 — Define and test a global AI request quota / abuse-control design before public use; current rate limiting is per process.
+- [ ] P0 — Obtain an explicit D-006 decision for session persistence or D-018 decision for accounts/database/sync before implementing durable storage.
+- [ ] P0 — Complete student-data threat modelling, retention/export/deletion design, consent review and provider terms review before collecting or retaining learner data.
+
+
+## Repository maintenance — dependency automation
+
+- [x] Add weekly Dependabot updates for npm and GitHub Actions.
+- [x] Group routine npm patch/minor updates separately from major updates.
+- [x] Document dependency advisory review and lockfile integrity policy.
+- [x] Verify PR #14 CI and automated audit; squash-merged as `be59c05b7820712a9386aa10e66ce77eb92c70a6`.
+- [ ] Refresh the npm audit report and remediate each confirmed finding with tested, lockfile-safe updates.
+- [x] Merge Dependabot PR #15 (setup-node v7), #16 (checkout v7), and #21 (ESLint 10) after CI verification.
+- [ ] Refresh and review Dependabot PR #17 (Playwright) on current main.
+- [ ] Resolve the TypeScript 7 / ts-jest peer dependency blocker in PR #18.
+- [ ] Keep PR #19 Node 26 types aligned with the Node 22 runtime; do not merge until runtime compatibility is established.
+- [ ] Review PR #20 Next.js 16 only after a deployable preview and browser smoke test are available.
+
+
+## Bounded rate-limit storage
+
+- [x] P0 — Enforce the configured maximum number of in-memory rate-limit buckets.
+- [x] P0 — Route new client identifiers into a shared overflow bucket when dedicated-key capacity is reached.
+- [x] P0 — Validate positive limiter configuration and add capacity/expiry regression tests.
+- [x] P0 — Verify CI for the bounded rate-limit change (ESLint, TypeScript, 169 Jest tests across 11 suites, Next.js production build on implementation head `932306001f3d569bede507c85284e772078465ce`).
+- [x] P0 — Complete advisory PR audit for the bounded rate-limit change; PR #22 merged as `57d3388e7a18b8e00b8e2adb09f92fc36980990c`.
+- [ ] P1 — Replace per-instance best-effort limiting with a shared global quota only after choosing an approved infrastructure provider and reviewing cost/privacy implications.
+
+
+## Trusted client identity and rate-limit contract
+
+- [x] P0 — Use only the platform-injected Vercel forwarding address for production rate-limit identity.
+- [x] P0 — Restrict generic forwarding-header fallback to local development.
+- [x] P0 — Add tests for spoofed-header resistance and the `Retry-After` API contract.
+- [x] P0 — Verify CI for trusted client identity hardening (ESLint, TypeScript, 173 Jest tests across 11 suites, Next.js production build on PR head `c01e0457d780291c3162b5e1c2e9b161ff3450d3`).
+- [x] P0 — Complete advisory PR audit for trusted client identity hardening; PR #23 merged as `4a245d2bc7c85c2f43950ed7500be11f0c8a7eda`.

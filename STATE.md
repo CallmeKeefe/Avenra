@@ -2,7 +2,7 @@
 
 ## Current status
 
-Design and product-area pass on `feature/warm-editorial-redesign` (PR #8 branch, 2026-12-23). The branch carries the "Field Journal" (Warm Interactive Editorial v2/v3) redesign of the seven-stage learning surfaces, plus honest, clearly labelled product surfaces for Companion (`/companion`), Live capture (`/live`), Model Library (`/models`), Knowledge Library (`/library`), Settings (`/preferences`), Privacy (`/privacy`) and Terms (`/terms`). Sessions remain in memory only and are lost on reload or page close; preferences (language, theme, motion) live in the browser's `localStorage`.
+The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Sessions remain in browser memory and are lost on reload or page close; explicit preferences live in browser localStorage.
 
 ## V1 runtime boundary — 2026-12-25
 
@@ -151,8 +151,8 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added a repository dev-container configuration for Node.js 22, locked dependency installation, VS Code recommendations, and port 3000 forwarding.
 - Added development and repository-structure documentation, EditorConfig, and standard npm verification scripts.
 - Updated CI triggers so pull requests targeting non-main branches also receive checks.
-- **Verification pending:** GitHub Actions must run against the resulting commit. A Codespace has not yet been created or tested. No local install, type check, unit test, production build, merge, or production deployment was performed in this configuration pass.
-- PR #8 contains the guest-first remediation described above. Account and database-backed memory implementation drafts remain dormant; D-018/D-006 are still Proposed and must not be enabled by environment configuration alone.
+- **Verification:** PR #11 CI passed on its exact commit (ESLint, TypeScript, 168 Jest tests across 11 suites, and Next.js production build). The Vercel preview reached READY and critical route smoke checks passed. A Codespace has not yet been created or tested. No manual production promotion occurred.
+- PR #11 is merged to main. Account and database-backed memory implementation drafts were removed from the active source tree; D-018/D-006 remain Proposed and must not be enabled by environment configuration alone.
 
 
 ## Release-gate remediation — 2026-12-25
@@ -160,5 +160,58 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Replaced the account and memory pages with explicit prototypes; disabled sign-in/sign-up and auth/memory APIs (HTTP 410).
 - Removed authentication and memory repository wiring from the active Companion page and route. No active application route resolves a user session or reads/writes persistent memory.
 - Reconciled privacy and contributor documentation; removed the [v0] runtime log prefix. The historical AI-use disclosure remains truthful and is not removed.
-- **Verification after remediation:** pending GitHub Actions and preview checks. Earlier test/build results describe the pre-remediation commit and must not be treated as verification of this state.
+- **Verification after remediation:** completed on PR #11. CI passed (lint, TypeScript, 168 tests / 11 suites, production build); Vercel preview reached READY. Smoke checks confirmed home, workspace, Think, Arena, Detective, Reflect, Dashboard, Companion, Live, Models, Library, Preferences, Account and Memory routes return HTTP 200; auth/memory API GET checks return HTTP 410; sign-in/sign-up issue redirects to /account. These checks verify routing and build behavior, not every interactive flow.
 - **Remaining release work:** review the actual student/community problem evidence, human-review Indonesian strings, qualified review of Privacy/Terms and remote-provider disclosures, and end-to-end accessibility/browser testing. A green build does not certify those items.
+
+
+## Merge and deployment record — 2026-12-24
+
+- PR #11 was squash-merged into main as `2b8eff029db91f178cde00cea7f09381eee55388`.
+- The merge commit author is Steven Keefe (`CallmeKeefe`); no v0-authored commit was carried into main's history. Original v0-generated work remains truthfully disclosed in AI_USAGE.md and preserved in the closed PR #8 history.
+- Vercel automatically queued production deployments for both connected projects after the main merge. Both in-progress production builds were canceled; no production promotion was performed. The verified preview remains available separately.
+
+
+## Backend foundation update — 2026-12-25
+
+- Started a guest-first backend hardening branch from main.
+- Removed inactive identity-resolution and memory-loading extension points from the Companion route. Client-supplied `memoryIds` are not used to build model context.
+- Companion now rejects requests that are not sent as `application/json` before attempting to parse the body or invoke the provider.
+- Added regression tests for the guest-only memory boundary and content-type rejection.
+- Added `docs/BACKEND_FOUNDATION.md` and reconciled architecture/repository documentation with the actual runtime.
+- No database, authentication, persistent memory, sync, analytics, provider credentials, or deployment settings were introduced or changed.
+- GitHub Actions CI passed on PR #13 head `f67c4d4a55ed1d7b72a1a2ad3059f17d65892d84`: ESLint, TypeScript, 167 Jest tests across 11 suites, and Next.js production build. The PR was marked ready after review and squash-merged into main as `b72711fa27e87cf2639169aa0ae16e7f465a1eab` (owner-authored). The automated PR audit returned REVIEW with no blockers. Vercel preview/production statuses were blocked by the free-plan build-rate limit; no production deployment was promoted.
+
+
+## Dependency automation — PR #14 (2026-12-25)
+
+- Added Dependabot weekly npm and GitHub Actions update schedules using Asia/Jakarta time.
+- Grouped npm patch/minor updates by production and development dependency type; major upgrades remain separate for focused review.
+- Added `docs/DEPENDENCY_MAINTENANCE.md` with lockfile-safe review expectations.
+- No package versions or lockfile entries were changed. GitHub Actions CI passed (lint, typecheck, Jest, production build), and the Portfolio PR Audit returned REVIEW with no blockers. PR #14 was squash-merged as `be59c05b7820712a9386aa10e66ce77eb92c70a6`; no local install was run.
+- Dependabot PR #15 (setup-node v7), #16 (checkout v7), and #21 (ESLint 10) were also merged after CI passed. PR #17 (Playwright) remains open pending branch refresh; #18 (TypeScript 7) is blocked by the ts-jest peer range; #19 (Node types 26) is held to keep types aligned with the Node 22 runtime; #20 (Next.js 16) is held pending a preview and browser smoke review.
+
+
+## Bounded rate-limit hardening — 2026-12-25
+
+- Found that the existing `maxKeys` option did not actually cap the in-memory Map.
+- Added a fixed bucket capacity with one reserved shared overflow bucket for new client identifiers.
+- Added configuration validation and tests for overflow sharing and expiry pruning.
+- No new storage provider or infrastructure was added; the limiter remains per-process.
+- GitHub Actions CI passed on final PR #22 head `f713af752524a5ef5c9470e2690bc0f4704bc2b1`: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. The Portfolio PR Audit returned REVIEW with no blockers. PR #22 was squash-merged into main as `57d3388e7a18b8e00b8e2adb09f92fc36980990c`; no local tests or production deployment were performed.
+
+
+## Trusted Companion client identity — 2026-12-25
+
+- Production rate-limit keys now use only Vercel's injected `x-vercel-forwarded-for` address.
+- Generic `x-forwarded-for` and `x-real-ip` fallbacks are restricted to non-production development.
+- Added regression tests for trusted-header precedence, production fallback behavior, local proxy support, and the Companion `Retry-After` response.
+- No infrastructure, provider, or persistent storage changes were introduced.
+- GitHub Actions CI passed on PR head `c01e0457d780291c3162b5e1c2e9b161ff3450d3`: ESLint, TypeScript, 173 Jest tests across 11 suites, and Next.js production build. The advisory PR audit is pending; no local tests or production deployment were performed.
+
+
+## Trusted Companion client identity — PR #23 merged
+
+- Production rate-limit keys use only Vercel's injected `x-vercel-forwarded-for` header; generic `x-forwarded-for` and `x-real-ip` are used only outside production.
+- Added tests for trusted-header precedence, production fallback behavior, local development, and the Companion `Retry-After` response.
+- GitHub Actions CI passed: ESLint, TypeScript, 173 Jest tests across 11 suites, and Next.js production build. The Portfolio PR Audit returned REVIEW with no blockers.
+- PR #23 was squash-merged into main as `4a245d2bc7c85c2f43950ed7500be11f0c8a7eda`.

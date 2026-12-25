@@ -43,7 +43,7 @@ Check for an existing primitive before adding a new shared component. Avoid near
 
 Contains framework-light domain logic and service adapters. Keep pure functions separate from network, database, authentication, and provider integrations. Avoid turning `utils.ts` into a catch-all. Name modules after the domain they own.
 
-The current branch includes database and authentication modules that are subject to the PR #8 release gate. Do not extend those systems until the corresponding product and privacy decisions are approved.
+The active V1 runtime has no authentication provider or database client. Authentication and persistent-memory routes are disabled. `src/lib/db/index.ts` is a legacy-named, in-process `Map` adapter for ephemeral learning sessions; it is not a database and must not be extended into persistent storage while D-006 remains Proposed. Do not add accounts, database clients, persistent memory, or sync until the relevant product and privacy decisions are approved.
 
 ### `src/hooks` and `src/types`
 

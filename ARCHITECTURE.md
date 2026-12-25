@@ -8,13 +8,26 @@ Accepted foundation architecture. Update this document when implementation detai
 
 Build one responsive Next.js web application with modular services. Do not begin with a multi-agent system or separate native applications.
 
+## Current backend implementation boundary
+
+The current V1 backend is deliberately narrow and guest-first:
+
+- `/api/companion` is the only active application API that calls an external AI provider. It validates bounded JSON requests, enforces a model allowlist, streams newline-delimited JSON, and maps provider failures to safe public error codes.
+- Companion calls Vercel AI Gateway server-side. Provider credentials must never enter browser code.
+- Authentication and persistent-memory API routes are disabled (HTTP 410). Account and Memory screens are static prototypes.
+- Learning sessions currently live in an in-process `Map` in `src/lib/db/index.ts`. Despite the legacy module name, this is not a database and does not survive a server restart or provide cross-instance consistency.
+- Companion request context is limited to the current request, explicit preferences, and inquiry fields the learner deliberately attaches. The API does not resolve identity or load memory records.
+- The Companion rate limiter is process-local and best-effort. It is not a global quota or a production-grade abuse-control system.
+
+Do not add a database client, account/session system, persistent memory, cross-device sync, or storage adapter until the relevant decisions are accepted. D-006 and D-018 remain Proposed; D-019 approves the memory architecture only, not its implementation or storage provider.
+
 ## Proposed layers
 
 1. **Presentation:** accessible pages, forms, session stages, evidence panels, and reflection views.
 2. **Workflow/domain:** typed learning-session state, stage transitions, validation, and feedback rules. Stage flexibility follows D-015: the seven stages remain canonical, but students may revisit, skip, or combine stages when pedagogically appropriate; avoid unnecessary stage locks.
 3. **AI service:** server-only model calls through a provider-independent interface, with structured input/output validation. The model adapter abstracts provider, model, and request parameters so the workflow does not depend on one vendor.
 4. **Evidence service:** source retrieval, URL metadata, passages, citations, and provenance. Retrieval is optional in V1; the manual-source workflow is a complete fallback.
-5. **Persistence:** local-first session storage is the proposed direction; storage technology (including IndexedDB/Dexie.js), export format, and retention behavior remain open under D-006/OQ-4. Do not adopt a persistence library until the decision is accepted.
+5. **Persistence:** no durable session persistence is active. Session objects currently live in an in-process `Map`; storage technology (including IndexedDB/Dexie.js), export format, retention, and deletion behavior remain open under D-006/OQ-4. Do not adopt a persistence library until the decision is accepted.
 
 ### AI and memory scoping
 
@@ -25,7 +38,7 @@ Build one responsive Next.js web application with modular services. Do not begin
 
 ### Accounts, guests, and data retention
 
-- V1 has no accounts. Guest mode is a first-class path with data stored locally.
+- V1 has no accounts. Guest mode is a first-class path, but learning-session state is currently ephemeral in process memory and is lost on reload or server restart. Browser preferences are stored separately.
 - Any future accounts require explicit consent, age-appropriate disclosure, child-privacy/data-protection review, and a tested guest-to-account migration that preserves session data.
 - Define retention before collection. Provide deletion and export; state honestly when deletion cannot reach backups or third-party processors.
 - Reflections are treated as sensitive and private by default.
@@ -83,9 +96,9 @@ If reliable retrieval cannot be implemented within the MVP, show a transparent m
 
 ## Privacy and data ownership
 
-- The student owns their learning history. The app stores it under user control with export and deletion.
-- Collect only what the workflow needs; the MVP is account-free and local-first to minimize data from minors.
-- Local-first is the default; cloud sync and accounts are optional later features with explicit consent.
+- **Ownership principle:** the learner should control any future learning history, with export and verified deletion. In the current V1 runtime, session state is ephemeral; there is no durable history export or deletion system.
+- Collect only what the workflow needs; the MVP is account-free and does not retain learning sessions durably. Session state is currently held in process memory.
+- Local-first persistence is a proposed option under D-006, not an accepted implementation. Cloud sync and accounts are deferred and require explicit approval.
 - Before content is sent to an AI or retrieval provider, the UI states what is sent, why, and to whom at the level of the service provider.
 - Minimize and define retention; avoid logging student reflections or secrets; state deletion limits honestly.
 - Do not introduce background recording or surveillance. Treat student reflections as potentially sensitive.

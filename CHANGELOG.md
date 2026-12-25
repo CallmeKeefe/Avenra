@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-25 — Guest-first backend foundation
+
+- Removed inactive account identity and persistent-memory loading hooks from the Companion API path.
+- Added an explicit JSON content-type requirement before request parsing/provider invocation.
+- Replaced unbounded `request.text()` buffering with a 64 KB streaming byte limit; declared oversized Content-Length values are rejected before reading.
+- Added regression coverage for guest-only Companion context, unsupported content types, and oversized request bodies.
+- Verified ESLint, TypeScript, 167 Jest tests across 11 suites, and the Next.js production build in GitHub Actions.
+- Documented the current ephemeral session adapter, process-local rate limiter, and persistence decision gates.
+- No database, authentication, durable storage, analytics, or deployment configuration was added.
+- Merged into `main` via PR #13 after GitHub Actions CI and the advisory PR audit passed; Vercel deployment checks remained rate-limited.
+
+## 2026-12-25 — Dependency maintenance automation (PR #14)
+
+- Added weekly Dependabot updates for npm and GitHub Actions.
+- Added a dependency maintenance guide covering advisory review and lockfile-safe remediation.
+- No package versions or lockfile entries were changed.
+
+## 2026-12-25 — Bounded Companion rate limiter (PR #22 merged)
+
+- Enforced the configured in-memory rate-limit bucket capacity.
+- Added a shared overflow bucket for new client identifiers after capacity is reached.
+- Added configuration validation and regression tests.
+- GitHub Actions CI passed: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. The advisory Portfolio PR Audit returned REVIEW with no blockers; merged into `main` via PR #22 as `57d3388e7a18b8e00b8e2adb09f92fc36980990c`. Global/distributed rate limiting remains deferred.
+
+## 2026-12-25 — Trusted Companion client identity (PR #23 merged)
+
+- Restrict production rate-limit identity to Vercel's injected forwarding header.
+- Keep generic proxy-header fallback limited to local development.
+- Add tests for spoofed forwarding headers and the Companion `Retry-After` response.
+- CI passed (ESLint, TypeScript, 173 Jest tests across 11 suites, Next.js build); advisory audit returned REVIEW with no blockers.
+- Merged into `main` via PR #23 as `4a245d2bc7c85c2f43950ed7500be11f0c8a7eda`.
+- GitHub Actions CI passed: ESLint, TypeScript, 173 Jest tests across 11 suites, and Next.js production build.
+
 All notable project changes are recorded here.
 
 ## [Unreleased]
@@ -11,7 +44,7 @@ All notable project changes are recorded here.
 - Removed account and persistent-memory wiring from Companion; its memory panel now links to the static architecture preview.
 - Added an explicit Memory architecture preview and corrected privacy/data-flow, development, README and project-state documentation.
 - Preserved historical AI-use disclosure and commit authorship; removed the [v0] runtime log prefix without altering Git history.
-- Post-remediation CI, preview and browser verification are pending; earlier test results do not certify this revision.
+- Post-remediation CI passed (ESLint, TypeScript, 168 Jest tests across 11 suites, production build); Vercel preview reached READY and critical route smoke checks passed. PR #11 was squash-merged into main. Vercel's automatically queued production builds were canceled; no production promotion was performed.
 
 ### Repository engineering
 

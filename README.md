@@ -41,6 +41,7 @@ The MVP is intended to complete this learning loop. Features will only be descri
 - [MVP scope](docs/MVP_SCOPE.md) — prioritized MVP scope, exclusions, and acceptance contract.
 - [Development setup](docs/DEVELOPMENT.md) — local setup, Codespaces, commands, and environment boundaries.
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source-tree responsibilities and code organization.
+- [Dependency maintenance](docs/DEPENDENCY_MAINTENANCE.md) — automated updates, lockfile policy, and security review.
 
 ## Planned systems
 
@@ -51,13 +52,19 @@ The MVP is intended to complete this learning loop. Features will only be descri
 
 ## Development status
 
-**Current state:** Avenra is a substantial prototype under review in [PR #8](https://github.com/CallmeKeefe/Avenra/pull/8), built around the Field Journal design system and a seven-stage learning workspace. It is not yet a production-ready or validated learning intervention.
+**Current state:** Avenra's Field Journal redesign and learning-area expansion were integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11) (2026-12-24). It remains a competition prototype, not a production-ready or validated learning intervention.
 
-The branch includes the seven-stage workspace, Opinion Arena, Media Detective, Thinking Ledger, learner dashboard, Companion, Live preview, Model Library, Knowledge Library, and bilingual interface foundations. Guest use is the V1 path.
+The `main` branch includes the seven-stage workspace, Opinion Arena, Media Detective, Thinking Ledger, learner dashboard, Companion, Live preview, Model Library, Knowledge Library, and bilingual interface foundations. Guest use is the V1 path.
 
 **V1 release boundaries:** account creation, sign-in, database-backed memory, persistent chat history, cloud sync and connectors are not enabled. Account and Memory are labelled design/architecture prototypes; their API routes are disabled. D-019 approves the memory concept only; D-006 and D-018 remain Proposed. Companion sends submitted messages, included chat history, explicitly attached inquiry context and explicit preferences to the configured server-side Vercel AI Gateway/provider. A previous live request returned a billing-related 403, so live generation is not verified.
 
 Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The submission must explain and validate a concrete local student or community learning problem; broad claims alone are insufficient.
+
+The original PR #8 is closed as superseded and its branch remains preserved. PR #11 was squash-merged as an owner-authored commit; the historical v0-generated commits remain disclosed in AI_USAGE.md and were not carried into the default-branch commit history.
+
+## Backend status
+
+The current backend is intentionally guest-first. Companion requests are validated and processed server-side through Vercel AI Gateway; account and persistent-memory APIs remain disabled. Learning sessions are held in temporary in-process memory and are not durable. No database, authentication provider, or cloud-sync service has been selected. See [Backend foundation](docs/BACKEND_FOUNDATION.md) for the current API boundary and the prerequisites for persistence.
 
 ## Responsible AI and disclosure
 
@@ -69,13 +76,13 @@ AI tools may assist with research, planning, implementation, debugging, testing,
 - D-012: local AI remains outside V1.
 - D-019: the personal-memory architecture is accepted, but storage implementation is not automatically approved.
 - D-006 and D-018 remain Proposed. Do not enable persistent sessions, account creation, database-backed memory, or sync without a separate approved decision and privacy review.
-- The PR #8 branch currently contains account and database-backed memory code. Treat these as release blockers until implementation, consent, retention, deletion, security, and privacy documentation are reconciled.
+- Account and database-backed memory implementation drafts were removed from the active source tree. Account and Memory remain labelled prototypes; their APIs return HTTP 410. D-006/D-018 remain Proposed and must be separately approved before any persistence or account system is reintroduced.
 - Companion sends learner messages and explicitly attached inquiry context to the configured server-side AI provider. Do not describe provider processing as local or claim live generation works until verified.
 - Keep credentials server-side and never commit environment files or secrets.
 
 ## Development environment
 
-[Open this branch in GitHub Codespaces](https://github.com/codespaces/new?repo=CallmeKeefe/Avenra&ref=chore/repository-professionalization) · [Read the development guide](docs/DEVELOPMENT.md)
+[Open this branch in GitHub Codespaces](https://github.com/codespaces/new?repo=CallmeKeefe/Avenra&ref=main) · [Read the development guide](docs/DEVELOPMENT.md)
 
 The repository includes a dev container configuration. Creating a Codespace is a separate action in GitHub; the configuration installs locked npm dependencies and forwards the Next.js development port.
 

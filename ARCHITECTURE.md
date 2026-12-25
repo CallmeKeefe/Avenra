@@ -27,7 +27,7 @@ Do not add a database client, account/session system, persistent memory, cross-d
 2. **Workflow/domain:** typed learning-session state, stage transitions, validation, and feedback rules. Stage flexibility follows D-015: the seven stages remain canonical, but students may revisit, skip, or combine stages when pedagogically appropriate; avoid unnecessary stage locks.
 3. **AI service:** server-only model calls through a provider-independent interface, with structured input/output validation. The model adapter abstracts provider, model, and request parameters so the workflow does not depend on one vendor.
 4. **Evidence service:** source retrieval, URL metadata, passages, citations, and provenance. Retrieval is optional in V1; the manual-source workflow is a complete fallback.
-5. **Persistence:** local-first session storage is the proposed direction; storage technology (including IndexedDB/Dexie.js), export format, and retention behavior remain open under D-006/OQ-4. Do not adopt a persistence library until the decision is accepted.
+5. **Persistence:** no durable session persistence is active. Session objects currently live in an in-process `Map`; storage technology (including IndexedDB/Dexie.js), export format, retention, and deletion behavior remain open under D-006/OQ-4. Do not adopt a persistence library until the decision is accepted.
 
 ### AI and memory scoping
 
@@ -38,7 +38,7 @@ Do not add a database client, account/session system, persistent memory, cross-d
 
 ### Accounts, guests, and data retention
 
-- V1 has no accounts. Guest mode is a first-class path with data stored locally.
+- V1 has no accounts. Guest mode is a first-class path, but learning-session state is currently ephemeral in process memory and is lost on reload or server restart. Browser preferences are stored separately.
 - Any future accounts require explicit consent, age-appropriate disclosure, child-privacy/data-protection review, and a tested guest-to-account migration that preserves session data.
 - Define retention before collection. Provide deletion and export; state honestly when deletion cannot reach backups or third-party processors.
 - Reflections are treated as sensitive and private by default.
@@ -96,9 +96,9 @@ If reliable retrieval cannot be implemented within the MVP, show a transparent m
 
 ## Privacy and data ownership
 
-- The student owns their learning history. The app stores it under user control with export and deletion.
-- Collect only what the workflow needs; the MVP is account-free and local-first to minimize data from minors.
-- Local-first is the default; cloud sync and accounts are optional later features with explicit consent.
+- **Ownership principle:** the learner should control any future learning history, with export and verified deletion. In the current V1 runtime, session state is ephemeral; there is no durable history export or deletion system.
+- Collect only what the workflow needs; the MVP is account-free and does not retain learning sessions durably. Session state is currently held in process memory.
+- Local-first persistence is a proposed option under D-006, not an accepted implementation. Cloud sync and accounts are deferred and require explicit approval.
 - Before content is sent to an AI or retrieval provider, the UI states what is sent, why, and to whom at the level of the service provider.
 - Minimize and define retention; avoid logging student reflections or secrets; state deletion limits honestly.
 - Do not introduce background recording or surveillance. Treat student reflections as potentially sensitive.

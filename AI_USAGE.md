@@ -40,6 +40,8 @@ This file records AI tools used in the development of Avenra and the nature of t
 
 | 2026-12-25 | ChatGPT (GPT-6) | Guest-first backend foundation | AI-assisted backend hardening: removed inactive account identity and memory-loading hooks from the Companion request path; added JSON content-type validation and streaming byte-bounded request-body reading; added regression tests and backend/architecture documentation. | Project owner requested continued repository professionalization and backend work. No storage provider, database, account system, persistence behavior, or new product decision was selected. GitHub Actions CI passed on commit `681b0c24f5aa321a8f9ae4a8ccd22a32a1f4380f`: ESLint, TypeScript, 167 Jest tests across 11 suites, and Next.js production build. Live Gateway generation and production deployment were not tested. | Branch `feat/guest-first-backend-foundation`; merged via PR #13 as `b72711fa27e87cf2639169aa0ae16e7f465a1eab` (owner-authored squash merge) |
 
+| 2026-12-25 | ChatGPT (GPT-6) | Dependency maintenance automation | AI-assisted repository maintenance: added weekly Dependabot configuration for npm and GitHub Actions, documented the lockfile/advisory review policy, and linked the guide from README. | Project owner requested continued GitHub professionalization. No dependency versions, lockfile entries, application code, or product architecture were changed. CI and advisory PR audit are pending; no local install or tests were run. | Branch `chore/dependency-automation`; PR #14 |
+
 ## Contribution categories
 
 - **AI-generated:** content or code substantially produced by an AI tool.

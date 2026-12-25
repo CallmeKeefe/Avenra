@@ -155,3 +155,12 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P1 — Define and test a global AI request quota / abuse-control design before public use; current rate limiting is per process.
 - [ ] P0 — Obtain an explicit D-006 decision for session persistence or D-018 decision for accounts/database/sync before implementing durable storage.
 - [ ] P0 — Complete student-data threat modelling, retention/export/deletion design, consent review and provider terms review before collecting or retaining learner data.
+
+
+## Repository maintenance — dependency automation
+
+- [x] Add weekly Dependabot updates for npm and GitHub Actions.
+- [x] Group routine npm patch/minor updates separately from major updates.
+- [x] Document dependency advisory review and lockfile integrity policy.
+- [ ] Verify PR #14 CI and automated audit before merge.
+- [ ] Refresh the npm audit report and remediate each confirmed finding with tested, lockfile-safe updates.

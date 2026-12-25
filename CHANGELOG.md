@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25 — Guest-first backend foundation
+
+- Removed inactive account identity and persistent-memory loading hooks from the Companion API path.
+- Added an explicit JSON content-type requirement before request parsing/provider invocation.
+- Added regression coverage for guest-only Companion context and unsupported content types.
+- Documented the current ephemeral session adapter, process-local rate limiter, and persistence decision gates.
+- No database, authentication, durable storage, analytics, or deployment configuration was added.
+
 All notable project changes are recorded here.
 
 ## [Unreleased]

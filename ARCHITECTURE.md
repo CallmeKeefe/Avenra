@@ -8,6 +8,19 @@ Accepted foundation architecture. Update this document when implementation detai
 
 Build one responsive Next.js web application with modular services. Do not begin with a multi-agent system or separate native applications.
 
+## Current backend implementation boundary
+
+The current V1 backend is deliberately narrow and guest-first:
+
+- `/api/companion` is the only active application API that calls an external AI provider. It validates bounded JSON requests, enforces a model allowlist, streams newline-delimited JSON, and maps provider failures to safe public error codes.
+- Companion calls Vercel AI Gateway server-side. Provider credentials must never enter browser code.
+- Authentication and persistent-memory API routes are disabled (HTTP 410). Account and Memory screens are static prototypes.
+- Learning sessions currently live in an in-process `Map` in `src/lib/db/index.ts`. Despite the legacy module name, this is not a database and does not survive a server restart or provide cross-instance consistency.
+- Companion request context is limited to the current request, explicit preferences, and inquiry fields the learner deliberately attaches. The API does not resolve identity or load memory records.
+- The Companion rate limiter is process-local and best-effort. It is not a global quota or a production-grade abuse-control system.
+
+Do not add a database client, account/session system, persistent memory, cross-device sync, or storage adapter until the relevant decisions are accepted. D-006 and D-018 remain Proposed; D-019 approves the memory architecture only, not its implementation or storage provider.
+
 ## Proposed layers
 
 1. **Presentation:** accessible pages, forms, session stages, evidence panels, and reflection views.

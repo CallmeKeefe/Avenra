@@ -46,7 +46,7 @@ import {
   trimCompanionHistory,
   type CompanionChatTurn,
 } from '../lib/companion-ai'
-import { createCompanionPost } from '../lib/companion-route'
+import { createCompanionPost, getCompanionClientKey } from '../lib/companion-route'
 import { createRateLimiter } from '../lib/rate-limit'
 import { bytesToGb, classifyMediaError, formatGb } from '../lib/media'
 import type { LearningSession } from '../types/session'
@@ -412,6 +412,46 @@ describe('provider error classification', () => {
   })
 })
 
+describe('Companion client IP resolution', () => {
+  function request(headers: Record<string, string>) {
+    return new Request('http://localhost/api/companion', { headers })
+  }
+
+  it('prefers the Vercel-injected address over client-provided forwarding headers', () => {
+    expect(
+      getCompanionClientKey(
+        request({
+          'x-vercel-forwarded-for': '203.0.113.8, 10.0.0.2',
+          'x-forwarded-for': '198.51.100.4',
+          'x-real-ip': '198.51.100.5',
+        }),
+        true
+      )
+    ).toBe('203.0.113.8')
+  })
+
+  it('ignores generic forwarding headers in production when the trusted Vercel header is absent', () => {
+    expect(
+      getCompanionClientKey(
+        request({
+          'x-forwarded-for': '198.51.100.4',
+          'x-real-ip': '198.51.100.5',
+        }),
+        true
+      )
+    ).toBe('anonymous')
+  })
+
+  it('allows proxy forwarding headers in local development', () => {
+    expect(
+      getCompanionClientKey(
+        request({ 'x-forwarded-for': '198.51.100.4, 10.0.0.1' }),
+        false
+      )
+    ).toBe('198.51.100.4')
+  })
+})
+
 describe('createRateLimiter', () => {
   it('allows requests up to the limit then reports a retry window', () => {
     const limiter = createRateLimiter({ limit: 2, windowMs: 60_000 })
@@ -485,6 +525,22 @@ describe('POST /api/companion', () => {
       onProviderError,
     })
   }
+
+  it('returns Retry-After when the Companion rate limit is exhausted', async () => {
+    const handler = createCompanionPost({
+      limiter: createRateLimiter({ limit: 1, windowMs: 60_000 }),
+      onProviderError: jest.fn(),
+    })
+
+    const first = await post(handler, chat())
+    expect(first.status).toBe(200)
+    await first.text()
+
+    const second = await post(handler, chat())
+    expect(second.status).toBe(429)
+    expect(Number(second.headers.get('Retry-After'))).toBeGreaterThan(0)
+    expect(mockStreamTextCalls).toHaveLength(1)
+  })
 
   it('streams model text as newline-delimited delta events then done', async () => {
     const response = await post(

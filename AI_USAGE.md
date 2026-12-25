@@ -44,6 +44,8 @@ This file records AI tools used in the development of Avenra and the nature of t
 
 | 2026-12-25 | ChatGPT (GPT-6) | Bounded Companion rate limiter | AI-assisted backend hardening: enforce a fixed maximum number of rate-limit buckets, reserve a shared overflow bucket for rotating client keys, validate limiter configuration, and add regression tests and documentation. | Project owner requested continued backend hardening. No shared rate-limit provider, persistent store, or new infrastructure was introduced. GitHub Actions CI passed on implementation head `932306001f3d569bede507c85284e772078465ce`: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. Advisory audit pending; no local tests or production deployment were run. | Branch `fix/bounded-companion-rate-limit`; PR #22 |
 
+| 2026-12-25 | ChatGPT (GPT-6) | Trusted Companion client identity | AI-assisted security hardening: restrict production rate-limit identity to Vercel's injected forwarding header, keep generic proxy headers for local development only, and add regression coverage for spoofed-header resistance and Retry-After responses. | Project owner requested continued backend hardening. No authentication, external rate-limit provider, database, or infrastructure was added. CI and PR audit are pending; no local tests or production deployment were run. | Branch `fix/trusted-client-ip-rate-limit`; PR pending |
+
 ## Contribution categories
 
 - **AI-generated:** content or code substantially produced by an AI tool.

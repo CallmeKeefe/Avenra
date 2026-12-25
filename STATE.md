@@ -187,4 +187,13 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added Dependabot weekly npm and GitHub Actions update schedules using Asia/Jakarta time.
 - Grouped npm patch/minor updates by production and development dependency type; major upgrades remain separate for focused review.
 - Added `docs/DEPENDENCY_MAINTENANCE.md` with lockfile-safe review expectations.
-- No package versions or lockfile entries were changed. CI and the PR audit are pending; no local install was run.
+- No package versions or lockfile entries were changed. GitHub Actions CI passed (lint, typecheck, Jest, production build), and the Portfolio PR Audit returned REVIEW with no blockers. PR #14 was squash-merged as `be59c05b7820712a9386aa10e66ce77eb92c70a6`; no local install was run.
+
+
+## Bounded rate-limit hardening — 2026-12-25
+
+- Found that the existing `maxKeys` option did not actually cap the in-memory Map.
+- Added a fixed bucket capacity with one reserved shared overflow bucket for new client identifiers.
+- Added configuration validation and tests for overflow sharing and expiry pruning.
+- No new storage provider or infrastructure was added; the limiter remains per-process.
+- GitHub Actions CI passed on implementation head `932306001f3d569bede507c85284e772078465ce`: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. The PR audit is pending; no local tests or production deployment were performed.

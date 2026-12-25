@@ -17,6 +17,13 @@
 - Added a dependency maintenance guide covering advisory review and lockfile-safe remediation.
 - No package versions or lockfile entries were changed.
 
+## 2026-12-25 — Bounded Companion rate limiter (PR pending)
+
+- Enforced the configured in-memory rate-limit bucket capacity.
+- Added a shared overflow bucket for new client identifiers after capacity is reached.
+- Added configuration validation and regression tests.
+- GitHub Actions CI passed: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. Global/distributed rate limiting remains deferred.
+
 All notable project changes are recorded here.
 
 ## [Unreleased]

@@ -421,6 +421,46 @@ describe('createRateLimiter', () => {
     expect(limiter.check('b', 2000).allowed).toBe(true)
     expect(limiter.check('a', 61_000).allowed).toBe(true)
   })
+
+  it('bounds key storage and shares overflow traffic in one fixed window', () => {
+    const limiter = createRateLimiter({ limit: 2, windowMs: 10_000, maxKeys: 2 })
+
+    expect(limiter.check('known-client', 0)).toEqual({
+      allowed: true,
+      remaining: 1,
+      retryAfterSeconds: 0,
+    })
+    expect(limiter.check('rotating-ip-1', 0)).toEqual({
+      allowed: true,
+      remaining: 1,
+      retryAfterSeconds: 0,
+    })
+    expect(limiter.check('rotating-ip-2', 1)).toEqual({
+      allowed: true,
+      remaining: 0,
+      retryAfterSeconds: 0,
+    })
+    expect(limiter.check('rotating-ip-3', 2)).toEqual({
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: 10,
+    })
+
+    // A known client keeps its own bucket; expired buckets are pruned before
+    // the next new key is allocated.
+    expect(limiter.check('known-client', 3)).toEqual({
+      allowed: true,
+      remaining: 0,
+      retryAfterSeconds: 0,
+    })
+    expect(limiter.check('known-client', 4).allowed).toBe(false)
+    expect(limiter.check('fresh-client', 10_000).allowed).toBe(true)
+  })
+
+  it('rejects invalid capacity and limit configuration', () => {
+    expect(() => createRateLimiter({ limit: 0, windowMs: 1000 })).toThrow(RangeError)
+    expect(() => createRateLimiter({ limit: 1, windowMs: 1000, maxKeys: 0 })).toThrow(RangeError)
+  })
 })
 
 describe('POST /api/companion', () => {

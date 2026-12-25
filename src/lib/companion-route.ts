@@ -87,7 +87,6 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     const parsed = parseCompanionRequest(body)
     if (!parsed.ok) return jsonError(parsed.error, 400)
 
-
     let streamError: unknown = null
     let result: ReturnType<typeof streamText>
     try {

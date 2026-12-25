@@ -17,12 +17,12 @@
 - Added a dependency maintenance guide covering advisory review and lockfile-safe remediation.
 - No package versions or lockfile entries were changed.
 
-## 2026-12-25 — Bounded Companion rate limiter (PR pending)
+## 2026-12-25 — Bounded Companion rate limiter (PR #22 merged)
 
 - Enforced the configured in-memory rate-limit bucket capacity.
 - Added a shared overflow bucket for new client identifiers after capacity is reached.
 - Added configuration validation and regression tests.
-- GitHub Actions CI passed: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. Global/distributed rate limiting remains deferred.
+- GitHub Actions CI passed: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. The advisory Portfolio PR Audit returned REVIEW with no blockers; merged into `main` via PR #22 as `57d3388e7a18b8e00b8e2adb09f92fc36980990c`. Global/distributed rate limiting remains deferred.
 
 ## 2026-12-25 — Trusted Companion client identity (PR pending)
 

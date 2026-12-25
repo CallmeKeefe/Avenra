@@ -52,9 +52,12 @@ export function createRateLimiter({ limit, windowMs, maxKeys = 1000 }: RateLimit
 
   return {
     check(key, now = Date.now()) {
-      if (windows.size >= maxKeys - 1) prune(now)
+      let hasDedicatedWindow = windows.has(key)
+      if (!hasDedicatedWindow && windows.size >= maxKeys - 1) {
+        prune(now)
+        hasDedicatedWindow = windows.has(key)
+      }
 
-      const hasDedicatedWindow = windows.has(key)
       const dedicatedWindowCount = windows.size - (windows.has(overflowKey) ? 1 : 0)
       const bucketKey =
         !hasDedicatedWindow && dedicatedWindowCount >= maxKeys - 1 ? overflowKey : key

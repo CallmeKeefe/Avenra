@@ -24,6 +24,12 @@
 - Added configuration validation and regression tests.
 - GitHub Actions CI passed: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. Global/distributed rate limiting remains deferred.
 
+## 2026-12-25 — Trusted Companion client identity (PR pending)
+
+- Restrict production rate-limit identity to Vercel's injected forwarding header.
+- Keep generic proxy-header fallback limited to local development.
+- Add tests for spoofed forwarding headers and the Companion `Retry-After` response.
+
 All notable project changes are recorded here.
 
 ## [Unreleased]

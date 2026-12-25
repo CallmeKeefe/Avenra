@@ -1,6 +1,6 @@
 # Backend Foundation
 
-**Status:** Guest-first V1 hardening implemented on PR #13; merge and production release remain separate approvals. This document describes implemented boundaries, not a promise that deferred systems exist.
+**Status:** Guest-first V1 hardening merged into `main` via PR #13; production release remains separate and unapproved. This document describes implemented boundaries, not a promise that deferred systems exist.
 
 ## 1. Current runtime
 

@@ -186,4 +186,5 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Use only the platform-injected Vercel forwarding address for production rate-limit identity.
 - [x] P0 — Restrict generic forwarding-header fallback to local development.
 - [x] P0 — Add tests for spoofed-header resistance and the `Retry-After` API contract.
-- [ ] P0 — Verify CI and PR audit for trusted client identity hardening.
+- [x] P0 — Verify CI for trusted client identity hardening (ESLint, TypeScript, 173 Jest tests across 11 suites, Next.js production build on PR head `c01e0457d780291c3162b5e1c2e9b161ff3450d3`).
+- [ ] P0 — Complete advisory PR audit for trusted client identity hardening.

@@ -29,6 +29,7 @@
 - Restrict production rate-limit identity to Vercel's injected forwarding header.
 - Keep generic proxy-header fallback limited to local development.
 - Add tests for spoofed forwarding headers and the Companion `Retry-After` response.
+- GitHub Actions CI passed: ESLint, TypeScript, 173 Jest tests across 11 suites, and Next.js production build.
 
 All notable project changes are recorded here.
 

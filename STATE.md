@@ -206,7 +206,7 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Generic `x-forwarded-for` and `x-real-ip` fallbacks are restricted to non-production development.
 - Added regression tests for trusted-header precedence, production fallback behavior, local proxy support, and the Companion `Retry-After` response.
 - No infrastructure, provider, or persistent storage changes were introduced.
-- CI and PR review are pending.
+- GitHub Actions CI passed on PR head `c01e0457d780291c3162b5e1c2e9b161ff3450d3`: ESLint, TypeScript, 173 Jest tests across 11 suites, and Next.js production build. The advisory PR audit is pending; no local tests or production deployment were performed.
 
 
 ## Trusted Companion client identity — PR #23 in progress

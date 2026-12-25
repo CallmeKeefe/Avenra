@@ -35,8 +35,8 @@
 
 ## Immediate Next Steps
 
-1. Merge PR #7 to `main` (pending review)
-2. Verify production deployment to Vercel
+1. ⏳ Open PR #8 from `feature/toolkit-and-ai-usage` for owner review
+2. Verify production deployment to Vercel after merge
 3. Add storage adapter (after D-006 decision)
 4. Add unit tests for persistence layer
 5. Configure custom domain `avenra-ai.web.app`

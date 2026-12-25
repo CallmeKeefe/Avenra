@@ -448,7 +448,12 @@ describe('createRateLimiter', () => {
 
     // A known client keeps its own bucket; expired buckets are pruned before
     // the next new key is allocated.
-    expect(limiter.check('known-client', 3).allowed).toBe(false)
+    expect(limiter.check('known-client', 3)).toEqual({
+      allowed: true,
+      remaining: 0,
+      retryAfterSeconds: 0,
+    })
+    expect(limiter.check('known-client', 4).allowed).toBe(false)
     expect(limiter.check('fresh-client', 10_000).allowed).toBe(true)
   })
 

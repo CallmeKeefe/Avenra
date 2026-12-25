@@ -174,3 +174,11 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Verify CI for the bounded rate-limit change (ESLint, TypeScript, 169 Jest tests across 11 suites, Next.js production build on implementation head `932306001f3d569bede507c85284e772078465ce`).
 - [ ] P0 — Complete advisory PR audit for the bounded rate-limit change.
 - [ ] P1 — Replace per-instance best-effort limiting with a shared global quota only after choosing an approved infrastructure provider and reviewing cost/privacy implications.
+
+
+## Trusted client identity and rate-limit contract
+
+- [x] P0 — Use only the platform-injected Vercel forwarding address for production rate-limit identity.
+- [x] P0 — Restrict generic forwarding-header fallback to local development.
+- [x] P0 — Add tests for spoofed-header resistance and the `Retry-After` API contract.
+- [ ] P0 — Verify CI and PR audit for trusted client identity hardening.

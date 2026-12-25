@@ -28,7 +28,21 @@ interface Window {
 }
 
 export function createRateLimiter({ limit, windowMs, maxKeys = 1000 }: RateLimiterOptions): RateLimiter {
-  const windows = new Map<string, Window>()
+  if (!Number.isInteger(limit) || limit < 1) {
+    throw new RangeError('Rate limit must be a positive integer')
+  }
+  if (!Number.isFinite(windowMs) || windowMs <= 0) {
+    throw new RangeError('Rate limit window must be positive')
+  }
+  if (!Number.isInteger(maxKeys) || maxKeys < 1) {
+    throw new RangeError('Rate limiter key capacity must be a positive integer')
+  }
+
+  // Reserve one bounded bucket for new client keys after the dedicated-key
+  // capacity is reached. This prevents rotating identifiers from growing the
+  // process-local Map without limit.
+  const overflowKey = Symbol('rate-limit-overflow')
+  const windows = new Map<string | symbol, Window>()
 
   function prune(now: number) {
     for (const [key, window] of windows) {
@@ -38,11 +52,16 @@ export function createRateLimiter({ limit, windowMs, maxKeys = 1000 }: RateLimit
 
   return {
     check(key, now = Date.now()) {
-      if (windows.size >= maxKeys) prune(now)
+      if (windows.size >= maxKeys - 1) prune(now)
 
-      const existing = windows.get(key)
+      const hasDedicatedWindow = windows.has(key)
+      const dedicatedWindowCount = windows.size - (windows.has(overflowKey) ? 1 : 0)
+      const bucketKey =
+        !hasDedicatedWindow && dedicatedWindowCount >= maxKeys - 1 ? overflowKey : key
+
+      const existing = windows.get(bucketKey)
       if (!existing || existing.resetAt <= now) {
-        windows.set(key, { count: 1, resetAt: now + windowMs })
+        windows.set(bucketKey, { count: 1, resetAt: now + windowMs })
         return { allowed: true, remaining: limit - 1, retryAfterSeconds: 0 }
       }
 

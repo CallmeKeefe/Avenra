@@ -162,7 +162,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] Add weekly Dependabot updates for npm and GitHub Actions.
 - [x] Group routine npm patch/minor updates separately from major updates.
 - [x] Document dependency advisory review and lockfile integrity policy.
-- [ ] Verify PR #14 CI and automated audit before merge.
+- [x] Verify PR #14 CI and automated audit; squash-merged as `be59c05b7820712a9386aa10e66ce77eb92c70a6`.
 - [ ] Refresh the npm audit report and remediate each confirmed finding with tested, lockfile-safe updates.
 
 

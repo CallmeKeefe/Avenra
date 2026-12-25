@@ -65,6 +65,10 @@ The original PR #8 is closed as superseded and its branch remains preserved. PR 
 
 The current backend is intentionally guest-first. Companion requests are validated and processed server-side through Vercel AI Gateway; account and persistent-memory APIs remain disabled. Learning sessions are held in temporary in-process memory and are not durable. No database, authentication provider, or cloud-sync service has been selected. See [Backend foundation](docs/BACKEND_FOUNDATION.md) for the current API boundary and the prerequisites for persistence.
 
+## Backend status
+
+The current backend is intentionally guest-first. Companion requests are validated and processed server-side through Vercel AI Gateway; account and persistent-memory APIs remain disabled. Learning sessions are held in temporary in-process memory and are not durable. No database, authentication provider, or cloud-sync service has been selected. See [Backend foundation](docs/BACKEND_FOUNDATION.md) for the current API boundary and the prerequisites for persistence.
+
 ## Responsible AI and disclosure
 
 AI tools may assist with research, planning, implementation, debugging, testing, and documentation. Their use will be disclosed accurately in [AI_USAGE.md](AI_USAGE.md). Generated code must be reviewed and tested before it is treated as complete.

@@ -142,3 +142,16 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] Verify the new CI run on the repository-professionalization branch.
 - [ ] Create a Codespace and verify dependency installation, port forwarding, and the development server.
 - [x] Complete the guest-first code release gate before merge to `main` via PR #11. Remaining public-launch privacy/provider, accessibility, localization and local-problem validation tasks stay open above.
+
+
+## Backend foundation — guest-first hardening (2026-12-25)
+
+- [x] P0 — Remove inactive account-identity and memory-loading hooks from the Companion request path; keep D-019 architecture separate from runtime behavior.
+- [x] P0 — Reject non-JSON Companion requests before parsing or provider invocation.
+- [x] P0 — Add regression coverage for ignored client-supplied memory IDs and unsupported content types.
+- [x] P0 — Document the actual backend boundary, including the process-local session Map and process-local rate limiter.
+- [x] P0 — Verify the backend hardening branch with GitHub Actions (ESLint, TypeScript, 167 Jest tests across 11 suites, Next.js production build; commit `681b0c24f5aa321a8f9ae4a8ccd22a32a1f4380f`).
+- [ ] P0 — Review the 21 outstanding npm audit findings and remove unused auth/database packages only with a lockfile-safe, tested dependency update.
+- [ ] P1 — Define and test a global AI request quota / abuse-control design before public use; current rate limiting is per process.
+- [ ] P0 — Obtain an explicit D-006 decision for session persistence or D-018 decision for accounts/database/sync before implementing durable storage.
+- [ ] P0 — Complete student-data threat modelling, retention/export/deletion design, consent review and provider terms review before collecting or retaining learner data.

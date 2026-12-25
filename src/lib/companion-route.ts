@@ -1,7 +1,7 @@
 import { gateway, streamText, type ModelMessage } from 'ai'
 import type { CompanionModelId } from './companion'
 import {
-  COMPANION_MAX_BODY_CHARS,
+  COMPANION_MAX_BODY_BYTES,
   COMPANION_MAX_OUTPUT_TOKENS,
   buildCompanionInstructions,
   classifyProviderError,
@@ -11,7 +11,6 @@ import {
   type CompanionStreamEvent,
 } from './companion-ai'
 import { createRateLimiter, type RateLimiter } from './rate-limit'
-import type { MemoryCompanionItem } from './memory'
 
 type CompanionModel = Parameters<typeof streamText>[0]['model']
 
@@ -20,10 +19,6 @@ export interface CompanionRouteDeps {
   resolveModel?: (modelId: CompanionModelId) => CompanionModel
   limiter?: RateLimiter
   onProviderError?: (error: unknown) => void
-  /** Resolves the signed-in learner from request cookies; tests can stub this. */
-  resolveUserId?: (request: Request) => Promise<string | null>
-  /** Loads memories owned by the learner that are active, allowed and unexpired. */
-  loadMemories?: (userId: string, ids: string[]) => Promise<MemoryCompanionItem[]>
 }
 
 const RATE_LIMIT = { limit: 30, windowMs: 5 * 60 * 1000 }
@@ -36,6 +31,57 @@ function clientKey(request: Request): string {
     headers.get('x-forwarded-for') ??
     headers.get('x-real-ip')
   return forwarded?.split(',')[0]?.trim() || 'anonymous'
+}
+
+type BoundedBodyResult =
+  | { ok: true; text: string }
+  | { ok: false; reason: 'too_large' | 'invalid_length' | 'read_error' }
+
+/**
+ * Reads a request body with a hard byte ceiling. Checking request.text().length
+ * afterwards is too late: the runtime has already buffered the full body.
+ */
+async function readBoundedBody(request: Request): Promise<BoundedBodyResult> {
+  const declaredLength = request.headers.get('content-length')
+  if (declaredLength !== null) {
+    const length = Number(declaredLength)
+    if (!Number.isSafeInteger(length) || length < 0) {
+      return { ok: false, reason: 'invalid_length' }
+    }
+    if (length > COMPANION_MAX_BODY_BYTES) return { ok: false, reason: 'too_large' }
+  }
+
+  if (!request.body) return { ok: true, text: '' }
+
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      totalBytes += value.byteLength
+      if (totalBytes > COMPANION_MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined)
+        return { ok: false, reason: 'too_large' }
+      }
+      chunks.push(value)
+    }
+  } catch {
+    return { ok: false, reason: 'read_error' }
+  } finally {
+    reader.releaseLock()
+  }
+
+  const bytes = new Uint8Array(totalBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+
+  return { ok: true, text: new TextDecoder().decode(bytes) }
 }
 
 function jsonError(error: CompanionErrorCode, status: number, headers?: Record<string, string>): Response {
@@ -64,10 +110,6 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     ((error: unknown) => {
       console.error('[companion] provider request failed', describeProviderError(error))
     })
-  // Defaults fail closed: without wired session and storage the route simply
-  // runs without memory context. The real route supplies both dependencies.
-  const resolveUserId = deps.resolveUserId ?? (async () => null)
-  const loadMemories = deps.loadMemories ?? (async () => [])
 
   return async function POST(request: Request): Promise<Response> {
     const decision = limiter.check(clientKey(request))
@@ -75,13 +117,14 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
       return jsonError('rate_limited', 429, { 'Retry-After': String(decision.retryAfterSeconds) })
     }
 
-    let raw: string
-    try {
-      raw = await request.text()
-    } catch {
-      return jsonError('invalid_request', 400)
+    const contentType = request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase()
+    if (contentType !== 'application/json') return jsonError('invalid_request', 415)
+
+    const boundedBody = await readBoundedBody(request)
+    if (!boundedBody.ok) {
+      return jsonError('invalid_request', boundedBody.reason === 'too_large' ? 413 : 400)
     }
-    if (raw.length > COMPANION_MAX_BODY_CHARS) return jsonError('invalid_request', 413)
+    const raw = boundedBody.text
 
     let body: unknown
     try {
@@ -93,18 +136,6 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     const parsed = parseCompanionRequest(body)
     if (!parsed.ok) return jsonError(parsed.error, 400)
 
-    // Only a signed-in learner can attach memories, and only memories the
-    // database confirms they own, keep active and allow for Companion.
-    let memories: MemoryCompanionItem[] | undefined
-    if (parsed.value.memoryIds && parsed.value.memoryIds.length > 0) {
-      try {
-        const userId = await resolveUserId(request)
-        if (userId) memories = await loadMemories(userId, parsed.value.memoryIds)
-      } catch (error) {
-        console.error('[companion] memory lookup failed', error instanceof Error ? error.message : 'unknown error')
-      }
-    }
-
     let streamError: unknown = null
     let result: ReturnType<typeof streamText>
     try {
@@ -113,8 +144,7 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
         instructions: buildCompanionInstructions(
           parsed.value.context,
           parsed.value.preferences,
-          parsed.value.mode,
-          memories
+          parsed.value.mode
         ),
         messages: parsed.value.messages.map<ModelMessage>((turn) => ({
           role: turn.role,

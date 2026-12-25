@@ -28,7 +28,7 @@ import {
   type MemoryCompanionItem,
   type MemoryRecord,
 } from '../lib/memory'
-import { buildCompanionInstructions, parseCompanionRequest } from '../lib/companion-ai'
+import { buildCompanionInstructions } from '../lib/companion-ai'
 import { createCompanionPost } from '../lib/companion-route'
 import { createRateLimiter } from '../lib/rate-limit'
 
@@ -36,8 +36,6 @@ const MEMORY_ID = '11111111-1111-4111-8111-111111111111'
 const OTHER_ID = '22222222-2222-4222-8222-222222222222'
 const THIRD_ID = '33333333-3333-4333-8333-333333333333'
 
-const mockGetRequestUserId = jest.fn<Promise<string | null>, [Request]>()
-const mockLoadCompanionMemories = jest.fn<Promise<MemoryCompanionItem[]>, [string, string[]]>()
 
 describe('memory validation', () => {
   it('accepts learner-written content and keeps it blocked from Companion by default', () => {
@@ -177,14 +175,9 @@ describe('memory prompt block', () => {
     expect(listed).toHaveLength(12)
   })
 
-  it('appends the block to companion instructions only when memories are supplied', () => {
-    const without = buildCompanionInstructions(undefined, null, null)
-    const withMemory = buildCompanionInstructions(undefined, null, null, [
-      item(MEMORY_ID, 'I am studying for a physics exam.'),
-    ])
-    expect(without).not.toContain('<learner_memory>')
-    expect(withMemory).toContain('<learner_memory>')
-    expect(withMemory).toContain('I am studying for a physics exam.')
+  it('does not attach prototype memory records to Companion instructions', () => {
+    const instructions = buildCompanionInstructions(undefined, null, null)
+    expect(instructions).not.toContain('<learner_memory>')
   })
 
   it('builds an export containing memories, corrections and links', () => {
@@ -218,102 +211,71 @@ describe('memory prompt block', () => {
   })
 })
 
-describe('companion request memory handling', () => {
-  function post(handler: ReturnType<typeof createCompanionPost>, body: unknown) {
+describe('guest-first Companion backend boundary', () => {
+  function post(handler: ReturnType<typeof createCompanionPost>, body: unknown, contentType = 'application/json') {
     return handler(
       new Request('http://localhost/api/companion', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': contentType },
         body: JSON.stringify(body),
+      })
+    )
+  }
+
+  function postRaw(handler: ReturnType<typeof createCompanionPost>, raw: string, contentType = 'application/json') {
+    return handler(
+      new Request('http://localhost/api/companion', {
+        method: 'POST',
+        headers: { 'content-type': contentType },
+        body: raw,
       })
     )
   }
 
   beforeEach(() => {
     mockStreamTextCalls.length = 0
-    mockGetRequestUserId.mockReset()
-    mockLoadCompanionMemories.mockReset()
   })
 
-  it('parses memoryIds but rejects malformed ids', () => {
-    const good = parseCompanionRequest({
-      messages: [{ role: 'user', text: 'Hi' }],
-      memoryIds: [MEMORY_ID],
-    })
-    expect(good.ok && good.value.memoryIds).toEqual([MEMORY_ID])
-
-    const bad = parseCompanionRequest({
-      messages: [{ role: 'user', text: 'Hi' }],
-      memoryIds: ['nope'],
-    })
-    expect(bad.ok).toBe(false)
-  })
-
-  it('only includes memories the database returns for the signed-in learner', async () => {
-    mockGetRequestUserId.mockResolvedValue('user-1')
-    mockLoadCompanionMemories.mockResolvedValue([
-      { id: MEMORY_ID, content: 'Prefers worked examples after attempting first.', type: 'preference' },
-    ])
-
+  it('never attaches prototype memory from a client-supplied memoryIds field', async () => {
     const handler = createCompanionPost({
       limiter: createRateLimiter({ limit: 100, windowMs: 60_000 }),
       onProviderError: jest.fn(),
-      resolveUserId: mockGetRequestUserId,
-      loadMemories: mockLoadCompanionMemories,
     })
     const response = await post(handler, {
       messages: [{ role: 'user', text: 'Help me study.' }],
-      memoryIds: [MEMORY_ID, OTHER_ID],
+      memoryIds: [MEMORY_ID],
     })
 
     expect(response.status).toBe(200)
-    expect(mockGetRequestUserId).toHaveBeenCalledTimes(1)
-    expect(mockLoadCompanionMemories).toHaveBeenCalledWith('user-1', [MEMORY_ID, OTHER_ID])
-    const instructions = mockStreamTextCalls[0]?.instructions ?? ''
-    expect(instructions).toContain('<learner_memory>')
-    expect(instructions).toContain('Prefers worked examples after attempting first.')
-  })
-
-  it('adds no memory block when the learner is signed out or nothing is allowed', async () => {
-    mockGetRequestUserId.mockResolvedValue(null)
-    const handler = createCompanionPost({
-      limiter: createRateLimiter({ limit: 100, windowMs: 60_000 }),
-      onProviderError: jest.fn(),
-      resolveUserId: mockGetRequestUserId,
-      loadMemories: mockLoadCompanionMemories,
-    })
-    const signedOut = await post(handler, {
-      messages: [{ role: 'user', text: 'Hello' }],
-      memoryIds: [MEMORY_ID],
-    })
-    expect(signedOut.status).toBe(200)
-    expect(mockLoadCompanionMemories).not.toHaveBeenCalled()
-    expect(mockStreamTextCalls[0]?.instructions).not.toContain('<learner_memory>')
-
-    mockStreamTextCalls.length = 0
-    mockGetRequestUserId.mockResolvedValue('user-1')
-    mockLoadCompanionMemories.mockResolvedValue([])
-    const blocked = await post(handler, {
-      messages: [{ role: 'user', text: 'Hello again' }],
-      memoryIds: [MEMORY_ID],
-    })
-    expect(blocked.status).toBe(200)
     expect(mockStreamTextCalls[0]?.instructions).not.toContain('<learner_memory>')
   })
 
-  it('rejects malformed memory ids before calling the provider', async () => {
+  it('rejects oversized request bodies while reading, before provider invocation', async () => {
     const handler = createCompanionPost({
       limiter: createRateLimiter({ limit: 100, windowMs: 60_000 }),
       onProviderError: jest.fn(),
-      resolveUserId: mockGetRequestUserId,
-      loadMemories: mockLoadCompanionMemories,
     })
-    const response = await post(handler, {
-      messages: [{ role: 'user', text: 'Hello' }],
-      memoryIds: ['not-a-uuid'],
+    const response = await postRaw(
+      handler,
+      JSON.stringify({ messages: [{ role: 'user', text: 'x'.repeat(64_001) }] })
+    )
+
+    expect(response.status).toBe(413)
+    expect(mockStreamTextCalls).toHaveLength(0)
+  })
+
+  it('rejects non-JSON content types before calling the model provider', async () => {
+    const handler = createCompanionPost({
+      limiter: createRateLimiter({ limit: 100, windowMs: 60_000 }),
+      onProviderError: jest.fn(),
     })
-    expect(response.status).toBe(400)
-    expect(mockGetRequestUserId).not.toHaveBeenCalled()
+    const response = await post(
+      handler,
+      { messages: [{ role: 'user', text: 'Hello' }] },
+      'text/plain'
+    )
+
+    expect(response.status).toBe(415)
     expect(mockStreamTextCalls).toHaveLength(0)
   })
 })

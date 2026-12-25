@@ -188,6 +188,7 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Grouped npm patch/minor updates by production and development dependency type; major upgrades remain separate for focused review.
 - Added `docs/DEPENDENCY_MAINTENANCE.md` with lockfile-safe review expectations.
 - No package versions or lockfile entries were changed. GitHub Actions CI passed (lint, typecheck, Jest, production build), and the Portfolio PR Audit returned REVIEW with no blockers. PR #14 was squash-merged as `be59c05b7820712a9386aa10e66ce77eb92c70a6`; no local install was run.
+- Dependabot PR #15 (setup-node v7), #16 (checkout v7), and #21 (ESLint 10) were also merged after CI passed. PR #17 (Playwright) remains open pending branch refresh; #18 (TypeScript 7) is blocked by the ts-jest peer range; #19 (Node types 26) is held to keep types aligned with the Node 22 runtime; #20 (Next.js 16) is held pending a preview and browser smoke review.
 
 
 ## Bounded rate-limit hardening — 2026-12-25
@@ -196,7 +197,7 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added a fixed bucket capacity with one reserved shared overflow bucket for new client identifiers.
 - Added configuration validation and tests for overflow sharing and expiry pruning.
 - No new storage provider or infrastructure was added; the limiter remains per-process.
-- GitHub Actions CI passed on implementation head `932306001f3d569bede507c85284e772078465ce`: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. The PR audit is pending; no local tests or production deployment were performed.
+- GitHub Actions CI passed on final PR #22 head `f713af752524a5ef5c9470e2690bc0f4704bc2b1`: ESLint, TypeScript, 169 Jest tests across 11 suites, and Next.js production build. The Portfolio PR Audit returned REVIEW with no blockers. PR #22 was squash-merged into main as `57d3388e7a18b8e00b8e2adb09f92fc36980990c`; no local tests or production deployment were performed.
 
 
 ## Trusted Companion client identity — 2026-12-25
@@ -205,4 +206,11 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Generic `x-forwarded-for` and `x-real-ip` fallbacks are restricted to non-production development.
 - Added regression tests for trusted-header precedence, production fallback behavior, local proxy support, and the Companion `Retry-After` response.
 - No infrastructure, provider, or persistent storage changes were introduced.
+- CI and PR review are pending.
+
+
+## Trusted Companion client identity — PR #23 in progress
+
+- Production rate-limit keys use only Vercel's injected `x-vercel-forwarded-for` header; generic `x-forwarded-for` and `x-real-ip` are used only outside production.
+- Added tests for trusted-header precedence, production fallback behavior, local development, and the Companion `Retry-After` response.
 - CI and PR review are pending.

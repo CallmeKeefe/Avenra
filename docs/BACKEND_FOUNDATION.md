@@ -1,0 +1,66 @@
+# Backend Foundation
+
+**Status:** Guest-first V1 hardening in progress. This document describes implemented boundaries, not a promise that deferred systems exist.
+
+## 1. Current runtime
+
+| Area | Current implementation | Explicit limitation |
+|---|---|---|
+| Companion API | `POST /api/companion` | Only active application API that invokes an external model |
+| Model provider | Vercel AI Gateway through the AI SDK, server-side | Live generation has not been verified; prior request failed because Gateway billing was not enabled |
+| Request validation | Bounded JSON body, message/history limits, model allowlist, validated preferences and stage context | Unknown top-level fields are ignored; they do not grant capabilities |
+| Response | Newline-delimited JSON stream (`delta`, `done`, `error`) | Provider errors are mapped to safe public codes |
+| Abuse guard | Fixed-window in-memory rate limiter | Per process/instance only; not a global quota |
+| Learning sessions | In-process `Map` in `src/lib/db/index.ts` | Ephemeral; no durability, cross-instance consistency, or database |
+| Authentication | Disabled; auth API returns HTTP 410 | No accounts, sessions, or identity resolution |
+| Personal memory | Architecture documented under D-019 | No memory storage, retrieval, or Companion injection |
+| Analytics | None in V1 (D-013) | Do not add tracking without a new documented decision |
+
+## 2. Companion request boundary
+
+The active route:
+1. Applies a best-effort per-instance rate limit.
+2. Requires `Content-Type: application/json`.
+3. Reads and bounds the request body, then parses JSON.
+4. Validates the message list, model identifier, attached inquiry context, preferences, and temporary coaching mode.
+5. Calls the allowlisted model through Vercel AI Gateway from the server.
+6. Streams text deltas and a terminal event; maps provider failures to safe error codes.
+
+The browser cannot choose an arbitrary provider/model or supply a server identity. A client-supplied `memoryIds` field is not used. The route has no identity resolver and no memory repository dependency.
+
+## 3. Code ownership
+
+- `src/app/api/companion/route.ts`: thin Next.js route entry point.
+- `src/lib/companion-route.ts`: request orchestration, rate limit, provider stream, and HTTP behavior.
+- `src/lib/companion-ai.ts`: pure request validation, context projection, prompt construction, and safe error classification.
+- `src/lib/companion.ts`: provider model allowlist and shared model metadata.
+- `src/lib/rate-limit.ts`: process-local fixed-window limiter.
+- `src/lib/db/index.ts`: legacy-named in-memory session adapter only; not a database.
+
+Keep route handlers thin. Put deterministic parsing and domain rules in testable modules. Keep provider calls and secrets server-side. Do not log learner messages, inquiry notes, or provider prompts.
+
+## 4. Deferred architecture — approval required
+
+- **D-006 (Proposed):** choose whether/how learning sessions persist locally, including technology, export, retention and deletion behavior.
+- **D-018 (Proposed):** decide whether accounts, server database, and sync are needed; define provider, identity, ownership and guest migration.
+- **D-019 (Accepted architecture only):** personal memory concept and controls are approved, but storage and runtime integration are not.
+- **D-020 (Proposed):** connectors/OAuth and imported-data retention are not enabled.
+- **D-012 (Accepted deferral):** local AI remains outside V1.
+- **D-013 (Accepted):** no analytics, advertising, or third-party tracking in V1.
+
+Do not add a database package, schema, migration, authentication flow, durable repository, background job, or connector as a shortcut around these decisions.
+
+## 5. Backend readiness backlog
+
+Before a public student pilot:
+- Verify live Gateway behavior and provider age eligibility, retention, training settings, processing region and subprocessors.
+- Design a global quota and abuse-control strategy; the current in-memory limiter is not sufficient as a distributed control.
+- Define request/response contracts and route-level tests for every active API.
+- Complete security review of forwarded-IP handling, request-size enforcement, origin behavior, error handling and provider timeouts.
+- Complete data minimization, retention, export/deletion and age-appropriate consent review before collecting durable data.
+- Add persistence only after D-006/D-018 approval and a documented threat/data-flow review.
+- Verify deployed behavior; unit tests and preview smoke checks do not establish provider availability or production readiness.
+
+## 6. Non-goals for this increment
+
+This backend foundation does not add authentication, database storage, persistent memory, chat history, cloud sync, connectors, analytics, or a production deployment. It does not make Avenra production-ready or establish learning-outcome efficacy.

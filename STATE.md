@@ -209,8 +209,9 @@ After each meaningful work session, record what changed, the commit, tests actua
 - GitHub Actions CI passed on PR head `c01e0457d780291c3162b5e1c2e9b161ff3450d3`: ESLint, TypeScript, 173 Jest tests across 11 suites, and Next.js production build. The advisory PR audit is pending; no local tests or production deployment were performed.
 
 
-## Trusted Companion client identity — PR #23 in progress
+## Trusted Companion client identity — PR #23 merged
 
 - Production rate-limit keys use only Vercel's injected `x-vercel-forwarded-for` header; generic `x-forwarded-for` and `x-real-ip` are used only outside production.
 - Added tests for trusted-header precedence, production fallback behavior, local development, and the Companion `Retry-After` response.
-- CI and PR review are pending.
+- GitHub Actions CI passed: ESLint, TypeScript, 173 Jest tests across 11 suites, and Next.js production build. The Portfolio PR Audit returned REVIEW with no blockers.
+- PR #23 was squash-merged into main as `4a245d2bc7c85c2f43950ed7500be11f0c8a7eda`.

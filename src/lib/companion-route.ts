@@ -1,7 +1,7 @@
 import { gateway, streamText, type ModelMessage } from 'ai'
 import type { CompanionModelId } from './companion'
 import {
-  COMPANION_MAX_BODY_CHARS,
+  COMPANION_MAX_BODY_BYTES,
   COMPANION_MAX_OUTPUT_TOKENS,
   buildCompanionInstructions,
   classifyProviderError,
@@ -31,6 +31,57 @@ function clientKey(request: Request): string {
     headers.get('x-forwarded-for') ??
     headers.get('x-real-ip')
   return forwarded?.split(',')[0]?.trim() || 'anonymous'
+}
+
+type BoundedBodyResult =
+  | { ok: true; text: string }
+  | { ok: false; reason: 'too_large' | 'invalid_length' | 'read_error' }
+
+/**
+ * Reads a request body with a hard byte ceiling. Checking request.text().length
+ * afterwards is too late: the runtime has already buffered the full body.
+ */
+async function readBoundedBody(request: Request): Promise<BoundedBodyResult> {
+  const declaredLength = request.headers.get('content-length')
+  if (declaredLength !== null) {
+    const length = Number(declaredLength)
+    if (!Number.isSafeInteger(length) || length < 0) {
+      return { ok: false, reason: 'invalid_length' }
+    }
+    if (length > COMPANION_MAX_BODY_BYTES) return { ok: false, reason: 'too_large' }
+  }
+
+  if (!request.body) return { ok: true, text: '' }
+
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let totalBytes = 0
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) break
+      totalBytes += value.byteLength
+      if (totalBytes > COMPANION_MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined)
+        return { ok: false, reason: 'too_large' }
+      }
+      chunks.push(value)
+    }
+  } catch {
+    return { ok: false, reason: 'read_error' }
+  } finally {
+    reader.releaseLock()
+  }
+
+  const bytes = new Uint8Array(totalBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+
+  return { ok: true, text: new TextDecoder().decode(bytes) }
 }
 
 function jsonError(error: CompanionErrorCode, status: number, headers?: Record<string, string>): Response {
@@ -69,13 +120,11 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     const contentType = request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase()
     if (contentType !== 'application/json') return jsonError('invalid_request', 415)
 
-    let raw: string
-    try {
-      raw = await request.text()
-    } catch {
-      return jsonError('invalid_request', 400)
+    const body = await readBoundedBody(request)
+    if (!body.ok) {
+      return jsonError('invalid_request', body.reason === 'too_large' ? 413 : 400)
     }
-    if (raw.length > COMPANION_MAX_BODY_CHARS) return jsonError('invalid_request', 413)
+    const raw = body.text
 
     let body: unknown
     try {

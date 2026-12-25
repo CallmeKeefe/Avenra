@@ -24,13 +24,28 @@ export interface CompanionRouteDeps {
 const RATE_LIMIT = { limit: 30, windowMs: 5 * 60 * 1000 }
 const PROVIDER_TIMEOUT_MS = 28_000
 
-function clientKey(request: Request): string {
-  const headers = request.headers
-  const forwarded =
-    headers.get('x-vercel-forwarded-for') ??
-    headers.get('x-forwarded-for') ??
-    headers.get('x-real-ip')
-  return forwarded?.split(',')[0]?.trim() || 'anonymous'
+/**
+ * Resolve a rate-limit key from a platform-controlled address header.
+ *
+ * In production, only trust Vercel's injected forwarding header. Generic
+ * forwarding headers can be supplied by a client and must not let callers
+ * rotate their own rate-limit identity. Local development may use proxy
+ * headers because it does not run behind Vercel's trusted edge.
+ */
+export function getCompanionClientKey(
+  request: Request,
+  isProduction = process.env.NODE_ENV === 'production'
+): string {
+  const vercelAddress = request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
+  if (vercelAddress) return vercelAddress
+
+  if (!isProduction) {
+    const developmentAddress =
+      request.headers.get('x-forwarded-for') ?? request.headers.get('x-real-ip')
+    return developmentAddress?.split(',')[0]?.trim() || 'anonymous'
+  }
+
+  return 'anonymous'
 }
 
 type BoundedBodyResult =
@@ -112,7 +127,7 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     })
 
   return async function POST(request: Request): Promise<Response> {
-    const decision = limiter.check(clientKey(request))
+    const decision = limiter.check(getCompanionClientKey(request))
     if (!decision.allowed) {
       return jsonError('rate_limited', 429, { 'Retry-After': String(decision.retryAfterSeconds) })
     }

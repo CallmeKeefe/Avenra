@@ -39,6 +39,11 @@
   --evidence-insufficient-bg: 220 12% 50%;
   --evidence-insufficient-text: 0 0% 85%;
   --evidence-insufficient-border: 220 12% 55%;
+
+  /* Success / completed state */
+  --success-bg: 174 79% 45%;
+  --success-text: 0 85% 86%;
+  --success-border: 174 79% 40%;
 }
 
 /* Dark mode defaults */

@@ -18,6 +18,8 @@ module.exports = {
         secondary: 'hsl(var(--secondary))',
         muted: 'hsl(var(--muted))',
         subtle: 'hsl(var(--subtle))',
+        success: 'hsl(var(--success-bg))',
+        'success-foreground': 'hsl(var(--success-text))',
       },
     },
   },

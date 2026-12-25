@@ -83,7 +83,7 @@ export default function SessionHeader() {
               <span
                 className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium transition-all
                   ${index === currentIndex ? 'bg-accent text-background' :
-                    index < currentIndex ? 'bg-green-500/20 text-green-400' :
+                    index < currentIndex ? 'bg-success/20 text-success-foreground' :
                     'bg-subtle text-secondary'}`}
               >
                 {index + 1}
@@ -91,7 +91,7 @@ export default function SessionHeader() {
               <span
                 className={`text-sm transition-colors
                   ${index === currentIndex ? 'text-accent font-medium' :
-                    index < currentIndex ? 'text-green-400' : 'text-secondary'}`}
+                    index < currentIndex ? 'text-success-foreground' : 'text-secondary'}`}
               >
                 {t(`${stage.id}.title`)}
               </span>

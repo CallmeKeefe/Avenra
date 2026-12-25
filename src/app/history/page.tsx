@@ -8,10 +8,11 @@ import { useTranslation } from '@/lib/i18n/use-translation'
 import { formatDistanceToNow } from 'date-fns'
 
 export default function HistoryPage() {
-  const { t } = useTranslation()
+  const { t, language, setLanguage } = useTranslation()
   const [sessions, setSessions] = useState<SessionMetadata[]>([])
   const [loading, setLoading] = useState(true)
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [showLangMenu, setShowLangMenu] = useState(false)
 
   useEffect(() => {
     loadSessions()
@@ -55,6 +56,35 @@ export default function HistoryPage() {
 
   return (
     <main id="main-content" className="flex min-h-screen flex-col">
+      {/* Language Toggle */}
+      <div className="absolute top-4 right-4">
+        <div className="relative">
+          <button
+            onClick={() => setShowLangMenu(!showLangMenu)}
+            className="rounded-full bg-subtle px-3 py-1.5 text-sm text-foreground hover:bg-border focus:outline-none focus:ring-2 focus:ring-ring"
+            aria-label="Change language"
+          >
+            {language === 'en' ? 'EN' : 'ID'}
+          </button>
+          {showLangMenu && (
+            <div className="absolute right-0 mt-2 rounded-md bg-subtle border border-border shadow-lg z-10">
+              <button
+                onClick={() => { setLanguage('en'); setShowLangMenu(false); }}
+                className={`block w-full px-3 py-1.5 text-left text-sm hover:bg-border ${language === 'en' ? 'bg-accent text-background' : 'text-foreground'}`}
+              >
+                English
+              </button>
+              <button
+                onClick={() => { setLanguage('id'); setShowLangMenu(false); }}
+                className={`block w-full px-3 py-1.5 text-left text-sm hover:bg-border ${language === 'id' ? 'bg-accent text-background' : 'text-foreground'}`}
+              >
+                Bahasa Indonesia
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+
       <div className="mx-auto max-w-2xl px-4 py-8 md:px-8">
         <h1 className="mb-6 text-3xl font-bold">{t('history.title')}</h1>
 

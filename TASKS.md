@@ -164,6 +164,11 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] Document dependency advisory review and lockfile integrity policy.
 - [x] Verify PR #14 CI and automated audit; squash-merged as `be59c05b7820712a9386aa10e66ce77eb92c70a6`.
 - [ ] Refresh the npm audit report and remediate each confirmed finding with tested, lockfile-safe updates.
+- [x] Merge Dependabot PR #15 (setup-node v7), #16 (checkout v7), and #21 (ESLint 10) after CI verification.
+- [ ] Refresh and review Dependabot PR #17 (Playwright) on current main.
+- [ ] Resolve the TypeScript 7 / ts-jest peer dependency blocker in PR #18.
+- [ ] Keep PR #19 Node 26 types aligned with the Node 22 runtime; do not merge until runtime compatibility is established.
+- [ ] Review PR #20 Next.js 16 only after a deployable preview and browser smoke test are available.
 
 
 ## Bounded rate-limit storage
@@ -172,7 +177,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Route new client identifiers into a shared overflow bucket when dedicated-key capacity is reached.
 - [x] P0 — Validate positive limiter configuration and add capacity/expiry regression tests.
 - [x] P0 — Verify CI for the bounded rate-limit change (ESLint, TypeScript, 169 Jest tests across 11 suites, Next.js production build on implementation head `932306001f3d569bede507c85284e772078465ce`).
-- [ ] P0 — Complete advisory PR audit for the bounded rate-limit change.
+- [x] P0 — Complete advisory PR audit for the bounded rate-limit change; PR #22 merged as `57d3388e7a18b8e00b8e2adb09f92fc36980990c`.
 - [ ] P1 — Replace per-instance best-effort limiting with a shared global quota only after choosing an approved infrastructure provider and reviewing cost/privacy implications.
 
 

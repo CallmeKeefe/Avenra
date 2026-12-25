@@ -169,3 +169,14 @@ After each meaningful work session, record what changed, the commit, tests actua
 - PR #11 was squash-merged into main as `2b8eff029db91f178cde00cea7f09381eee55388`.
 - The merge commit author is Steven Keefe (`CallmeKeefe`); no v0-authored commit was carried into main's history. Original v0-generated work remains truthfully disclosed in AI_USAGE.md and preserved in the closed PR #8 history.
 - Vercel automatically queued production deployments for both connected projects after the main merge. Both in-progress production builds were canceled; no production promotion was performed. The verified preview remains available separately.
+
+
+## Backend foundation update — 2026-12-25
+
+- Started a guest-first backend hardening branch from main.
+- Removed inactive identity-resolution and memory-loading extension points from the Companion route. Client-supplied `memoryIds` are not used to build model context.
+- Companion now rejects requests that are not sent as `application/json` before attempting to parse the body or invoke the provider.
+- Added regression tests for the guest-only memory boundary and content-type rejection.
+- Added `docs/BACKEND_FOUNDATION.md` and reconciled architecture/repository documentation with the actual runtime.
+- No database, authentication, persistent memory, sync, analytics, provider credentials, or deployment settings were introduced or changed.
+- Verification is pending GitHub Actions on the feature branch; no local environment was used for this pass.

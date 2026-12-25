@@ -179,4 +179,12 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added regression tests for the guest-only memory boundary and content-type rejection.
 - Added `docs/BACKEND_FOUNDATION.md` and reconciled architecture/repository documentation with the actual runtime.
 - No database, authentication, persistent memory, sync, analytics, provider credentials, or deployment settings were introduced or changed.
-- GitHub Actions CI passed on commit `681b0c24f5aa321a8f9ae4a8ccd22a32a1f4380f`: ESLint, TypeScript, 167 Jest tests across 11 suites, and Next.js production build. No local environment was used; no production deployment was performed.
+- GitHub Actions CI passed on PR #13 head `f67c4d4a55ed1d7b72a1a2ad3059f17d65892d84`: ESLint, TypeScript, 167 Jest tests across 11 suites, and Next.js production build. The PR was marked ready after review and squash-merged into main as `b72711fa27e87cf2639169aa0ae16e7f465a1eab` (owner-authored). The automated PR audit returned REVIEW with no blockers. Vercel preview/production statuses were blocked by the free-plan build-rate limit; no production deployment was promoted.
+
+
+## Dependency automation — PR #14 (2026-12-25)
+
+- Added Dependabot weekly npm and GitHub Actions update schedules using Asia/Jakarta time.
+- Grouped npm patch/minor updates by production and development dependency type; major upgrades remain separate for focused review.
+- Added `docs/DEPENDENCY_MAINTENANCE.md` with lockfile-safe review expectations.
+- No package versions or lockfile entries were changed. CI and the PR audit are pending; no local install was run.

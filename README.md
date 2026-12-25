@@ -41,6 +41,7 @@ The MVP is intended to complete this learning loop. Features will only be descri
 - [MVP scope](docs/MVP_SCOPE.md) — prioritized MVP scope, exclusions, and acceptance contract.
 - [Development setup](docs/DEVELOPMENT.md) — local setup, Codespaces, commands, and environment boundaries.
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source-tree responsibilities and code organization.
+- [Dependency maintenance](docs/DEPENDENCY_MAINTENANCE.md) — automated updates, lockfile policy, and security review.
 
 ## Planned systems
 

@@ -9,6 +9,13 @@
 - Verified ESLint, TypeScript, 167 Jest tests across 11 suites, and the Next.js production build in GitHub Actions.
 - Documented the current ephemeral session adapter, process-local rate limiter, and persistence decision gates.
 - No database, authentication, durable storage, analytics, or deployment configuration was added.
+- Merged into `main` via PR #13 after GitHub Actions CI and the advisory PR audit passed; Vercel deployment checks remained rate-limited.
+
+## 2026-12-25 — Dependency maintenance automation (PR #14)
+
+- Added weekly Dependabot updates for npm and GitHub Actions.
+- Added a dependency maintenance guide covering advisory review and lockfile-safe remediation.
+- No package versions or lockfile entries were changed.
 
 All notable project changes are recorded here.
 

@@ -63,3 +63,4 @@ All notable project changes are recorded here.
 
 - Vercel PR preview deployments are connected through the GitHub integration.
 - Production domain/alias and production deployment status remain unverified; do not treat the preview URL as the production site.
+| 2026-12-25 | Verified build passes locally: ESLint ✓, Jest 17/17 ✓, Next.js build ✓ (7 pages). |

@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "site": "avenra-ai",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/__tests__/**",
+      "**/test/**",
+      "**/*.test.*"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

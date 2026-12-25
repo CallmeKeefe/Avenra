@@ -164,3 +164,12 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] Document dependency advisory review and lockfile integrity policy.
 - [ ] Verify PR #14 CI and automated audit before merge.
 - [ ] Refresh the npm audit report and remediate each confirmed finding with tested, lockfile-safe updates.
+
+
+## Bounded rate-limit storage
+
+- [x] P0 — Enforce the configured maximum number of in-memory rate-limit buckets.
+- [x] P0 — Route new client identifiers into a shared overflow bucket when dedicated-key capacity is reached.
+- [x] P0 — Validate positive limiter configuration and add capacity/expiry regression tests.
+- [ ] P0 — Verify CI and PR audit for the bounded rate-limit change.
+- [ ] P1 — Replace per-instance best-effort limiting with a shared global quota only after choosing an approved infrastructure provider and reviewing cost/privacy implications.

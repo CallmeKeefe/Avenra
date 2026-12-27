@@ -2,6 +2,15 @@
 
 Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
+## Dare to Start — action and transfer
+
+- [ ] P0 — Design the smallest Reflect and Transfer action bridge using the existing seven-stage session and Thinking Ledger; do not create a parallel journal.
+- [ ] P0 — Let learners define one specific, safe, ethical, proportionate real-world action, its context, and the smallest first step; keep it optional and pressure-free.
+- [ ] P0 — Add a concise optional post-attempt reflection: what happened, what was learned, and one adjustment. Do not require personal evidence or public proof.
+- [ ] P0 — Update Companion/API prompt tests to cover preparation-trap detection, action-first coaching, feedback discernment, and safety boundaries.
+- [ ] P1 — Run a small first-time-student usability/feasibility pilot that checks whether learners can complete the workflow and identify/attempt a real-world transfer step; do not use time-on-site, streaks, or content volume as success metrics.
+- [ ] P1 — Human-review Indonesian Dare to Start copy before release.
+
 ## Foundation
 
 - [x] P0 — Inspect repository and confirm default branch.

@@ -31,7 +31,7 @@ The conceptual learning journey has seven stages: **Encounter → Think → Atte
 4. **Investigate** — identify questions and examine relevant sources.
 5. **Challenge** — test assumptions and consider alternative explanations.
 6. **Verify** — assess claims against evidence and disclose uncertainty.
-7. **Reflect and Transfer** — compare initial and final reasoning, record what was learned, and apply the process to a new task without AI.
+7. **Reflect and Transfer** — compare initial and final reasoning, record what was learned, and choose one small, safe, ethical real-world action to try without AI; optionally reflect on the result.
 
 The MVP is intended to complete this learning loop. Reflect and Transfer should help the learner choose one small, safe, ethical action outside Avenra. Avenra aims to return learners to real life with a next step, not keep them in an endless self-improvement loop. Features will only be described as implemented after they have been built and tested.
 

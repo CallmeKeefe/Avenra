@@ -72,6 +72,12 @@ Do not sacrifice sleep or core development to attend a workshop. If the event pe
 - **Impact/theme fit:** demonstrate a concrete student learning problem and a plausible way Avenra addresses it.
 - **Presentation:** show the product working, explain limitations honestly, and provide a concise demo.
 
+## Avenra's differentiator: Dare to Start
+
+Position Avenra as more than a critical-thinking curriculum or AI tutor. Its central promise is to help students move from understanding to real-world practice: evaluate a claim, form a reasoned view, communicate or decide ethically, take one small safe step, learn from what happens, and try again. This addresses the gap between knowing self-improvement theory and actually applying skills around other people and in society.
+
+The demo should show the seven-stage learning loop and make the action bridge visible: the learner leaves with one concrete, proportionate action outside the app. Explain that Avenra is designed to give users time back, not maximize session duration. Do not claim long-term behavior change from a prototype; validate feasibility with a small, consented student usability/transfer exercise and report limitations honestly.
+
 ## AI disclosure
 
 AI use must be disclosed honestly. Do not conceal AI-generated work or claim that AI-generated code was manually authored. Keep AI_USAGE.md current and preserve evidence of review, testing, product decisions, and actual contributions.

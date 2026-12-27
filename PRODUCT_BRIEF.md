@@ -14,7 +14,7 @@ A middle- or high-school student who wants to understand a topic, evaluate a cla
 
 ## Intended outcomes
 
-Learners should become better able to explain their position, identify assumptions, distinguish evidence from interpretation, evaluate sources, express uncertainty, reflect on changes in understanding, and apply the process with less AI assistance.
+Learners should become better able to explain their position, identify assumptions, distinguish evidence from interpretation, evaluate sources, express uncertainty, reflect on changes in understanding, and apply the process with less AI assistance. They should also dare to try a small, safe, ethical action in real life before they feel perfectly ready, learn from the result, and try again. Avenra must not turn self-improvement into endless preparation or time spent inside the app.
 
 ## Core experience: Independent Thinking Mode
 
@@ -24,7 +24,7 @@ Learners should become better able to explain their position, identify assumptio
 4. **Investigate:** turn the topic into investigable questions and inspect original sources.
 5. **Challenge:** examine assumptions, definitions, missing evidence, contradictions, and alternative explanations.
 6. **Verify:** assess claims against traceable evidence. Use Supported, Contradicted, Mixed / Contested (one label), or Insufficient Evidence as provisional labels, not absolute truth labels.
-7. **Reflect and Transfer:** record final position, confidence, reasoning, evidence that mattered, remaining uncertainty, and next questions; apply the process to a new task without AI.
+7. **Reflect and Transfer:** record final position, confidence, reasoning, evidence that mattered, remaining uncertainty, and next questions; choose one specific, low-risk real-world action to apply the learning without AI; optionally reflect on what happened.
 
 **Stage-model note:** Avenra uses these seven conceptual stages.
 

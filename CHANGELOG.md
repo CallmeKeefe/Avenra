@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27 — Dare to Start product direction
+
+- Added the accepted action-first learning principle: help students turn reasoning and self-improvement theory into small, safe, ethical real-world attempts.
+- Documented the preparation trap as a working product term, not a clinical diagnosis or established named bias; added safeguards against analysis paralysis, perfectionism, performative discipline, and time-on-site optimization.
+- Connected the principle to the existing seven-stage journey and Reflect and Transfer, the hackathon narrative, product brief/specification, MVP scope, agent instructions, and Companion system prompt.
+- Added regression expectations for the Companion prompt. No new persistence, analytics, accounts, social features, or mandatory action tracking were introduced.
+- This change updates product direction and coaching behavior; it does not claim the action-bridge UI or real-world transfer outcomes are implemented or validated.
+
 ## 2026-12-25 — Guest-first backend foundation
 
 - Removed inactive account identity and persistent-memory loading hooks from the Companion API path.

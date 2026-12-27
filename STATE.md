@@ -1,5 +1,9 @@
 # Project State
 
+## Dare to Start — accepted product direction (2026-12-27)
+
+Avenra now explicitly combines critical thinking, metacognition, evidence evaluation, philosophy, and practical life skills with real-world action. The product should help students take one small, safe, ethical step before feeling perfectly ready, learn from mistakes and feedback, and try again. The working term "preparation trap" describes endless self-improvement planning that displaces action; it is not a clinical diagnosis or established named bias. The canonical seven-stage journey remains unchanged, with Reflect and Transfer responsible for bridging to one optional real-world action. Do not optimize for time-on-site, streaks, compulsive check-ins, or public proof. See `docs/DARE_TO_START.md` and D-021. The product direction and Companion prompt are updated in the current PR; the action-bridge UI and learner outcomes are not yet implemented or validated.
+
 ## Current status
 
 The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Sessions remain in browser memory and are lost on reload or page close; explicit preferences live in browser localStorage.

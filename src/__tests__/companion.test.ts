@@ -375,7 +375,7 @@ describe('buildCompanionInstructions', () => {
     expect(instructions).toContain("Avenra's Dare to Start principle")
     expect(instructions).toContain('preparation trap')
     expect(instructions).toContain('one small, concrete, ethical action')
-    expect(instructions).toContain('Mistakes and unsuccessful attempts as information')
+    expect(instructions).toContain('Treat mistakes and unsuccessful attempts as information')
     expect(instructions).toContain('do not assume every disagreement is crab mentality')
     expect(instructions).toContain('not spend more time in the app')
   })

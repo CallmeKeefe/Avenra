@@ -13,6 +13,10 @@ This file records AI tools used in the development of Avenra and the nature of t
 - Do not invent dates, tools, prompts, or contribution percentages.
 - Follow the competition's latest disclosure instructions.
 
+## 2026-12-27 — Dare to Start product direction and Companion prompt
+
+ChatGPT (GPT-6) assisted with documenting the owner-requested action-first product direction, creating `docs/DARE_TO_START.md`, updating the product brief/specification, MVP scope, competition plan, backlog, decision register, project state, and Claude Code instructions, and revising the Companion system prompt plus its regression tests. The project owner supplied the product goals and approved the direction. The change does not claim the new Reflect/Transfer interface or real-world behavior outcomes are implemented. Tests are to be verified by CI on the PR head; no live model response is claimed because the existing AI Gateway billing blocker remains.
+
 ## Tools and activity log
 
 | Date (WIB) | Tool                | Purpose                                                    | AI contribution                                                                                                                                                                                                                                                                                   | Human contribution / review                                                                                                                                                                                                                                                                                                                                                                                                               | Evidence                                                                                   |

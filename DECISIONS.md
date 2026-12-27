@@ -148,6 +148,14 @@ Start with user-initiated exports (ChatGPT/Claude/Gemini) and Markdown/document 
 
 ---
 
+## D-021 — Dare to Start: action-first learning and real-world transfer
+
+**Status:** Accepted (owner direction, 2026-12-27)
+
+Avenra must combine theory, metacognition, and evidence evaluation with practical use in everyday life. The product should help learners take a small, safe, ethical first step before they feel perfectly ready, learn from mistakes and feedback, and try again. The seven-stage journey remains canonical; Reflect and Transfer should bridge to one specific real-world action where appropriate. Critical thinking is a tool for proportionate decisions and action, not endless hypothetical analysis or perfectionistic delay. The working term "preparation trap" describes self-improvement activity that displaces practice; it is not a clinical diagnosis or established named bias. Avenra must not optimize for time-on-site, streaks, compulsive check-ins, or performative discipline. Feedback should be evaluated rather than automatically accepted or dismissed; distinguish constructive criticism from ridicule or status-based discouragement without assuming all disagreement is crab mentality. Actions must be safe, age-appropriate, ethical, lawful, and proportionate. See `docs/DARE_TO_START.md` for the product and model behavior contract.
+
+---
+
 ## Implementation notes (not new product decisions)
 
 - **Fourth position outcome ("suspended judgement"):** `PositionShift` gained `suspended` (alongside changed/refined/retained) so Opinion Arena can record "the evidence is not enough yet" honestly. Reflect form, Ledger, Companion labels and en/id copy were updated. This extends D-014's existing reflection step; it does not replace the seven-stage model.

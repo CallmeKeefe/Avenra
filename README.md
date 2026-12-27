@@ -19,6 +19,7 @@ Avenra explores a different approach: guide students through forming, examining,
 - **Evidence over confidence:** examine sources, counterarguments, and uncertainty.
 - **Transparency over false certainty:** distinguish Supported, Contradicted, Mixed / Contested (one label), and Insufficient Evidence claims.
 - **Independence over dependency:** gradually reduce scaffolding so learners can apply the process without AI.
+- **Dare to Start:** turn insight into one small, safe, ethical real-world attempt instead of endless preparation or time spent in the app.
 
 ## Planned MVP: Independent Thinking Mode
 
@@ -32,13 +33,14 @@ The conceptual learning journey has seven stages: **Encounter → Think → Atte
 6. **Verify** — assess claims against evidence and disclose uncertainty.
 7. **Reflect and Transfer** — compare initial and final reasoning, record what was learned, and apply the process to a new task without AI.
 
-The MVP is intended to complete this learning loop. Features will only be described as implemented after they have been built and tested.
+The MVP is intended to complete this learning loop. Reflect and Transfer should help the learner choose one small, safe, ethical action outside Avenra. Avenra aims to return learners to real life with a next step, not keep them in an endless self-improvement loop. Features will only be described as implemented after they have been built and tested.
 
 ## Documentation
 
 - [Product spec V1](docs/PRODUCT_SPEC_V1.md) — goals, users, journey, requirements, privacy, architecture, risks, open questions.
 - [Research basis](docs/RESEARCH_BASIS.md) — established findings, product hypotheses, and assumptions; no invented evidence.
 - [MVP scope](docs/MVP_SCOPE.md) — prioritized MVP scope, exclusions, and acceptance contract.
+- [Dare to Start](docs/DARE_TO_START.md) — action-first learning, real-world transfer, and safeguards against the preparation trap.
 - [Development setup](docs/DEVELOPMENT.md) — local setup, Codespaces, commands, and environment boundaries.
 - [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source-tree responsibilities and code organization.
 - [Dependency maintenance](docs/DEPENDENCY_MAINTENANCE.md) — automated updates, lockfile policy, and security review.

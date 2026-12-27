@@ -57,6 +57,14 @@ Avenra's response is a structured, student-led workflow in which the AI acts as 
 
 ---
 
+### Dare to Start — action is part of learning
+
+Avenra must help students translate understanding into real-world practice, not merely become better at planning self-improvement. The product's working term for endless research, hypotheticals, perfectionism, and preparation that displaces action is the **preparation trap**; this is not a clinical diagnosis or an established named cognitive bias. The accepted direction is **Dare to Start — Start ASAP**: help learners choose a small, safe, ethical, reversible first step before they feel perfectly ready.
+
+The seven-stage workflow remains canonical. Attempt must be meaningful, and Reflect and Transfer should bridge to one specific action outside Avenra. Critical thinking should help learners identify what is known, what remains uncertain, and what is sufficient for a proportionate next step; it must not become an excuse to endlessly calculate every possible outcome for a low-stakes decision. Failure is information, not identity. Teach learners to assess feedback rather than blindly accept or dismiss it: distinguish specific, good-faith criticism from ridicule, humiliation, coercion, and status-based discouragement (including possible crab mentality) without assuming every disagreement is malicious. Encourage ethical communication, leadership, negotiation, social awareness, financial/economic reasoning, and other skills through practice with real contexts.
+
+Avenra must not pressure students into risky public performance, confrontation, disclosure, or ignoring legitimate safety concerns. Action suggestions must be age-appropriate, lawful, respectful, proportionate, and reversible where possible. The app should minimize time spent inside it: no streaks, compulsive check-ins, time-on-site goals, or mandatory proof-of-action. Evaluate meaningful attempts and optional transfer reflections, not app duration or content volume. See [`DARE_TO_START.md`](DARE_TO_START.md) for the canonical product and model behavior contract.
+
 ## 3. Primary users and age-related considerations
 
 ### Primary user

@@ -12,7 +12,7 @@ const sessions = new Map<string, LearningSession>()
 export async function createSession(): Promise<LearningSession> {
   const now = new Date().toISOString()
   const session: LearningSession = {
-    id: crypto.randomUUID(),
+    id: Date.now().toString(36) + Math.random().toString(36).substr(2, 9),
     title: 'New Investigation',
     createdAt: now,
     updatedAt: now,

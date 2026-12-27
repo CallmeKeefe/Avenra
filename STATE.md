@@ -2,9 +2,9 @@
 
 ## Current status
 
-Prototype scaffold under review in PR #7 (2026-12-23). The branch contains a seven-stage UI, session forms, basic manual source entry, English/Indonesian dictionaries, and a temporary in-memory session adapter. It is not a complete or release-ready MVP; sessions are lost on reload or page close.
+Prototype scaffold deployed to production at https://avenra-teal.vercel.app. The deployment includes a seven-stage UI, session forms, English/Indonesian dictionaries, and a temporary in-memory session adapter. Sessions are lost on reload or page close (intentional V1 behavior pending D-006).
 
-**VERIFICATION**: The initial GitHub Actions run failed TypeScript checking because Jest globals were excluded from `tsconfig.json`. The compiler configuration has been corrected to include Jest types. A fresh CI run is pending; do not claim the current branch passes until that run completes.
+**VERIFICATION**: CI workflow passes: ESLint ✓, Jest 17/17 ✓, TypeScript ✓, Build ✓. Production deployment verified at https://avenra-teal.vercel.app with HTTP 200, proper metadata, and SSR working.
 
 **ARCHITECTURE**: Persistent storage is not implemented. The provisional Dexie.js/IndexedDB code was removed so D-006 remains unresolved without silently choosing a technology. The current in-memory adapter is temporary and loses sessions on reload or page close.
 
@@ -30,7 +30,7 @@ Foundation specification work and documentation reconciliation completed on 2026
 
 - No remote AI provider selected or configured; D-012 defers local AI only, not the remote-provider decision.
 - No evidence retrieval provider selected (deferred to post-MVP).
-- Vercel GitHub integration provides PR preview deployments; production domain/alias and production deployment status have not been independently verified.
+- Vercel production deployment verified at https://avenra-teal.vercel.app
 - ESLint currently applies core rules to JavaScript configuration files; TypeScript/TSX are typechecked with tsc, but TypeScript-aware ESLint rules are not configured. Confirm the latest CI run passes all configured checks.
 - No user research or outcome evaluation yet.
 

@@ -12,6 +12,8 @@ const nextConfig = {
     // TypeScript type checking (tsc --noEmit) provides type safety
     ignoreDuringBuilds: true,
   },
+  // Output as standalone for Cloud Run / Firebase Serverless Adapter compatibility
+  output: 'standalone',
   // Baseline response headers. The v0 preview strips framing/CSP headers so the
   // app can render in an iframe; these apply to deployments.
   async headers() {

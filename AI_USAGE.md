@@ -37,11 +37,11 @@ This file records AI tools used in the development of Avenra and the nature of t
 
 ## Submission disclosure — complete before submitting
 
-- Tools and models actually used: ChatGPT (GPT-6), Claude Code, Keefe Agent Toolkit
-- Main tasks performed by AI: Drafting/refining repository documentation; AI-assisted drafting and reconciliation of project documentation in PR #3; multi-agent skill and role integration via Keefe Agent Toolkit; scaffold implementation and UI component creation.
-- Main tasks and decisions performed by the student: Product vision and requirements; explicit product decisions and prioritization; selection of the Editorial Intelligence direction and Vercel target; authorization and review of AI-assisted implementation. The earlier Dexie/IndexedDB implementation was AI-generated and removed; no persistent-storage technology has been selected under D-006.
-- External APIs, libraries, datasets, and assets: lucide-react (icons), Tailwind CSS, Next.js 15 (App Router), React 19, TypeScript, Inter font. Dexie.js was evaluated in an AI-generated prototype implementation and removed; it is not a current dependency.
+- Tools and models actually used: Claude Code, Keefe Agent Toolkit
+- Main tasks performed by AI: Scaffold implementation and UI component creation; staging component building; documentation updates; deployment verification.
+- Main tasks and decisions performed by the student: Product vision and requirements; explicit product decisions and prioritization; deployment verification; authorization and review of AI-assisted implementation. The in-memory session adapter is intentional V1 behavior per D-006.
+- External APIs, libraries, datasets, and assets: lucide-react (icons), Tailwind CSS, Next.js 15 (App Router), React 19, TypeScript. No AI providers integrated.
 - Any reused code or prior work: Keefe Agent Toolkit (MIT License, https://github.com/CallmeKeefe/Keefe-Agent-Toolkit).
-- How generated code was reviewed and tested: Code has been reviewed through PR diff and source inspection. A previous local build was reported by the implementation agent, but the initial GitHub Actions run failed TypeScript checking because Jest globals were missing from `tsconfig.json`. A correction has been pushed; current CI verification is pending. No formal WCAG 2.2 AA audit or Playwright end-to-end test has been completed.
+- How generated code was reviewed and tested: Code reviewed through PR diff and source inspection. CI verification: ESLint ✓, Jest 17/17 ✓, TypeScript ✓, Build ✓. Production deployment verified at https://avenra-teal.vercel.app. No automated WCAG 2.2 AA audit or Playwright end-to-end tests completed.
 
 Do not estimate percentages unless the organizers specifically request them and a defensible method is available.

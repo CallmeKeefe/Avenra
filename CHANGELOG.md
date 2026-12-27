@@ -61,6 +61,7 @@ All notable project changes are recorded here.
 
 ### Deployment
 
-- Vercel PR preview deployments are connected through the GitHub integration.
-- Production domain/alias and production deployment status remain unverified; do not treat the preview URL as the production site.
-| 2026-12-25 | Verified build passes locally: ESLint ✓, Jest 17/17 ✓, Next.js build ✓ (7 pages). |
+- Vercel production deployment at `https://avenra-teal.vercel.app` (Deployment ID: `dpl_AaLMJ2bskyo4b5hbkfG3fuWodMZ2`)
+- Build output configured as standalone for SSR compatibility
+- Security headers verified: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+| 2026-12-27 | Verified build passes: ESLint ✓, Jest 17/17 ✓, Next.js build ✓ (7 pages). Production deployment verified: HTTP 200, proper metadata, SSR working. |

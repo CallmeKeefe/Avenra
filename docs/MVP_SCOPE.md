@@ -31,6 +31,17 @@ If a piece of the workflow cannot be completed, the app must show an explicit, r
 
 ---
 
+### 2.1 Action transfer is part of the learning promise
+
+For suitable learning sessions, Reflect and Transfer should let a student leave Avenra with **one concrete, safe, ethical, proportionate next action** they can try in an appropriate real-world context. The action should be specific and small enough to begin soon; it must not require the student to feel perfectly ready. The learner may optionally record what happened and one adjustment in the existing session/Thinking Ledger. This is not a mandatory check-in or a new parallel journal.
+
+Acceptance expectations:
+- A learner can identify one visible action rather than only a broad self-improvement goal.
+- The action includes enough context to make the first step understandable and includes a proportionate safety/ethics check.
+- A learner can leave the app and try the action without needing an AI response or further app session.
+- A learner can choose not to act, choose a private/rehearsal-sized first step, or pause when the situation is unsafe or high-stakes.
+- No streak, time-spent metric, ranking, public proof, or penalty is attached to action completion.
+
 ## 3. MVP priorities (P0)
 
 The task's priority list is used as the delivery order. Each item is expected to be demonstrable in the hackathon build.

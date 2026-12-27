@@ -4,11 +4,11 @@
 
 Build Avenra, an AI-powered learning companion that develops independent thinking, critical reasoning, evidence literacy, and metacognition.
 
-Read these files before significant work: PRODUCT_BRIEF.md, ARCHITECTURE.md, DESIGN_SYSTEM.md, STATE.md, TASKS.md, DECISIONS.md, AI_USAGE.md, and .claude/rules/avenra-competition.md.
+Read these files before significant work: PRODUCT_BRIEF.md, ARCHITECTURE.md, DESIGN_SYSTEM.md, STATE.md, TASKS.md, DECISIONS.md, AI_USAGE.md, `docs/DARE_TO_START.md`, and .claude/rules/avenra-competition.md.
 
 ## Non-negotiable product principle
 
-AI should strengthen student thinking, not replace it. Avenra is not a generic chatbot, answer generator, PDF summarizer, or simplistic fact-checking website. The core product is the complete Independent Thinking Mode workflow.
+AI should strengthen student thinking, not replace it. Avenra is not a generic chatbot, answer generator, PDF summarizer, or simplistic fact-checking website. The core product is the complete Independent Thinking Mode workflow. It must also help students turn theory into safe, ethical real-world attempts: Dare to Start, not endless self-improvement planning. Critical thinking should support proportionate decisions rather than paralysis. Never optimize for time spent in Avenra, streaks, or compulsive check-ins. Apply `docs/DARE_TO_START.md` to product decisions and every API/local model prompt.
 
 ## Engineering rules
 

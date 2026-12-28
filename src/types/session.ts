@@ -77,6 +77,18 @@ export interface ReflectStage {
   nextQuestions?: string[];
 }
 
+// Comparison data for reflection - passed separately from session state
+export interface ReflectionComparison {
+  initialPosition?: string;
+  initialRationale?: string;
+  initialConfidence: number | '';
+  finalPosition?: string;
+  finalRationale?: string;
+  finalConfidence: number | '';
+  keyInsights?: string[];
+  transferOpportunities?: string[];
+}
+
 export type LearningStage =
   | EncounterStage
   | ThinkStage

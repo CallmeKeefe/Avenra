@@ -76,7 +76,7 @@
   "companion": {
     "eyebrow": "Pendamping AI",
     "title": "Rekan berpikir, bukan mesin jawaban.",
-    "lead": "Pendamping dirancang untuk bertanya, menjelaskan, dan membimbing tanpa berpikir menggantikan Anda. Balasan berasal dari model sungguhan melalui Vercel AI Gateway, dipandu oleh instruksi belajar Avenra.",
+    "lead": "Pendamping bersifat opsional: ia dapat bertanya, menjelaskan, dan membimbing tanpa berpikir menggantikan Anda. Saat penyedia yang dikonfigurasi tersedia, balasan diminta melalui Vercel AI Gateway di sisi server Avenra. AI dapat keliru atau tidak tersedia; periksa klaim penting.",
     "badge": "Balasan AI · Vercel AI Gateway",
     "noticeTitle": "Balasan dihasilkan oleh AI",
     "noticeBody": "Pesan Anda dalam percakapan ini — ditambah penelusuran yang Anda lampirkan — dikirim ke model yang dipilih melalui Vercel AI Gateway untuk menghasilkan balasan. Avenra tidak menyimpan percakapan; percakapan hanya ada di tab ini dan hilang saat dimuat ulang. AI bisa salah, jadi periksa kembali klaim penting.",

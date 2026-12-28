@@ -136,9 +136,8 @@ export default function OverviewView() {
               <article
                 key={pillar.number}
                 className={cn(
-                  'flex min-w-0 flex-col py-6 sm:px-5',
+                  'flex min-w-0 flex-col border-b border-border py-6 last:border-b-0 sm:px-5',
                   index % 2 === 1 && 'sm:border-l sm:border-border',
-                  index > 1 && 'sm:border-t sm:border-border',
                   index === 2 && 'xl:border-l-0',
                   index === 3 && 'xl:border-l xl:border-border',
                   index === 4 && 'xl:border-l xl:border-border'

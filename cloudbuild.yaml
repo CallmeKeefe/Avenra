@@ -1,0 +1,23 @@
+steps:
+  # Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/avenra-app-hosting-nextjs', '.']
+
+  # Push the Docker image to Google Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/avenra-app-hosting-nextjs']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args: ['run', 'deploy', 'avenra-app-hosting-nextjs',
+           '--image', 'gcr.io/$PROJECT_ID/avenra-app-hosting-nextjs',
+           '--region', 'asia-southeast1',
+           '--platform', 'managed',
+           '--allow-unauthenticated',
+           '--memory', '512Mi']
+
+images:
+  - 'gcr.io/$PROJECT_ID/avenra-app-hosting-nextjs'
+
+options:
+  logging: CLOUD_LOGGING_ONLY

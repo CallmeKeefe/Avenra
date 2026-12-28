@@ -36,8 +36,8 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
   }, [session.think.initialPosition, session.think.rationale, session.think.confidence,
     session.reflect.finalPosition, session.reflect.finalRationale, session.reflect.finalConfidence])
 
-  const hasKeyInsights = comparison.keyInsights?.length > 0
-  const hasTransferOpportunities = comparison.transferOpportunities?.length > 0
+  const hasKeyInsights = comparison.keyInsights && comparison.keyInsights.length > 0
+  const hasTransferOpportunities = comparison.transferOpportunities && comparison.transferOpportunities.length > 0
   const hasFinalPosition = typeof comparison.finalPosition === 'string' && comparison.finalPosition.trim().length > 0
   const hasFinalRationale = typeof comparison.finalRationale === 'string' && comparison.finalRationale.trim().length > 0
 

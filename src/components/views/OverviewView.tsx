@@ -36,6 +36,44 @@ const PRACTICES = [
   },
 ] as const
 
+const PILLARS = [
+  {
+    number: '01',
+    titleKey: 'overview.pillarThinkingTitle',
+    bodyKey: 'overview.pillarThinkingBody',
+    actionKey: 'overview.pillarThinkingAction',
+    href: '/think',
+  },
+  {
+    number: '02',
+    titleKey: 'overview.pillarMediaTitle',
+    bodyKey: 'overview.pillarMediaBody',
+    actionKey: 'overview.pillarMediaAction',
+    href: '/detective',
+  },
+  {
+    number: '03',
+    titleKey: 'overview.pillarLearningTitle',
+    bodyKey: 'overview.pillarLearningBody',
+    actionKey: 'overview.pillarLearningAction',
+    href: '/dashboard',
+  },
+  {
+    number: '04',
+    titleKey: 'overview.pillarAiTitle',
+    bodyKey: 'overview.pillarAiBody',
+    actionKey: 'overview.pillarAiAction',
+    href: '/companion',
+  },
+  {
+    number: '05',
+    titleKey: 'overview.pillarKnowledgeTitle',
+    bodyKey: 'overview.pillarKnowledgeBody',
+    actionKey: 'overview.pillarKnowledgeAction',
+    href: '/reflect',
+  },
+] as const
+
 export default function OverviewView() {
   const { t, language } = useTranslation()
   const [sessions, setSessions] = useState<SessionMetadata[]>([])
@@ -83,6 +121,47 @@ export default function OverviewView() {
           </div>
 
           <InquiryDesk className="rise rise-1" />
+        </section>
+
+        {/* The five connected areas — editorial, not a row of feature tiles */}
+        <section className="mt-14 sm:mt-16 lg:mt-20" aria-labelledby="pillars-heading">
+          <SectionIntro
+            eyebrow={t('overview.pillarsEyebrow')}
+            headingId="pillars-heading"
+            title={t('overview.pillarsTitle')}
+            description={t('overview.pillarsSubtitle')}
+          />
+          <div className="mt-7 grid border-y border-border-strong sm:grid-cols-2 xl:grid-cols-3">
+            {PILLARS.map((pillar, index) => (
+              <article
+                key={pillar.number}
+                className={cn(
+                  'flex min-w-0 flex-col border-b border-border py-6 last:border-b-0 sm:px-5',
+                  index % 2 === 1 && 'sm:border-l sm:border-border',
+                  index === 2 && 'xl:border-l-0',
+                  index === 3 && 'xl:border-l xl:border-border',
+                  index === 4 && 'xl:border-l xl:border-border'
+                )}
+              >
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-strong">
+                  {pillar.number}
+                </span>
+                <h3 className="mt-3 font-serif text-[1.55rem] leading-[1.12] text-foreground">
+                  {t(pillar.titleKey)}
+                </h3>
+                <p className="mt-2.5 max-w-[34rem] text-[14.5px] leading-relaxed text-muted-foreground">
+                  {t(pillar.bodyKey)}
+                </p>
+                <Link
+                  href={pillar.href}
+                  className="mt-auto inline-flex w-fit items-center gap-1.5 pt-3 text-[13px] font-semibold text-accent-strong underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {t(pillar.actionKey)}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
         </section>
 
         {/* The seven-stage method */}

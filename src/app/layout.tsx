@@ -23,14 +23,14 @@ export const metadata: Metadata = {
     template: '%s · Avenra',
   },
   description:
-    'Avenra is a guided thinking workspace for students: form your own position, examine evidence and counterarguments, and reflect on how your understanding changes.',
+    'Avenra is a student learning environment for independent reasoning, evidence literacy, media intelligence, metacognition, and sound judgement. Explore claims, examine evidence, and reflect on how your thinking changes.',
   applicationName: 'Avenra',
-  keywords: ['learning', 'critical thinking', 'evidence literacy', 'metacognition', 'education'],
+  keywords: ['student learning', 'independent thinking', 'critical thinking', 'evidence literacy', 'media literacy', 'metacognition', 'reasoning'],
   authors: [{ name: 'Avenra Team' }],
   openGraph: {
     title: 'Avenra — Think independently. Learn deeply.',
     description:
-      'A guided thinking workspace for students: form your own position, examine evidence, and reflect on how your thinking changes.',
+      'A student learning environment for independent reasoning, evidence literacy, media intelligence, and metacognition.',
     type: 'website',
   },
 }

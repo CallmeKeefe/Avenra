@@ -188,11 +188,11 @@ describe('user-selected local text import', () => {
     const file = {
       name: 'lesson-notes.md',
       size: 24,
-      text: async () => '# Notes\\nA claim needs evidence.',
+      text: async () => '# Notes\nA claim needs evidence.',
     }
     await expect(readLocalTextFile(file)).resolves.toEqual({
       name: 'lesson-notes.md',
-      text: '# Notes\\nA claim needs evidence.',
+      text: '# Notes\nA claim needs evidence.',
       sizeBytes: 24,
     })
   })
@@ -244,9 +244,9 @@ describe('local model downloads', () => {
   it('streams Ollama pull progress and requires a success event', async () => {
     const fetcher = jest.fn().mockResolvedValue(
       streamResponse([
-        '{"status":"pulling manifest"}\\n',
-        '{"status":"downloading","completed":50,"total":100}\\n',
-        '{"status":"success"}\\n',
+        '{"status":"pulling manifest"}\n',
+        '{"status":"downloading","completed":50,"total":100}\n',
+        '{"status":"success"}\n',
       ])
     )
     const progress: string[] = []

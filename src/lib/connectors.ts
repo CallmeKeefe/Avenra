@@ -1,9 +1,8 @@
 /**
  * Capability-based connector directory.
  *
- * Nothing here connects to a third party. The prototype page and
- * docs/CONNECTOR_CAPABILITIES.md both read this registry so the UI can never
- * promise a capability an integration does not have.
+ * This registry includes implemented, preview, planned, and unavailable
+ * integrations. Status and capabilities must reflect tested code, not intent.
  */
 
 export type ConnectorCapability =

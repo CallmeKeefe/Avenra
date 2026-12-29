@@ -114,7 +114,8 @@ function isCrossOriginRequest(request: Request): boolean {
     }
   }
 
-  return request.headers.get('sec-fetch-site')?.toLowerCase() === 'cross-site'
+  const fetchSite = request.headers.get('sec-fetch-site')?.toLowerCase()
+  return Boolean(fetchSite && fetchSite !== 'same-origin' && fetchSite !== 'none')
 }
 
 function jsonError(error: CompanionErrorCode, status: number, headers?: Record<string, string>): Response {

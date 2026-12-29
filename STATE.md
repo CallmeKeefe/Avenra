@@ -19,7 +19,7 @@ Not complete or not yet verified:
 - GitHub Actions CI passed on commit 6029221: ESLint, TypeScript, 222 Jest tests across 15 suites, and the Next.js production build (33 generated pages).
 - Local inference does not replace the main Companion provider.
 - Hugging Face Hub search is not implemented. Avenra can pass an exact Hugging Face repository URL to LM Studio's local download API after explicit confirmation; the runtime manages the downloaded files.
-- No MCP client or server is implemented. D-024 remains Proposed pending SDK/toolchain compatibility and security review.
+- A restricted Hugging Face model_search MCP bridge is implemented through LM Studio 0.4.0+; it uses a fixed server and tool allowlist and excludes files/session history. A generic Avenra MCP host/client is not implemented; D-024 remains Proposed pending SDK/toolchain compatibility and security review. Real LM Studio/MCP runtime verification remains pending.
 - No third-party plugin loader or marketplace is implemented.
 - OAuth connectors, private GitHub access, persistent imports, account storage, and background sync remain disabled.
 

@@ -513,6 +513,7 @@ const en = {
     docs: 'Official documentation',
     connectDisabled: 'Not available in this prototype',
     openAvailable: 'Open connector',
+    availableActionNote: 'Available now; you choose when to use it.',
     dataMinimisation:
       'Default: import only what you select. No inbox, message history or contacts are imported just because a connector exists.',
     flowTitle: 'Planned import flow',
@@ -1187,6 +1188,7 @@ const id: FeatureText = {
     docs: 'Dokumentasi resmi',
     connectDisabled: 'Tidak tersedia di prototipe ini',
     openAvailable: 'Buka konektor',
+    availableActionNote: 'Tersedia; kamu menentukan kapan menggunakannya.',
     dataMinimisation:
       'Bawaan: impor hanya yang kamu pilih. Tidak ada kotak masuk, riwayat pesan, atau kontak yang diimpor hanya karena konektor tersedia.',
     flowTitle: 'Alur impor yang direncanakan',

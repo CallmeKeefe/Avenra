@@ -2,6 +2,7 @@ import {
   discoverLocalModels,
   LocalAiError,
   normalizeLocalBaseUrl,
+  readLocalTextFile,
   streamLocalChat,
 } from '../lib/local-ai'
 
@@ -175,5 +176,38 @@ describe('local inference', () => {
       )
     ).rejects.toMatchObject({ code: 'request_failed' })
     expect(fetcher).not.toHaveBeenCalled()
+  })
+})
+
+describe('user-selected local text import', () => {
+  it('reads selected Markdown and text files without persisting them', async () => {
+    const file = {
+      name: 'lesson-notes.md',
+      size: 24,
+      text: async () => '# Notes\\nA claim needs evidence.',
+    }
+    await expect(readLocalTextFile(file)).resolves.toEqual({
+      name: 'lesson-notes.md',
+      text: '# Notes\\nA claim needs evidence.',
+      sizeBytes: 24,
+    })
+  })
+
+  it('rejects unsupported formats and oversized files', async () => {
+    await expect(
+      readLocalTextFile({ name: 'page.html', size: 10, text: async () => '<script />' })
+    ).rejects.toMatchObject({ code: 'request_failed' })
+    await expect(
+      readLocalTextFile({ name: 'large.txt', size: 65_537, text: async () => 'x' })
+    ).rejects.toMatchObject({ code: 'request_failed' })
+  })
+
+  it('rejects empty and overlong text', async () => {
+    await expect(
+      readLocalTextFile({ name: 'empty.txt', size: 0, text: async () => '   ' })
+    ).rejects.toMatchObject({ code: 'request_failed' })
+    await expect(
+      readLocalTextFile({ name: 'long.md', size: 20, text: async () => 'x'.repeat(12_001) })
+    ).rejects.toMatchObject({ code: 'request_failed' })
   })
 })

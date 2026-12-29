@@ -1,0 +1,90 @@
+# Avenra Local AI
+
+**Implementation status (2026-12-29):** An opt-in browser-side runtime adapter and a local inference test page are implemented on the feature branch. Ollama and LM Studio model discovery and streaming text inference are implemented in code with unit tests. Real runtime execution has not yet been verified against an installed runtime in this environment.
+
+## What is implemented
+
+- `/models/local` lets a learner select Ollama or LM Studio, configure a loopback endpoint, check the runtime, list installed models, select one, and run a streaming text-inference test.
+- Ollama uses `GET /api/tags` and `POST /api/chat` with NDJSON streaming.
+- LM Studio uses `GET /v1/models` and `POST /v1/chat/completions` with SSE streaming.
+- Requests are made directly by the browser to the user's local runtime; Avenra's server does not proxy the test prompt.
+- Endpoint validation permits only `localhost`, `127.0.0.1`, and `::1` over HTTP(S). No LAN IPs, arbitrary URLs, port scans, credentials in URLs, or remote endpoints are accepted.
+- The LM Studio token, if supplied, is held in component memory and is not persisted by this feature.
+- A small first-party learning-skill registry can add a selected Avenra learning workflow to the local test prompt.
+
+## What is not implemented yet
+
+- Local inference is not yet a selectable provider for the main Companion route.
+- No automatic fallback to Vercel AI Gateway or any cloud provider exists.
+- Avenra does not download, install, update, or delete models.
+- Hugging Face Hub search/download is not implemented. Models downloaded or imported through the user's chosen runtime appear in Avenra only if that runtime lists them.
+- Vision, image understanding, audio, STT, TTS, tool calling, structured outputs, and model-specific reasoning controls are not inferred from a model name and are not tested by this text-only adapter.
+- MCP server discovery or execution is not part of this local runtime adapter.
+- No model or conversation settings are persisted.
+
+## Setup
+
+### Ollama
+
+1. Install and start Ollama using its official setup instructions.
+2. Download a model using the Ollama app or CLI. Example: `ollama pull qwen3:0.6b`. Model size and performance vary; this example is not a guarantee for any particular computer.
+3. Keep the server bound to loopback. The default local API is `http://127.0.0.1:11434`.
+4. If browser CORS blocks Avenra, configure Ollama's `OLLAMA_ORIGINS` to allow only the exact Avenra origin you use, then restart Ollama. Do not use a wildcard origin for a public deployment.
+5. Open Avenra → Models → Local AI, choose Ollama, and check the connection.
+
+Official docs:
+- [Ollama quickstart](https://docs.ollama.com/quickstart)
+- [Ollama local API and CORS FAQ](https://docs.ollama.com/faq)
+
+### LM Studio
+
+1. Install LM Studio and download a compatible model through its model browser.
+2. Open the Developer tab and start the local server.
+3. Keep network sharing disabled unless you deliberately need it.
+4. Enable CORS for Avenra's exact origin if required. If API authentication is enabled, enter the token in the page; it is not stored.
+5. The default OpenAI-compatible endpoint is `http://127.0.0.1:1234`.
+
+Official docs:
+- [LM Studio local API server](https://lmstudio.ai/docs/developer/core/server)
+- [OpenAI-compatible endpoints](https://lmstudio.ai/docs/developer/openai-compat)
+- [LM Studio server settings, including CORS and authentication](https://lmstudio.ai/docs/developer/core/server/settings)
+
+### Hugging Face models
+
+Hugging Face is a model hub, not one universal local inference runtime. Avenra currently does not fetch model weights from the Hub. Download or import a model using the model-management workflow supported by Ollama or LM Studio, check its licence and format, then refresh the installed-model list in Avenra. A model must be compatible with the selected runtime; not every Hub model or format is supported by every runtime.
+
+Official reference: [Hugging Face Transformers model loading](https://huggingface.co/docs/transformers/models).
+
+## Browser and network security
+
+A hosted Avenra page can request a local runtime only when the browser and local runtime permit it. This can require CORS configuration and browser local-network permission. Avenra does not ask the user to disable browser protections.
+
+The runtime must remain on loopback. Do not expose the runtime to the public internet or local network for this feature. The page does not scan ports, access files, or invoke shell commands. The browser may still display permission or network-access prompts depending on browser version and policy.
+
+## Privacy boundary
+
+- Only the text entered into the local test and the selected learning-skill instructions are sent to the local runtime.
+- The user chooses the runtime and model.
+- The request is not sent to Avenra's remote Companion endpoint.
+- The local runtime may keep its own logs or model cache according to its own settings. Avenra cannot control that.
+- If the user chooses an Ollama cloud model or another remote model endpoint inside a runtime, the processing is no longer entirely local. Avenra currently blocks non-loopback endpoints, but users must also choose a genuinely local model within the runtime.
+
+## Hardware guidance
+
+Avenra's browser hardware signals are incomplete. They do not reveal exact free RAM, VRAM, model quantization, context allocation, thermal limits, or runtime offloading. The app must not promise that a model will run well based only on browser-reported memory or CPU count.
+
+The developer's reported machine (Intel Core i3-2100, 12 GB RAM, no dedicated GPU) is a low-resource test target. It should not be used to claim universal compatibility. Measure actual load time, first-token latency, throughput, peak memory, and failure behavior on each target device.
+
+## Acceptance matrix
+
+| Capability | Current status | Evidence required before claiming complete |
+|---|---|---|
+| Loopback URL validation | Implemented in code | Unit tests pass in CI |
+| Ollama model discovery | Implemented in code | Test against an installed local Ollama server |
+| Ollama streaming text inference | Implemented in code | Test against an installed local Ollama model |
+| LM Studio model discovery | Implemented in code | Test against an installed LM Studio server |
+| LM Studio streaming text inference | Implemented in code | Test against an installed local LM Studio model |
+| Main Companion provider switch | Not implemented | Consent, privacy review, model adapter integration, full E2E |
+| Hugging Face Hub search/download | Not implemented | Separate size/licence/format/security design |
+| MCP | Not implemented | Separate MCP host/client architecture and security review |
+| Vision/audio/tool calling | Not implemented by this adapter | Per-runtime/per-model capability checks and dedicated tests |

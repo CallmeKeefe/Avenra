@@ -152,7 +152,7 @@ Start with user-initiated exports (ChatGPT/Claude/Gemini) and Markdown/document 
 
 **Status:** Accepted for an optional post-V1 extension (owner authorization on 2026-12-29)
 
-D-012 remains in force for the V1 release boundary: local inference and model downloads are not required to complete V1. Separately, the owner authorised an optional local-AI extension. The first implementation supports user-initiated, browser-direct connections to loopback Ollama and LM Studio runtimes for installed-model discovery and streaming text inference. It must remain optional and must not degrade guest-first learning.
+D-012 remains in force for the V1 release boundary: local inference and model downloads are not required to complete V1. Separately, the owner authorised an optional local-AI extension. The first implementation supports user-initiated, browser-direct connections to loopback Ollama and LM Studio runtimes for installed-model discovery, streaming text inference, and explicit-consent model downloads through the local runtime. It must remain optional and must not degrade guest-first learning.
 
 - Only explicitly configured loopback endpoints are allowed; no arbitrary remote URLs, LAN discovery, or port scanning.
 - No automatic fallback to a cloud model.

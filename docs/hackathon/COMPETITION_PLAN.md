@@ -100,3 +100,8 @@ Official pages:
 - https://cosmohacks.devpost.com/
 - https://www.cosmohacks.com/builder-guide.html
 - https://www.cosmohacks.com/judging.html
+
+
+## Evidence-first judging execution
+
+See [Judging Execution Plan](JUDGING_EXECUTION_PLAN.md) for the rubric-to-evidence map, consent-aware formative usability protocol, 2–3 minute demo storyboard, and submission credibility checks. Do not claim measured learning gains from a small usability test.

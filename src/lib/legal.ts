@@ -24,14 +24,14 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'Avenra does not require an account.',
         'There are no analytics, advertising, or third-party trackers.',
-        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Learning sessions are stored locally in this browser on this device; their content is not sent to Avenra's servers unless you explicitly attach it to a Companion message.',
+        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Learning sessions are stored locally in this browser on this device; their content is not sent to Avenra’s servers unless you explicitly attach it to a Companion message.',
       ],
     },
     {
       id: 'what-we-process',
       heading: 'What the prototype handles',
       bullets: [
-        'Inquiry content — topics, positions, notes, sources and reflections are stored in IndexedDB in this browser profile on this device. They are not uploaded to Avenra's servers, synced, or backed up. Clearing browser site data, private browsing, or storage eviction may remove them.',
+        'Inquiry content — topics, positions, notes, sources and reflections are stored in IndexedDB in this browser profile on this device. They are not uploaded to Avenra’s servers, synced, or backed up. Clearing browser site data, private browsing, or storage eviction may remove them.',
         'Preferences — your interface language, theme and motion choice are stored in your browser’s localStorage on this device so the app remembers them.',
         'Live capture — if you choose to start the microphone, camera or screen share, the browser streams that media locally for preview and level display. It is not recorded, stored, transcribed, or uploaded by Avenra.',
       ],
@@ -51,7 +51,7 @@ const PRIVACY_EN: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privacy for students and minors',
       paragraphs: [
-        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not sent to Avenra's servers, synced, or backed up. Clearing browser site data or using private browsing may remove them. Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
+        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not sent to Avenra’s servers, synced, or backed up. Clearing browser site data or using private browsing may remove them. Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
       ],
     },
     {

@@ -211,7 +211,7 @@ export function ReflectionForm({ reflect, onUpdate, transferPrompt }: Reflection
             />
           </Field>
 
-          <Field label={t('reflect.transferOpportunities')} help={t('reflect.transferOpportunitiesHelp')}>
+          <Field label={t('reflect.transferOpportunities')} help={t('reflect.transferOpportunitiesHelp')} optional={t('common.optional')}>
             <ListEditor
               items={reflect.transferOpportunities ?? []}
               onChange={(items) => onUpdate({ transferOpportunities: items })}

@@ -106,6 +106,9 @@ function makeFullSession(): LearningSession {
       nextQuestions: ['How much homework is too much?'],
       positionShift: 'refined',
       transferResponse: 'I would check who carried out the research first.',
+      transferSafetyCheck: 'Use a public source and do not share personal information.',
+      transferOutcome: 'I compared two sources and found different methods.',
+      transferAdjustment: 'Next time I will check the publication date first.',
     },
   })
 }
@@ -223,6 +226,9 @@ describe('Thinking Ledger derivation', () => {
       promptKind: 'claim',
       response: 'I would check who carried out the research first.',
       opportunities: ['Science fair projects'],
+      safetyCheck: 'Use a public source and do not share personal information.',
+      outcome: 'I compared two sources and found different methods.',
+      adjustment: 'Next time I will check the publication date first.',
     })
     expect(ledger.confidence).toEqual({ initial: 40, final: 68 })
     expect(ledger.progress.recordedStages).toBe(7)

@@ -6,6 +6,7 @@ env.useBrowserCache = true;
 
 let generator = null;
 let activeModel = null;
+let activeDevice = 'wasm';
 let abortController = null;
 
 self.onmessage = async (event) => {
@@ -13,7 +14,7 @@ self.onmessage = async (event) => {
   try {
     if (message.type === 'load') {
       if (activeModel === message.modelId && generator) {
-        self.postMessage({ type: 'loaded', modelId: activeModel, device: message.device });
+        self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
         return;
       }
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
@@ -40,7 +41,8 @@ self.onmessage = async (event) => {
         });
       }
       activeModel = message.modelId;
-      self.postMessage({ type: 'loaded', modelId: activeModel, device: actualDevice });
+      activeDevice = actualDevice;
+      self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
       return;
     }
     if (message.type === 'generate') {

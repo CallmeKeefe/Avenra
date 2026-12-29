@@ -49,7 +49,7 @@ describe('GET /api/models/ollama-library', () => {
   })
 
   it('fails closed if the upstream HTML changes unexpectedly', async () => {
-    jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('<html><body>new page layout</body></html>'))
+    jest.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('<div data-result-count="1" data-has-more="false"></div><html><body>new page layout</body></html>'))
 
     const response = await GET(new Request('https://avenra.test/api/models/ollama-library?search=qwen'))
     const body = await response.json()

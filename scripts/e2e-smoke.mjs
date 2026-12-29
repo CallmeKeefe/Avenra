@@ -114,6 +114,7 @@ async function main() {
     })
     assert.equal(response?.status(), 200, 'session persistence: new inquiry page should load')
     const welcome = persistencePage.getByRole('button', { name: 'Start learning' })
+    await welcome.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => undefined)
     if (await welcome.isVisible().catch(() => false)) await welcome.click()
     const topic = `IndexedDB persistence smoke ${Date.now()}`
     await persistencePage.locator('textarea').first().fill(topic)

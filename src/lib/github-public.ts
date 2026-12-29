@@ -65,17 +65,24 @@ export function parsePublicGitHubRepository(input: string): { owner: string; rep
     parts = value.split('/').filter(Boolean)
   }
 
+  const owner = parts[0] ?? ''
+  const rawRepository = parts[1] ?? ''
+  const repository = rawRepository.replace(/\.git$/i, '')
+
   if (
     parts.length !== 2 ||
-    !validSegment(parts[0], 39) ||
-    !validSegment(parts[1], 100) ||
-    parts[0] === '.' ||
-    parts[1] === '.'
+    !validSegment(owner, 39) ||
+    !validSegment(rawRepository, 100) ||
+    !repository ||
+    owner === '.' ||
+    owner === '..' ||
+    repository === '.' ||
+    repository === '..'
   ) {
     throw new GitHubConnectorError('invalid_repository', 'Enter owner/repository or a public GitHub repository URL.')
   }
 
-  return { owner: parts[0], repository: parts[1].replace(/\.git$/i, '') }
+  return { owner, repository }
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {

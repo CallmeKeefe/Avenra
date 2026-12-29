@@ -20,7 +20,7 @@ describe('connector capability registry', () => {
     }
   })
 
-  it('only advertises capabilities that exist in the seven-capability vocabulary', () => {
+  it('only advertises capabilities that exist in the connector capability vocabulary', () => {
     for (const connector of CONNECTORS) {
       for (const capability of connector.capabilities) {
         expect(CONNECTOR_CAPABILITIES).toContain(capability)

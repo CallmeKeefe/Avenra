@@ -137,3 +137,12 @@ A full production browser/device pass and exact deployment-SHA comparison remain
 **Current decision: NOT READY for a production-ready or fully-featured claim.** The existing implementation is a substantial competition prototype with honest guest-first foundations. The submission can still be strong if the demonstrated path is reliable and the feature claims are narrow and evidence-backed. Prioritise one complete, real learning experience over adding multiple unverified integrations.
 
 The release gate is passed only when the critical user journey and exact deployed build have been tested, all advertised controls are real, known limitations are visible, and competition materials match the implementation.
+
+
+## External configuration and deployment status — 2026-12-29
+
+- **Firebase:** The owner has a Firebase project, but the correct Web App configuration is not available in this workspace. The previously shared Android App ID cannot configure the Next.js Web SDK. No Firebase project-admin/MCP connector is available in this session. Authentication and sync remain unimplemented on main.
+- **Gemini Live:** No `GEMINI_API_KEY` or `GOOGLE_API_KEY` exists in the inspected Vercel environment inventory (decryption disabled). No real Gemini Live session is implemented or verified. A paid-tier integration must not be enabled without explicit approval.
+- **Vercel production:** The current production deployment is `dpl_2sBYtKuC8PvUDcu6UxtRU44BZHP6`, commit `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`, while main is `8e1796397da6bda1cf4e110c13ee291fadc05fcb`. Deployment creation for main was blocked by Vercel's HTTP 402 deployment API limit (>100 deployments/day; retry after 24 hours). No billing change was made and no CLI sandbox was available. The production URL therefore still serves the older commit.
+- **Environment hygiene:** 33 Vercel environment-variable entries were inspected with decryption disabled. No Gemini or Firebase configuration keys were present. Legacy database, auth, and object-storage entries remain; repository searches found no direct code references to those variable names. They require owner review before removal or rotation; values were not accessed.
+- **Release implication:** The merged documentation and action-transfer code are on main but are not yet in the production deployment. Do not record a production release until the deployment SHA is verified and a post-deploy smoke test is completed.

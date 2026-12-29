@@ -99,6 +99,24 @@ async function readBoundedBody(request: Request): Promise<BoundedBodyResult> {
   return { ok: true, text: new TextDecoder().decode(bytes) }
 }
 
+/**
+ * Reject browser requests initiated by another origin. Non-browser clients
+ * without Origin/Fetch Metadata remain supported; when those headers exist,
+ * they must describe a same-origin request.
+ */
+function isCrossOriginRequest(request: Request): boolean {
+  const origin = request.headers.get('origin')
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) return true
+    } catch {
+      return true
+    }
+  }
+
+  return request.headers.get('sec-fetch-site')?.toLowerCase() === 'cross-site'
+}
+
 function jsonError(error: CompanionErrorCode, status: number, headers?: Record<string, string>): Response {
   return new Response(JSON.stringify({ error }), {
     status,
@@ -127,6 +145,8 @@ export function createCompanionPost(deps: CompanionRouteDeps = {}) {
     })
 
   return async function POST(request: Request): Promise<Response> {
+    if (isCrossOriginRequest(request)) return jsonError('invalid_request', 403)
+
     const decision = limiter.check(getCompanionClientKey(request))
     if (!decision.allowed) {
       return jsonError('rate_limited', 429, { 'Retry-After': String(decision.retryAfterSeconds) })

@@ -221,8 +221,16 @@ After each meaningful work session, record what changed, the commit, tests actua
 
 - An independent audit was added at [docs/RELEASE_READINESS_AUDIT.md](docs/RELEASE_READINESS_AUDIT.md). It distinguishes implemented, unverified, preview, and deferred capabilities and records the minimum release test matrix.
 - README now links to the deployed application at https://avenra-learn.vercel.app and discloses current limits: Companion live provider response unverified; Live is browser capture/preview, not Gemini Live; Firebase auth/sync not active in the audited main branch; PR #30 local AI/connectors remain draft and require live runtime/security verification.
-- The app's metadata now declares the production URL as its canonical metadata base.
+- The app's metadata declares the production origin as `metadataBase`; no root-level canonical is forced onto every route.
 - This documentation pass does not make the application production-ready. No Gemini Live or Firebase runtime was implemented or tested in this pass. The exact production deployment still requires end-to-end browser QA and deployment-SHA verification.
 - AI-assisted audit/documentation work is recorded in `AI_USAGE.md`.
 
 - Competition checklist cross-checked against the current official organiser/Devpost pages on 2026-12-29. Removed the stale fixed 24-point workshop-bonus maximum; current official page lists 7 confirmed workshops and 3 points per team per qualifying workshop. Prior-work disclosure and the ineligible substantially-identical prior-hackathon rule are now explicit.
+
+
+## Dare to Start — prompt implementation on current main baseline
+
+- Ported the accepted D-021 action-first behavior into the server-side Companion instructions.
+- Added regression assertions for preparation-trap recognition, one small ethical next action, learning from mistakes, balanced feedback assessment, and avoiding time-on-site pressure.
+- Added the full product/model behavior contract at `docs/DARE_TO_START.md` and linked it from the README, product brief, product specification, and MVP scope.
+- The UI action bridge and optional post-attempt reflection are still not implemented; TASKS.md keeps them open. This prompt update does not establish measurable learning transfer or prove that live Companion provider generation works.

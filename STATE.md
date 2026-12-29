@@ -13,6 +13,13 @@ The Field Journal redesign and learning-area expansion are now integrated into `
 - The Vercel daily deployment quota is currently blocking preview deployment. CI/browser smoke tests do not substitute for production deployment verification.
 - Avenra is not certified or load-tested for one million DAU. Real student usability, accessibility, device, and capacity tests remain required.
 
+## Security hardening update — 2026-12-29
+
+- PR #41 merged into `main` as `df04eda73ed50a0ac003704080b89bcd62e29884`. Guest learning sessions now persist in browser IndexedDB on the current device, with JSON export and clear/delete controls. The PR's exact head passed npm audit, lint, TypeScript, unit tests, production build, responsive browser smoke tests including reload persistence, and automated PR risk audit.
+- PR #42 is in progress: same-origin checks for browser Companion requests and redaction of raw provider error messages from server logs. It is not merged or deployed in this snapshot.
+- Production Companion generation remains unavailable/unverified after the Gateway HTTP 403. Global rate limiting, actual multimodal Live AI, real-device local runtime tests, manual accessibility/student evaluation, and production capacity tests remain open.
+- Vercel's daily deployment quota continues to block preview deployments; merged code has not been verified on a new production deployment.
+
 ## V1 runtime boundary — 2026-12-25
 
 - **Guest-first:** account creation, sign-in and account sessions are disabled. `/account` is a labelled design prototype; `/sign-in` and `/sign-up` redirect to it. The auth API returns HTTP 410 and active routes do not initialise Better Auth or a database connection.

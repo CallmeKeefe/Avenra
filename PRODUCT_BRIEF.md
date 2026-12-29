@@ -68,3 +68,10 @@ Avenra is built for minors and privacy by design:
 - **No analytics or trackers in V1.** The default is no analytics, advertising, or third-party trackers. Any future metric requires a documented need, minimization, and disclosure (D-013).
 - **Local-first by default (proposed).** Local session storage is the intended direction; the storage technology, retention, export, and deletion behavior remain open under D-006/OQ-4. Cloud sync and accounts remain deferred and require explicit consent.
 - **No bot/AI-content detection.** Avenra must not label accounts or content as AI-generated/bot-operated without strong, validated evidence (D-007).
+
+
+## Dare to Start — learning that transfers into action
+
+Avenra must help learners turn understanding into appropriate real-world practice. For suitable situations, the learner should leave with one small, concrete, safe, ethical, proportionate next step—not another long plan. Critical thinking should identify what evidence and caution the decision actually requires, without turning ordinary low-stakes choices into endless analysis.
+
+The working term **preparation trap** describes repeated research, hypotheticals, and perfectionistic preparation that displace practice. It is not a clinical diagnosis or an established named bias. Mistakes are information, feedback should be assessed rather than automatically accepted or dismissed, and the learner retains control over whether and when to act. Never use streaks, guilt, pressure, or time spent in Avenra as measures of improvement. See [Dare to Start](docs/DARE_TO_START.md) for the full product contract.

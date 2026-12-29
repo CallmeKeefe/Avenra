@@ -16,6 +16,7 @@ import {
 } from '@/lib/local-ai'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
+import { buildLearningSkillInstructions, LEARNING_SKILLS, type LearningSkillId } from '@/lib/learning-skills'
 
 type ConnectionState = 'idle' | 'checking' | 'connected' | 'unavailable' | 'error'
 
@@ -34,6 +35,7 @@ export default function LocalAiView() {
   const [selectedModel, setSelectedModel] = useState('')
   const [connection, setConnection] = useState<ConnectionState>('idle')
   const [connectionMessage, setConnectionMessage] = useState('')
+  const [selectedSkill, setSelectedSkill] = useState<LearningSkillId>('socratic-questioning')
   const [prompt, setPrompt] = useState('')
   const [answer, setAnswer] = useState('')
   const [generating, setGenerating] = useState(false)
@@ -61,6 +63,7 @@ export default function LocalAiView() {
         model: 'Model yang terpasang',
         chooseModel: 'Pilih model',
         noModels: 'Runtime merespons, tetapi belum ada model yang terdeteksi.',
+        skillLabel: 'Keterampilan belajar',
         prompt: 'Uji inferensi lokal',
         promptHint: 'Masukkan pertanyaan pembelajaran. Hanya teks ini yang dikirim dalam uji.',
         placeholder: 'Apa perbedaan antara klaim, bukti, dan kesimpulan?',
@@ -98,6 +101,7 @@ export default function LocalAiView() {
         model: 'Installed models',
         chooseModel: 'Choose a model',
         noModels: 'The runtime responded, but no models were detected.',
+        skillLabel: 'Learning skill',
         prompt: 'Test local inference',
         promptHint: 'Enter a learning question. Only this text is sent in this test.',
         placeholder: 'What is the difference between a claim, evidence, and a conclusion?',
@@ -149,7 +153,7 @@ export default function LocalAiView() {
           {
             role: 'system',
             content:
-              'You are Avenra, a learning companion. Help the learner reason independently. Ask a focused question or explain a concept clearly when asked. Distinguish facts from uncertainty. Do not invent sources or citations. Do not pretend to have tools, browsing, memory, or capabilities that are not provided.',
+              'You are Avenra, a learning companion. Help the learner reason independently. Ask a focused question or explain a concept clearly when asked. Distinguish facts from uncertainty. Do not invent sources or citations. Do not pretend to have tools, browsing, memory, or capabilities that are not provided.\\n\\n' + buildLearningSkillInstructions(selectedSkill),
           },
           { role: 'user', content: prompt.trim() },
         ],
@@ -199,7 +203,7 @@ export default function LocalAiView() {
       <div className="mx-auto w-full max-w-[1040px] px-4 pb-10 pt-6 sm:px-7 sm:pt-9 lg:px-12 lg:pb-16 lg:pt-12">
         <PageHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.lead}>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Badge variant="sand" size="sm">{copy.notConnected}</Badge>
+            <Badge variant="sand" size="sm">{statusLabel}</Badge>
             <Badge variant="outline" size="sm">Ollama · LM Studio</Badge>
           </div>
         </PageHeader>
@@ -304,6 +308,17 @@ export default function LocalAiView() {
         <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-test-heading">
           <h2 id="local-test-heading" className="font-serif text-[1.55rem] leading-tight text-foreground">{copy.prompt}</h2>
           <p className="mt-1.5 text-[13px] text-muted-foreground">{copy.promptHint}</p>
+          <div className="mt-4 max-w-lg">
+            <label htmlFor="local-learning-skill" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.skillLabel}</label>
+            <select
+              id="local-learning-skill"
+              value={selectedSkill}
+              onChange={(event) => setSelectedSkill(event.target.value as LearningSkillId)}
+              className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {LEARNING_SKILLS.map((skill) => <option key={skill.id} value={skill.id}>{skill.name}</option>)}
+            </select>
+          </div>
           <label htmlFor="local-test-prompt" className="sr-only">{copy.prompt}</label>
           <textarea
             id="local-test-prompt"

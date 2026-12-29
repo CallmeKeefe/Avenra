@@ -1,3 +1,10 @@
+## 2026-12-29 — Responsive browser smoke coverage
+
+- Added a Playwright Chromium smoke script for 11 application routes at mobile (390px) and desktop (1440px) widths.
+- Added the smoke test to GitHub Actions after the Next.js production build.
+- CI passed on PR #33 head `823e80d9f723a165a21c7323fb32e2cf0837d635`: ESLint, TypeScript, Jest, production build, Chromium install, and all 22 route/viewport smoke checks.
+- These are route/render smoke checks only; full workflow, accessibility, media permissions, and external runtime integrations remain outstanding.
+
 ## 2026-12-29 — Connector and local-AI foundation (integration branch; runtime verification pending)
 
 - Ported loopback-only Ollama and LM Studio adapters for installed-model discovery, streaming text inference, and explicit user-approved model downloads.

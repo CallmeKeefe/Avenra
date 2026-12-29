@@ -1,0 +1,315 @@
+/**
+ * Browser-side adapters for explicitly configured loopback model runtimes.
+ *
+ * This module never sends prompts through Avenra's server. Requests go directly
+ * from the browser to the user's local Ollama or LM Studio server. It does not
+ * discover arbitrary LAN hosts, scan ports, or accept remote URLs.
+ */
+
+export type LocalModelProvider = 'ollama' | 'lm-studio'
+
+export interface LocalModel {
+  id: string
+  provider: LocalModelProvider
+  ownedBy?: string
+}
+
+export interface LocalChatMessage {
+  role: 'system' | 'user' | 'assistant'
+  content: string
+}
+
+export interface LocalRuntimeConfig {
+  provider: LocalModelProvider
+  baseUrl?: string
+  /** LM Studio token, kept in component memory and never persisted by this module. */
+  apiToken?: string
+}
+
+export type LocalAiErrorCode =
+  | 'invalid_endpoint'
+  | 'unavailable'
+  | 'unauthorized'
+  | 'invalid_response'
+  | 'model_not_found'
+  | 'request_failed'
+  | 'cancelled'
+
+export class LocalAiError extends Error {
+  readonly code: LocalAiErrorCode
+
+  constructor(code: LocalAiErrorCode, message: string) {
+    super(message)
+    this.name = 'LocalAiError'
+    this.code = code
+  }
+}
+
+const DEFAULT_BASE_URL: Record<LocalModelProvider, string> = {
+  ollama: 'http://127.0.0.1:11434',
+  'lm-studio': 'http://127.0.0.1:1234',
+}
+
+function isLoopbackHost(hostname: string): boolean {
+  const host = hostname.toLowerCase()
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1'
+}
+
+/**
+ * Accept only an origin on loopback. Reject credentials, paths, query strings,
+ * fragments, non-HTTP schemes, and network hosts to prevent the app becoming
+ * an arbitrary URL fetcher.
+ */
+export function normalizeLocalBaseUrl(provider: LocalModelProvider, input?: string): string {
+  const raw = (input?.trim() || DEFAULT_BASE_URL[provider]).replace(/\/$/, '')
+  let url: URL
+
+  try {
+    url = new URL(raw)
+  } catch {
+    throw new LocalAiError('invalid_endpoint', 'Enter a valid local runtime address.')
+  }
+
+  if (
+    (url.protocol !== 'http:' && url.protocol !== 'https:') ||
+    !isLoopbackHost(url.hostname) ||
+    url.username ||
+    url.password ||
+    (url.pathname !== '/' && url.pathname !== '') ||
+    url.search ||
+    url.hash
+  ) {
+    throw new LocalAiError(
+      'invalid_endpoint',
+      'For safety, Avenra only connects to an HTTP(S) runtime on this device (localhost, 127.0.0.1, or ::1).'
+    )
+  }
+
+  return url.origin
+}
+
+function classifyHttpError(status: number): LocalAiError {
+  if (status === 401 || status === 403) {
+    return new LocalAiError('unauthorized', 'The local runtime requires a valid API token.')
+  }
+  if (status === 404) {
+    return new LocalAiError('model_not_found', 'The runtime endpoint or selected model was not found.')
+  }
+  return new LocalAiError('request_failed', `The local runtime returned HTTP ${status}.`)
+}
+
+async function readJson(response: Response): Promise<unknown> {
+  if (!response.ok) throw classifyHttpError(response.status)
+  try {
+    return await response.json()
+  } catch {
+    throw new LocalAiError('invalid_response', 'The local runtime returned invalid JSON.')
+  }
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null
+}
+
+function parseOllamaModels(payload: unknown): LocalModel[] {
+  const root = asRecord(payload)
+  if (!root || !Array.isArray(root.models)) {
+    throw new LocalAiError('invalid_response', 'Ollama returned an unexpected model-list response.')
+  }
+
+  return root.models.flatMap((item) => {
+    const model = asRecord(item)
+    const id = typeof model?.name === 'string' ? model.name : typeof model?.model === 'string' ? model.model : ''
+    return id ? [{ id, provider: 'ollama' as const }] : []
+  })
+}
+
+function parseLmStudioModels(payload: unknown): LocalModel[] {
+  const root = asRecord(payload)
+  if (!root || !Array.isArray(root.data)) {
+    throw new LocalAiError('invalid_response', 'LM Studio returned an unexpected model-list response.')
+  }
+
+  return root.data.flatMap((item) => {
+    const model = asRecord(item)
+    const id = typeof model?.id === 'string' ? model.id : ''
+    const ownedBy = typeof model?.owned_by === 'string' ? model.owned_by : undefined
+    return id ? [{ id, provider: 'lm-studio' as const, ...(ownedBy ? { ownedBy } : {}) }] : []
+  })
+}
+
+function requestHeaders(config: LocalRuntimeConfig): HeadersInit {
+  const headers: Record<string, string> = { Accept: 'application/json' }
+  if (config.provider === 'lm-studio' && config.apiToken?.trim()) {
+    headers.Authorization = `Bearer ${config.apiToken.trim()}`
+  }
+  return headers
+}
+
+function fetchOptions(signal?: AbortSignal): RequestInit {
+  return {
+    method: 'GET',
+    mode: 'cors',
+    credentials: 'omit',
+    cache: 'no-store',
+    referrerPolicy: 'no-referrer',
+    ...(signal ? { signal } : {}),
+  }
+}
+
+export async function discoverLocalModels(
+  config: LocalRuntimeConfig,
+  fetcher: typeof fetch = fetch,
+  signal?: AbortSignal
+): Promise<LocalModel[]> {
+  const baseUrl = normalizeLocalBaseUrl(config.provider, config.baseUrl)
+  const path = config.provider === 'ollama' ? '/api/tags' : '/v1/models'
+
+  let response: Response
+  try {
+    response = await fetcher(`${baseUrl}${path}`, {
+      ...fetchOptions(signal),
+      headers: requestHeaders(config),
+    })
+  } catch (error) {
+    if (signal?.aborted) throw new LocalAiError('cancelled', 'Connection check cancelled.')
+    throw new LocalAiError(
+      'unavailable',
+      'Could not reach the local runtime. Check that it is running and allows this Avenra origin.'
+    )
+  }
+
+  const payload = await readJson(response)
+  return config.provider === 'ollama' ? parseOllamaModels(payload) : parseLmStudioModels(payload)
+}
+
+function validateMessages(messages: LocalChatMessage[]): void {
+  if (!Array.isArray(messages) || messages.length === 0 || messages.length > 40) {
+    throw new LocalAiError('request_failed', 'Add between 1 and 40 messages before sending.')
+  }
+  for (const message of messages) {
+    if (
+      !message ||
+      !['system', 'user', 'assistant'].includes(message.role) ||
+      typeof message.content !== 'string' ||
+      message.content.length > 12_000
+    ) {
+      throw new LocalAiError('request_failed', 'A message is invalid or exceeds the 12,000-character limit.')
+    }
+  }
+}
+
+function parseOllamaChunk(value: unknown): string {
+  const root = asRecord(value)
+  const message = asRecord(root?.message)
+  return typeof message?.content === 'string' ? message.content : ''
+}
+
+function parseLmStudioChunk(value: unknown): string {
+  const root = asRecord(value)
+  const choices = Array.isArray(root?.choices) ? root.choices : []
+  const choice = asRecord(choices[0])
+  const delta = asRecord(choice?.delta)
+  return typeof delta?.content === 'string' ? delta.content : ''
+}
+
+async function consumeStream(
+  response: Response,
+  provider: LocalModelProvider,
+  onDelta: (text: string) => void,
+  signal?: AbortSignal
+): Promise<void> {
+  if (!response.ok) throw classifyHttpError(response.status)
+  if (!response.body) throw new LocalAiError('invalid_response', 'The local runtime did not return a response stream.')
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+
+  const processLine = (line: string) => {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed === 'data: [DONE]') return
+    const raw = provider === 'lm-studio' && trimmed.startsWith('data: ')
+      ? trimmed.slice(6)
+      : trimmed
+    if (raw === '[DONE]') return
+
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(raw)
+    } catch {
+      throw new LocalAiError('invalid_response', 'The local runtime sent an invalid streaming event.')
+    }
+    const delta = provider === 'ollama' ? parseOllamaChunk(parsed) : parseLmStudioChunk(parsed)
+    if (delta) onDelta(delta)
+  }
+
+  try {
+    while (true) {
+      if (signal?.aborted) {
+        await reader.cancel().catch(() => undefined)
+        throw new LocalAiError('cancelled', 'Generation cancelled.')
+      }
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split(/\r?\n/)
+      buffer = lines.pop() ?? ''
+      for (const line of lines) processLine(line)
+    }
+    buffer += decoder.decode()
+    if (buffer.trim()) processLine(buffer)
+  } catch (error) {
+    if (error instanceof LocalAiError) throw error
+    if (signal?.aborted) throw new LocalAiError('cancelled', 'Generation cancelled.')
+    throw new LocalAiError('request_failed', 'The local response stream ended unexpectedly.')
+  } finally {
+    reader.releaseLock()
+  }
+}
+
+export async function streamLocalChat(
+  config: LocalRuntimeConfig,
+  modelId: string,
+  messages: LocalChatMessage[],
+  onDelta: (text: string) => void,
+  fetcher: typeof fetch = fetch,
+  signal?: AbortSignal
+): Promise<void> {
+  const model = modelId.trim()
+  if (!model || model.length > 200) {
+    throw new LocalAiError('model_not_found', 'Choose a model from the connected runtime.')
+  }
+  validateMessages(messages)
+
+  const baseUrl = normalizeLocalBaseUrl(config.provider, config.baseUrl)
+  const ollama = config.provider === 'ollama'
+  const endpoint = ollama ? '/api/chat' : '/v1/chat/completions'
+  const body = ollama
+    ? { model, messages, stream: true }
+    : { model, messages, stream: true, temperature: 0.4, max_tokens: 2048 }
+
+  let response: Response
+  try {
+    response = await fetcher(`${baseUrl}${endpoint}`, {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer',
+      headers: { ...requestHeaders(config), 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      ...(signal ? { signal } : {}),
+    })
+  } catch {
+    if (signal?.aborted) throw new LocalAiError('cancelled', 'Generation cancelled.')
+    throw new LocalAiError(
+      'unavailable',
+      'Could not reach the local runtime. Check its server and browser CORS settings.'
+    )
+  }
+
+  await consumeStream(response, config.provider, onDelta, signal)
+}

@@ -72,7 +72,7 @@ Avenra is actively being developed. Do not interpret a visible screen or design 
 - **Companion:** the server-side streaming route is implemented, but a successful live provider response has not yet been verified; a previous Gateway request failed because billing was unavailable.
 - **Gemini Live:** not implemented in the audited `main` branch. The Live page currently provides local browser capture and preview, not AI-powered real-time audio, camera, or screen understanding.
 - **Firebase accounts and sync:** requested and under configuration/review; not yet an active, verified feature in the audited `main` branch. Guest mode must remain available.
-- **Connectors, local AI, MCP, skills, and plugins:** a limited implementation is being developed in [PR #30](https://github.com/CallmeKeefe/Avenra/pull/30). It is not merged into `main`; live runtime, MCP, CORS, device, and security verification remain outstanding.
+- **Connectors, local AI, MCP, skills, and plugins:** a limited implementation is under review in [PR #33](https://github.com/CallmeKeefe/Avenra/pull/33), ported onto the current main baseline. It is not merged into `main`; live runtime, MCP, CORS, device, and security verification remain outstanding. The original [PR #30](https://github.com/CallmeKeefe/Avenra/pull/30) is the superseded source branch.
 - **Memory and external OAuth connectors:** previews/proposals only. Do not rely on them as working features.
 
 See the [production and competition readiness audit](docs/RELEASE_READINESS_AUDIT.md) for the complete status and release blockers.

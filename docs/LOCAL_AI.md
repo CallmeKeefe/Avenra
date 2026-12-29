@@ -1,6 +1,6 @@
 # Avenra Local AI
 
-**Implementation status (2026-12-29):** An opt-in browser-side runtime adapter and a local inference test page are implemented on the feature branch. Ollama and LM Studio model discovery and streaming text inference are implemented in code with unit tests. Real runtime execution has not yet been verified against an installed runtime in this environment.
+**Implementation status (2026-12-29):** An opt-in browser-side runtime adapter and a local inference test page are implemented on the feature branch. Ollama and LM Studio model discovery, streaming text inference, and user-approved runtime downloads are implemented in code. GitHub Actions passed ESLint, TypeScript, 222 Jest tests across 15 suites, and the production build. Real runtime execution has not yet been verified against installed runtimes.
 
 ## What is implemented
 
@@ -30,7 +30,7 @@
 ### Ollama
 
 1. Install and start Ollama using its official setup instructions.
-2. Download a model using the Ollama app or CLI. Example: `ollama pull qwen3:0.6b`. Model size and performance vary; this example is not a guarantee for any particular computer.
+2. Download a model using the Ollama app, CLI, or Avenra's explicit model-download control. Example: `ollama pull qwen3:0.6b`. Model size and performance vary; this example is not a guarantee for any particular computer.
 3. Keep the server bound to loopback. The default local API is `http://127.0.0.1:11434`.
 4. If browser CORS blocks Avenra, configure Ollama's `OLLAMA_ORIGINS` to allow only the exact Avenra origin you use, then restart Ollama. Do not use a wildcard origin for a public deployment.
 5. Open Avenra → Models → Local AI, choose Ollama, and check the connection.

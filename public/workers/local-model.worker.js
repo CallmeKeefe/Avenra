@@ -18,6 +18,7 @@ self.onmessage = async (event) => {
       }
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
       const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
+      let actualDevice = requestedDevice;
       const options = {
         device: requestedDevice,
         dtype: requestedDevice === 'webgpu' ? 'fp16' : 'q4',
@@ -31,6 +32,7 @@ self.onmessage = async (event) => {
       } catch (error) {
         if (requestedDevice !== 'webgpu') throw error;
         self.postMessage({ type: 'status', message: 'WebGPU load failed; retrying with CPU/WASM…' });
+        actualDevice = 'wasm';
         generator = await pipeline('text-generation', message.modelId, {
           device: 'wasm',
           dtype: 'q4',
@@ -38,7 +40,7 @@ self.onmessage = async (event) => {
         });
       }
       activeModel = message.modelId;
-      self.postMessage({ type: 'loaded', modelId: activeModel, device: requestedDevice });
+      self.postMessage({ type: 'loaded', modelId: activeModel, device: actualDevice });
       return;
     }
     if (message.type === 'generate') {

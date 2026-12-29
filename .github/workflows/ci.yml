@@ -110,8 +110,10 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Generate a patched Jest lockfile candidate
-        run: npm install --package-lock-only --ignore-scripts --save-dev jest@30.4.2
+      - name: Generate a patched glob and minimatch candidate
+        run: |
+          npm pkg set 'overrides.jest.glob=14.0.6' 'overrides.jest.minimatch=11.0.8'
+          npm install --package-lock-only --ignore-scripts
 
       - name: Install candidate lockfile
         run: npm ci

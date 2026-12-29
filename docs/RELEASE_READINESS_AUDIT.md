@@ -153,3 +153,16 @@ The release gate is passed only when the critical user journey and exact deploye
 ## One-million-DAU target — additional gate
 
 Avenra is not currently provisioned or tested for one million DAU. The in-process session Map, per-instance Companion limiter, unverified live provider, and absence of production load/soak testing are hard blockers for that claim. See [Scale Readiness: One Million DAU](SCALE_READINESS_1M_DAU.md). No paid infrastructure or new data processor is approved by that plan.
+
+
+## Post-audit implementation update — 2026-12-29
+
+- PR #40 merged provider availability/error copy improvements. It does not repair the Gateway HTTP 403.
+- PR #41 merged as `df04eda73ed50a0ac003704080b89bcd62e29884`: guest learning sessions now use browser IndexedDB on the current device, with JSON export and clear/delete controls. Exact PR-head CI passed npm audit (zero findings), lint, TypeScript, unit tests, production build, responsive browser smoke tests including reload persistence, and automated risk audit. Post-merge CI passed.
+- PR #42 merged as `ef69f8ec41de57ebd26c2f88f174251edc6c4533`: browser Companion requests are checked against Origin/Fetch Metadata, and raw provider error messages are redacted from server logs. Exact PR-head CI and automated risk audit passed; post-merge CI is pending at this addendum's timestamp.
+- The production Companion provider still returns HTTP 403; no provider configuration, billing, or replacement data processor was changed. The per-instance rate limiter remains best-effort and is not a global quota.
+- Learning sessions are device-local, not backed up or synchronized. Companion threads remain tab-memory-only. Explicitly attached inquiry context and Companion messages are sent to the configured external provider when the learner submits a Companion request.
+- Live remains browser capture/preview, not verified AI-powered audio/video. Local Ollama/LM Studio and MCP integrations remain Preview pending real-device tests.
+- The Vercel daily deployment quota has blocked preview deployments; the exact post-merge deployment has not been verified. Accessibility and real-student usability testing remain incomplete.
+
+**Current release decision remains NOT READY for a production-ready or one-million-DAU claim.** No production load/soak test, global rate-limit service, verified AI provider, real-device integration test, manual accessibility review, or measured student learning-outcome study has been completed. The hackathon demo should focus on the verified seven-stage learning workflow and disclose unavailable Companion features honestly.

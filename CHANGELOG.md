@@ -3,7 +3,7 @@
 - Added the accepted D-021 action-first coaching principles to the server-side Companion prompt.
 - Added regression assertions for preparation-trap recognition, proportionate real-world action, learning from mistakes, feedback discernment, and avoiding time-on-site pressure.
 - Added the product behavior contract and reconciled the README, product brief, V1 specification, MVP scope, decision log, task backlog, state, and AI-use disclosure.
-- The Reflect and Transfer UI bridge and optional post-attempt reflection remain unimplemented and are tracked as open P0 tasks.
+- Implemented the optional Reflect and Transfer action bridge using existing session fields, with a safety/respect check and optional outcome/adjustment reflection; all fields remain in-memory and pressure-free.
 
 # Changelog
 

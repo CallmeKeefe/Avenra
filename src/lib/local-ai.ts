@@ -19,6 +19,52 @@ export interface LocalChatMessage {
   content: string
 }
 
+export interface LocalTextDocument {
+  name: string
+  text: string
+  sizeBytes: number
+}
+
+export const LOCAL_TEXT_FILE_MAX_BYTES = 64 * 1024
+export const LOCAL_TEXT_FILE_MAX_CHARACTERS = 12_000
+
+/**
+ * Read only user-selected plain text / Markdown files in the browser.
+ * The returned text remains in page memory until the user chooses to run
+ * inference. No upload or persistent storage is performed here.
+ */
+export async function readLocalTextFile(
+  file: Pick<File, 'name' | 'size' | 'text'>
+): Promise<LocalTextDocument> {
+  const extension = file.name.toLowerCase().split('.').pop()
+  if (!extension || !['txt', 'md', 'markdown'].includes(extension)) {
+    throw new LocalAiError('request_failed', 'Choose a .txt, .md, or .markdown file.')
+  }
+  if (file.size > LOCAL_TEXT_FILE_MAX_BYTES) {
+    throw new LocalAiError('request_failed', 'Text files must be 64 KB or smaller.')
+  }
+
+  let text: string
+  try {
+    text = await file.text()
+  } catch {
+    throw new LocalAiError('request_failed', 'Avenra could not read this file.')
+  }
+
+  if (text.length > LOCAL_TEXT_FILE_MAX_CHARACTERS) {
+    throw new LocalAiError('request_failed', 'Text content must be 12,000 characters or fewer.')
+  }
+  if (!text.trim() || text.includes('\\u0000')) {
+    throw new LocalAiError('request_failed', 'This file is empty or is not valid plain text.')
+  }
+
+  return {
+    name: file.name.slice(0, 160),
+    text: text.trim(),
+    sizeBytes: file.size,
+  }
+}
+
 export interface LocalRuntimeConfig {
   provider: LocalModelProvider
   baseUrl?: string

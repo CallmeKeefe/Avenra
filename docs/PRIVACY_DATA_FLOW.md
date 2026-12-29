@@ -54,7 +54,8 @@ D-019 approves the conceptual memory architecture only. D-006 is accepted for br
 
 ## 5. Security controls and limitations
 
-- Companion request validation enforces bounded body size, message count and text length, allowlisted model IDs, and allowlisted preference/mode values.
+- Companion request validation enforces same-origin browser requests when Origin/Fetch Metadata is present, bounded body size, message count and text length, allowlisted model IDs, and allowlisted preference/mode values.
+- Provider error logs redact raw upstream messages because provider responses may echo learner-submitted content.
 - API responses use no-store headers for disabled account/memory endpoints and safe provider error mapping for Companion.
 - Provider credentials remain server-side; never commit .env files, database URLs, auth secrets or provider credentials.
 - D-013: no analytics, advertising, third-party trackers, session replay or heatmaps.

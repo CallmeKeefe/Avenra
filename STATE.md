@@ -251,3 +251,13 @@ After each meaningful work session, record what changed, the commit, tests actua
 - The branch is not merged. CI and security review on the current-main port are pending.
 - No generic MCP host, arbitrary MCP server URL/tool execution, OAuth, private GitHub access, third-party plugin loader, cloud fallback, or persistent file/session storage is included.
 - Real Ollama/LM Studio runtime, download, browser CORS/local-network permissions, LM Studio 0.4+ Hugging Face MCP execution, and device QA have not been tested here. Do not claim end-to-end integration until those tests pass.
+
+
+## External provider and deployment blockers — 2026-12-29
+
+- Main includes PR #31 and PR #32; current main SHA is `8e1796397da6bda1cf4e110c13ee291fadc05fcb`. Main CI passed after the PR #32 merge.
+- The Vercel production deployment is still `dpl_2sBYtKuC8PvUDcu6UxtRU44BZHP6`, READY but deployed from older commit `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`. It does not contain PR #31/#32.
+- Creating a deployment for the current main SHA was rejected by Vercel with HTTP 402 because the deployment API limit exceeded 100 deployments/day; the response said retry after 24 hours. No billing setting was changed. No existing Vercel CLI sandbox session was available for a CLI deployment fallback.
+- A Vercel environment inventory was read with decryption disabled: 33 environment-variable entries; no `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or Firebase configuration keys were present. Legacy database, auth, and object-storage environment entries remain configured. Repository search found no direct code references to those legacy variable names; do not delete or rotate them until linked integrations and ownership are reviewed.
+- No Firebase administration/MCP connector is available in this session, and the registered Firebase Web App configuration was not supplied. The previously shared Android App ID is not a Web App ID and must not be reused.
+- Gemini Live has not been implemented or tested. No server-side Gemini API key is configured. Do not enable a paid tier or add billing without explicit owner approval.

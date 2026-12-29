@@ -440,9 +440,13 @@ export function describeProviderError(error: unknown): {
   message: string
 } {
   const record = typeof error === 'object' && error !== null ? (error as Record<string, unknown>) : {}
-  const name = typeof record.name === 'string' ? record.name : 'UnknownError'
+  const rawName = typeof record.name === 'string' ? record.name : 'UnknownError'
+  const name = rawName.replace(/[^a-zA-Z0-9_.-]/g, '').slice(0, 80) || 'UnknownError'
   const rawStatus = record.statusCode ?? record.status
-  const status = typeof rawStatus === 'number' ? rawStatus : undefined
-  const rawMessage = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
-  return { name, status, message: rawMessage.slice(0, 300) }
+  const status = typeof rawStatus === 'number' && Number.isInteger(rawStatus) && rawStatus >= 100 && rawStatus <= 599
+    ? rawStatus
+    : undefined
+  // Provider error messages may echo submitted prompts or other request data.
+  // Keep logs useful for operations without copying upstream response content.
+  return { name, status, message: 'Provider error details redacted.' }
 }

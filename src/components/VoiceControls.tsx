@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { AudioLines, ExternalLink, Mic, Pause, Play, Radio, Square } from 'lucide-react'
+import { AudioLines, ExternalLink, Mic, Pause, Play, Radio, Square, Volume2 } from 'lucide-react'
 import { Button, buttonStyles } from '@/components/Button'
 import { Dialog } from '@/components/Dialog'
 import { useAudioLevel } from '@/hooks/useAudioLevel'
@@ -15,6 +15,8 @@ import {
   type MediaErrorKind,
 } from '@/lib/media'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { createSpeechRecognition } from '@/lib/stt'
+import { createTextToSpeech } from '@/lib/tts'
 import { cn } from '@/lib/utils'
 
 type MicPhase = 'idle' | 'requesting' | 'listening' | 'paused' | 'error'
@@ -23,12 +25,15 @@ const ERROR_KEYS: Record<MediaErrorKind, { title: string; body: string }> = {
   denied: { title: 'voice.permissionDeniedTitle', body: 'voice.permissionDeniedBody' },
   unavailable: { title: 'voice.unavailableTitle', body: 'voice.unavailableBody' },
   busy: { title: 'voice.busyTitle', body: 'voice.busyBody' },
-  insecure: { title: 'voice.insecureTitle', body: 'voice.insecureBody' },
+  insecure: { title: 'voice.insecureTitle', body: 'voice.unavailableBody' },
   unsupported: { title: 'voice.unsupportedTitle', body: 'voice.unsupportedBody' },
   ended: { title: 'voice.unavailableTitle', body: 'voice.unavailableBody' },
 }
 
-/** Persistent voice entry point: a floating mic that opens a push-to-talk panel. */
+const sttService = createSpeechRecognition()
+const ttsService = createTextToSpeech()
+
+/** Persistent voice entry point: a floating mic that opens a push-to-talk panel with real STT/TTS. */
 export function VoiceControls() {
   const pathname = usePathname()
   const { t } = useTranslation()
@@ -36,8 +41,11 @@ export function VoiceControls() {
   const [phase, setPhase] = useState<MicPhase>('idle')
   const [errorKind, setErrorKind] = useState<MediaErrorKind>('denied')
   const [stream, setStream] = useState<MediaStream | null>(null)
+  const [transcript, setTranscript] = useState('')
+  const [ttsText, setTtsText] = useState('')
   const streamRef = useRef<MediaStream | null>(null)
   const requestRef = useRef(0)
+  const stopListeningRef = useRef<(() => void) | null>(null)
   const level = useAudioLevel(phase === 'listening' || phase === 'paused' ? stream : null)
 
   const setActiveStream = useCallback((next: MediaStream | null) => {
@@ -48,6 +56,10 @@ export function VoiceControls() {
 
   const stop = useCallback(() => {
     requestRef.current += 1
+    if (stopListeningRef.current) {
+      stopListeningRef.current()
+      stopListeningRef.current = null
+    }
     setActiveStream(null)
     setPhase('idle')
   }, [setActiveStream])
@@ -84,6 +96,19 @@ export function VoiceControls() {
         })
       })
       setPhase('listening')
+
+      // Start real STT
+      if (sttService.isSupported()) {
+        const stopFn = sttService.startListening(
+          (text) => setTranscript(text),
+          (err) => {
+            setErrorKind('unavailable')
+            setPhase('error')
+          },
+          'en-US'
+        )
+        stopListeningRef.current = stopFn
+      }
     } catch (caught) {
       if (ticket !== requestRef.current) return
       console.warn('[v0] Voice microphone unavailable:', caught)
@@ -104,6 +129,11 @@ export function VoiceControls() {
       return nextEnabled ? 'listening' : 'paused'
     })
   }, [])
+
+  const handleSpeak = useCallback(() => {
+    if (!ttsText.trim()) return
+    ttsService.speak(ttsText, 'en-US')
+  }, [ttsText])
 
   useEffect(() => {
     if (!open) stop()
@@ -279,11 +309,34 @@ export function VoiceControls() {
         <section className="mt-5 rounded-[16px] border border-dashed border-border-strong bg-surface-muted/50 p-4">
           <h3 className="font-sans text-[13px] font-semibold text-foreground">{t('voice.transcriptTitle')}</h3>
           <p className="mt-2 font-serif text-[1.15rem] leading-snug text-foreground">
-            {t('voice.transcriptEmptyTitle')}
+            {transcript || t('voice.transcriptEmptyTitle')}
           </p>
           <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
             {t('voice.transcriptEmptyBody')}
           </p>
+        </section>
+
+        {/* TTS Section */}
+        <section className="mt-5 rounded-[16px] border border-dashed border-border-strong bg-surface-muted/50 p-4">
+          <h3 className="font-sans text-[13px] font-semibold text-foreground flex items-center gap-2">
+            <Volume2 className="h-4 w-4" /> Text-to-Speech
+          </h3>
+          <textarea
+            value={ttsText}
+            onChange={(e) => setTtsText(e.target.value)}
+            placeholder="Enter text to speak..."
+            className="w-full mt-2 rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring text-sm"
+            rows={2}
+          />
+          <div className="mt-2 flex gap-2">
+            <Button variant="primary" size="sm" onClick={handleSpeak} disabled={!ttsText.trim()}>
+              <Volume2 className="h-3.5 w-3.5" />
+              Speak
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => ttsService.stop()}>
+              Stop
+            </Button>
+          </div>
         </section>
 
         <p className="mt-4 text-[12px] leading-relaxed text-muted-foreground">{t('voice.privacyNote')}</p>

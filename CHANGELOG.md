@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29 — Connector and local-AI foundation (feature branch; verification pending)
+
+- Added browser-direct, loopback-only Ollama and LM Studio adapters for installed-model discovery and streaming text inference.
+- Added a local inference playground and explicit user-selected Markdown/plain-text context. File content is kept in page memory and sent only to the selected local runtime when the learner runs inference.
+- Added a read-only public GitHub repository connector for metadata and README text; no OAuth, token, or private-repository access.
+- Added five versioned first-party learning skills and two statically registered first-party plugin bundles.
+- Updated connector registry, bilingual status copy, and capability documentation.
+- Added unit tests for endpoint validation, provider discovery/streaming, file import validation, GitHub public repository lookup, skills, and plugin manifests.
+- No external runtime integration, full CI run, browser visual QA, or security review has been completed yet. The main Companion provider is unchanged; Hugging Face Hub downloads, MCP, OAuth connectors, and third-party plugin installation are not implemented.
+- Work is isolated on `feat/connectors-local-ai-foundation-20261229`; it is not merged into `main`.
+
+
 ## 2026-12-25 — Guest-first backend foundation
 
 - Removed inactive account identity and persistent-memory loading hooks from the Companion API path.

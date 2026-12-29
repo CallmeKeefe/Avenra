@@ -33,7 +33,7 @@ No database, auth, OAuth, sync, analytics, memory storage or connector import wa
 
 ### Phase 2 — Account and personal knowledge foundation (D-019 approved; storage/account approval still required)
 - Login/account UI built from the prototype; database architecture; user-controlled memory; knowledge graph; conversation archive & summaries; export and deletion.
-- **Gate:** D-019 approved (2026-12-24); D-018 or D-006 still must be approved, a provider chosen and documented, and retention/child-privacy review completed. Not started.
+- **Gate:** D-019 approves the architecture only. D-018 (accounts/server database/sync) remains Proposed; D-006 covers learning-session storage only and does not approve memory storage. A separate storage decision, provider review, retention design, and child-privacy review are still required. Not started.
 
 ### Phase 3 — Connector ecosystem (requires owner approval)
 - User-initiated imports first: ChatGPT export, Claude export, Gemini export, Obsidian Markdown vault, manual document import.

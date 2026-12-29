@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import AppShell from '@/components/AppShell'
 import { PageHeader } from '@/components/PageHeader'
@@ -45,6 +45,7 @@ type ModelRecord = {
   pipeline?: string
   license?: string
   contextWindow?: number | null
+  browserCompatible?: boolean
   url: string
 }
 
@@ -131,6 +132,15 @@ export default function ModelExplorer() {
   const [error, setError] = useState('')
   const [hardwareConsent, setHardwareConsent] = useState(false)
   const [hardware, setHardware] = useState<{ cores: number | null; memoryGb: number | null } | null>(null)
+  const [runtime, setRuntime] = useState<'wasm' | 'webgpu'>('wasm')
+  const [workerStatus, setWorkerStatus] = useState('Initializing browser runtime…')
+  const [workerError, setWorkerError] = useState('')
+  const [workerProgress, setWorkerProgress] = useState('')
+  const [workerBusy, setWorkerBusy] = useState(false)
+  const [installedModel, setInstalledModel] = useState('')
+  const [prompt, setPrompt] = useState('Explain one practical way to check whether an online claim is supported by evidence.')
+  const [answer, setAnswer] = useState('')
+  const workerRef = useRef<Worker | null>(null)
 
   const load = useCallback(async () => {
     setStatus('loading')
@@ -191,6 +201,7 @@ export default function ModelExplorer() {
           updated: model.lastModified,
           pipeline: model.pipeline_tag,
           license: model.tags?.find((tag) => tag.startsWith('license:'))?.slice(8),
+          browserCompatible: model.library_name === 'transformers.js' && model.pipeline_tag === 'text-generation',
           url: `https://huggingface.co/${model.id}`,
         }))
         setModels(next)
@@ -204,6 +215,42 @@ export default function ModelExplorer() {
   }, [query, source, page])
 
   useEffect(() => { void load() }, [load])
+
+  useEffect(() => {
+    const worker = new Worker('/workers/local-model.worker.js', { type: 'module' })
+    workerRef.current = worker
+    worker.onmessage = (event: MessageEvent<{ type: string; message?: string; progress?: number; text?: string; modelId?: string; device?: string }>) => {
+      const message = event.data
+      if (message.type === 'status') setWorkerStatus(message.message || 'Preparing browser model…')
+      if (message.type === 'progress') setWorkerProgress(message.message || (typeof message.progress === 'number' ? `${Math.round(message.progress)}%` : 'Downloading model files…'))
+      if (message.type === 'loaded') {
+        setInstalledModel(message.modelId || '')
+        setWorkerBusy(false)
+        setWorkerProgress('')
+        setWorkerStatus(`Ready on ${message.device || 'this device'}`)
+      }
+      if (message.type === 'result') {
+        setAnswer(message.text || '')
+        setWorkerBusy(false)
+        setWorkerStatus('Inference complete')
+      }
+      if (message.type === 'error') {
+        setWorkerError(message.message || 'Browser model operation failed.')
+        setWorkerBusy(false)
+        setWorkerProgress('')
+        setWorkerStatus('Model operation failed')
+      }
+    }
+    worker.onerror = () => {
+      setWorkerError('The browser model worker could not start. Check browser support and network access.')
+      setWorkerBusy(false)
+      setWorkerStatus('Browser runtime unavailable')
+    }
+    return () => {
+      worker.terminate()
+      workerRef.current = null
+    }
+  }, [])
 
   useEffect(() => {
     if (!hardwareConsent) {
@@ -277,7 +324,7 @@ export default function ModelExplorer() {
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
                 <a href={model.url} target="_blank" rel="noreferrer" className="text-sm font-medium text-accent-strong underline">Model details ↗</a>
-                {model.source === 'ollama' ? <Link href={`/models/local?model=${encodeURIComponent(model.id)}`} className="text-sm font-medium text-accent-strong underline">Prepare local install</Link> : <Link href="/models/local" className="text-sm font-medium text-accent-strong underline">Open compatible local models</Link>}
+                {model.source === 'ollama' ? <Link href={`/models/local?model=${encodeURIComponent(model.id)}`} className="text-sm font-medium text-accent-strong underline">Prepare local install</Link> : model.browserCompatible ? <Button size="sm" disabled={workerBusy || installedModel === model.id} onClick={() => { setWorkerError(''); setAnswer(''); setWorkerBusy(true); setWorkerProgress('Starting model download…'); setWorkerStatus('Downloading and loading model…'); workerRef.current?.postMessage({ type: 'load', modelId: model.id, device: runtime }) }}>{installedModel === model.id ? 'Installed in this tab' : 'Download & install'}</Button> : <Link href="/models/local" className="text-sm font-medium text-accent-strong underline">See supported browser models</Link>}
               </div>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
@@ -293,6 +340,26 @@ export default function ModelExplorer() {
           <span className="text-xs text-muted-foreground">Page {page + 1} · {filtered.length} results</span>
           <Button variant="secondary" disabled={!hasNext} onClick={() => setPage((value) => value + 1)}>Next</Button>
         </div>}
+
+        {source === 'huggingface' && <section className="mt-6 rounded-2xl border border-border bg-surface p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 className="text-sm font-semibold">Browser model runtime</h2><p className="mt-1 text-xs text-muted-foreground">Only Hugging Face repositories tagged for Transformers.js text generation show the install action above.</p></div>
+            <span className="text-xs text-muted-foreground">{workerStatus}</span>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <FilterButton active={runtime === 'wasm'} onClick={() => setRuntime('wasm')}>CPU · WASM</FilterButton>
+            <FilterButton active={runtime === 'webgpu'} onClick={() => setRuntime('webgpu')} >GPU · WebGPU</FilterButton>
+          </div>
+          {workerProgress ? <p className="mt-3 break-all text-xs text-muted-foreground">{workerProgress}</p> : null}
+          {workerError ? <p role="alert" className="mt-3 text-sm text-red-700">{workerError}</p> : null}
+          {installedModel ? <div className="mt-4 border-t border-border pt-4">
+            <p className="text-xs text-muted-foreground">Installed in this browser tab: <strong>{installedModel}</strong></p>
+            <label className="mt-3 block text-sm font-medium" htmlFor="browser-model-prompt">Test prompt</label>
+            <textarea id="browser-model-prompt" value={prompt} onChange={(event) => setPrompt(event.target.value)} maxLength={2000} className="mt-2 min-h-24 w-full rounded-xl border border-border bg-background p-3 text-sm" />
+            <Button className="mt-3" disabled={workerBusy || !prompt.trim()} onClick={() => { setWorkerError(''); setAnswer(''); setWorkerBusy(true); setWorkerStatus('Running inference on this device…'); workerRef.current?.postMessage({ type: 'generate', prompt: prompt.trim() }) }}>Run locally</Button>
+            {answer ? <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-background p-3 text-sm">{answer}</pre> : null}
+          </div> : null}
+        </section>}
 
         <section className="mt-8 rounded-2xl border border-border p-4 sm:p-5">
           <h2 className="text-sm font-semibold">Check device information (optional)</h2>

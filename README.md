@@ -68,12 +68,13 @@ The following areas exist in the current application. Their operational boundari
 
 Avenra is actively being developed. Do not interpret a visible screen or design prototype as proof that its backend capability is connected.
 
-- **Guest-first use:** implemented. Core learning does not require an account. Current sessions are in-memory and are not durable across reloads or page close.
-- **Companion:** the server-side streaming route is implemented, but a successful live provider response has not yet been verified; a previous Gateway request failed because billing was unavailable.
-- **Gemini Live:** not implemented in the audited `main` branch. The Live page currently provides local browser capture and preview, not AI-powered real-time audio, camera, or screen understanding.
-- **Firebase accounts and sync:** requested and under configuration/review; not yet an active, verified feature in the audited `main` branch. Guest mode must remain available.
-- **Connectors, local AI, MCP, skills, and plugins:** a limited implementation is being developed in [PR #30](https://github.com/CallmeKeefe/Avenra/pull/30). It is not merged into `main`; live runtime, MCP, CORS, device, and security verification remain outstanding.
-- **Memory and external OAuth connectors:** previews/proposals only. Do not rely on them as working features.
+- **Guest-first use:** implemented. Core learning does not require an account. Sessions currently live in a server-process `Map`; they are ephemeral, not durable across reloads/restarts, and not consistent across server instances.
+- **Companion:** a server-side streaming route exists with bounded input, model allowlisting, timeout, and safe error mapping. A successful live provider response has not yet been verified; a previous Gateway request failed because billing was unavailable.
+- **Gemini Live:** not implemented. The Live page provides local browser capture and preview, not AI-powered real-time audio, camera, or screen understanding.
+- **Accounts, database, durable memory, and cloud sync:** not active. Account and Memory surfaces are prototypes; auth and memory APIs are disabled. D-006, D-018, and D-020 remain Proposed where applicable.
+- **Local AI, public GitHub lookup, learning skills, plugin bundles, and the restricted Hugging Face MCP bridge:** merged into `main` through PR #33, but remain Preview pending real runtime/device verification.
+- **Live model discovery and Ollama stream-integrity work:** merged through PR #38. This does not establish universal model compatibility or production-scale model downloads.
+- **Memory and external OAuth connectors:** previews/proposals only.
 
 See the [production and competition readiness audit](docs/RELEASE_READINESS_AUDIT.md) for the complete status and release blockers.
 
@@ -142,7 +143,7 @@ Some integrations require external provider configuration. Do not put private AP
 
 ## Privacy and safety
 
-The current V1 direction is guest-first and does not include analytics, advertising, or third-party tracking. Sessions are temporary in-memory data. Companion requests may be processed by the configured remote AI provider. Browser media capture is user-initiated; the current Live capture preview does not itself connect captured media to Gemini or another AI model.
+The current V1 direction is guest-first and does not include analytics, advertising, or third-party tracking. Learning sessions are currently held in an in-process Map and are not durable or consistent across server instances. Companion requests may be processed by the configured remote AI provider. Browser media capture is user-initiated; the current Live capture preview does not itself connect captured media to Gemini or another AI model.
 
 Avenra is intended for students, including minors. Provider eligibility, data retention, consent, and legal/privacy requirements must be reviewed before a public student pilot. The Privacy and Terms pages are starter materials and are not legal advice or evidence of completed legal review.
 
@@ -175,6 +176,8 @@ The project submission requires a public repository and a 2–3 minute demo vide
 | [Connector capabilities](docs/CONNECTOR_CAPABILITIES.md) | Connector status and approval requirements |
 | [Release readiness audit](docs/RELEASE_READINESS_AUDIT.md) | Implemented vs. planned features and blockers |
 | [Competition plan](docs/hackathon/COMPETITION_PLAN.md) | Submission checklist and judging plan |
+| [Scale readiness plan](docs/SCALE_READINESS_1M_DAU.md) | Architecture, capacity model, and evidence gates for one million DAU |
+| [Judging execution plan](docs/hackathon/JUDGING_EXECUTION_PLAN.md) | Evidence-led validation and rubric-aligned demo plan |
 | [Licensing](docs/LICENSING.md) | Project license, third-party dependency metadata, fonts, and distribution notes |
 | [AI usage disclosure](AI_USAGE.md) | AI tools and contributions |
 | [Decisions](DECISIONS.md) | Accepted and proposed product/architecture decisions |

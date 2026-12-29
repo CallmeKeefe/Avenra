@@ -36,6 +36,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Enforce npm security audit
+        run: npm audit --audit-level=moderate
+
       - name: Inventory npm security advisories
         id: npm-audit
         shell: bash
@@ -131,6 +134,9 @@ jobs:
         run: |
           npm audit --json > npm-audit-candidate.json || true
           node -e "const r=require('./npm-audit-candidate.json'); console.log('Candidate audit counts:', JSON.stringify(r.metadata?.vulnerabilities ?? r.error ?? {}))"
+
+      - name: Enforce candidate npm security audit
+        run: npm audit --audit-level=moderate
 
       - name: Lint candidate
         run: npm run lint

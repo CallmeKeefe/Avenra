@@ -14,6 +14,7 @@ export type ConnectorCapability =
   | 'delete'
   | 'sync'
   | 'inference'
+  | 'download'
 
 export const CONNECTOR_CAPABILITIES: ConnectorCapability[] = [
   'import',
@@ -24,6 +25,7 @@ export const CONNECTOR_CAPABILITIES: ConnectorCapability[] = [
   'delete',
   'sync',
   'inference',
+  'download',
 ]
 
 export type ConnectorCategory =
@@ -226,13 +228,13 @@ export const CONNECTORS: Connector[] = [
     category: 'local-ai',
     status: 'available',
     summary: 'List installed local models and run streaming text inference on this device.',
-    capabilities: ['read', 'inference'],
+    capabilities: ['read', 'inference', 'download'],
     method: 'local-runtime',
     permissions: 'Explicit loopback requests to the Ollama endpoint selected by the learner.',
     dataTypes: ['Installed model identifiers', 'Learner-selected prompt and text context'],
     lastSync: null,
     limitations: [
-      'Does not download or manage model files from Avenra.',
+      'Downloads are initiated through the runtime after explicit user confirmation; the runtime manages model files.',
       'No automatic cloud fallback; local inference is not yet the main Companion provider.',
       'Vision, audio, tool calling and model-specific reasoning are not assumed.',
     ],

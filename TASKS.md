@@ -10,7 +10,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P1 — Add a read-only public GitHub repository connector (metadata + README; no OAuth/private access).
 - [x] P1 — Add five versioned first-party learning skills and two statically registered first-party plugin bundles.
 - [x] P1 — Reconcile connector registry, UI statuses, and capability documentation.
-- [x] P1 — Run CI, TypeScript, lint, all Jest tests, and production build on this branch (CI passed: 15 suites, 222 tests, 33 generated pages).
+- [x] P1 — Run CI, TypeScript, lint, all Jest tests, and production build on this branch (CI passed: 15 suites, 225 tests, 33 generated pages).
 - [ ] P1 — Verify Ollama and LM Studio against real installed runtimes on supported browsers, including model pulls/downloads, CORS, and local-network permissions.
 - [ ] P1 — Verify the public GitHub connector against real repositories and rate-limit responses.
 - [ ] P1 — Conduct a security review of loopback requests, untrusted README/file content, and privacy disclosures.

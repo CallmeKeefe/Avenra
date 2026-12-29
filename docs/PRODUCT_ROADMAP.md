@@ -129,3 +129,10 @@ Each item lists the user problem, evidence, target user, expected benefit, requi
 2. Enable AI Gateway billing and verify one live Companion reply using the chosen preferences + temporary mode, checking that settings are respected and that the provider-unavailable path is unchanged.
 3. D-019 is approved; choose the storage/persistence direction (D-018 server/database, D-006 browser-local, or another documented option) to unblock memory implementation, and approve (or reject) D-018/D-006 as needed — also the prerequisite for connectors and durable Ledger history.
 4. Human review of Indonesian strings; schedule repeated media-literacy practice evaluation.
+
+
+## Implementation status update — 2026-12-29
+
+- D-006 is now accepted for browser IndexedDB session persistence on the current device only. JSON export and clear/delete controls are implemented; there is no cloud backup or cross-device sync.
+- The local persistence implementation and reload smoke test are proposed in PR #41; do not describe them as released until the PR is merged and its checks pass.
+- D-018 (accounts, server database and sync) and D-020 (OAuth connectors) remain proposed. Companion provider availability, global rate limiting, true multimodal Live AI, local-runtime device verification, accessibility review, and production load testing remain separate release gates.

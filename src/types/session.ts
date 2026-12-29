@@ -95,7 +95,7 @@ export interface ReflectStage {
   nextQuestions?: string[]
   /** How the learner's position moved between Think and now. Optional. */
   positionShift?: PositionShift
-  /** Optional answer to the single transfer question in the Thinking Ledger. */
+  /** Optional concrete next step chosen by the learner in Reflect and Transfer. */
   transferResponse?: string
   /** Optional check that a real-world step is safe, respectful, and proportionate. */
   transferSafetyCheck?: string

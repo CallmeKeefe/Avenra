@@ -1,37 +1,46 @@
-// Avenra local speech worker. Model inference stays in this browser worker.
+// Avenra local speech worker. All inference runs in this browser worker.
 import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 
 env.allowLocalModels = false;
 env.allowRemoteModels = true;
 env.useBrowserCache = true;
 
-const models = {
-  stt: 'onnx-community/whisper-tiny',
-  ttsId: 'payam1394/traxlate-mms-tts-ind',
-  ttsEn: 'Xenova/mms-tts-eng',
-};
 let active = { stt: null, tts: null };
-let loaded = {};
+let loaded = { stt: null, tts: null };
+
+async function loadPipeline(task, modelId, requestedDevice) {
+  const pipelineTask = task === 'stt' ? 'automatic-speech-recognition' : 'text-to-speech';
+  const progress_callback = (progress) => self.postMessage({ type: 'progress', task, progress });
+  try {
+    return await pipeline(pipelineTask, modelId, {
+      device: requestedDevice,
+      dtype: requestedDevice === 'webgpu' ? 'fp32' : 'q8',
+      progress_callback,
+    });
+  } catch (firstError) {
+    if (requestedDevice !== 'webgpu') throw firstError;
+    self.postMessage({ type: 'fallback', task, message: 'WebGPU could not load this model. Retrying with CPU/WASM.' });
+    return await pipeline(pipelineTask, modelId, {
+      device: 'wasm',
+      dtype: 'q8',
+      progress_callback,
+    });
+  }
+}
 
 self.onmessage = async (event) => {
   const message = event.data;
   try {
     if (message.type === 'load') {
       const { task, modelId, device = 'wasm' } = message;
-      const key = task === 'stt' ? 'stt' : 'tts';
-      if (loaded[key] === modelId && active[key]) {
-        self.postMessage({ type: 'loaded', task, modelId, cached: true });
+      if (loaded[task] === modelId && active[task]) {
+        self.postMessage({ type: 'loaded', task, modelId, device: 'cached' });
         return;
       }
       self.postMessage({ type: 'status', task, status: 'loading', modelId });
-      const taskName = task === 'stt' ? 'automatic-speech-recognition' : 'text-to-speech';
-      const instance = await pipeline(taskName, modelId, {
-        device,
-        dtype: 'q8',
-        progress_callback: (progress) => self.postMessage({ type: 'progress', task, progress }),
-      });
-      active[key] = instance;
-      loaded[key] = modelId;
+      const instance = await loadPipeline(task, modelId, device);
+      active[task] = instance;
+      loaded[task] = modelId;
       self.postMessage({ type: 'loaded', task, modelId, device });
       return;
     }
@@ -39,7 +48,8 @@ self.onmessage = async (event) => {
       if (!active.stt) throw new Error('Install the speech-to-text model first.');
       self.postMessage({ type: 'status', task: 'stt', status: 'running' });
       const result = await active.stt({ raw: message.audio, sampling_rate: message.samplingRate || 16000 });
-      self.postMessage({ type: 'transcript', text: Array.isArray(result) ? result.map((part) => part.text).join(' ') : result.text || '' });
+      const text = Array.isArray(result) ? result.map((part) => part.text).join(' ') : result.text || '';
+      self.postMessage({ type: 'transcript', text });
       return;
     }
     if (message.type === 'synthesize') {
@@ -48,11 +58,10 @@ self.onmessage = async (event) => {
       const result = await active.tts(message.text);
       const audio = result.audio;
       self.postMessage({ type: 'audio', audio, samplingRate: result.sampling_rate }, [audio.buffer]);
-      return;
     }
   } catch (error) {
     self.postMessage({ type: 'error', task: message.task || message.type, message: error instanceof Error ? error.message : String(error) });
   }
 };
 
-self.postMessage({ type: 'ready', models });
+self.postMessage({ type: 'ready' });

@@ -6,7 +6,7 @@
 
 - `/models/local` lets a learner select Ollama or LM Studio, configure a loopback endpoint, check the runtime, list installed models, select one, and run a streaming text-inference test.
 - Ollama uses `GET /api/tags` and `POST /api/chat` with NDJSON streaming.
-- LM Studio uses `GET /v1/models` and `POST /v1/chat/completions` with SSE streaming.
+- LM Studio uses the native `GET /api/v1/models` inventory (with a compatibility fallback to `GET /v1/models`) and `POST /v1/chat/completions` with SSE streaming.
 - Requests are made directly by the browser to the user's local runtime; Avenra's server does not proxy the test prompt.
 - Endpoint validation permits only `localhost`, `127.0.0.1`, and `::1` over HTTP(S). No LAN IPs, arbitrary URLs, port scans, credentials in URLs, or remote endpoints are accepted.
 - The LM Studio token, if supplied, is held in component memory and is not persisted by this feature.
@@ -38,6 +38,7 @@
 Official docs:
 - [Ollama quickstart](https://docs.ollama.com/quickstart)
 - [Ollama local API and CORS FAQ](https://docs.ollama.com/faq)
+- [Ollama API reference](https://docs.ollama.com/api)
 
 ### LM Studio
 
@@ -49,6 +50,8 @@ Official docs:
 
 Official docs:
 - [LM Studio local API server](https://lmstudio.ai/docs/developer/core/server)
+- [LM Studio model download API](https://lmstudio.ai/docs/developer/rest/download)
+- [LM Studio download status API](https://lmstudio.ai/docs/developer/rest/download-status)
 - [OpenAI-compatible endpoints](https://lmstudio.ai/docs/developer/openai-compat)
 - [LM Studio server settings, including CORS and authentication](https://lmstudio.ai/docs/developer/core/server/settings)
 
@@ -91,6 +94,6 @@ The developer's reported machine (Intel Core i3-2100, 12 GB RAM, no dedicated GP
 | Ollama model pull | Implemented in code | Test a user-approved pull against a local Ollama server |
 | LM Studio catalogue/Hugging Face download | Implemented in code | Test a user-approved download and status polling against LM Studio 0.4+ |
 | Main Companion provider switch | Not implemented | Consent, privacy review, model adapter integration, full E2E |
-| Hugging Face Hub search/download | Not implemented | Separate size/licence/format/security design |
+| Hugging Face Hub search | Not implemented | Direct exact-repository download is supported through LM Studio; Hub search and model metadata browsing remain separate work |
 | MCP | Not implemented | Separate MCP host/client architecture and security review |
 | Vision/audio/tool calling | Not implemented by this adapter | Per-runtime/per-model capability checks and dedicated tests |

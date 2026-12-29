@@ -16,7 +16,8 @@ import {
 import { useFeatureText } from '@/lib/i18n/use-translation'
 
 function statusVariant(status: Connector['status']): 'violet' | 'outline' | 'neutral' {
-  if (status === 'preview') return 'violet'
+  if (status === 'available') return 'violet'
+  if (status === 'preview') return 'outline'
   if (status === 'planned') return 'outline'
   return 'neutral'
 }
@@ -162,19 +163,37 @@ export default function ConnectorsPrototypeView() {
                         </dl>
 
                         <div className="mt-4 flex flex-1 flex-col justify-end gap-3 border-t border-border pt-4">
-                          <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
-                            <PlugZap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            {copy.notConnected}
-                          </p>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <button
-                              type="button"
-                              disabled
-                              className={buttonStyles({ variant: 'secondary', size: 'sm' })}
-                            >
-                              {copy.connectDisabled}
-                            </button>
-                            {connector.docUrl ? (
+                          {connector.status === 'available' ? (
+                            <>
+                              <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                                <PlugZap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                {copy.availableActionNote}
+                              </p>
+                              <div className="flex flex-wrap items-center gap-3">
+                                <Link
+                                  href={connector.id === 'github-public' ? '/connectors/github' : '/models/local'}
+                                  className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+                                >
+                                  {copy.openAvailable}
+                                </Link>
+                                {connector.docUrl ? (
+                                  <a href={connector.docUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 rounded-sm text-[12.5px] font-medium text-accent-strong underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                    {copy.docs}<ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                  </a>
+                                ) : null}
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                                <PlugZap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                {copy.notConnected}
+                              </p>
+                              <div className="flex flex-wrap items-center gap-3">
+                                <button type="button" disabled className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+                                  {copy.connectDisabled}
+                                </button>
+                                {connector.docUrl ? (
                               <a
                                 href={connector.docUrl}
                                 target="_blank"
@@ -184,8 +203,10 @@ export default function ConnectorsPrototypeView() {
                                 {copy.docs}
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                               </a>
-                            ) : null}
-                          </div>
+                                ) : null}
+                              </div>
+                            </>
+                          )}
                         </div>
                       </article>
                     </li>

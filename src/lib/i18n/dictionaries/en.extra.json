@@ -91,7 +91,7 @@
     "modelSheetTitle": "Choose a model",
     "modelSheetBody": "Companion replies come from Vercel AI Gateway. Pick which model answers; your choice applies to the next reply in this tab.",
     "providerLabel": "Provider",
-    "providerConnected": "Server configured · availability not checked",
+    "providerConnected": "Configured · unverified",
     "providerNote": "Requests are made from Avenra's server. The gateway credential stays server-side. Configuration does not guarantee provider availability; failed replies do not affect the core inquiry.",
     "modelCurrent": "Selected",
     "modelHaikuNote": "Fast and economical — good for hints, quick checks and back-and-forth coaching.",

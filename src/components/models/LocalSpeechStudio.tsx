@@ -57,6 +57,7 @@ export default function LocalSpeechStudio() {
   const [workerReady, setWorkerReady] = useState(false)
   const [sttReady, setSttReady] = useState(false)
   const [ttsReady, setTtsReady] = useState(false)
+  const [ttsModelId, setTtsModelId] = useState('')
   const [device, setDevice] = useState<'wasm' | 'webgpu'>('wasm')
   const [progress, setProgress] = useState('')
   const [status, setStatus] = useState('Loading speech runtime…')
@@ -72,14 +73,15 @@ export default function LocalSpeechStudio() {
     worker.onmessage = (event: MessageEvent<WorkerMessage>) => {
       const message = event.data
       if (message.type === 'ready') { setWorkerReady(true); setStatus('Local runtime ready. Models are not installed yet.') }
-      if (message.type === 'status') { setBusy(message.status !== 'loading' ? true : true); setStatus(message.status === 'loading' ? 'Downloading and preparing model…' : 'Running inference on this device…') }
+      if (message.type === 'status') { setBusy(true); setStatus(message.status === 'loading' ? 'Downloading and preparing model…' : 'Running inference on this device…') }
+      if (message.type === 'fallback') setStatus(message.message || 'Switching to CPU/WASM…')
       if (message.type === 'progress') {
         const p = message.progress
         if (p) setProgress(p.file ? `${p.file} — ${Math.round(p.progress || 0)}%` : p.status || 'Preparing model…')
       }
       if (message.type === 'loaded') {
         if (message.task === 'stt') setSttReady(true)
-        if (message.task === 'tts') setTtsReady(true)
+        if (message.task === 'tts') { setTtsReady(true); setTtsModelId(message.modelId || '') }
         setBusy(false); setProgress(''); setStatus(`${message.task === 'stt' ? 'Speech recognition' : 'Speech synthesis'} model ready on ${message.device || 'this device'}.`)
       }
       if (message.type === 'transcript') { setTranscript(message.text || ''); setBusy(false); setStatus('Transcription completed locally.') }
@@ -160,8 +162,8 @@ export default function LocalSpeechStudio() {
           <section className="rounded-2xl border border-border bg-surface p-5">
             <div className="flex items-center justify-between gap-3"><h2 className="font-serif text-xl">Text to speech</h2><span className="text-xs">{ttsReady ? 'Installed' : 'Not installed'}</span></div>
             <p className="mt-2 text-sm text-muted-foreground">Indonesian MMS-TTS ONNX model. The model card carries CC-BY-NC-4.0; non-commercial use only. English model is also available.</p>
-            <Button className="mt-4" onClick={() => install('tts', 'id')} disabled={!workerReady || busy || ttsReady}>Install Indonesian voice</Button>
-            <Button className="mt-2" variant="secondary" onClick={() => install('tts', 'en')} disabled={!workerReady || busy || ttsReady}>Install English voice</Button>
+            <Button className="mt-4" onClick={() => install('tts', 'id')} disabled={!workerReady || busy || ttsModelId === 'payam1394/traxlate-mms-tts-ind'}>{ttsModelId === 'payam1394/traxlate-mms-tts-ind' ? 'Indonesian voice installed' : 'Install Indonesian voice'}</Button>
+            <Button className="mt-2" variant="secondary" onClick={() => install('tts', 'en')} disabled={!workerReady || busy || ttsModelId === 'Xenova/mms-tts-eng'}>{ttsModelId === 'Xenova/mms-tts-eng' ? 'English voice installed' : 'Install English voice'}</Button>
             <label className="mt-5 block text-sm font-medium" htmlFor="tts-text">Text to speak</label>
             <textarea id="tts-text" value={text} onChange={(event) => setText(event.target.value)} className="mt-2 min-h-24 w-full rounded-xl border border-border bg-background p-3 text-sm" maxLength={1200} />
             <Button className="mt-3" onClick={synthesize} disabled={!ttsReady || busy || !text.trim()}>Generate speech locally</Button>

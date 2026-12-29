@@ -99,6 +99,8 @@ A genuine implementation requires a supported Gemini Live API integration, secur
 
 ## Verification evidence and limitations
 
+The current-main connector integration branch passed GitHub CI and Portfolio PR Audit on head `823e80d9f723a165a21c7323fb32e2cf0837d635`. CI includes ESLint, TypeScript, Jest, a Next.js production build, and Playwright Chromium browser smoke checks: 11 application routes at 390px and 1440px (22 route/viewport combinations). All 22 checks passed for HTTP 200, non-empty body content, no horizontal overflow, and no uncaught page errors. This is a route/render smoke test, not full interaction or accessibility certification. Other breakpoints, complete learning workflows, media permission flows, and real Ollama/LM Studio/MCP runtime behavior remain unverified.
+
 A production HTTP smoke check was performed on 2026-12-29 against `https://avenra-learn.vercel.app`: `/`, `/live`, `/companion`, `/workspace/new`, `/arena`, `/detective`, and `/account` returned HTTP 200. A GET to `/api/companion` returned HTTP 405, consistent with the route being POST-only; this did not exercise a real provider request. `/api/auth` returned 404 at the tested base path, which does not establish the status of every nested auth route. These checks verify HTTP reachability only, not client-side hydration, interaction correctness, authentication, provider success, or the complete learning workflow.
 
 At the time of this audit, GitHub Actions showed successful CI and Portfolio PR Audit runs for PR #30 head `63a9f4e26aa4d884657bab0bf98e21fa039dde4c`. This verifies that the reported CI workflow completed for that branch head; it does **not** verify:

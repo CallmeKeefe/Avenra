@@ -1,0 +1,182 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+import AppShell from '@/components/AppShell'
+import { PageHeader } from '@/components/PageHeader'
+import { Button } from '@/components/Button'
+import { Notice } from '@/components/Notice'
+
+type OllamaModel = { name: string; size?: number; details?: { parameter_size?: string; quantization_level?: string } }
+type Runtime = 'wasm' | 'webgpu'
+type WorkerMessage = { type: string; message?: string; progress?: number; status?: string; text?: string; modelId?: string; device?: string }
+
+const HF_CATALOG = [
+  { id: 'onnx-community/Qwen2.5-0.5B-Instruct', name: 'Qwen 2.5 · 0.5B Instruct', size: 'Approx. 400–700 MB', note: 'Small multilingual instruction model; suitable as a first browser test.', license: 'Verify upstream model card before use.' },
+  { id: 'onnx-community/SmolLM2-360M-Instruct', name: 'SmolLM2 · 360M Instruct', size: 'Approx. 250–500 MB', note: 'Very small instruction model for constrained devices.', license: 'Apache-2.0 upstream; verify converted repository card.' },
+]
+
+function formatBytes(value?: number) {
+  if (!value) return 'Size unavailable'
+  if (value < 1024 ** 3) return `${(value / 1024 ** 2).toFixed(0)} MB`
+  return `${(value / 1024 ** 3).toFixed(2)} GB`
+}
+
+export default function LocalModelHub() {
+  const [ollamaUrl, setOllamaUrl] = useState('http://localhost:11434')
+  const [ollamaStatus, setOllamaStatus] = useState('Not connected')
+  const [ollamaModels, setOllamaModels] = useState<OllamaModel[]>([])
+  const [ollamaModel, setOllamaModel] = useState('')
+  const [pullName, setPullName] = useState('qwen2.5:0.5b')
+  const [pullProgress, setPullProgress] = useState('')
+  const [prompt, setPrompt] = useState('Explain how to evaluate whether a source is reliable. Give a short example.')
+  const [answer, setAnswer] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [hfModel, setHfModel] = useState(HF_CATALOG[0].id)
+  const [runtime, setRuntime] = useState<Runtime>('wasm')
+  const [hfStatus, setHfStatus] = useState('Not installed')
+  const [hfProgress, setHfProgress] = useState('')
+  const [hfAnswer, setHfAnswer] = useState('')
+  const workerRef = useRef<Worker | null>(null)
+  const abortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    const worker = new Worker('/workers/local-model.worker.js', { type: 'module' })
+    workerRef.current = worker
+    worker.onmessage = (event: MessageEvent<WorkerMessage>) => {
+      const data = event.data
+      if (data.type === 'progress') setHfProgress(data.message || (typeof data.progress === 'number' ? `${Math.round(data.progress)}%` : 'Downloading model files…'))
+      if (data.type === 'loaded') { setHfStatus(`Ready on ${data.device || 'this device'}`); setBusy(false); setHfProgress('') }
+      if (data.type === 'result') { setHfAnswer(data.text || ''); setBusy(false) }
+      if (data.type === 'error') { setError(data.message || 'Browser model operation failed.'); setBusy(false); setHfProgress(''); setHfStatus('Not ready') }
+      if (data.type === 'status') setHfStatus(data.message || 'Preparing…')
+    }
+    worker.onerror = () => { setError('The browser model worker failed to start. Check browser support and network access.'); setBusy(false) }
+    return () => { worker.terminate(); workerRef.current = null; abortRef.current?.abort() }
+  }, [])
+
+  const connectOllama = useCallback(async () => {
+    setError('')
+    setOllamaStatus('Connecting…')
+    try {
+      const base = ollamaUrl.trim().replace(/\/$/, '')
+      if (!/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(base)) throw new Error('For safety, this page connects only to an Ollama service on this device.')
+      const response = await fetch(`${base}/api/tags`)
+      if (!response.ok) throw new Error(`Ollama returned HTTP ${response.status}.`)
+      const data = await response.json() as { models?: OllamaModel[] }
+      const models = data.models || []
+      setOllamaModels(models)
+      setOllamaModel((current) => models.some((model) => model.name === current) ? current : models[0]?.name || '')
+      setOllamaStatus(`Connected · ${models.length} installed model(s)`)
+    } catch (caught) {
+      setOllamaStatus('Not connected')
+      setError(caught instanceof Error ? caught.message : 'Could not connect to Ollama. Start Ollama and allow localhost browser access.')
+    }
+  }, [ollamaUrl])
+
+  const pullOllama = async () => {
+    setError(''); setPullProgress('Starting download…'); setBusy(true)
+    try {
+      const base = ollamaUrl.trim().replace(/\/$/, '')
+      const controller = new AbortController(); abortRef.current = controller
+      const response = await fetch(`${base}/api/pull`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: pullName.trim(), stream: true }), signal: controller.signal })
+      if (!response.ok || !response.body) throw new Error(`Ollama download failed (HTTP ${response.status}).`)
+      const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''
+      while (true) {
+        const { value, done } = await reader.read()
+        if (done) break
+        buffer += decoder.decode(value, { stream: true })
+        const lines = buffer.split('\n'); buffer = lines.pop() || ''
+        for (const line of lines) {
+          if (!line.trim()) continue
+          const item = JSON.parse(line) as { status?: string; completed?: number; total?: number; error?: string }
+          if (item.error) throw new Error(item.error)
+          setPullProgress(item.total ? `${item.status || 'Downloading'} · ${Math.round((item.completed || 0) / item.total * 100)}%` : item.status || 'Downloading…')
+        }
+      }
+      setPullProgress('Download complete.')
+      await connectOllama()
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Model download failed.')
+      setPullProgress('')
+    } finally { setBusy(false); abortRef.current = null }
+  }
+
+  const runOllama = async () => {
+    if (!ollamaModel || !prompt.trim()) return
+    setError(''); setAnswer(''); setBusy(true)
+    try {
+      const base = ollamaUrl.trim().replace(/\/$/, '')
+      const response = await fetch(`${base}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ollamaModel, messages: [{ role: 'user', content: prompt }], stream: true }) })
+      if (!response.ok || !response.body) throw new Error(`Ollama inference failed (HTTP ${response.status}).`)
+      const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''; let output = ''
+      while (true) {
+        const { value, done } = await reader.read()
+        if (done) break
+        buffer += decoder.decode(value, { stream: true })
+        const lines = buffer.split('\n'); buffer = lines.pop() || ''
+        for (const line of lines) if (line.trim()) {
+          const item = JSON.parse(line) as { message?: { content?: string }; error?: string }
+          if (item.error) throw new Error(item.error)
+          output += item.message?.content || ''
+          setAnswer(output)
+        }
+      }
+    } catch (caught) { setError(caught instanceof Error ? caught.message : 'Ollama inference failed.') }
+    finally { setBusy(false) }
+  }
+
+  const installHf = () => {
+    setError(''); setBusy(true); setHfStatus('Downloading and loading model…'); setHfProgress('Starting…')
+    workerRef.current?.postMessage({ type: 'load', modelId: hfModel, device: runtime })
+  }
+  const runHf = () => {
+    if (!prompt.trim()) return
+    setError(''); setBusy(true); setHfAnswer('')
+    workerRef.current?.postMessage({ type: 'generate', prompt: prompt.trim() })
+  }
+
+  const selected = HF_CATALOG.find((model) => model.id === hfModel) || HF_CATALOG[0]
+
+  return (
+    <AppShell>
+      <main className="mx-auto w-full max-w-[1100px] px-4 pb-12 pt-7 sm:px-7 lg:px-12">
+        <PageHeader eyebrow="AVENRA LOCAL INTELLIGENCE" title="Local Model Hub" description="Download models to your device and run inference locally through Ollama or a browser-based Hugging Face runtime. Avenra does not proxy these model prompts through its servers." />
+        <Notice tone="warning" className="mt-6" title="Local inference has real device costs">
+          Model files can be hundreds of megabytes or several gigabytes. Downloads require internet. CPU/GPU support depends on the model, browser, drivers, available memory, and runtime. Start with small models and close other demanding apps. The browser runtime is not a native installer.
+        </Notice>
+        {error ? <p role="alert" className="mt-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</p> : null}
+        <section className="mt-7 rounded-2xl border border-border bg-surface p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-serif text-xl">Ollama · Desktop runtime</h2><p className="mt-1 text-sm text-muted-foreground">Use an Ollama installation already running on this computer. Avenra can list, download, and run its models.</p></div><span className="text-xs text-muted-foreground">{ollamaStatus}</span></div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]"><label className="text-sm">Local Ollama address<input value={ollamaUrl} onChange={(event) => setOllamaUrl(event.target.value)} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2" /></label><div className="self-end"><Button onClick={connectOllama} disabled={busy}>Connect / refresh</Button></div></div>
+          <p className="mt-2 text-xs text-muted-foreground">Install Ollama separately from ollama.com. If the browser blocks localhost requests, configure Ollama's OLLAMA_ORIGINS to allow the Avenra origin, then restart Ollama. Do not expose the Ollama port to the public internet.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]"><label className="text-sm">Download model tag<input value={pullName} onChange={(event) => setPullName(event.target.value)} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2" placeholder="e.g. qwen2.5:0.5b" /></label><div className="self-end"><Button onClick={pullOllama} disabled={busy || !pullName.trim()}>Download to device</Button></div></div>
+          {pullProgress ? <p className="mt-2 text-xs text-muted-foreground">{pullProgress}</p> : null}
+          <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]"><label className="text-sm">Installed model<select value={ollamaModel} onChange={(event) => setOllamaModel(event.target.value)} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2"><option value="">Select an installed model</option>{ollamaModels.map((model) => <option key={model.name} value={model.name}>{model.name} · {formatBytes(model.size)}</option>)}</select></label><div className="self-end"><Button onClick={runOllama} disabled={busy || !ollamaModel}>Run on this device</Button></div></div>
+          {ollamaModels.length > 0 ? <ul className="mt-3 space-y-1 text-xs text-muted-foreground">{ollamaModels.map((model) => <li key={model.name}>{model.name} · {formatBytes(model.size)} {model.details?.parameter_size ? `· ${model.details.parameter_size}` : ''}</li>)}</ul> : null}
+          {answer ? <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-background p-3 text-sm">{answer}</pre> : null}
+        </section>
+        <section className="mt-6 rounded-2xl border border-border bg-surface p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-serif text-xl">Hugging Face · Browser runtime</h2><p className="mt-1 text-sm text-muted-foreground">Download a compatible ONNX model and run it inside a Web Worker using Transformers.js.</p></div><span className="text-xs text-muted-foreground">{hfStatus}</span></div>
+          <label className="mt-4 block text-sm">Model catalogue<select value={hfModel} onChange={(event) => { setHfModel(event.target.value); setHfStatus('Not installed') }} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2">{HF_CATALOG.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</select></label>
+          <p className="mt-2 text-sm text-muted-foreground">{selected.note} Estimated download: {selected.size}. Model files and license are governed by the upstream repository: {selected.license}</p>
+          <div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => setRuntime('wasm')} aria-pressed={runtime === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button><button type="button" onClick={() => setRuntime('webgpu')} aria-pressed={runtime === 'webgpu'} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button><Button onClick={installHf} disabled={busy}>Download & install model</Button><Button variant="secondary" onClick={runHf} disabled={busy || hfStatus.indexOf('Ready') !== 0}>Run locally</Button></div>
+          {hfProgress ? <p className="mt-3 text-xs text-muted-foreground">{hfProgress}</p> : null}
+          {hfAnswer ? <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-background p-3 text-sm">{hfAnswer}</pre> : null}
+          <p className="mt-3 text-xs text-muted-foreground">Browser model cache is controlled by the browser and may be evicted. Clear this site's stored data to remove cached weights. WebGPU is experimental; CPU/WASM is the compatibility fallback.</p>
+        </section>
+        <section className="mt-6 rounded-2xl border border-border bg-surface p-5">
+          <h2 className="font-serif text-xl">Shared test prompt</h2>
+          <textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} maxLength={4000} className="mt-3 min-h-28 w-full rounded-xl border border-border bg-background p-3 text-sm" />
+          <p className="mt-2 text-xs text-muted-foreground">The prompt is sent directly to the selected local runtime. Avoid entering sensitive information on shared devices.</p>
+          <div className="mt-3 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => { setAnswer(''); setHfAnswer('') }}>Clear results</Button><Button variant="secondary" onClick={() => { abortRef.current?.abort(); workerRef.current?.postMessage({ type: 'cancel' }); setBusy(false) }} disabled={!busy}>Cancel browser task</Button></div>
+        </section>
+        <section className="mt-6 rounded-2xl border border-border bg-surface p-5">
+          <h2 className="font-serif text-xl">Also available: Local Speech Studio</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Speech recognition and speech generation are maintained as a separate browser-local workflow.</p>
+          <a className="mt-3 inline-flex text-sm font-medium underline underline-offset-4" href="/models/local/speech">Open Local Speech Studio</a>
+        </section>
+      </main>
+    </AppShell>
+  )
+}

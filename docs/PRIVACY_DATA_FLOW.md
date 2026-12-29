@@ -6,7 +6,7 @@
 
 | Data | Location / recipient | Persistence | Notes |
 |---|---|---|---|
-| Learning sessions and stage answers | Browser IndexedDB on the learner's device | Persists in that browser profile until deleted or browser site data is cleared | Not sent to Avenra servers; no cloud backup or cross-device sync. Private browsing or browser storage eviction may remove it. |
+| Learning sessions and stage answers | Browser IndexedDB on the learner's device | Persists in that browser profile until deleted or browser site data is cleared | Not uploaded by default. Selected inquiry fields leave the browser only when the learner explicitly attaches them to a Companion message; no cloud backup or cross-device sync. Private browsing or browser storage eviction may remove it. |
 | Theme and motion preferences | Browser localStorage | Until cleared by the learner | Display preferences only. |
 | Interface language | Browser localStorage | Until cleared by the learner | UI preference. |
 | Explicit Companion profile | Browser localStorage (avenra-companion-profile) | Until reset or browser storage is cleared | Learner-selected goals/preferences and optional learner-written note. |

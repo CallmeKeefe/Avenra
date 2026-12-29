@@ -543,6 +543,33 @@ export function ThinkingLedger({
               )}
             </div>
 
+            {ledger.transfer.safetyCheck ? (
+              <div className="mt-4 border-t border-border pt-4">
+                <EntryLabel>{t('ledger.transfer.safetyCheckLabel')}</EntryLabel>
+                <p className="mt-2 whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-foreground">
+                  {ledger.transfer.safetyCheck}
+                </p>
+              </div>
+            ) : null}
+
+            {ledger.transfer.outcome ? (
+              <div className="mt-4 border-t border-border pt-4">
+                <EntryLabel>{t('ledger.transfer.outcomeLabel')}</EntryLabel>
+                <p className="mt-2 whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-foreground">
+                  {ledger.transfer.outcome}
+                </p>
+              </div>
+            ) : null}
+
+            {ledger.transfer.adjustment ? (
+              <div className="mt-4 border-t border-border pt-4">
+                <EntryLabel>{t('ledger.transfer.adjustmentLabel')}</EntryLabel>
+                <p className="mt-2 whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-foreground">
+                  {ledger.transfer.adjustment}
+                </p>
+              </div>
+            ) : null}
+
             {ledger.transfer.opportunities.length > 0 ? (
               <div className="mt-5 border-t border-border pt-4">
                 <EntryLabel>{t('ledger.transfer.opportunitiesLabel')}</EntryLabel>

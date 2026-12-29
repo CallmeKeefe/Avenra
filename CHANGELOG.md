@@ -8,7 +8,7 @@
 - Added five versioned first-party learning skills and two statically registered first-party plugin bundles.
 - Updated connector registry, bilingual status copy, and capability documentation.
 - Added unit tests for endpoint validation, provider discovery/streaming, file import validation, GitHub public repository lookup, skills, and plugin manifests.
-- No external runtime integration, full CI run, browser visual QA, or security review has been completed yet. The main Companion provider is unchanged; Hugging Face Hub search, MCP, OAuth connectors, and third-party plugin installation are not implemented.
+- GitHub Actions CI passed: ESLint, TypeScript, 222 Jest tests across 15 suites, and production build with 33 generated pages. Real Ollama/LM Studio integration, browser visual QA, and security review remain outstanding. The main Companion provider is unchanged; Hugging Face Hub search, MCP, OAuth connectors, and third-party plugin installation are not implemented.
 - Work is isolated on `feat/connectors-local-ai-foundation-20261229`; it is not merged into `main`.
 
 

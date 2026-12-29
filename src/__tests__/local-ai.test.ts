@@ -8,6 +8,7 @@ import {
   validateLmStudioModelReference,
   validateOllamaModelReference,
   streamLocalChat,
+  streamHuggingFaceMcpSearch,
 } from '../lib/local-ai'
 
 function jsonResponse(value: unknown, status = 200): Response {
@@ -358,5 +359,101 @@ describe('local model downloads', () => {
       )
     ).rejects.toMatchObject({ code: 'model_not_found' })
     expect(fetcher).not.toHaveBeenCalled()
+  })
+})
+
+describe('restricted Hugging Face MCP bridge through LM Studio', () => {
+  it('uses only the public model_search tool and streams real MCP events', async () => {
+    const fetcher = jest.fn().mockResolvedValue(
+      streamResponse([
+        'event: chat.start\\n',
+        'data: {"type":"chat.start","model_instance_id":"local-model"}\\n\\n',
+        'event: tool_call.start\\n',
+        'data: {"type":"tool_call.start","tool":"model_search","provider_info":{"type":"ephemeral_mcp","server_label":"huggingface"}}\\n\\n',
+        'event: tool_call.success\\n',
+        'data: {"type":"tool_call.success","tool":"model_search","output":"public model results","provider_info":{"type":"ephemeral_mcp","server_label":"huggingface"}}\\n\\n',
+        'event: message.delta\\n',
+        'data: {"type":"message.delta","content":"Found public models."}\\n\\n',
+        'event: chat.end\\n',
+        'data: {"type":"chat.end","result":{"output":[]}}\\n\\n',
+      ])
+    )
+    const events: string[] = []
+
+    await streamHuggingFaceMcpSearch(
+      { provider: 'lm-studio', apiToken: 'temporary-token' },
+      'local-model',
+      'small multilingual text models',
+      (event) => events.push(event.type),
+      fetcher
+    )
+
+    expect(events).toEqual([
+      'chat.start',
+      'tool_call.start',
+      'tool_call.success',
+      'message.delta',
+      'chat.end',
+    ])
+    const request = fetcher.mock.calls[0][1]
+    const body = JSON.parse(request.body as string)
+    expect(fetcher.mock.calls[0][0]).toBe('http://127.0.0.1:1234/api/v1/chat')
+    expect(body.store).toBe(false)
+    expect(body.integrations).toEqual([
+      {
+        type: 'ephemeral_mcp',
+        server_label: 'huggingface',
+        server_url: 'https://huggingface.co/mcp',
+        allowed_tools: ['model_search'],
+      },
+    ])
+    expect(request.credentials).toBe('omit')
+    expect(request.headers.Authorization).toBe('Bearer temporary-token')
+  })
+
+  it('requires LM Studio and a bounded search query', async () => {
+    const fetcher = jest.fn()
+    await expect(
+      streamHuggingFaceMcpSearch(
+        { provider: 'ollama' },
+        'model',
+        'search',
+        jest.fn(),
+        fetcher
+      )
+    ).rejects.toMatchObject({ code: 'request_failed' })
+    await expect(
+      streamHuggingFaceMcpSearch(
+        { provider: 'lm-studio' },
+        'model',
+        'x'.repeat(201),
+        jest.fn(),
+        fetcher
+      )
+    ).rejects.toMatchObject({ code: 'request_failed' })
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('reports MCP connection errors emitted by LM Studio to the event consumer', async () => {
+    const fetcher = jest.fn().mockResolvedValue(
+      streamResponse([
+        'event: error\\n',
+        'data: {"type":"error","error":{"type":"mcp_connection_error","message":"MCP server unavailable"}}\\n\\n',
+        'event: chat.end\\n',
+        'data: {"type":"chat.end","result":{"output":[]}}\\n\\n',
+      ])
+    )
+    const errors: string[] = []
+
+    await streamHuggingFaceMcpSearch(
+      { provider: 'lm-studio' },
+      'local-model',
+      'vision language models',
+      (event) => {
+        if (event.type === 'error') errors.push(event.error?.message ?? '')
+      },
+      fetcher
+    )
+    expect(errors).toEqual(['MCP server unavailable'])
   })
 })

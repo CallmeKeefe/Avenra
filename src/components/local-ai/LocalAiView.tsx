@@ -134,7 +134,7 @@ export default function LocalAiView() {
         lmSetup: 'Buka tab Developer, aktifkan server lokal, lalu aktifkan CORS untuk origin Avenra jika browser memblokir permintaan.',
         docs: 'Dokumentasi resmi',
         back: 'Kembali ke Model Library',
-        capability: 'Yang diverifikasi di halaman ini: daftar model dan inferensi teks streaming. Kemampuan vision, audio, tool calling, dan reasoning tidak diasumsikan.',
+        capability: 'Yang diimplementasikan di halaman ini: daftar model, unduhan melalui runtime dengan persetujuan, dan inferensi teks streaming. Pencarian MCP Hugging Face terbatas tersedia melalui LM Studio. Kemampuan vision, audio, dan tool calling lainnya tidak diasumsikan.',
         failed: 'Koneksi gagal. Pastikan runtime berjalan dan pengaturan CORS mengizinkan origin Avenra.',
       }
     : {
@@ -198,7 +198,7 @@ export default function LocalAiView() {
         lmSetup: 'Open the Developer tab, start the local server, and enable CORS for Avenra’s origin if the browser blocks requests.',
         docs: 'Official documentation',
         back: 'Back to Model Library',
-        capability: 'Implemented here: model listing, user-approved runtime downloads, and streaming text inference. Real runtime behaviour varies; vision, audio, tool calling, and reasoning capabilities are not assumed.',
+        capability: 'Implemented here: model listing, user-approved runtime downloads, streaming text inference, and a restricted Hugging Face MCP model search through LM Studio. Other vision, audio, and tool-calling capabilities are not assumed.',
         failed: 'Connection failed. Make sure the runtime is running and its CORS settings allow Avenra’s origin.',
       }
 

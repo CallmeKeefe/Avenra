@@ -565,6 +565,13 @@ describe('POST /api/companion', () => {
     expect(mockStreamTextCalls).toHaveLength(0)
   })
 
+  it('rejects same-site Fetch Metadata when Origin is absent', async () => {
+    const response = await post(freshHandler(), chat(), { 'sec-fetch-site': 'same-site' })
+    expect(response.status).toBe(403)
+    expect(await response.json()).toEqual({ error: 'invalid_request' })
+    expect(mockStreamTextCalls).toHaveLength(0)
+  })
+
   it('returns Retry-After when the Companion rate limit is exhausted', async () => {
     const handler = createCompanionPost({
       limiter: createRateLimiter({ limit: 1, windowMs: 60_000 }),

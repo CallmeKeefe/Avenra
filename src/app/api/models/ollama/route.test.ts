@@ -15,7 +15,7 @@ describe('GET /api/models/ollama', () => {
         { slug: 'gemma4:31b', display_name: 'Gemma 4', visibility: 'list', supported_in_api: true, context_window: 262144, input_modalities: ['text', 'image'], supported_reasoning_levels: [{ effort: 'medium' }], experimental_supported_tools: [] },
         { slug: 'hidden-model', visibility: 'hide', supported_in_api: false },
       ],
-    }))))
+    })))
 
     const response = await GET()
     const body = await response.json()

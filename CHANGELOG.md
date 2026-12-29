@@ -1,3 +1,11 @@
+## 2026-12-29 — Connector and local-AI foundation (integration branch; runtime verification pending)
+
+- Ported loopback-only Ollama and LM Studio adapters for installed-model discovery, streaming text inference, and explicit user-approved model downloads.
+- Added a local inference playground and explicit user-selected Markdown/plain-text context; selected text is sent only to the chosen local runtime when the learner starts inference.
+- Added read-only public GitHub metadata and README lookup, five first-party learning skills, two static first-party plugin bundles, and a restricted Hugging Face model-search MCP bridge delegated to LM Studio.
+- Added connector, local AI, MCP, skills, plugin documentation and automated tests. The current integration branch must pass CI after porting onto the latest main baseline.
+- Real Ollama/LM Studio runtime, browser CORS/local-network permissions, model download, LM Studio 0.4+ MCP execution, device behavior, and security review remain unverified. This is not a generic MCP host, OAuth connector suite, private GitHub integration, or third-party plugin marketplace.
+
 ## 2026-12-29 — Dare to Start action-first Companion guidance
 
 - Added the accepted D-021 action-first coaching principles to the server-side Companion prompt.

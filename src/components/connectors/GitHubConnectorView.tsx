@@ -83,6 +83,7 @@ export default function GitHubConnectorView() {
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Badge variant="sand" size="sm">{copy.publicOnly}</Badge>
             <Badge variant="outline" size="sm">{plugin?.name ?? (id ? 'Fitur bawaan' : 'Built-in feature')}</Badge>
+            <Badge variant="outline" size="sm">{id ? 'Pratinjau · API langsung belum diverifikasi' : 'Preview · live API unverified'}</Badge>
           </div>
         </PageHeader>
 

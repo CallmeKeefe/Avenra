@@ -224,3 +224,5 @@ After each meaningful work session, record what changed, the commit, tests actua
 - The app's metadata now declares the production URL as its canonical metadata base.
 - This documentation pass does not make the application production-ready. No Gemini Live or Firebase runtime was implemented or tested in this pass. The exact production deployment still requires end-to-end browser QA and deployment-SHA verification.
 - AI-assisted audit/documentation work is recorded in `AI_USAGE.md`.
+
+- Competition checklist cross-checked against the current official organiser/Devpost pages on 2026-12-29. Removed the stale fixed 24-point workshop-bonus maximum; current official page lists 7 confirmed workshops and 3 points per team per qualifying workshop. Prior-work disclosure and the ineligible substantially-identical prior-hackathon rule are now explicit.

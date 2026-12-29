@@ -19,7 +19,6 @@ const dmSerifDisplay = DM_Serif_Display({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://avenra-learn.vercel.app'),
-  alternates: { canonical: '/' },
   title: {
     default: 'Avenra — Think independently. Learn deeply.',
     template: '%s · Avenra',
@@ -30,7 +29,6 @@ export const metadata: Metadata = {
   keywords: ['student learning', 'independent thinking', 'critical thinking', 'evidence literacy', 'media literacy', 'metacognition', 'reasoning'],
   authors: [{ name: 'Avenra Team' }],
   openGraph: {
-    url: 'https://avenra-learn.vercel.app',
     title: 'Avenra — Think independently. Learn deeply.',
     description:
       'A student learning environment for independent reasoning, evidence literacy, media intelligence, and metacognition.',

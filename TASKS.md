@@ -227,3 +227,10 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Do not integrate or enable Gemini Live in the current minor-facing Avenra product unless Google provides written authorization or an applicable contractual exception. Current Gemini API terms require API users to be 18+ and prohibit use in applications directed to or likely to be accessed by under-18s; Google Cloud Generative AI service terms contain a corresponding end-user age restriction.
 - [ ] P0 — If real-time multimodal AI remains in scope, complete a provider terms, age-eligibility, privacy/retention, regional, and pricing review before selecting an alternative. Do not assume parental consent or paid billing overrides provider terms.
 - [x] Keep the existing Live capture/preview feature accurately labelled; do not claim Gemini Live, AI transcription, or media understanding.
+
+
+- **Production deployment note (2026-12-29):** the Vercel production alias currently points to a deployment four commits behind GitHub `main`. The latest main commit passed GitHub CI, but Vercel's deployment check failed due to an account build-rate limit. The live URL is reachable but is not yet verified as the latest source. See [release readiness audit](docs/RELEASE_READINESS_AUDIT.md).
+
+- [ ] P0 — Resolve the Vercel production build-rate-limit through the normal account quota process; do not bypass limits or upgrade billing without owner approval.
+- [ ] P0 — Deploy the exact current GitHub main SHA `8e1796397da6bda1cf4e110c13ee291fadc05fcb` to production, verify the deployment commit, then repeat route and browser end-to-end smoke tests.
+- [ ] P0 — Retrieve the correct Firebase Web App config through the authorized project owner/MCP path and implement optional auth only after confirming current project configuration, rules, and guest-first acceptance tests.

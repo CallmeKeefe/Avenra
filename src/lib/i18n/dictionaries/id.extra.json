@@ -568,17 +568,20 @@
     },
     "transfer": {
       "eyebrow": "Transfer",
-      "title": "Coba di konteks lain",
+      "title": "Ubah pembelajaran menjadi tindakan",
       "optional": "Opsional",
       "promptLabel": "Pertanyaan Avenra",
       "promptNote": "Panduan tertulis — bukan buatan AI.",
-      "promptClaim": "Bayangkan Anda menemukan klaim serupa di mata pelajaran atau situasi lain. Apa yang pertama kali Anda periksa sebelum menerimanya?",
-      "promptTopic": "Bayangkan seorang teman membawa pertanyaan serupa dalam situasi lain. Bagaimana Anda akan menelusurinya, dan apa yang pertama kali Anda periksa?",
-      "promptDefault": "Pikirkan mata pelajaran atau situasi lain tempat cara berpikir ini dapat membantu. Apa yang akan Anda lakukan dengan cara yang sama, dan apa yang akan Anda periksa lebih dulu?",
-      "responseLabel": "Jawaban Anda",
-      "responseEmpty": "Belum dijawab — ini opsional.",
-      "action": "Jawab di Refleksi",
-      "opportunitiesLabel": "Tempat saya dapat menerapkannya"
+      "promptClaim": "Apa satu langkah kecil dan aman yang dapat Anda lakukan untuk memeriksa atau menerapkan klaim ini dalam situasi nyata?",
+      "promptTopic": "Apa satu langkah kecil dan aman untuk menggunakan hal yang Anda pelajari tentang topik ini?",
+      "promptDefault": "Apa satu langkah kecil dan aman untuk menggunakan cara berpikir ini di luar Avenra?",
+      "responseLabel": "Langkah berikutnya",
+      "responseEmpty": "Belum ada langkah yang dicatat — opsional. Anda boleh melewatinya atau memilih langkah yang lebih kecil.",
+      "action": "Tambahkan langkah berikutnya",
+      "opportunitiesLabel": "Di mana atau kapan saya dapat mencobanya",
+      "safetyCheckLabel": "Pemeriksaan keamanan dan rasa hormat",
+      "outcomeLabel": "Apa yang terjadi",
+      "adjustmentLabel": "Apa yang akan saya sesuaikan lain kali"
     },
     "companion": {
       "eyebrow": "Pendampingan AI",

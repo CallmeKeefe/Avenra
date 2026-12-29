@@ -16,6 +16,7 @@ type WorkerMessage = {
   samplingRate?: number
   progress?: { status?: string; progress?: number; file?: string }
   modelId?: string
+  device?: string
 }
 type SpeechWorker = Worker
 

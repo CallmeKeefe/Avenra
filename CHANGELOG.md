@@ -2,7 +2,7 @@
 
 ## 2026-12-29 — Connector and local-AI foundation (feature branch; verification pending)
 
-- Added browser-direct, loopback-only Ollama and LM Studio adapters for installed-model discovery and streaming text inference.
+- Added browser-direct, loopback-only Ollama and LM Studio adapters for installed-model discovery, streaming text inference, and user-approved model downloads (Ollama pull; LM Studio catalogue and Hugging Face repository downloads).
 - Added a local inference playground and explicit user-selected Markdown/plain-text context. File content is kept in page memory and sent only to the selected local runtime when the learner runs inference.
 - Added a read-only public GitHub repository connector for metadata and README text; no OAuth, token, or private-repository access.
 - Added five versioned first-party learning skills and two statically registered first-party plugin bundles.

@@ -65,7 +65,7 @@ function runTransaction<T>(
 ): Promise<T> {
   return openDatabase().then((database) => new Promise<T>((resolve, reject) => {
     const transaction = database.transaction(SESSION_STORE, mode)
-    let result: T
+    let result = undefined as T
 
     transaction.oncomplete = () => resolve(result)
     transaction.onerror = () => reject(transaction.error ?? new Error('Local session storage transaction failed'))

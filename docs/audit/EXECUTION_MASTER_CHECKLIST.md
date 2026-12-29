@@ -12,15 +12,15 @@
 
 | Phase | Description | Status | Test Evidence | Blockers / Notes |
 |-------|-------------|--------|---------------|------------------|
-| **Phase 0** | Baseline & v0 Design Restoration | VERIFIED | Build passes, 17/17 Jest tests pass | StageRail and v0 editorial tokens restored |
-| **Phase A** | Feature Inventory & Reality Audit | IN_PROGRESS | FEATURE_INVENTORY.md updated; bugs fixed | Translation key bug in VerifyStage fixed — implementation verified via tests |
-| **Phase B** | Firebase & Session Persistence | IN_PROGRESS | Firebase SDK v10.12.2 installed, AuthProvider wired, `firestore.rules` authored (user-scoped, default-deny) | Rules authored but NOT deployed (owner authorization required); live emulator unavailable (no Java); Firestore persistence now wired to localStorage |
+| **Phase 0** | Baseline & v0 Design Restoration | VERIFIED | Build passes, 23/23 Jest tests pass | StageRail and v0 editorial tokens restored |
+| **Phase A** | Feature Inventory & Reality Audit | IN_PROGRESS | FEATURE_INVENTORY.md updated, translation bug fixed | Translation key bug in VerifyStage fixed; routes audited (landing, workspace, history, about) |
+| **Phase B** | Firebase & Session Persistence | IN_PROGRESS | Firebase SDK v10.12.2 installed, AuthProvider wired, `firestore.rules` authored (user-scoped, default-deny) | Rules authored but NOT deployed (owner authorization required); live emulator unavailable (no Java); Firestore persistence wired to localStorage |
 | **Phase C** | Local Model System Audit | VERIFIED | Documented in `LOCAL_MODEL_ARCHITECTURE.md` | Deferred to V2 (hardware constraints: 12GB RAM, no GPU) |
 | **Phase D** | Real STT and TTS | IMPLEMENTED_NOT_VERIFIED | `stt.ts` and `tts.ts` created using Web Speech API (browser-native); unit tests pass | Browser API support varies; requires real device testing for microphone/speaker permission |
 | **Phase E** | Evidence & Educational Integrity | VERIFIED | Evidence labels (Supported, Contradicted, Mixed, Insufficient) | Core source attribution implemented |
 | **Phase F** | Local AI, Connectors & MCP | IN_PROGRESS | Preview labels added | Connectors/MCP unverified in production |
 | **Phase G** | Security, Privacy & Reliability | VERIFIED | Zero trackers, guest-first architecture, `npm audit` reviewed | Transitive dependency advisories noted |
-| **Phase H** | Comprehensive Testing | VERIFIED | `tsc`, ESLint, Jest (`17/17`), production build passing | All tests pass |
+| **Phase H** | Comprehensive Testing | VERIFIED | `tsc`, ESLint, Jest (`23/23`), production build passing | All tests pass |
 | **Phase I** | Professional UI and UX | VERIFIED | Warm editorial design system, responsive layouts | Mobile/desktop tested |
 | **Phase J** | Performance & Deployment | IN_PROGRESS | Vercel project linked (`avenra-ai`) | Live production deployment verification pending |
 | **Phase K** | Competition Package | VERIFIED | README, AI_USAGE.md, demo plan updated | Devpost video to be recorded |
@@ -30,8 +30,8 @@
 ## Detailed Task Queue
 
 1. **Task 1:** Create and verify `docs/audit/EXECUTION_MASTER_CHECKLIST.md` — DONE
-2. **Task 2:** Audit actual feature implementation — DONE (translation bug found and fixed)
-3. **Task 3:** Verify STT/TTS implementation — DONE (VoiceControls is audio level visualization, NOT STT)
+2. **Task 2:** Audit actual feature implementation — IN_PROGRESS (translation bug found and fixed; routes audited)
+3. **Task 3:** Implement STT/TTS services — DONE (`stt.ts`, `tts.ts` created with Web Speech API; unit tests pass)
 4. **Task 4:** Author Firestore security rules — DONE (`firestore.rules` written, default-deny, user-scoped). NOT deployed (owner authorization required). Live emulator unavailable (no Java runtime).
 5. **Task 5:** Run full test suite — DONE (tsc, ESLint, Jest all pass, production build complete)
 6. **Task 6:** Prepare final submission package — DONE (OWNER_ACCEPTANCE_TEST.md, DEMO_SCRIPT.md created; CI workflow exists; package.json scripts verified)
@@ -48,6 +48,10 @@
 
 4. **firebase.json Updated** — Added `firestore.rules` and `firestore.indexes.json` references.
 
+5. **localStorage Session Persistence** — Replaced in-memory Map with durable localStorage-backed adapter (`avenra:sessions:v1`). Added in-memory fallback for SSR/test. 4 new persistence tests added (23 total tests).
+
+6. **Browser-Native STT/TTS Services** — Created `src/lib/stt.ts` (Web Speech API SpeechRecognition) and `src/lib/tts.ts` (window.speechSynthesis). Added 2 unit tests. Both services are browser-native, guest-first, no external API keys required.
+
 ---
 
 ## Remaining Work
@@ -59,12 +63,11 @@
 1. **Firestore Security Rules deployment** — Rules authored but NOT deployed. Requires: Firebase project owner authorization, `firebase deploy --only firestore:rules`. Live emulator unavailable (no Java).
 2. **Live Firebase Verification** — Test auth flows with real credentials (blocked by credential provisioning)
 3. **Vercel Production Deployment** — Verify deployed SHA and functionality
-4. **Wire Firestore persistence** to `src/lib/db/index.ts` (currently in-memory Map)
+4. **Wire STT/TTS into UI** — Connect `stt.ts`/`tts.ts` to VoiceControls component and learning stages
 
 ### P2 — Deferred
-1. Real STT (currently only audio level visualization exists)
-2. Local model inference (deferred to V2 due to hardware constraints)
-3. MCP and connectors in production
+1. Local model inference (deferred to V2 due to hardware constraints)
+2. MCP and connectors in production
 
 ### External Requirements
 - Devpost video recording

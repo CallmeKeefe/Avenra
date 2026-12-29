@@ -47,7 +47,7 @@ Avenra does not mirror either public catalogue into a user database. Vercel's se
 
 ## Verification status
 
-Automated tests cover the Hugging Face cursor route and validation, Ollama Cloud catalogue response filtering and upstream failures, Ollama Library search bounds and HTML card parsing, plus the existing application suites. GitHub Actions CI passed on PR head bf67e6096557d1c3090f3db335657b6cf77880d6: lint, TypeScript typecheck, 12 test suites / 183 tests, and the Next.js production build.
+Automated tests cover the Hugging Face cursor route and validation, Ollama Cloud catalogue response filtering and upstream failures, Ollama Library search bounds and HTML card parsing, plus the existing application suites. GitHub Actions CI passed on code head c3553d9d50c1762cbfda9831602f0dde4cd0b05e: lint, TypeScript typecheck, all 15 test suites / 194 tests (including all three new catalogue route test files), and the Next.js production build.
 
 These checks do not substitute for manual verification on real browsers/devices. Before calling the model feature fully production-ready, verify:
 - a compatible Hugging Face model download, CPU inference, WebGPU inference where available, cache/reload behavior, and an unsupported/gated model error;

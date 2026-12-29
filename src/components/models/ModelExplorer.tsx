@@ -8,7 +8,7 @@ import { Button } from '@/components/Button'
 import { Input } from '@/components/Input'
 import { Notice } from '@/components/Notice'
 
-type Source = 'huggingface' | 'ollama'
+type Source = 'huggingface' | 'ollama-library' | 'ollama-cloud'
 type Capability = 'chat' | 'vision' | 'audio' | 'reasoning' | 'tools' | 'code' | 'embedding' | 'stt' | 'tts'
 type SizeBand = 'all' | 'under4' | '4to12' | 'over12'
 
@@ -46,6 +46,21 @@ type ModelRecord = {
   license?: string
   contextWindow?: number | null
   browserCompatible?: boolean
+  url: string
+  updatedLabel?: string | null
+  tagCount?: number | null
+  parameterSizes?: string[]
+}
+
+type OllamaLibrarySearchModel = {
+  id: string
+  updatedLabel: string | null
+  updatedTitle: string | null
+  capabilities: string[]
+  description: string
+  downloads: number | null
+  tagCount: number | null
+  parameterSizes: string[]
   url: string
 }
 
@@ -132,6 +147,7 @@ export default function ModelExplorer() {
   const [error, setError] = useState('')
   const [hardwareConsent, setHardwareConsent] = useState(false)
   const [hardware, setHardware] = useState<{ cores: number | null; memoryGb: number | null } | null>(null)
+  const [catalogNote, setCatalogNote] = useState('')
   const [runtime, setRuntime] = useState<'wasm' | 'webgpu'>('wasm')
   const [workerStatus, setWorkerStatus] = useState('Initializing browser runtime…')
   const [workerError, setWorkerError] = useState('')
@@ -146,8 +162,40 @@ export default function ModelExplorer() {
     setStatus('loading')
     setError('')
     setModels([])
+    setCatalogNote('')
     try {
-      if (source === 'ollama') {
+      if (source === 'ollama-library') {
+        const params = new URLSearchParams()
+        if (query.trim()) params.set('search', query.trim())
+        const response = await fetch(`/api/models/ollama-library?${params.toString()}`, { headers: { Accept: 'application/json' }, credentials: 'same-origin', cache: 'no-store' })
+        if (!response.ok) {
+          const body = await response.json().catch(() => null) as { error?: string } | null
+          throw new Error(body?.error || `Ollama Library search failed (HTTP ${response.status}).`)
+        }
+        const payload = await response.json() as { models?: OllamaLibrarySearchModel[]; hasMore?: boolean }
+        if (!Array.isArray(payload.models)) throw new Error('Ollama Library returned an unexpected search response.')
+        setModels(payload.models.map((model) => ({
+          id: model.id,
+          source: 'ollama-library' as const,
+          capabilities: model.capabilities.flatMap((item): Capability[] => {
+            if (item === 'vision') return ['vision']
+            if (item === 'tools') return ['tools']
+            if (item === 'thinking') return ['reasoning']
+            if (item === 'embedding') return ['embedding']
+            if (item === 'audio') return ['audio']
+            return []
+          }),
+          sizeBytes: null,
+          downloads: model.downloads ?? undefined,
+          updatedLabel: model.updatedLabel,
+          tagCount: model.tagCount,
+          parameterSizes: model.parameterSizes,
+          pipeline: 'Ollama Library',
+          url: model.url,
+        })))
+        setHasNext(false)
+        if (payload.hasMore) setCatalogNote('Ollama reports additional results beyond this page. Refine your search to discover more model families, or open the official Library search.')
+      } else if (source === 'ollama-cloud') {
         const response = await fetch('/api/models/ollama', {
           headers: { Accept: 'application/json' },
           credentials: 'same-origin',
@@ -163,7 +211,7 @@ export default function ModelExplorer() {
           .filter((model) => typeof model.id === 'string' && (!query.trim() || model.id.toLowerCase().includes(query.trim().toLowerCase())))
           .map((model) => ({
             id: model.id,
-            source: 'ollama' as const,
+            source: 'ollama-cloud' as const,
             capabilities: capabilitiesForOllama(model),
             sizeBytes: null,
             updated: model.created ? new Date(model.created * 1000).toISOString() : undefined,
@@ -303,7 +351,8 @@ export default function ModelExplorer() {
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Source</span>
             <FilterButton active={source === 'huggingface'} onClick={() => { setSource('huggingface'); setPage(0) }}>Hugging Face Hub</FilterButton>
-            <FilterButton active={source === 'ollama'} onClick={() => { setSource('ollama'); setPage(0) }}>Ollama Cloud catalogue</FilterButton>
+            <FilterButton active={source === 'ollama-library'} onClick={() => { setSource('ollama-library'); setPage(0) }}>Ollama Library</FilterButton>
+            <FilterButton active={source === 'ollama-cloud'} onClick={() => { setSource('ollama-cloud'); setPage(0) }}>Ollama Cloud API</FilterButton>
           </div>
         </section>
 
@@ -312,6 +361,7 @@ export default function ModelExplorer() {
           <Button variant="secondary" onClick={() => { setQuery(''); setCapability('all'); setSize('all'); setSource('huggingface'); setPage(0) }}>Reset filters</Button>
         </section>
         {error && <Notice tone="warning" className="mt-4" title="Catalogue request failed">{error}</Notice>}
+        {catalogNote && <Notice tone="info" className="mt-4" title="More Ollama results are available">{catalogNote} <a className="underline" href={`https://ollama.com/search?q=${encodeURIComponent(query)}`} target="_blank" rel="noreferrer">Open Ollama search</a></Notice>}
         {status === 'loading' && <p className="py-10 text-center text-sm text-muted-foreground">Fetching public model metadata…</p>}
         {status === 'ready' && <div className="mt-4 grid gap-3">
           {filtered.map((model) => <article key={model.id} className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
@@ -324,13 +374,13 @@ export default function ModelExplorer() {
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
                 <a href={model.url} target="_blank" rel="noreferrer" className="text-sm font-medium text-accent-strong underline">Model details ↗</a>
-                {model.source === 'ollama' ? <Link href={`/models/local?model=${encodeURIComponent(model.id)}`} className="text-sm font-medium text-accent-strong underline">Prepare local install</Link> : model.browserCompatible ? <Button size="sm" disabled={workerBusy || installedModel === model.id} onClick={() => { setWorkerError(''); setAnswer(''); setWorkerBusy(true); setWorkerProgress('Starting model download…'); setWorkerStatus('Downloading and loading model…'); workerRef.current?.postMessage({ type: 'load', modelId: model.id, device: runtime }) }}>{installedModel === model.id ? 'Installed in this tab' : 'Download & install'}</Button> : <Link href="/models/local" className="text-sm font-medium text-accent-strong underline">See supported browser models</Link>}
+                {model.source !== 'huggingface' ? <Link href={`/models/local?model=${encodeURIComponent(model.id)}`} className="text-sm font-medium text-accent-strong underline">Try local pull</Link> : model.browserCompatible ? <Button size="sm" disabled={workerBusy || installedModel === model.id} onClick={() => { setWorkerError(''); setAnswer(''); setWorkerBusy(true); setWorkerProgress('Starting model download…'); setWorkerStatus('Downloading and loading model…'); workerRef.current?.postMessage({ type: 'load', modelId: model.id, device: runtime }) }}>{installedModel === model.id ? 'Installed in this tab' : 'Download & install'}</Button> : <Link href="/models/local" className="text-sm font-medium text-accent-strong underline">See supported browser models</Link>}
               </div>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               {model.source === 'huggingface'
                 ? `Downloads: ${typeof model.downloads === 'number' ? model.downloads.toLocaleString() : 'Unknown'} · Updated: ${model.updated ? new Date(model.updated).toLocaleDateString() : 'Unknown'}`
-                : `Provider: Ollama · Updated: ${model.updated ? new Date(model.updated).toLocaleDateString() : 'Unknown'}`}
+                : `Downloads: ${typeof model.downloads === 'number' ? model.downloads.toLocaleString() : 'Unknown'} · ${model.tagCount ? `${model.tagCount} tags` : 'Tag count unavailable'} · ${model.parameterSizes?.length ? `Variants: ${model.parameterSizes.join(', ')}` : 'Variants not reported'} · Updated: ${model.updatedLabel || 'Unknown'}`}
             </p>
           </article>)}
           {!filtered.length && <p className="rounded-xl border border-border p-6 text-sm text-muted-foreground">No models match these filters. Try another capability or size band.</p>}
@@ -369,7 +419,7 @@ export default function ModelExplorer() {
         </section>
 
         <Notice tone="info" className="mt-6" title="Model compatibility is runtime-specific">
-          Hugging Face search includes many formats and tasks; this web app's browser installer can run only compatible Transformers.js/ONNX models. The Ollama endpoint currently exposes its public API catalogue, not every community model page or every quantized tag. “Prepare local install” pre-fills the selected model ID in Local Model Hub; the local Ollama runtime must still confirm that the tag is pullable. No model weights are stored on Avenra or Vercel.
+          Hugging Face search includes many formats and tasks; the browser installer is enabled only for repositories declaring Transformers.js text-generation support. Ollama Library search reads its public model-search page (not a documented JSON API) and may return only the first result page; narrow your query to explore more. The Ollama Cloud API list is a separate catalogue. “Try local pull” pre-fills a model ID in Local Model Hub, where the local runtime determines whether that tag can be pulled. No model weights are stored on Avenra or Vercel.
         </Notice>
       </main>
     </AppShell>

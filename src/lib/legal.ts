@@ -51,16 +51,16 @@ const PRIVACY_EN: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privacy for students and minors',
       paragraphs: [
-        'Avenra is designed for middle- and high-school learners. It does not require an account and does not save learning sessions in an Avenra database in this version. However, Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
+        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not sent to Avenra's servers, synced, or backed up. Clearing browser site data or using private browsing may remove them. Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
       ],
     },
     {
       id: 'your-choices',
       heading: 'Your choices and controls',
       bullets: [
-        'Review what is stored in Settings → Privacy & data, including a live count of in-tab sessions.',
-        'Export in-tab sessions as a JSON file; the file is created in your browser and never uploaded.',
-        'Clear all in-tab sessions at any time; reloading the page also clears them.',
+        'Review what is stored in Settings → Privacy & data, including a live count of sessions saved on this device.',
+        'Export sessions saved on this device as a JSON file; the file is created in your browser and never uploaded.',
+        'Clear all locally saved sessions at any time. Reloading the page does not clear them.',
         'Clear language, theme and motion preferences by clearing site data in your browser.',
         'Deny or revoke camera, microphone or screen-sharing permission in your browser at any time.',
       ],
@@ -69,14 +69,14 @@ const PRIVACY_EN: LegalDocument = {
       id: 'security',
       heading: 'Security',
       paragraphs: [
-        'Because sessions stay in the tab’s memory, security depends on your device and browser. Avoid entering sensitive personal information. Avenra cannot protect information you paste into a device that other people can access.',
+        'Sessions stay in this browser profile on this device. Anyone with access to the same browser profile or device may be able to access them. Avoid entering sensitive personal information and clear or export your sessions before sharing the device.',
       ],
     },
     {
       id: 'changes',
       heading: 'Changes to this policy',
       paragraphs: [
-        'This policy must be reviewed whenever data-handling behavior changes. Storage technology (D-006), accounts, and persistent storage remain unapproved. The Companion route is implemented, but successful live production generation and the deployed provider’s current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
+        'This policy must be reviewed whenever data-handling behavior changes. D-006 approves browser-local IndexedDB for learning sessions only. Accounts, server-side storage, and sync remain unapproved under D-018. The Companion route is implemented, but successful live production generation and the deployed provider’s current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
       ],
     },
   ],
@@ -194,7 +194,7 @@ const TERMS_EN: LegalDocument = {
       id: 'availability',
       heading: 'Availability and changes',
       paragraphs: [
-        'The prototype is provided as is. Sessions are temporary and disappear when the page reloads. Features may change, pause, or be unavailable at any time. Live capture tools depend on your browser, device and permission settings.',
+        'The prototype is provided as is. Learning sessions persist locally in this browser profile on this device; clearing browser site data or using private browsing may make them unavailable. Features may change, pause, or be unavailable at any time. Live capture tools depend on your browser, device and permission settings.',
       ],
     },
     {
@@ -208,7 +208,7 @@ const TERMS_EN: LegalDocument = {
       id: 'privacy',
       heading: 'Privacy',
       paragraphs: [
-        'The Privacy Policy explains the current data flow. Learning sessions stay in tab memory and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra’s server and the configured external AI provider.',
+        'The Privacy Policy explains the current data flow. Learning sessions stay in browser IndexedDB on this device and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra’s server and the configured external AI provider.',
       ],
     },
     {

@@ -22,8 +22,14 @@
 - Avenra does not directly fetch or store model weights, manage model files, update, or delete models. It sends a user-approved download request to the selected local runtime.
 - Hugging Face Hub search is not implemented. A user can provide an exact Hugging Face repository URL to LM Studio's local download API; the runtime handles the download. Not every Hugging Face repository or file format is compatible.
 - Vision, image understanding, audio, STT, TTS, tool calling, structured outputs, and model-specific reasoning controls are not inferred from a model name and are not tested by this text-only adapter.
-- MCP server discovery or execution is not part of this local runtime adapter.
+- Generic MCP server discovery and arbitrary MCP execution are not implemented. One fixed Hugging Face model_search MCP tool is available through LM Studio 0.4.0+.
 - No model or conversation settings are persisted.
+
+## Restricted MCP model search
+
+When LM Studio 0.4.0+ is selected, Avenra exposes a separate Hugging Face model-search panel. It uses LM Studio's ephemeral MCP integration with the fixed server `https://huggingface.co/mcp` and the single allowlisted tool `model_search`. The learner supplies the query and presses Search. The query is sent to Hugging Face by LM Studio; no local file, session history, private account data, or Hugging Face token is included. LM Studio Server Settings must have **Allow per-request MCPs** enabled. This is a delegated, read-only MCP bridge, not a generic Avenra MCP host.
+
+Official reference: [LM Studio MCP via API](https://lmstudio.ai/docs/developer/core/mcp).
 
 ## Setup
 
@@ -93,6 +99,7 @@ The developer's reported machine (Intel Core i3-2100, 12 GB RAM, no dedicated GP
 | LM Studio streaming text inference | Implemented in code | Test against an installed local LM Studio model |
 | Ollama model pull | Implemented in code | Test a user-approved pull against a local Ollama server |
 | LM Studio catalogue/Hugging Face download | Implemented in code | Test a user-approved download and status polling against LM Studio 0.4+ |
+| Restricted Hugging Face MCP model search | Implemented in code | Verify against LM Studio 0.4+ and the real public Hugging Face MCP server |
 | Main Companion provider switch | Not implemented | Consent, privacy review, model adapter integration, full E2E |
 | Hugging Face Hub search | Not implemented | Direct exact-repository download is supported through LM Studio; Hub search and model metadata browsing remain separate work |
 | MCP | Not implemented | Separate MCP host/client architecture and security review |

@@ -142,7 +142,7 @@ describe('LearningSession State Machine', () => {
   });
 });
 
-describe('Temporary in-memory session adapter', () => {
+describe('Device-local session repository', () => {
   beforeEach(async () => {
     await clearAllSessions();
   });
@@ -191,6 +191,15 @@ describe('Temporary in-memory session adapter', () => {
     await deleteSession(created.id);
 
     expect(await getSession(created.id)).toBeUndefined();
+    expect(await getAllSessions()).toHaveLength(0);
+  });
+
+  it('clears every saved session', async () => {
+    await createSession({ topic: 'First inquiry' });
+    await createSession({ topic: 'Second inquiry' });
+
+    await clearAllSessions();
+
     expect(await getAllSessions()).toHaveLength(0);
   });
 });

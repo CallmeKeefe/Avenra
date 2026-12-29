@@ -1,6 +1,6 @@
 # Avenra Local AI
 
-**Implementation status (2026-12-29):** An opt-in browser-side runtime adapter and a local inference test page are implemented on the feature branch. Ollama and LM Studio model discovery, streaming text inference, and user-approved runtime downloads are implemented in code. GitHub Actions passed ESLint, TypeScript, 222 Jest tests across 15 suites, and the production build. Real runtime execution has not yet been verified against installed runtimes.
+**Implementation status (2026-12-29):** An opt-in browser-side runtime adapter and a local inference test page are implemented on the feature branch. Ollama and LM Studio model discovery, streaming text inference, and user-approved runtime downloads are implemented in code. GitHub Actions passed ESLint, TypeScript, 225 Jest tests across 15 suites, and the production build. Real runtime execution has not yet been verified against installed runtimes.
 
 ## What is implemented
 

@@ -146,3 +146,20 @@ The release gate is passed only when the critical user journey and exact deploye
 - **Vercel production:** The current production deployment is `dpl_2sBYtKuC8PvUDcu6UxtRU44BZHP6`, commit `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`, while main is `8e1796397da6bda1cf4e110c13ee291fadc05fcb`. Deployment creation for main was blocked by Vercel's HTTP 402 deployment API limit (>100 deployments/day; retry after 24 hours). No billing change was made and no CLI sandbox was available. The production URL therefore still serves the older commit.
 - **Environment hygiene:** 33 Vercel environment-variable entries were inspected with decryption disabled. No Gemini or Firebase configuration keys were present. Legacy database, auth, and object-storage entries remain; repository searches found no direct code references to those variable names. They require owner review before removal or rotation; values were not accessed.
 - **Release implication:** The merged documentation and action-transfer code are on main but are not yet in the production deployment. Do not record a production release until the deployment SHA is verified and a post-deploy smoke test is completed.
+
+
+## Gemini Live policy and age-eligibility gate — 2026-12-29
+
+**Decision: do not integrate or enable Gemini Live in Avenra for its current intended audience unless Google provides explicit written authorization or a contract that permits this use.** Gemini Live is part of Google's Gemini API/Google AI developer services. The current Gemini API Additional Terms (effective March 23, 2026) require API users to be at least 18 and prohibit use as part of an application directed toward or likely to be accessed by people under 18. Avenra is intentionally designed for middle- and high-school students, including minors. The Google Cloud Service Specific Terms also prohibit end-user use of Generative AI Services in applications directed toward or likely to be accessed by under-18s. This is a direct product/terms conflict, not merely a missing API key.
+
+- Do not add a Gemini API key, token-minting route, Live SDK, WebSocket/WebRTC client, or Gemini model selector to this minor-facing product under the current terms.
+- Do not assume that an adult developer account, paid billing, parent/guardian consent, or a UI age toggle overrides the API Client age restriction. Obtain written confirmation from Google or an appropriate contractual exception before reconsidering.
+- Do not send student audio, video, screen content, prompts, or account data to Gemini API/AI Studio or Vertex AI as part of Avenra unless the relevant provider terms explicitly allow the intended minor-facing use.
+- Keep the existing Live page clearly described as browser media capture/preview only. It must not be represented as Gemini Live or AI-powered media understanding.
+- If real-time multimodal assistance remains a product requirement, evaluate another provider only after reviewing its current developer terms, end-user age restrictions, privacy/retention settings, supported regions, and pricing. Do not assume any provider is suitable by default.
+
+Sources checked on 2026-12-29:
+- Gemini API Additional Terms: https://ai.google.dev/gemini-api/terms (Age Requirements and Use Restrictions)
+- Google Cloud Service Specific Terms: https://cloud.google.com/terms/service-terms (Generative AI Services, Age Restrictions)
+
+This is a product compliance gate, not legal advice. Obtain qualified legal/privacy review for public student deployment.

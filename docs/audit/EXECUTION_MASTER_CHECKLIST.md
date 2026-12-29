@@ -13,10 +13,10 @@
 | Phase | Description | Status | Test Evidence | Blockers / Notes |
 |-------|-------------|--------|---------------|------------------|
 | **Phase 0** | Baseline & v0 Design Restoration | VERIFIED | Build passes, 17/17 Jest tests pass | StageRail and v0 editorial tokens restored |
-| **Phase A** | Feature Inventory & Reality Audit | VERIFIED | FEATURE_INVENTORY.md updated, bugs fixed | Translation key bug in VerifyStage fixed |
-| **Phase B** | Firebase & Session Persistence | IN_PROGRESS | Firebase SDK v10.12.2 installed, AuthProvider wired, `firestore.rules` authored (user-scoped, default-deny) | Rules authored but NOT deployed (owner authorization required); live emulator unavailable (no Java); Firestore persistence not yet wired to session storage |
+| **Phase A** | Feature Inventory & Reality Audit | IN_PROGRESS | FEATURE_INVENTORY.md updated; bugs fixed | Translation key bug in VerifyStage fixed — implementation verified via tests |
+| **Phase B** | Firebase & Session Persistence | IN_PROGRESS | Firebase SDK v10.12.2 installed, AuthProvider wired, `firestore.rules` authored (user-scoped, default-deny) | Rules authored but NOT deployed (owner authorization required); live emulator unavailable (no Java); Firestore persistence now wired to localStorage |
 | **Phase C** | Local Model System Audit | VERIFIED | Documented in `LOCAL_MODEL_ARCHITECTURE.md` | Deferred to V2 (hardware constraints: 12GB RAM, no GPU) |
-| **Phase D** | Real STT and TTS Audit | VERIFIED | VoiceControls.tsx verified as microphone capture only (NOT STT) | Needs Web Speech API / Whisper for real transcription |
+| **Phase D** | Real STT and TTS | IMPLEMENTED_NOT_VERIFIED | `stt.ts` and `tts.ts` created using Web Speech API (browser-native); unit tests pass | Browser API support varies; requires real device testing for microphone/speaker permission |
 | **Phase E** | Evidence & Educational Integrity | VERIFIED | Evidence labels (Supported, Contradicted, Mixed, Insufficient) | Core source attribution implemented |
 | **Phase F** | Local AI, Connectors & MCP | IN_PROGRESS | Preview labels added | Connectors/MCP unverified in production |
 | **Phase G** | Security, Privacy & Reliability | VERIFIED | Zero trackers, guest-first architecture, `npm audit` reviewed | Transitive dependency advisories noted |

@@ -116,7 +116,7 @@ async function main() {
     const topic = `IndexedDB persistence smoke ${Date.now()}`
     await persistencePage.locator('textarea').first().fill(topic)
     await persistencePage.locator('form').first().locator('button[type="submit"]').click()
-    await persistencePage.waitForURL(/\\/workspace\\/[^/]+$/, { timeout: 15_000 })
+    await persistencePage.waitForURL((url) => url.pathname.startsWith('/workspace/') && url.pathname !== '/workspace/new', { timeout: 15_000 })
     await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
     await persistencePage.getByText(topic, { exact: false }).waitFor({ state: 'visible', timeout: 15_000 })
 

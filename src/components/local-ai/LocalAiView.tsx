@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, CheckCircle2, CircleAlert, Cpu, ExternalLink, LoaderCircle, Play, PlugZap, Square } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, CircleAlert, Cpu, ExternalLink, LoaderCircle, Play, PlugZap, Search, Square } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Badge } from '@/components/Badge'
 import { Notice } from '@/components/Notice'
@@ -15,6 +15,8 @@ import {
   readLocalTextFile,
   type LocalTextDocument,
   streamLocalChat,
+  streamHuggingFaceMcpSearch,
+  type LmStudioMcpEvent,
   type LocalModel,
   type LocalModelProvider,
   type LocalModelDownloadProgress,
@@ -56,11 +58,18 @@ export default function LocalAiView() {
   const [answer, setAnswer] = useState('')
   const [generating, setGenerating] = useState(false)
   const [generationError, setGenerationError] = useState('')
+  const [mcpQuery, setMcpQuery] = useState('')
+  const [mcpResult, setMcpResult] = useState('')
+  const [mcpActivity, setMcpActivity] = useState<string[]>([])
+  const [mcpError, setMcpError] = useState('')
+  const [mcpSearching, setMcpSearching] = useState(false)
+  const mcpController = useRef<AbortController | null>(null)
   const controller = useRef<AbortController | null>(null)
 
   useEffect(() => () => {
     controller.current?.abort()
     downloadController.current?.abort()
+    mcpController.current?.abort()
   }, [])
 
   const copy = id
@@ -85,6 +94,17 @@ export default function LocalAiView() {
         chooseModel: 'Pilih model',
         noModels: 'Runtime merespons, tetapi belum ada model yang terdeteksi.',
         skillLabel: 'Keterampilan belajar',
+        mcpTitle: 'Pencarian model melalui MCP',
+        mcpLead: 'LM Studio 0.4.0+ menjalankan koneksi MCP ke Hugging Face. Avenra membatasi integrasi ini hanya pada alat model_search untuk metadata model publik. Query dikirim ke Hugging Face; jangan masukkan informasi pribadi. Aktifkan Allow per-request MCPs di pengaturan server LM Studio.',
+        mcpQueryLabel: 'Cari model publik',
+        mcpPlaceholder: 'model teks multibahasa kecil untuk perangkat RAM 12 GB',
+        mcpButton: 'Cari melalui MCP',
+        mcpSearching: 'Mencari…',
+        mcpResult: 'Hasil pencarian MCP',
+        mcpNoResult: 'Hasil akan muncul di sini.',
+        mcpActivity: 'Aktivitas alat MCP',
+        mcpDisabled: 'Pilih LM Studio, hubungkan runtime, dan pilih model terlebih dahulu.',
+        mcpDocs: 'Dokumentasi MCP LM Studio',
         downloadTitle: 'Pasang model ke runtime lokal',
         downloadHint: 'Ollama menerima ID model, misalnya qwen3:0.6b. LM Studio menerima publisher/model atau URL repositori Hugging Face yang tepat.',
         downloadInput: 'ID model atau URL Hugging Face',
@@ -138,6 +158,17 @@ export default function LocalAiView() {
         chooseModel: 'Choose a model',
         noModels: 'The runtime responded, but no models were detected.',
         skillLabel: 'Learning skill',
+        mcpTitle: 'Hugging Face model search via MCP',
+        mcpLead: 'LM Studio 0.4.0+ runs a real MCP connection to Hugging Face. Avenra restricts this integration to the model_search tool for public model metadata only. Your query is sent to Hugging Face; do not include private information. Enable Allow per-request MCPs in LM Studio Server Settings.',
+        mcpQueryLabel: 'Search public models',
+        mcpPlaceholder: 'small multilingual text models for a 12 GB RAM device',
+        mcpButton: 'Search via MCP',
+        mcpSearching: 'Searching…',
+        mcpResult: 'MCP search result',
+        mcpNoResult: 'The result will appear here.',
+        mcpActivity: 'MCP tool activity',
+        mcpDisabled: 'Select LM Studio, connect the runtime, and choose a model first.',
+        mcpDocs: 'LM Studio MCP documentation',
         downloadTitle: 'Install a model into the local runtime',
         downloadHint: 'Ollama accepts a model ID such as qwen3:0.6b. LM Studio accepts publisher/model or an exact Hugging Face repository URL.',
         downloadInput: 'Model ID or Hugging Face URL',
@@ -228,6 +259,50 @@ export default function LocalAiView() {
     }
   }
 
+  const searchHuggingFaceMcp = async () => {
+    if (provider !== 'lm-studio' || connection !== 'connected' || !selectedModel || mcpQuery.trim().length < 3) return
+    mcpController.current?.abort()
+    const nextController = new AbortController()
+    mcpController.current = nextController
+    setMcpSearching(true)
+    setMcpResult('')
+    setMcpActivity([])
+    setMcpError('')
+    try {
+      await streamHuggingFaceMcpSearch(
+        { provider: 'lm-studio', baseUrl, apiToken },
+        selectedModel,
+        mcpQuery,
+        (event: LmStudioMcpEvent) => {
+          if (event.type === 'message.delta' && event.content) {
+            setMcpResult((current) => current + event.content)
+          }
+          if (event.type === 'tool_call.start') {
+            setMcpActivity((current) => [...current, 'Started: ' + (event.tool || 'MCP tool')].slice(-8))
+          }
+          if (event.type === 'tool_call.success') {
+            setMcpActivity((current) => [...current, 'Completed: ' + (event.tool || 'MCP tool')].slice(-8))
+          }
+          if (event.type === 'tool_call.failure') {
+            setMcpActivity((current) => [...current, 'Failed: ' + (event.tool || 'MCP tool')].slice(-8))
+            setMcpError(event.reason || 'MCP tool call failed.')
+          }
+          if (event.type === 'error') {
+            setMcpError(event.error?.message || 'LM Studio reported an MCP error.')
+          }
+        },
+        fetch,
+        nextController.signal
+      )
+    } catch (error) {
+      if (error instanceof LocalAiError && error.code === 'cancelled') return
+      setMcpError(error instanceof Error ? error.message : copy.failed)
+    } finally {
+      if (mcpController.current === nextController) mcpController.current = null
+      setMcpSearching(false)
+    }
+  }
+
   const run = async () => {
     if (!selectedModel || !prompt.trim()) return
     controller.current?.abort()
@@ -284,6 +359,7 @@ export default function LocalAiView() {
 
   const changeProvider = (next: LocalModelProvider) => {
     controller.current?.abort()
+    mcpController.current?.abort()
     setProvider(next)
     setBaseUrl(DEFAULT_URL[next])
     setApiToken('')
@@ -295,6 +371,10 @@ export default function LocalAiView() {
     setGenerationError('')
     setDownloadProgress(null)
     setDownloadError('')
+    setMcpResult('')
+    setMcpActivity([])
+    setMcpError('')
+    setMcpQuery('')
     setDownloadReference('')
     setConfirmDownload(false)
   }
@@ -500,6 +580,57 @@ export default function LocalAiView() {
           ) : null}
           {downloadError ? <p className="mt-3 text-[12.5px] text-amber-700" role="alert">{copy.downloadFailed}: {downloadError}</p> : null}
         </section>
+
+        {provider === 'lm-studio' ? (
+          <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-mcp-heading">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 id="local-mcp-heading" className="font-serif text-[1.55rem] leading-tight text-foreground">{copy.mcpTitle}</h2>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">{copy.mcpLead}</p>
+              </div>
+              <Badge variant="outline" size="sm">MCP</Badge>
+            </div>
+            <div className="mt-4">
+              <label htmlFor="huggingface-mcp-query" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.mcpQueryLabel}</label>
+              <input
+                id="huggingface-mcp-query"
+                type="text"
+                value={mcpQuery}
+                onChange={(event) => setMcpQuery(event.target.value)}
+                maxLength={200}
+                placeholder={copy.mcpPlaceholder}
+                disabled={mcpSearching}
+                className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={searchHuggingFaceMcp}
+                disabled={connection !== 'connected' || !selectedModel || mcpQuery.trim().length < 3 || mcpSearching || downloading || generating}
+                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {mcpSearching ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+                {mcpSearching ? copy.mcpSearching : copy.mcpButton}
+              </button>
+              <a href="https://lmstudio.ai/docs/developer/core/mcp" target="_blank" rel="noreferrer noopener" className="text-[12px] font-semibold text-accent-strong underline underline-offset-4">{copy.mcpDocs}</a>
+              {connection !== 'connected' || !selectedModel ? <span className="text-[11px] text-muted-foreground">{copy.mcpDisabled}</span> : null}
+            </div>
+            {mcpActivity.length ? (
+              <div className="mt-4 rounded-[10px] border border-border bg-background p-3">
+                <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">{copy.mcpActivity}</h3>
+                <ul className="mt-2 space-y-1">
+                  {mcpActivity.map((item, index) => <li key={index} className="text-[11.5px] text-foreground">{item}</li>)}
+                </ul>
+              </div>
+            ) : null}
+            <div className="mt-4 rounded-[12px] border border-border bg-background p-4" aria-live="polite">
+              <h3 className="text-[10.5px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">{copy.mcpResult}</h3>
+              <p className="mt-2 min-h-14 whitespace-pre-wrap break-words text-[13px] leading-relaxed text-foreground">{mcpResult || (mcpSearching ? copy.mcpSearching : copy.mcpNoResult)}</p>
+              {mcpError ? <p className="mt-2 text-[12px] text-amber-700" role="alert">{mcpError}</p> : null}
+            </div>
+          </section>
+        ) : null}
 
         <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-test-heading">
           <h2 id="local-test-heading" className="font-serif text-[1.55rem] leading-tight text-foreground">{copy.prompt}</h2>

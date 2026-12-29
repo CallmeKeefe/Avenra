@@ -248,7 +248,7 @@ After each meaningful work session, record what changed, the commit, tests actua
 ## Local AI, connectors and restricted MCP integration — current-main port
 
 - Ported the draft PR #30 code and documentation onto a branch created from current main after PR #32. The integration includes loopback-only Ollama/LM Studio discovery and inference, explicit downloads, bounded user-selected text context, read-only public GitHub lookup, five first-party learning skills, two static first-party plugin bundles, and the restricted Hugging Face `model_search` MCP bridge through LM Studio.
-- The branch is not merged. CI and security review on the current-main port are pending.
+- The branch is not merged. CI and Portfolio PR Audit passed on head `10c5bb19fe8ae2a82873bd4ba52f5f0b41806852`; real runtime and device/security verification remain pending.
 - No generic MCP host, arbitrary MCP server URL/tool execution, OAuth, private GitHub access, third-party plugin loader, cloud fallback, or persistent file/session storage is included.
 - Real Ollama/LM Studio runtime, download, browser CORS/local-network permissions, LM Studio 0.4+ Hugging Face MCP execution, and device QA have not been tested here. Do not claim end-to-end integration until those tests pass.
 

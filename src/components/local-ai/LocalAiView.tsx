@@ -1,0 +1,371 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import Link from 'next/link'
+import { ArrowLeft, CheckCircle2, CircleAlert, Cpu, ExternalLink, LoaderCircle, Play, PlugZap, Square } from 'lucide-react'
+import AppShell from '@/components/AppShell'
+import { Badge } from '@/components/Badge'
+import { Notice } from '@/components/Notice'
+import { PageHeader } from '@/components/PageHeader'
+import {
+  discoverLocalModels,
+  LocalAiError,
+  streamLocalChat,
+  type LocalModel,
+  type LocalModelProvider,
+} from '@/lib/local-ai'
+import { useTranslation } from '@/lib/i18n/use-translation'
+import { cn } from '@/lib/utils'
+
+type ConnectionState = 'idle' | 'checking' | 'connected' | 'unavailable' | 'error'
+
+const DEFAULT_URL: Record<LocalModelProvider, string> = {
+  ollama: 'http://127.0.0.1:11434',
+  'lm-studio': 'http://127.0.0.1:1234',
+}
+
+export default function LocalAiView() {
+  const { language } = useTranslation()
+  const id = language === 'id'
+  const [provider, setProvider] = useState<LocalModelProvider>('ollama')
+  const [baseUrl, setBaseUrl] = useState(DEFAULT_URL.ollama)
+  const [apiToken, setApiToken] = useState('')
+  const [models, setModels] = useState<LocalModel[]>([])
+  const [selectedModel, setSelectedModel] = useState('')
+  const [connection, setConnection] = useState<ConnectionState>('idle')
+  const [connectionMessage, setConnectionMessage] = useState('')
+  const [prompt, setPrompt] = useState('')
+  const [answer, setAnswer] = useState('')
+  const [generating, setGenerating] = useState(false)
+  const [generationError, setGenerationError] = useState('')
+  const controller = useRef<AbortController | null>(null)
+
+  const copy = id
+    ? {
+        eyebrow: 'AI lokal · Runtime perangkat',
+        title: 'Hubungkan model yang berjalan di perangkatmu.',
+        lead: 'Avenra dapat mengirim permintaan langsung ke runtime lokal yang kamu pilih. Model, unduhan, dan proses inferensi tetap dikelola oleh Ollama atau LM Studio.',
+        privacy: 'Permintaan uji dikirim langsung dari browser ke localhost. Avenra tidak meneruskannya melalui server Avenra dan tidak menyimpan token atau percakapan uji ini.',
+        caveat: 'Ini adalah pemeriksaan runtime dan playground inferensi lokal. Ini belum mengganti penyedia Companion utama atau mengaktifkan MCP. Tidak ada fallback cloud otomatis.',
+        provider: 'Runtime',
+        ollama: 'Ollama',
+        lmStudio: 'LM Studio',
+        endpoint: 'Alamat lokal',
+        token: 'Token API LM Studio (opsional)',
+        tokenHint: 'Hanya disimpan di memori halaman ini dan dikirim ke runtime lokal.',
+        connect: 'Periksa koneksi',
+        checking: 'Memeriksa…',
+        connected: 'Terhubung',
+        notConnected: 'Belum terhubung',
+        unavailable: 'Runtime tidak tersedia',
+        model: 'Model yang terpasang',
+        chooseModel: 'Pilih model',
+        noModels: 'Runtime merespons, tetapi belum ada model yang terdeteksi.',
+        prompt: 'Uji inferensi lokal',
+        promptHint: 'Masukkan pertanyaan pembelajaran. Hanya teks ini yang dikirim dalam uji.',
+        placeholder: 'Apa perbedaan antara klaim, bukti, dan kesimpulan?',
+        run: 'Jalankan model',
+        running: 'Menghasilkan…',
+        stop: 'Hentikan',
+        result: 'Respons model lokal',
+        noResult: 'Respons akan muncul di sini.',
+        error: 'Terjadi kesalahan',
+        setup: 'Persiapan runtime',
+        ollamaSetup: 'Pasang Ollama, jalankan server, lalu unduh model yang sesuai dengan perangkatmu.',
+        lmSetup: 'Buka tab Developer, aktifkan server lokal, lalu aktifkan CORS untuk origin Avenra jika browser memblokir permintaan.',
+        docs: 'Dokumentasi resmi',
+        back: 'Kembali ke Model Library',
+        capability: 'Yang diverifikasi di halaman ini: daftar model dan inferensi teks streaming. Kemampuan vision, audio, tool calling, dan reasoning tidak diasumsikan.',
+        failed: 'Koneksi gagal. Pastikan runtime berjalan dan pengaturan CORS mengizinkan origin Avenra.',
+      }
+    : {
+        eyebrow: 'Local AI · Device runtime',
+        title: 'Connect a model running on your device.',
+        lead: 'Avenra can send requests directly to a local runtime you choose. Model installation, downloads, and inference remain managed by Ollama or LM Studio.',
+        privacy: 'Test requests go directly from your browser to localhost. They are not proxied through Avenra’s server, and this page does not persist your token or test conversation.',
+        caveat: 'This is a runtime connection check and local inference playground. It does not yet replace the main Companion provider or enable MCP. There is no automatic cloud fallback.',
+        provider: 'Runtime',
+        ollama: 'Ollama',
+        lmStudio: 'LM Studio',
+        endpoint: 'Local address',
+        token: 'LM Studio API token (optional)',
+        tokenHint: 'Kept only in this page’s memory and sent to the local runtime.',
+        connect: 'Check connection',
+        checking: 'Checking…',
+        connected: 'Connected',
+        notConnected: 'Not connected',
+        unavailable: 'Runtime unavailable',
+        model: 'Installed models',
+        chooseModel: 'Choose a model',
+        noModels: 'The runtime responded, but no models were detected.',
+        prompt: 'Test local inference',
+        promptHint: 'Enter a learning question. Only this text is sent in this test.',
+        placeholder: 'What is the difference between a claim, evidence, and a conclusion?',
+        run: 'Run model',
+        running: 'Generating…',
+        stop: 'Stop',
+        result: 'Local model response',
+        noResult: 'The response will appear here.',
+        error: 'Something went wrong',
+        setup: 'Runtime setup',
+        ollamaSetup: 'Install Ollama, start its server, then download a model that fits your device.',
+        lmSetup: 'Open the Developer tab, start the local server, and enable CORS for Avenra’s origin if the browser blocks requests.',
+        docs: 'Official documentation',
+        back: 'Back to Model Library',
+        capability: 'Verified on this page: model listing and streaming text inference. Vision, audio, tool calling, and reasoning capabilities are not assumed.',
+        failed: 'Connection failed. Make sure the runtime is running and its CORS settings allow Avenra’s origin.',
+      }
+
+  const connect = async () => {
+    setConnection('checking')
+    setConnectionMessage('')
+    setModels([])
+    setSelectedModel('')
+    try {
+      const found = await discoverLocalModels({ provider, baseUrl, apiToken })
+      setModels(found)
+      setSelectedModel(found[0]?.id ?? '')
+      setConnection('connected')
+      setConnectionMessage(found.length ? copy.connected : copy.noModels)
+    } catch (error) {
+      setConnection(error instanceof LocalAiError && error.code === 'unavailable' ? 'unavailable' : 'error')
+      setConnectionMessage(error instanceof Error ? error.message : copy.failed)
+    }
+  }
+
+  const run = async () => {
+    if (!selectedModel || !prompt.trim()) return
+    controller.current?.abort()
+    const nextController = new AbortController()
+    controller.current = nextController
+    setGenerating(true)
+    setAnswer('')
+    setGenerationError('')
+    try {
+      await streamLocalChat(
+        { provider, baseUrl, apiToken },
+        selectedModel,
+        [
+          {
+            role: 'system',
+            content:
+              'You are Avenra, a learning companion. Help the learner reason independently. Ask a focused question or explain a concept clearly when asked. Distinguish facts from uncertainty. Do not invent sources or citations. Do not pretend to have tools, browsing, memory, or capabilities that are not provided.',
+          },
+          { role: 'user', content: prompt.trim() },
+        ],
+        (delta) => setAnswer((current) => current + delta),
+        fetch,
+        nextController.signal
+      )
+    } catch (error) {
+      if (error instanceof LocalAiError && error.code === 'cancelled') return
+      setGenerationError(error instanceof Error ? error.message : copy.failed)
+    } finally {
+      if (controller.current === nextController) controller.current = null
+      setGenerating(false)
+    }
+  }
+
+  const stop = () => {
+    controller.current?.abort()
+    controller.current = null
+    setGenerating(false)
+  }
+
+  const changeProvider = (next: LocalModelProvider) => {
+    controller.current?.abort()
+    setProvider(next)
+    setBaseUrl(DEFAULT_URL[next])
+    setApiToken('')
+    setModels([])
+    setSelectedModel('')
+    setConnection('idle')
+    setConnectionMessage('')
+    setAnswer('')
+    setGenerationError('')
+  }
+
+  const statusLabel =
+    connection === 'connected'
+      ? copy.connected
+      : connection === 'checking'
+        ? copy.checking
+        : connection === 'unavailable'
+          ? copy.unavailable
+          : copy.notConnected
+
+  return (
+    <AppShell>
+      <div className="mx-auto w-full max-w-[1040px] px-4 pb-10 pt-6 sm:px-7 sm:pt-9 lg:px-12 lg:pb-16 lg:pt-12">
+        <PageHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.lead}>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Badge variant="sand" size="sm">{copy.notConnected}</Badge>
+            <Badge variant="outline" size="sm">Ollama · LM Studio</Badge>
+          </div>
+        </PageHeader>
+
+        <div className="mt-6 max-w-3xl space-y-3">
+          <Notice tone="privacy" icon={<ShieldCheckIcon />}>{copy.privacy}</Notice>
+          <Notice tone="warning" icon={<CircleAlert className="h-4 w-4" aria-hidden="true" />}>{copy.caveat}</Notice>
+        </div>
+
+        <section className="mt-8 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-runtime-heading">
+          <div className="flex items-start gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-tint text-accent-strong">
+              <Cpu className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <h2 id="local-runtime-heading" className="font-serif text-[1.55rem] leading-tight text-foreground">{copy.provider}</h2>
+              <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{copy.capability}</p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="local-provider" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.provider}</label>
+              <select
+                id="local-provider"
+                value={provider}
+                onChange={(event) => changeProvider(event.target.value as LocalModelProvider)}
+                className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <option value="ollama">{copy.ollama}</option>
+                <option value="lm-studio">{copy.lmStudio}</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="local-endpoint" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.endpoint}</label>
+              <input
+                id="local-endpoint"
+                type="url"
+                value={baseUrl}
+                onChange={(event) => setBaseUrl(event.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+                className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
+            {provider === 'lm-studio' ? (
+              <div className="sm:col-span-2">
+                <label htmlFor="local-token" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.token}</label>
+                <input
+                  id="local-token"
+                  type="password"
+                  value={apiToken}
+                  onChange={(event) => setApiToken(event.target.value)}
+                  autoComplete="off"
+                  className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                />
+                <p className="mt-1 text-[11.5px] text-muted-foreground">{copy.tokenHint}</p>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={connect}
+              disabled={connection === 'checking' || generating}
+              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              {connection === 'checking' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <PlugZap className="h-4 w-4" />}
+              {connection === 'checking' ? copy.checking : copy.connect}
+            </button>
+            <span className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground" role="status" aria-live="polite">
+              {connection === 'connected' ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : connection === 'unavailable' || connection === 'error' ? <CircleAlert className="h-4 w-4 text-amber-600" /> : null}
+              {statusLabel}
+            </span>
+          </div>
+
+          {connectionMessage ? (
+            <p className={cn('mt-3 rounded-[10px] border px-3 py-2 text-[12.5px]', connection === 'connected' ? 'border-border bg-surface-muted text-foreground' : 'border-amber-500/40 bg-amber-500/5 text-foreground')} role={connection === 'error' || connection === 'unavailable' ? 'alert' : 'status'}>
+              {connectionMessage}
+            </p>
+          ) : null}
+
+          {connection === 'connected' ? (
+            <div className="mt-6 border-t border-border pt-5">
+              <label htmlFor="local-model" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.model}</label>
+              <select
+                id="local-model"
+                value={selectedModel}
+                onChange={(event) => setSelectedModel(event.target.value)}
+                disabled={models.length === 0}
+                className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              >
+                <option value="">{copy.chooseModel}</option>
+                {models.map((model) => <option key={model.id} value={model.id}>{model.id}</option>)}
+              </select>
+              <p className="mt-2 text-[11.5px] text-muted-foreground">{models.length} {id ? 'model terdeteksi' : 'model(s) detected'}</p>
+            </div>
+          ) : null}
+        </section>
+
+        <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-test-heading">
+          <h2 id="local-test-heading" className="font-serif text-[1.55rem] leading-tight text-foreground">{copy.prompt}</h2>
+          <p className="mt-1.5 text-[13px] text-muted-foreground">{copy.promptHint}</p>
+          <label htmlFor="local-test-prompt" className="sr-only">{copy.prompt}</label>
+          <textarea
+            id="local-test-prompt"
+            value={prompt}
+            onChange={(event) => setPrompt(event.target.value)}
+            maxLength={12000}
+            rows={3}
+            placeholder={copy.placeholder}
+            className="mt-4 w-full resize-y rounded-[12px] border border-border bg-background px-3.5 py-3 text-[13.5px] leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          />
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            {!generating ? (
+              <button
+                type="button"
+                onClick={run}
+                disabled={connection !== 'connected' || !selectedModel || !prompt.trim()}
+                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Play className="h-4 w-4" aria-hidden="true" />{copy.run}
+              </button>
+            ) : (
+              <button type="button" onClick={stop} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-surface-muted">
+                <Square className="h-3.5 w-3.5" aria-hidden="true" />{copy.stop}
+              </button>
+            )}
+            <span className="text-[11.5px] text-muted-foreground">{prompt.length}/12000</span>
+          </div>
+          <div className="mt-5 rounded-[14px] border border-border bg-background p-4 sm:p-5" aria-live="polite">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{copy.result}</h3>
+            <div className="mt-3 min-h-20 whitespace-pre-wrap break-words text-[13.5px] leading-relaxed text-foreground">
+              {answer || (generating ? (id ? 'Menghasilkan respons…' : 'Generating response…') : copy.noResult)}
+            </div>
+            {generationError ? <p className="mt-3 text-[12.5px] text-amber-700" role="alert">{generationError}</p> : null}
+          </div>
+        </section>
+
+        <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 sm:p-7" aria-labelledby="local-setup-heading">
+          <h2 id="local-setup-heading" className="font-serif text-[1.5rem] text-foreground">{copy.setup}</h2>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <article className="rounded-[14px] border border-border p-4">
+              <h3 className="font-semibold text-foreground">{copy.ollama}</h3>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">{copy.ollamaSetup}</p>
+              <a href="https://docs.ollama.com/quickstart" target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-accent-strong underline underline-offset-4">{copy.docs}<ExternalLink className="h-3 w-3" /></a>
+            </article>
+            <article className="rounded-[14px] border border-border p-4">
+              <h3 className="font-semibold text-foreground">{copy.lmStudio}</h3>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">{copy.lmSetup}</p>
+              <a href="https://lmstudio.ai/docs/developer/core/server" target="_blank" rel="noreferrer noopener" className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-accent-strong underline underline-offset-4">{copy.docs}<ExternalLink className="h-3 w-3" /></a>
+            </article>
+          </div>
+        </section>
+
+        <div className="mt-8 border-t border-border pt-6">
+          <Link href="/models" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-medium text-foreground hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />{copy.back}
+          </Link>
+        </div>
+      </div>
+    </AppShell>
+  )
+}
+
+function ShieldCheckIcon() {
+  return <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center text-emerald-700">✓</span>
+}

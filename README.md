@@ -175,7 +175,8 @@ The project submission requires a public repository and a 2–3 minute demo vide
 | [Connector capabilities](docs/CONNECTOR_CAPABILITIES.md) | Connector status and approval requirements |
 | [Release readiness audit](docs/RELEASE_READINESS_AUDIT.md) | Implemented vs. planned features and blockers |
 | [Competition plan](docs/hackathon/COMPETITION_PLAN.md) | Submission checklist and judging plan |
-| [Licensing](docs/LICENSING.md) | Project license, third-party dependency metadata, fonts, and distribution notes |\n| [AI usage disclosure](AI_USAGE.md) | AI tools and contributions |
+| [Licensing](docs/LICENSING.md) | Project license, third-party dependency metadata, fonts, and distribution notes |
+| [AI usage disclosure](AI_USAGE.md) | AI tools and contributions |
 | [Decisions](DECISIONS.md) | Accepted and proposed product/architecture decisions |
 | [Tasks](TASKS.md) | Prioritised implementation backlog |
 | [Changelog](CHANGELOG.md) | Project history |

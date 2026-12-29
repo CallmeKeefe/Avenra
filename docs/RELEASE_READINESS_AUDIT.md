@@ -142,7 +142,7 @@ The release gate is passed only when the critical user journey and exact deploye
 ## PR integration update — 2026-12-29
 
 - PR #38 was merged into `main` as `9171b8f8123b36187c64fe2dd3ea25925303ec20`. Its exact pre-merge head passed npm audit (zero findings), ESLint, TypeScript, 16 Jest suites / 199 tests, and the Next.js production build. Vercel deployment checks were blocked by the account's daily deployment quota.
-- PR #33's unique local-AI and connector work is being reconciled with the post-#38 main tree. The current Local Model Hub route remains `/models/local`; the distinct playground is `/models/local/runtime`.
+- PR #33 was merged into `main` as `40ed282bf3a91553f30e55b083e7e4449858302a`. The current Local Model Hub route remains `/models/local`; the distinct playground is `/models/local/runtime`.
 - Local Ollama/LM Studio, public GitHub repository lookup, first-party learning skills, static plugin bundles, and the fixed Hugging Face `model_search` MCP bridge are Preview integrations. Mocked unit tests and route smoke checks do not establish real runtime or device compatibility.
 - No universal model compatibility, generic MCP host, OAuth connector suite, private GitHub access, persistent storage, or production-scale capacity is claimed.
-- Re-run the full CI and advisory audit on the reconciled merge commit. Re-run real-device, browser permission, accessibility, and deployment verification before any production-ready claim.
+- Post-merge CI passed on `40ed282bf3a91553f30e55b083e7e4449858302a`: zero npm audit findings, ESLint, TypeScript, 20 Jest suites / 254 tests, Next.js production build, and 28 Playwright route/viewport checks. Real-device, browser permission, accessibility, and deployment verification remain outstanding before any production-ready claim.

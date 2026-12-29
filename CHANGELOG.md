@@ -1,3 +1,11 @@
+## 2026-12-29 — Live model discovery and Ollama stream integrity (PR #38)
+
+- Added live Hugging Face Hub model metadata discovery with upstream cursor pagination.
+- Added partial Ollama Library search and a separate official Ollama Cloud API catalogue, with explicit completeness/runtime limitations.
+- Added a supported Transformers.js browser text-generation path and explicit Ollama local-pull handoff.
+- Hardened Ollama pull/chat stream completion checks and added regression tests.
+- Remediated the 18 moderate npm audit findings with scoped Jest/Glob/Minimatch overrides; the current audit reports zero vulnerabilities.
+
 ## 2026-12-29 — Local AI, public GitHub connector and restricted MCP Preview
 
 - Added loopback-only Ollama and LM Studio discovery, user-approved model downloads, and streaming text inference in a separate Local AI Preview route.

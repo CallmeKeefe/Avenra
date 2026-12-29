@@ -14,6 +14,7 @@ A capability is shown only when the corresponding code path exists. "Available" 
 |---|---|---|---|---|---|---|
 | Local text file | Available | User-selected browser file | Import | One Markdown or plain-text file attached to a local-model test | Only the file selected by the learner | 64 KB and 11,500-character limits; no PDF/media parsing; no server upload or persistence |
 | GitHub public repositories | Available | Official public API | Read | Public repository metadata and README text | No OAuth or token; public repository only | Unauthenticated API rate limits; no private repo, account, private issue, or write access |
+| Hugging Face public model search (MCP) | Available | Restricted MCP via LM Studio | Search, Read | Public model metadata returned by the model_search tool | Fixed server huggingface.co/mcp; only model_search allowed; query sent to Hugging Face | Requires LM Studio 0.4.0+ and Allow per-request MCPs; no arbitrary server/tool, no files or private context |
 | Ollama local runtime | Available | Explicit loopback runtime | Read, Inference, Download | Installed model IDs, learner-selected text prompt, user-approved model pull | Loopback endpoint only; no remote host, no token | Avenra asks the runtime to pull models; runtime manages files; not yet the main Companion provider; text only |
 | LM Studio local runtime | Available | Explicit loopback runtime | Read, Inference, Download | Installed model IDs, learner-selected text prompt, user-approved catalogue or Hugging Face repository download | Loopback endpoint only; optional token remains in page memory | LM Studio performs downloads; not yet the main Companion provider; text only |
 | ChatGPT export | Preview | User-initiated export | Import (design target) | Conversations selected from a user export | No account sign-in | Parser is not yet implemented/verified against a real export |
@@ -54,7 +55,7 @@ Official references:
 - Private GitHub, Gmail, Drive, Discord, and other account connectors.
 - Background sync, scheduled imports, and persistent connector history.
 - General document-library import and PDF/media parsing.
-- MCP client/server integration.
+- Generic Avenra MCP host/client and arbitrary MCP server management. A single restricted Hugging Face MCP bridge via LM Studio is implemented.
 - Third-party plugin code loading or public plugin marketplace.
 
 ## 5. Approval and release gates

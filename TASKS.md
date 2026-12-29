@@ -209,3 +209,14 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Complete security review of local endpoint validation, file-context bounds, downloads, and provider error handling.
 - [ ] P1 — Keep generic MCP hosting proposed until SDK compatibility, per-tool consent, credential handling, revocation, and prompt-injection defenses are implemented and tested.
 - [ ] P1 — Do not add Gmail, Drive, Discord, or other OAuth connectors until app credentials, scopes, data minimization, revocation, and privacy review are approved.
+
+
+## External provider and deployment readiness
+
+- [ ] P0 — Obtain the correct Firebase Web App configuration for project `avenra-ai` and authenticated Firebase project access; do not substitute the Android App ID or place service-account credentials in browser code.
+- [ ] P0 — Implement optional Firebase Auth/Firestore only after project inspection, rules review, and explicit consent/data-retention design; guest learning must remain fully usable.
+- [ ] P0 — Obtain a project-owned Gemini API key through an eligible account, confirm the selected Live API model's current terms and pricing, and keep the key server-side. No paid billing or upgrade without explicit approval.
+- [ ] P0 — Implement and test a real Gemini Live session: short-lived session credentials, bidirectional audio, explicit media consent, visible mute/end controls, interruption/reconnect/error handling, and bounded data flow.
+- [ ] P0 — Review the 33 Vercel environment-variable entries: identify which legacy database/auth/object-storage values are still required, then remove/rotate only with owner approval and a tested rollback plan. Values were not decrypted during the inventory.
+- [ ] P0 — Retry production deployment after the Vercel deployment API rate limit resets, or have the owner deploy the linked repository using the Vercel CLI. Verify the deployed commit SHA matches main before claiming the production site is updated.
+- [ ] P0 — Complete real browser/device QA for the deployed build, including guest session completion, mobile layouts, accessibility, Companion provider success, and error states.

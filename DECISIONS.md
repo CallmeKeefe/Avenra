@@ -34,7 +34,7 @@ Target Vercel for hosting. Do not create paid resources or add integrations with
 
 **Status:** Accepted — browser IndexedDB, device-local only (2026-12-29)
 
-Learning sessions and stage answers are stored in IndexedDB in the current browser profile on the current device. The implementation includes JSON export and clear/delete controls. Data is not sent to Avenra's servers, synced, or backed up. Browser site-data clearing, private browsing, storage eviction, or changing devices/browsers can make sessions unavailable. Companion threads remain tab-memory-only. This decision does not approve accounts, cloud databases, server-side persistence, or synchronization; those remain under D-018.
+Learning sessions and stage answers are stored in IndexedDB in the current browser profile on the current device. The implementation includes JSON export and clear/delete controls. Data is not uploaded by default; selected inquiry fields are sent only when the learner explicitly attaches them to a Companion message. Sessions are not synced or backed up. Browser site-data clearing, private browsing, storage eviction, or changing devices/browsers can make sessions unavailable. Companion threads remain tab-memory-only. This decision does not approve accounts, cloud databases, server-side persistence, or synchronization; those remain under D-018.
 
 ## D-007 — No definitive bot/AI-content detector
 

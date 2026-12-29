@@ -339,6 +339,7 @@ export default function LocalAiView() {
               <select
                 id="local-provider"
                 value={provider}
+                disabled={downloading}
                 onChange={(event) => changeProvider(event.target.value as LocalModelProvider)}
                 className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
@@ -351,6 +352,7 @@ export default function LocalAiView() {
               <input
                 id="local-endpoint"
                 type="url"
+                disabled={downloading}
                 value={baseUrl}
                 onChange={(event) => setBaseUrl(event.target.value)}
                 autoComplete="off"
@@ -364,6 +366,7 @@ export default function LocalAiView() {
                 <input
                   id="local-token"
                   type="password"
+                  disabled={downloading}
                   value={apiToken}
                   onChange={(event) => setApiToken(event.target.value)}
                   autoComplete="off"
@@ -378,7 +381,7 @@ export default function LocalAiView() {
             <button
               type="button"
               onClick={connect}
-              disabled={connection === 'checking' || generating}
+              disabled={connection === 'checking' || generating || downloading}
               className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
             >
               {connection === 'checking' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <PlugZap className="h-4 w-4" />}
@@ -424,6 +427,7 @@ export default function LocalAiView() {
               <input
                 id="local-download-reference"
                 type="text"
+                disabled={downloading}
                 value={downloadReference}
                 onChange={(event) => {
                   setDownloadReference(event.target.value)
@@ -443,6 +447,7 @@ export default function LocalAiView() {
                 <select
                   id="local-quantization"
                   value={quantization}
+                  disabled={downloading}
                   onChange={(event) => setQuantization(event.target.value)}
                   className="h-11 min-w-32 rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
@@ -455,6 +460,7 @@ export default function LocalAiView() {
             <input
               type="checkbox"
               checked={confirmDownload}
+              disabled={downloading}
               onChange={(event) => setConfirmDownload(event.target.checked)}
               className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--accent))]"
             />

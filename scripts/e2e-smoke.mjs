@@ -18,6 +18,7 @@ const routes = [
   '/models/local/runtime',
   '/models/local/speech',
   '/account',
+  '/preferences',
 ]
 
 const baseUrl = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3100'
@@ -104,6 +105,40 @@ async function main() {
         }
       }
     }
+  // Verify that a guest inquiry survives a full page reload in browser IndexedDB.
+  const persistencePage = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  try {
+    const response = await persistencePage.goto(new URL('/workspace/new', baseUrl).toString(), {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    })
+    assert.equal(response?.status(), 200, 'session persistence: new inquiry page should load')
+    const topic = `IndexedDB persistence smoke ${Date.now()}`
+    await persistencePage.locator('textarea').first().fill(topic)
+    await persistencePage.locator('form').first().locator('button[type="submit"]').click()
+    await persistencePage.waitForURL(/\\/workspace\\/[^/]+$/, { timeout: 15_000 })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.getByText(topic, { exact: false }).waitFor({ state: 'visible', timeout: 15_000 })
+
+    const savedCount = await persistencePage.evaluate(() => new Promise((resolve, reject) => {
+      const request = indexedDB.open('avenra-local-data', 1)
+      request.onerror = () => reject(request.error)
+      request.onsuccess = () => {
+        const transaction = request.result.transaction('learning-sessions', 'readonly')
+        const countRequest = transaction.objectStore('learning-sessions').count()
+        countRequest.onsuccess = () => resolve(countRequest.result)
+        countRequest.onerror = () => reject(countRequest.error)
+      }
+    }))
+    assert.ok(savedCount >= 1, 'session persistence: IndexedDB should contain the saved inquiry')
+    process.stdout.write('PASS browser persistence survives reload\\n')
+  } catch (error) {
+    failures.push(`browser persistence: ${String(error)}`)
+    process.stderr.write(`FAIL browser persistence: ${String(error)}\\n`)
+  } finally {
+    await persistencePage.close()
+  }
+
   } finally {
     await browser.close()
     if (server && !server.killed) server.kill('SIGTERM')

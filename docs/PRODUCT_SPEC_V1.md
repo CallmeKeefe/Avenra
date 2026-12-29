@@ -1,8 +1,8 @@
 # Avenra — Product Specification V1
 
-**Status:** Draft for review. No application code exists at the time of writing.
+**Status:** Living V1 specification. The application is implemented in part; release acceptance remains subject to the current readiness audit.
 **Owner:** Avenra project team
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-29
 **Companion documents:** `PRODUCT_BRIEF.md`, `ARCHITECTURE.md`, `MVP_SCOPE.md`, `RESEARCH_BASIS.md`, `DESIGN_SYSTEM.md`, `DECISIONS.md`, `STATE.md`, `TASKS.md`, `AI_USAGE.md`
 
 ---
@@ -307,3 +307,12 @@ The complete canonical register is §7 above (OQ-1 through OQ-12), summarized in
 - `DECISIONS.md` — accepted and proposed decisions.
 - `STATE.md` / `TASKS.md` — current state and backlog.
 - `AI_USAGE.md` — AI tool and contribution disclosure.
+
+
+## Dare to Start — action-first learning and transfer
+
+For suitable sessions, Reflect and Transfer should help a learner identify one specific, safe, ethical, proportionate real-world action. The learner chooses whether to attempt it; the product must not require disclosure, public proof, confrontation, or personal details. A private rehearsal or a smaller first step is valid. The learner should be able to leave the app and act without another AI turn.
+
+The Companion should notice repeated planning that displaces a low-risk attempt, gently suggest one concrete next step, and distinguish what needs more evidence from what is already sufficient for a proportionate action. It must not shame, diagnose, pressure, or treat courage as recklessness. Mistakes and feedback are inputs for learning, not measures of personal worth.
+
+See [Dare to Start](DARE_TO_START.md) for the complete accepted product and model behavior contract. This direction does not change the seven-stage journey, guest-first access, privacy constraints, or evidence standards.

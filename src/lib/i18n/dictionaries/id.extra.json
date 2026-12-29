@@ -91,7 +91,7 @@
     "modelSheetTitle": "Pilih model",
     "modelSheetBody": "Balasan Pendamping berasal dari Vercel AI Gateway. Pilih model yang menjawab; pilihan Anda berlaku untuk balasan berikutnya di tab ini.",
     "providerLabel": "Penyedia",
-    "providerConnected": "Server dikonfigurasi · ketersediaan belum diperiksa",
+    "providerConnected": "Dikonfigurasi · belum diuji",
     "providerNote": "Permintaan dikirim dari server Avenra. Kredensial gateway tetap di server. Konfigurasi tidak menjamin layanan selalu tersedia; kegagalan balasan tidak menghentikan penelusuran utama.",
     "modelCurrent": "Dipilih",
     "modelHaikuNote": "Cepat dan hemat — cocok untuk petunjuk, pengecekan singkat, dan bimbingan timbal balik.",

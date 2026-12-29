@@ -26,14 +26,18 @@ export const metadata: Metadata = {
   description:
     'Avenra is a guided thinking workspace for students: form your own position, examine evidence and counterarguments, and reflect on how your understanding changes.',
   applicationName: 'Avenra',
-  keywords: ['learning', 'critical thinking', 'evidence literacy', 'metacognition', 'education'],
   authors: [{ name: 'Avenra Team' }],
+  keywords: ['learning', 'critical thinking', 'evidence literacy', 'metacognition', 'education'],
   openGraph: {
     title: 'Avenra — Think independently. Learn deeply.',
     description:
       'A guided thinking workspace for students: form your own position, examine evidence, and reflect on how your thinking changes.',
     type: 'website',
+    siteName: 'Avenra',
   },
+  manifest: '/manifest.json',
+  twitterCard: 'summary_large_image',
+  twitterImages: ['/og-image.png'],
 }
 
 export const viewport: Viewport = {

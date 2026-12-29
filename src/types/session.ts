@@ -124,6 +124,43 @@ export const EVIDENCE_LABELS: EvidenceLabel[] = [
   'Insufficient Evidence',
 ]
 
+// Connector types for user-addable models and MCP integration
+export type ConnectorType = 'ollama' | 'huggingface' | 'custom' | 'mcp'
+
+export interface ConnectorConfig {
+  id: string
+  name: string
+  type: ConnectorType
+  modelId?: string
+  endpoint?: string
+  apiKey?: string
+  settings?: Record<string, any>
+  isActive: boolean
+  createdAt: string
+  lastUsed?: string
+  usageCount: number
+}
+
+export interface ModelInfo {
+  id: string
+  name: string
+  description?: string
+  provider: string
+  parameters?: number
+  quantized?: string
+  capabilities?: string[]
+}
+
+export interface ConnectorSessionData {
+  connectorId: string
+  modelId: string
+  prompt: string
+  response?: string
+  confidence?: number
+  timestamp: string
+  tokensUsed?: number
+}
+
 export interface Source {
   id?: string
   url?: string

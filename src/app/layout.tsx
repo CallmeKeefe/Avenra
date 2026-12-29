@@ -36,8 +36,6 @@ export const metadata: Metadata = {
     siteName: 'Avenra',
   },
   manifest: '/manifest.json',
-  twitterCard: 'summary_large_image',
-  twitterImages: ['/og-image.png'],
 }
 
 export const viewport: Viewport = {

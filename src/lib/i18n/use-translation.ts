@@ -43,9 +43,15 @@ export function useTranslation() {
     localStorage.setItem(LANGUAGE_KEY, lang);
   }, []);
 
-  const t = useCallback((key: string): string => {
+  const t = useCallback((key: string, params?: Record<string, string | number>): string => {
     const dict = dictionaries[language] || dictionaries.en;
-    return key.split('.').reduce((acc: any, k) => acc?.[k], dict) || key;
+    let result = key.split('.').reduce((acc: any, k) => acc?.[k], dict) || key;
+    if (params && typeof result === 'string') {
+      Object.keys(params).forEach(paramKey => {
+        result = result.replace(new RegExp(`\\{${paramKey}\\}`, 'g'), String(params[paramKey]));
+      });
+    }
+    return result;
   }, [language]);
 
   return { t, language, setLanguage: setLanguageStored };

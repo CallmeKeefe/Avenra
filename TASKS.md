@@ -234,3 +234,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Resolve the Vercel production build-rate-limit through the normal account quota process; do not bypass limits or upgrade billing without owner approval.
 - [ ] P0 — Deploy the exact current GitHub main SHA `8e1796397da6bda1cf4e110c13ee291fadc05fcb` to production, verify the deployment commit, then repeat route and browser end-to-end smoke tests.
 - [ ] P0 — Retrieve the correct Firebase Web App config through the authorized project owner/MCP path and implement optional auth only after confirming current project configuration, rules, and guest-first acceptance tests.
+
+- [x] Add Playwright Chromium route smoke coverage for 11 app routes at 390px and 1440px (22 route/viewport checks); GitHub CI passed on PR #33 head `823e80d9f723a165a21c7323fb32e2cf0837d635`.
+- [ ] P0 — Expand browser tests from route smoke checks to full guest learning workflow, form persistence across stages, navigation, error/empty/loading states, keyboard accessibility, and real media permission interactions.
+- [ ] P0 — Complete live Ollama/LM Studio model discovery, inference, downloads, and LM Studio Hugging Face MCP execution against real runtimes; unit tests do not replace these tests.

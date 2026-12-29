@@ -12,7 +12,7 @@ describe('connector capability registry', () => {
     expect(new Set(CONNECTORS.map((connector) => connector.id)).size).toBe(CONNECTORS.length)
     for (const connector of CONNECTORS) {
       expect(CONNECTOR_CATEGORY_ORDER).toContain(connector.category)
-      expect(['preview', 'planned', 'unavailable']).toContain(connector.status)
+      expect(['available', 'preview', 'planned', 'unavailable']).toContain(connector.status)
       expect(connector.summary.length).toBeGreaterThan(20)
       expect(connector.permissions.length).toBeGreaterThan(15)
       expect(connector.limitations.length).toBeGreaterThan(0)
@@ -26,6 +26,16 @@ describe('connector capability registry', () => {
         expect(CONNECTOR_CAPABILITIES).toContain(capability)
       }
     }
+  })
+
+  it('marks the implemented local and public connectors as available', () => {
+    for (const id of ['local-text-file', 'github-public', 'ollama-local', 'lm-studio-local']) {
+      expect(getConnector(id)?.status).toBe('available')
+    }
+    expect(getConnector('github-public')?.capabilities).toEqual(['read'])
+    expect(getConnector('ollama-local')?.capabilities).toContain('inference')
+    expect(getConnector('lm-studio-local')?.capabilities).toContain('inference')
+    expect(getConnector('local-text-file')?.method).toBe('file-import')
   })
 
   it('does not promise sync, create, update or delete anywhere in this phase', () => {

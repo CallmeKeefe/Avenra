@@ -82,7 +82,7 @@ function capabilitiesFor(model: HuggingFaceModel): Capability[] {
 function sizeBand(bytes: number | null): SizeBand | 'unknown' {
   if (bytes === null) return 'unknown'
   const gb = bytes / 1024 ** 3
-  if (gb < 4) return 'under4'
+  if (gb <= 4) return 'under4'
   if (gb <= 12) return '4to12'
   return 'over12'
 }
@@ -104,6 +104,7 @@ export default function ModelExplorer() {
   const [source, setSource] = useState<'all' | Source>('all')
   const [page, setPage] = useState(0)
   const [models, setModels] = useState<ModelRecord[]>([])
+  const [hasNext, setHasNext] = useState(false)
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
   const [error, setError] = useState('')
   const [hardwareConsent, setHardwareConsent] = useState(false)
@@ -119,7 +120,7 @@ export default function ModelExplorer() {
     setStatus('loading')
     setError('')
     try {
-      const params = new URLSearchParams({ search: query.trim(), limit: '30', sort: 'downloads', direction: '-1', full: 'true', config: 'true' })
+      const params = new URLSearchParams({ search: query.trim(), limit: '30', page: String(page + 1), sort: 'downloads', direction: '-1', full: 'true', config: 'true' })
       const response = await fetch(`https://huggingface.co/api/models?${params.toString()}`, { headers: { Accept: 'application/json' }, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })
       if (!response.ok) throw new Error(`Hugging Face Hub returned HTTP ${response.status}.`)
       const data = await response.json() as HuggingFaceModel[]
@@ -136,12 +137,13 @@ export default function ModelExplorer() {
         url: `https://huggingface.co/${model.id}`,
       }))
       setModels(next)
+      setHasNext(data.length === 30)
       setStatus('ready')
     } catch (caught) {
       setStatus('error')
       setError(caught instanceof Error ? caught.message : 'Could not load the Hugging Face catalogue.')
     }
-  }, [query, source])
+  }, [query, source, page])
 
   useEffect(() => { void load() }, [load])
 
@@ -161,8 +163,7 @@ export default function ModelExplorer() {
     return capabilityMatch && sizeMatch
   }), [models, capability, size])
 
-  const pageCount = Math.max(1, Math.ceil(filtered.length / 10))
-  const visible = filtered.slice(page * 10, page * 10 + 10)
+  const visible = filtered
 
   return (
     <AppShell>
@@ -222,8 +223,8 @@ export default function ModelExplorer() {
         </div>}
         {status === 'ready' && source === 'huggingface' && <div className="mt-5 flex items-center justify-between">
           <Button variant="secondary" disabled={page === 0} onClick={() => setPage((value) => Math.max(0, value - 1))}>Previous</Button>
-          <span className="text-xs text-muted-foreground">Page {page + 1} of {pageCount}</span>
-          <Button variant="secondary" disabled={page + 1 >= pageCount} onClick={() => setPage((value) => Math.min(pageCount - 1, value + 1))}>Next</Button>
+          <span className="text-xs text-muted-foreground">Page {page + 1} · {visible.length} results</span>
+          <Button variant="secondary" disabled={!hasNext} onClick={() => setPage((value) => value + 1)}>Next</Button>
         </div>}
 
         <section className="mt-8 rounded-2xl border border-border p-4 sm:p-5">

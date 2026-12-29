@@ -37,7 +37,7 @@ export type ConnectorCategory =
   | 'developer'
   | 'local-ai'
 
-export type ConnectorMethod = 'user-export' | 'file-import' | 'oauth' | 'public-api' | 'local-runtime' | 'none'
+export type ConnectorMethod = 'user-export' | 'file-import' | 'oauth' | 'public-api' | 'local-runtime' | 'mcp-bridge' | 'none'
 
 /** 'preview' = import flow could be built without new backend approval. 'planned' = needs OAuth/approval. 'unavailable' = official APIs do not offer personal-history access. */
 export type ConnectorStatus = 'available' | 'preview' | 'planned' | 'unavailable'
@@ -221,6 +221,25 @@ export const CONNECTORS: Connector[] = [
       'README is displayed as plain text and treated as untrusted content.',
     ],
     docUrl: 'https://docs.github.com/en/rest/repos/repos',
+  },
+  {
+    id: 'huggingface-mcp',
+    name: 'Hugging Face public model search (MCP)',
+    category: 'developer',
+    status: 'available',
+    summary: 'Search public model metadata through the Hugging Face MCP server, delegated to LM Studio.',
+    capabilities: ['search', 'read'],
+    method: 'mcp-bridge',
+    permissions: 'Only the public model_search tool at huggingface.co/mcp; the explicit search query is sent to Hugging Face by LM Studio.',
+    dataTypes: ['Public model metadata and search results'],
+    lastSync: null,
+    limitations: [
+      'Requires LM Studio 0.4.0+ with Allow per-request MCPs enabled.',
+      'Only the model_search tool is allowlisted; no arbitrary MCP server or tool can be selected.',
+      'No private repositories, user files, credentials, or account data are included in the request.',
+      'Avenra delegates MCP protocol execution to LM Studio; this is not a generic Avenra MCP host.',
+    ],
+    docUrl: 'https://lmstudio.ai/docs/developer/core/mcp',
   },
   {
     id: 'ollama-local',

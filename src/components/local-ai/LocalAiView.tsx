@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, CheckCircle2, CircleAlert, Cpu, ExternalLink, LoaderCircle, Play, PlugZap, Square } from 'lucide-react'
 import AppShell from '@/components/AppShell'
@@ -9,6 +9,8 @@ import { Notice } from '@/components/Notice'
 import { PageHeader } from '@/components/PageHeader'
 import {
   discoverLocalModels,
+  downloadLmStudioModel,
+  downloadOllamaModel,
   LocalAiError,
   readLocalTextFile,
   type LocalTextDocument,
@@ -42,11 +44,23 @@ export default function LocalAiView() {
   const [selectedSkill, setSelectedSkill] = useState<LearningSkillId>('socratic-questioning')
   const [document, setDocument] = useState<LocalTextDocument | null>(null)
   const [documentError, setDocumentError] = useState('')
+  const [downloadReference, setDownloadReference] = useState('')
+  const [quantization, setQuantization] = useState('Q4_K_M')
+  const [confirmDownload, setConfirmDownload] = useState(false)
+  const [downloading, setDownloading] = useState(false)
+  const [downloadProgress, setDownloadProgress] = useState<LocalModelDownloadProgress | null>(null)
+  const [downloadError, setDownloadError] = useState('')
+  const downloadController = useRef<AbortController | null>(null)
   const [prompt, setPrompt] = useState('')
   const [answer, setAnswer] = useState('')
   const [generating, setGenerating] = useState(false)
   const [generationError, setGenerationError] = useState('')
   const controller = useRef<AbortController | null>(null)
+
+  useEffect(() => () => {
+    controller.current?.abort()
+    downloadController.current?.abort()
+  }, [])
 
   const copy = id
     ? {
@@ -70,6 +84,18 @@ export default function LocalAiView() {
         chooseModel: 'Pilih model',
         noModels: 'Runtime merespons, tetapi belum ada model yang terdeteksi.',
         skillLabel: 'Keterampilan belajar',
+        downloadTitle: 'Pasang model ke runtime lokal',
+        downloadHint: 'Ollama menerima ID model, misalnya qwen3:0.6b. LM Studio menerima publisher/model atau URL repositori Hugging Face yang tepat.',
+        downloadInput: 'ID model atau URL Hugging Face',
+        quantization: 'Kuantisasi',
+        confirmDownloadLabel: 'Saya sudah memeriksa ukuran, lisensi, dan kecocokan perangkat, serta menyetujui unduhan ini.',
+        downloadButton: 'Unduh model',
+        downloading: 'Mengunduh…',
+        downloadComplete: 'Unduhan selesai. Memperbarui daftar model…',
+        downloadWarning: 'Model dapat berukuran beberapa gigabita. Avenra tidak dapat memastikan ruang disk atau performa perangkatmu. Periksa ukuran dan lisensi di runtime sebelum mengunduh.',
+        downloadFailed: 'Unduhan gagal',
+        downloadStarted: 'Permintaan unduhan dikirim ke runtime lokal.',
+        downloadUnknown: 'Menunggu status dari runtime…',
         attachFile: 'Lampirkan catatan teks',
         fileHint: 'Pilih satu berkas .txt atau Markdown (maks. 64 KB dan 11.500 karakter). Isinya hanya dikirim ke runtime lokal saat kamu menjalankan model.',
         removeFile: 'Hapus berkas',
@@ -111,6 +137,18 @@ export default function LocalAiView() {
         chooseModel: 'Choose a model',
         noModels: 'The runtime responded, but no models were detected.',
         skillLabel: 'Learning skill',
+        downloadTitle: 'Install a model into the local runtime',
+        downloadHint: 'Ollama accepts a model ID such as qwen3:0.6b. LM Studio accepts publisher/model or an exact Hugging Face repository URL.',
+        downloadInput: 'Model ID or Hugging Face URL',
+        quantization: 'Quantization',
+        confirmDownloadLabel: 'I checked the model size, licence, and device compatibility, and I approve this download.',
+        downloadButton: 'Download model',
+        downloading: 'Downloading…',
+        downloadComplete: 'Download complete. Refreshing the model list…',
+        downloadWarning: 'Models can be several gigabytes. Avenra cannot verify your free disk space or device performance. Check the size and licence in your runtime before downloading.',
+        downloadFailed: 'Download failed',
+        downloadStarted: 'Download request sent to the local runtime.',
+        downloadUnknown: 'Waiting for runtime status…',
         attachFile: 'Attach a text note',
         fileHint: 'Choose one .txt or Markdown file (max 64 KB and 11,500 characters). Its contents are sent only to the local runtime when you run the model.',
         removeFile: 'Remove file',
@@ -146,6 +184,46 @@ export default function LocalAiView() {
     } catch (error) {
       setConnection(error instanceof LocalAiError && error.code === 'unavailable' ? 'unavailable' : 'error')
       setConnectionMessage(error instanceof Error ? error.message : copy.failed)
+    }
+  }
+
+  const download = async () => {
+    if (!confirmDownload || !downloadReference.trim() || connection !== 'connected' || downloading) return
+    const nextController = new AbortController()
+    downloadController.current = nextController
+    setDownloading(true)
+    setDownloadProgress({ status: 'starting', message: copy.downloadStarted })
+    setDownloadError('')
+    try {
+      const onProgress = (progress: LocalModelDownloadProgress) => setDownloadProgress(progress)
+      if (provider === 'ollama') {
+        await downloadOllamaModel(
+          { provider, baseUrl },
+          downloadReference,
+          onProgress,
+          fetch,
+          nextController.signal
+        )
+      } else {
+        await downloadLmStudioModel(
+          { provider, baseUrl, apiToken },
+          downloadReference,
+          quantization,
+          onProgress,
+          fetch,
+          nextController.signal
+        )
+      }
+      setDownloadProgress((current) =>
+        current?.status === 'already_downloaded' ? current : { status: 'completed' }
+      )
+      await connect()
+    } catch (error) {
+      if (error instanceof LocalAiError && error.code === 'cancelled') return
+      setDownloadError(error instanceof Error ? error.message : copy.downloadFailed)
+    } finally {
+      if (downloadController.current === nextController) downloadController.current = null
+      setDownloading(false)
     }
   }
 
@@ -214,6 +292,10 @@ export default function LocalAiView() {
     setConnectionMessage('')
     setAnswer('')
     setGenerationError('')
+    setDownloadProgress(null)
+    setDownloadError('')
+    setDownloadReference('')
+    setConfirmDownload(false)
   }
 
   const statusLabel =
@@ -330,6 +412,86 @@ export default function LocalAiView() {
               <p className="mt-2 text-[11.5px] text-muted-foreground">{models.length} {id ? 'model terdeteksi' : 'model(s) detected'}</p>
             </div>
           ) : null}
+        </section>
+
+        <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-download-heading">
+          <h2 id="local-download-heading" className="font-serif text-[1.55rem] leading-tight text-foreground">{copy.downloadTitle}</h2>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{copy.downloadHint}</p>
+          <p className="mt-3 rounded-[10px] border border-amber-500/35 bg-amber-500/5 px-3 py-2.5 text-[12px] leading-relaxed text-foreground">{copy.downloadWarning}</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
+            <div>
+              <label htmlFor="local-download-reference" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.downloadInput}</label>
+              <input
+                id="local-download-reference"
+                type="text"
+                value={downloadReference}
+                onChange={(event) => {
+                  setDownloadReference(event.target.value)
+                  setConfirmDownload(false)
+                  setDownloadError('')
+                  setDownloadProgress(null)
+                }}
+                placeholder={provider === 'ollama' ? 'qwen3:0.6b' : 'publisher/model or https://huggingface.co/owner/model'}
+                autoComplete="off"
+                spellCheck={false}
+                className="h-11 w-full rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
+            {provider === 'lm-studio' && downloadReference.trim().startsWith('https://huggingface.co/') ? (
+              <div>
+                <label htmlFor="local-quantization" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.quantization}</label>
+                <select
+                  id="local-quantization"
+                  value={quantization}
+                  onChange={(event) => setQuantization(event.target.value)}
+                  className="h-11 min-w-32 rounded-[10px] border border-border bg-background px-3 text-[13px] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {['Q4_K_M', 'Q5_K_M', 'Q6_K', 'Q8_0', 'F16'].map((value) => <option key={value} value={value}>{value}</option>)}
+                </select>
+              </div>
+            ) : null}
+          </div>
+          <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-[12px] leading-relaxed text-foreground">
+            <input
+              type="checkbox"
+              checked={confirmDownload}
+              onChange={(event) => setConfirmDownload(event.target.checked)}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--accent))]"
+            />
+            <span>{copy.confirmDownloadLabel}</span>
+          </label>
+          <button
+            type="button"
+            onClick={download}
+            disabled={connection !== 'connected' || !downloadReference.trim() || !confirmDownload || downloading || generating}
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {downloading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <span aria-hidden="true">↓</span>}
+            {downloading ? copy.downloading : copy.downloadButton}
+          </button>
+          {downloadProgress ? (
+            <div className="mt-4 rounded-[12px] border border-border bg-background p-3.5" role="status" aria-live="polite">
+              <p className="text-[12px] font-semibold text-foreground">
+                {downloadProgress.status === 'completed' || downloadProgress.status === 'success' || downloadProgress.status === 'already_downloaded'
+                  ? copy.downloadComplete
+                  : downloadProgress.status || copy.downloadUnknown}
+              </p>
+              {downloadProgress.totalBytes && downloadProgress.downloadedBytes !== undefined ? (
+                <>
+                  <progress
+                    className="mt-2 h-2 w-full overflow-hidden rounded-full"
+                    max={downloadProgress.totalBytes}
+                    value={Math.min(downloadProgress.downloadedBytes, downloadProgress.totalBytes)}
+                  />
+                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                    {Math.round(downloadProgress.downloadedBytes / 1_048_576)} / {Math.round(downloadProgress.totalBytes / 1_048_576)} MB
+                  </p>
+                </>
+              ) : null}
+              {downloadProgress.message ? <p className="mt-1 text-[11px] text-muted-foreground">{downloadProgress.message}</p> : null}
+            </div>
+          ) : null}
+          {downloadError ? <p className="mt-3 text-[12.5px] text-amber-700" role="alert">{copy.downloadFailed}: {downloadError}</p> : null}
         </section>
 
         <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-test-heading">

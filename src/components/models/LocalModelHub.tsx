@@ -11,8 +11,8 @@ type Runtime = 'wasm' | 'webgpu'
 type WorkerMessage = { type: string; message?: string; progress?: number; status?: string; text?: string; modelId?: string; device?: string }
 
 const HF_CATALOG = [
-  { id: 'onnx-community/Qwen2.5-0.5B-Instruct', name: 'Qwen 2.5 · 0.5B Instruct', size: 'Approx. 400–700 MB', note: 'Small multilingual instruction model; suitable as a first browser test.', license: 'Verify upstream model card before use.' },
-  { id: 'onnx-community/SmolLM2-360M-Instruct', name: 'SmolLM2 · 360M Instruct', size: 'Approx. 250–500 MB', note: 'Very small instruction model for constrained devices.', license: 'Apache-2.0 upstream; verify converted repository card.' },
+  { id: 'onnx-community/Qwen2.5-0.5B-Instruct', name: 'Qwen 2.5 · 0.5B Instruct', size: 'Approx. 800 MB (Q4 ONNX; varies by selected backend)', note: 'Small multilingual instruction model; browser download is still substantial.', license: 'Verify upstream model card before use.' },
+  { id: 'HuggingFaceTB/SmolLM2-360M-Instruct', name: 'SmolLM2 · 360M Instruct', size: 'Approx. 390 MB (Q4 ONNX; varies by selected backend)', note: 'Very small English instruction model; upstream repository includes ONNX weights.', license: 'Apache-2.0 upstream model card; verify the selected ONNX files and card.' },
 ]
 
 function formatBytes(value?: number) {

@@ -261,3 +261,10 @@ After each meaningful work session, record what changed, the commit, tests actua
 - A Vercel environment inventory was read with decryption disabled: 33 environment-variable entries; no `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or Firebase configuration keys were present. Legacy database, auth, and object-storage environment entries remain configured. Repository search found no direct code references to those legacy variable names; do not delete or rotate them until linked integrations and ownership are reviewed.
 - No Firebase administration/MCP connector is available in this session, and the registered Firebase Web App configuration was not supplied. The previously shared Android App ID is not a Web App ID and must not be reused.
 - Gemini Live has not been implemented or tested. No server-side Gemini API key is configured. Do not enable a paid tier or add billing without explicit owner approval.
+
+
+## Gemini Live policy review — 2026-12-29
+
+- Reviewed Google's current Gemini API Additional Terms and Google Cloud Service Specific Terms. Both contain under-18 restrictions relevant to Avenra's intended middle/high-school audience.
+- Gemini Live is therefore not a permissible implementation target for the current product absent explicit written authorization or an applicable contractual exception from Google. No Gemini API credential or live endpoint was configured in Vercel's environment inventory.
+- Keep Live as browser capture/preview only. Any alternative provider requires its own terms, age, privacy, retention, and cost review before implementation.

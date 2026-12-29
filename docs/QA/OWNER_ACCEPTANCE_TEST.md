@@ -21,12 +21,12 @@
 | 4 | **Evidence Verification (VerifyStage)** | In VerifyStage, select evidence labels (*Supported*, *Contradicted*, *Mixed / Contested*, *Insufficient Evidence*). | Labels render correctly in both English and Indonesian (tested via dictionaries). | VERIFIED |
 | 5 | **Authentication (Firebase Auth)** | Click Sign In / Sign Up, enter email/password or use Google Auth (requires valid Firebase keys in environment). | Authenticated user state initialized; unauthenticated users remain in guest mode without errors. | IMPLEMENTED / CONFIG REQUIRED |
 | 6 | **Firestore Security Rules** | Review `firestore.rules` (default-deny, user-scoped ownership via `request.auth.uid == userId`). | Rules prevent unauthorized cross-user data access. | IMPLEMENTED (Ready for deploy) |
-| 7 | **Voice Controls** | Click the floating microphone / VoiceControls button. Grant mic permission. | Microphone capture activates; audio level visualizer responds to voice. (Note: Real STT transcription deferred/not bundled). | VERIFIED (Audio-only) |
+| 7 | **Voice Controls & STT/TTS** | Click the floating microphone / VoiceControls button. Speak into mic, or type in TTS box and click Speak. | Real-time speech recognition transcribes speech into the transcript box; TTS reads text aloud using browser Web Speech API. | IMPLEMENTED_NOT_VERIFIED |
 | 8 | **Mobile Responsiveness** | Test app layout on mobile viewport (375px width / iPhone simulator). | Editorial typography scales properly; stage rail adapts; no horizontal overflow. | VERIFIED |
 
 ---
 
 ## 3. Known Limitations & Deferred Features
-- **Real STT/TTS:** Voice controls currently provide microphone level visualization and permission handling; server-side or browser speech-to-text transcription is deferred.
+- **Real STT/TTS:** Browser-native STT (`stt.ts`) and TTS (`tts.ts`) using the Web Speech API are integrated into VoiceControls. Because Web Speech API permissions require physical audio input/output, manual verification on user hardware is required.
 - **Local Model Inference:** Local Ollama/LM Studio runtime support is documented and architected, but requires a local server running on the user's machine (not bundled in Vercel deployment).
 - **Firebase Deployment:** Firestore rules and indexes are authored (`firestore.rules`, `firestore.indexes.json`) but require project owner authorization to deploy via Firebase CLI.

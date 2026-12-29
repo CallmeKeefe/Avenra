@@ -1,3 +1,12 @@
+## Dare to Start — action and transfer
+
+- [x] P0 — Add action-first coaching rules to the server-side Companion prompt and regression tests.
+- [ ] P0 — Implement the optional Reflect and Transfer action bridge in the existing session and Thinking Ledger model; no parallel journal.
+- [ ] P0 — Let learners record one specific, safe, ethical action, a context, and a proportionate first step; preserve learner agency and allow skipping.
+- [ ] P0 — Add optional, minimal post-attempt reflection without requiring private details or proof.
+- [ ] P1 — Run a first-time-student usability pilot; evaluate understanding and transfer, not time-on-site or streaks.
+- [ ] P1 — Human-review Indonesian action-transfer copy.
+
 # Avenra Task Backlog
 
 Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.

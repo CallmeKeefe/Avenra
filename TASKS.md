@@ -16,7 +16,9 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P1 — Conduct a security review of loopback requests, untrusted README/file content, and privacy disclosures.
 - [ ] P2 — Evaluate Hugging Face Hub search, richer model metadata, and direct model-import UX; only exact Hugging Face repository downloads through LM Studio are implemented.
 - [ ] P2 — Integrate local inference into the main Companion only after a separate privacy/provider-switch review.
-- [ ] P2 — Implement MCP client/server after SDK compatibility and protocol-security review (D-024 Proposed).
+- [x] P2 — Add a restricted Hugging Face model_search MCP bridge through LM Studio 0.4+ with a fixed server/tool allowlist and unit tests.
+- [ ] P1 — Verify the restricted MCP bridge against a real LM Studio 0.4+ runtime and Hugging Face MCP response.
+- [ ] P2 — Implement a generic Avenra MCP host/client after SDK compatibility and protocol-security review (D-024 Proposed).
 - [ ] P2 — Evaluate third-party plugin installation only after sandboxing, provenance, licence, and supply-chain review.
 
 ## Foundation

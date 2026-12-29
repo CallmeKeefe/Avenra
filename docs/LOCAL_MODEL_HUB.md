@@ -48,3 +48,10 @@ The code compiling is not proof of real inference. Before describing this featur
 5. Keyboard and screen-reader accessibility and clear user-facing model storage controls.
 
 Do not call a model installed until model loading has completed. Do not describe browser cache as native or system-wide installation.
+
+
+## Stream completion integrity
+
+Ollama pull and chat streams are consumed as newline-delimited JSON. Avenra processes a final buffered record even if the stream does not end with a newline, surfaces upstream error records, and treats the operation as successful only after receiving Ollama's terminal pull status (`success`) or chat completion flag (`done: true`). A stream that closes early is reported as incomplete rather than as a successful download or inference.
+
+This parser behavior is covered by unit tests for split transport chunks, trailing records, premature stream closure, upstream errors, and malformed JSON. These automated tests do not replace verification against an actual local Ollama installation or physical device.

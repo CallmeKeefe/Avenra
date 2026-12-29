@@ -172,8 +172,12 @@ export default function ModelsView() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-border bg-surface p-4">
-          <div><p className="text-sm font-semibold text-foreground">Need working speech models?</p><p className="mt-1 text-xs text-muted-foreground">Install optional on-device speech recognition and speech synthesis models.</p></div>
-          <Link href="/models/local" className="inline-flex items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-ink-foreground hover:opacity-90">Open Local Speech Studio <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>
+          <div><p className="text-sm font-semibold text-foreground">Explore and run models</p><p className="mt-1 text-xs text-muted-foreground">Search the live Hugging Face catalogue, then open the local text and speech runtimes.</p></div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/models/explore" className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">Explore models <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>
+            <Link href="/models/local" className="inline-flex items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-ink-foreground hover:opacity-90">Local Model Hub <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>
+            <Link href="/models/local/speech" className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">Speech Studio</Link>
+          </div>
         </div>
 
         <Notice tone="warning" className="mt-6 max-w-4xl" title={t('models.noticeTitle')}>

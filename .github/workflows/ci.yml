@@ -21,7 +21,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Check out repository
@@ -36,6 +36,58 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      - name: Enforce npm security audit
+        run: npm audit --audit-level=moderate
+
+      - name: Inventory npm security advisories
+        id: npm-audit
+        shell: bash
+        run: |
+          npm audit --json > npm-audit.json || true
+          node <<'NODE'
+          const fs = require('node:fs')
+          const summaryPath = process.env.GITHUB_STEP_SUMMARY
+          let report
+          try {
+            report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'))
+          } catch {
+            fs.appendFileSync(summaryPath, '## npm audit\\n\\nThe npm audit report could not be parsed. Check registry/network availability and the workflow log.\\n')
+            process.exit(0)
+          }
+
+          const counts = report.metadata?.vulnerabilities ?? {}
+          const rows = Object.entries(report.vulnerabilities ?? {})
+          const lines = [
+            '## npm audit inventory',
+            '',
+            '| Package | Severity | Direct | Affected range | Fix available |',
+            '| --- | --- | --- | --- | --- |',
+          ]
+          for (const [name, item] of rows) {
+            const direct = item.isDirect ? 'Yes' : 'No'
+            const fix = item.fixAvailable === true ? 'Yes' : item.fixAvailable === false ? 'No' : item.fixAvailable ? 'Yes (version change)' : 'Unknown'
+            lines.push(`| ${name} | ${item.severity ?? 'unknown'} | ${direct} | ${item.range ?? 'unknown'} | ${fix} |`)
+            for (const advisory of item.via ?? []) {
+              if (typeof advisory === 'object' && advisory.title) {
+                lines.push(`| ↳ ${advisory.title.replaceAll('|', '\\\\|')} | ${item.severity ?? 'unknown'} | — | ${advisory.range ?? 'see advisory'} | [Advisory](${advisory.url ?? 'https://www.npmjs.com/advisories'}) |`)
+              }
+            }
+          }
+          lines.push('', `Counts: ${JSON.stringify(counts)}`, '')
+          if (report.error) lines.push(`Audit error: ${report.error.summary ?? report.error.code ?? 'unknown'}`)
+          fs.appendFileSync(summaryPath, lines.join('\\n'))
+          console.log('npm audit counts:', JSON.stringify(counts))
+          NODE
+
+      - name: Upload npm audit report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: npm-audit-report
+          path: npm-audit.json
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Lint
         run: npm run lint
 
@@ -47,3 +99,78 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  dependency-remediation-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Generate a patched Jest dependency candidate
+        run: |
+          npm pkg set \
+            'overrides.@jest/reporters.glob=14.0.6' \
+            'overrides.jest-config.glob=14.0.6' \
+            'overrides.jest-runtime.glob=14.0.6' \
+            'overrides.test-exclude.glob=14.0.6' \
+            'overrides.test-exclude.minimatch=11.0.10' \
+            'overrides.glob.minimatch=11.0.10'
+          npm install --package-lock-only --ignore-scripts
+
+      - name: Install candidate lockfile
+        run: npm ci
+
+      - name: Audit candidate dependencies
+        shell: bash
+        run: |
+          npm audit --json > npm-audit-candidate.json || true
+          node -e "const r=require('./npm-audit-candidate.json'); console.log('Candidate audit counts:', JSON.stringify(r.metadata?.vulnerabilities ?? r.error ?? {}))"
+
+      - name: Enforce candidate npm security audit
+        run: npm audit --audit-level=moderate
+
+      - name: Lint candidate
+        run: npm run lint
+
+      - name: Type check candidate
+        run: npm run typecheck
+
+      - name: Test candidate
+        run: npm test -- --ci
+
+      - name: Build candidate
+        run: npm run build
+
+      - name: Upload validated dependency candidate
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: dependency-remediation-candidate
+          path: |
+            package.json
+            package-lock.json
+            npm-audit-candidate.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Commit validated dependency lockfile
+        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/live-model-explorer-20261229'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "The validated dependency files already match the branch."
+            exit 0
+          fi
+          git commit -m "chore(deps): patch audited Jest toolchain dependencies"
+          git push origin HEAD:feat/live-model-explorer-20261229

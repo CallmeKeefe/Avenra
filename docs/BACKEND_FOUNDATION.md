@@ -19,8 +19,9 @@
 ## 2. Companion request boundary
 
 The active route:
-1. Resolves the client key from Vercel's injected `x-vercel-forwarded-for` header in production; generic forwarding headers are only used during local development.
-2. Applies a best-effort per-instance rate limit and returns `Retry-After` when the request budget is exhausted.
+1. Rejects requests whose `Origin` does not match the request URL or whose Fetch Metadata says `cross-site`; requests without these browser headers remain supported for non-browser clients.
+2. Resolves the client key from Vercel's injected `x-vercel-forwarded-for` header in production; generic forwarding headers are only used during local development.
+3. Applies a best-effort per-instance rate limit and returns `Retry-After` when the request budget is exhausted.
 3. Requires `Content-Type: application/json`.
 4. Reads the request body through a bounded stream (64 KB maximum), then parses JSON. A declared oversized Content-Length is rejected before reading.
 5. Validates the message list, model identifier, attached inquiry context, preferences, and temporary coaching mode.
@@ -38,7 +39,7 @@ The browser cannot choose an arbitrary provider/model or supply a server identit
 - `src/lib/rate-limit.ts`: process-local fixed-window limiter.
 - `src/lib/db/index.ts`: browser IndexedDB adapter for local learning sessions; its non-browser fallback is in-memory for tests/rendering only.
 
-Keep route handlers thin. Put deterministic parsing and domain rules in testable modules. Keep provider calls and secrets server-side. Do not log learner messages, inquiry notes, or provider prompts.
+Keep route handlers thin. Put deterministic parsing and domain rules in testable modules. Keep provider calls and secrets server-side. Do not log learner messages, inquiry notes, provider prompts, or raw provider error messages; error logs use a sanitised name, bounded status code, and a fixed redacted message.
 
 ## 4. Deferred architecture — approval required
 

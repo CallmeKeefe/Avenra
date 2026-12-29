@@ -1,6 +1,6 @@
 # Avenra Local AI
 
-**Implementation status (2026-12-29):** The opt-in browser-side runtime adapter and local inference test page have been ported onto a branch created from the latest main baseline. The earlier feature branch passed CI; CI for this current-main integration is pending. Real runtime execution has not yet been verified against installed runtimes.
+**Implementation status (2026-12-29):** The opt-in browser-side runtime adapter and local inference test page have been ported onto a branch created from the latest main baseline. The earlier feature branch passed CI; the current-main integration also passed CI and Portfolio PR Audit on head `10c5bb19fe8ae2a82873bd4ba52f5f0b41806852`. Real runtime execution has not yet been verified against installed runtimes.
 
 ## What is implemented
 

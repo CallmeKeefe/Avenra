@@ -220,3 +220,10 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] P0 — Review the 33 Vercel environment-variable entries: identify which legacy database/auth/object-storage values are still required, then remove/rotate only with owner approval and a tested rollback plan. Values were not decrypted during the inventory.
 - [ ] P0 — Retry production deployment after the Vercel deployment API rate limit resets, or have the owner deploy the linked repository using the Vercel CLI. Verify the deployed commit SHA matches main before claiming the production site is updated.
 - [ ] P0 — Complete real browser/device QA for the deployed build, including guest session completion, mobile layouts, accessibility, Companion provider success, and error states.
+
+
+## Gemini Live compliance gate
+
+- [ ] P0 — Do not integrate or enable Gemini Live in the current minor-facing Avenra product unless Google provides written authorization or an applicable contractual exception. Current Gemini API terms require API users to be 18+ and prohibit use in applications directed to or likely to be accessed by under-18s; Google Cloud Generative AI service terms contain a corresponding end-user age restriction.
+- [ ] P0 — If real-time multimodal AI remains in scope, complete a provider terms, age-eligibility, privacy/retention, regional, and pricing review before selecting an alternative. Do not assume parental consent or paid billing overrides provider terms.
+- [x] Keep the existing Live capture/preview feature accurately labelled; do not claim Gemini Live, AI transcription, or media understanding.

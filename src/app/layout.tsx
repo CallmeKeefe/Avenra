@@ -18,6 +18,7 @@ const dmSerifDisplay = DM_Serif_Display({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://avenra-learn.vercel.app'),
   title: {
     default: 'Avenra — Think independently. Learn deeply.',
     template: '%s · Avenra',

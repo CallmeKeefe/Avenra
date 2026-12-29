@@ -248,8 +248,6 @@ export default function ModelExplorer() {
         if (!Array.isArray(payload.models)) throw new Error('Hugging Face returned an unexpected model-list response.')
         const data = payload.models
         const pageCursor = typeof payload.nextCursor === 'string' ? payload.nextCursor : null
-        setNextCursor(pageCursor)
-        setHasNext(Boolean(pageCursor))
         const next = data.map((model) => ({
           id: model.id,
           source: 'huggingface' as const,
@@ -264,6 +262,8 @@ export default function ModelExplorer() {
           url: `https://huggingface.co/${model.id}`,
         }))
         if (requestId !== catalogRequestRef.current) return
+        setNextCursor(pageCursor)
+        setHasNext(Boolean(pageCursor))
         setModels(next)
       }
       if (requestId !== catalogRequestRef.current) return

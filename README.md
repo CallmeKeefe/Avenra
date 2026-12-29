@@ -188,3 +188,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.
 ## License
 
 Avenra is licensed under the MIT License. See [LICENSE](LICENSE).
+
+
+## Optional local AI and connector previews
+
+Avenra includes optional, explicitly user-initiated Preview integrations:
+
+- [Local AI Preview](/models/local/runtime) — browser-direct Ollama and LM Studio text inference, with loopback-only endpoints and explicit model-download consent.
+- [Public GitHub connector](/connectors/github) — read-only metadata and README lookup for public repositories.
+- [Local AI implementation boundaries](docs/LOCAL_AI.md)
+- [MCP, skills and plugin boundaries](docs/MCP_SKILLS_PLUGINS.md)
+
+These previews do not replace the main Companion provider, do not create accounts or persistent storage, and do not provide a generic MCP host or third-party plugin marketplace. Real runtime/device verification remains outstanding. The Local Model Hub at `/models/local` remains the primary hub; the separate local-AI playground lives at `/models/local/runtime`.

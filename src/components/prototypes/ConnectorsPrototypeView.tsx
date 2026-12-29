@@ -16,7 +16,8 @@ import {
 import { useFeatureText } from '@/lib/i18n/use-translation'
 
 function statusVariant(status: Connector['status']): 'violet' | 'outline' | 'neutral' {
-  if (status === 'preview') return 'violet'
+  if (status === 'available') return 'violet'
+  if (status === 'preview') return 'outline'
   if (status === 'planned') return 'outline'
   return 'neutral'
 }
@@ -44,6 +45,36 @@ export default function ConnectorsPrototypeView() {
             {copy.dataMinimisation}
           </Notice>
         </div>
+
+        <section className="mt-6 max-w-3xl rounded-[16px] border border-accent/30 bg-violet-tint/40 p-4 sm:p-5" aria-labelledby="local-ai-connector-heading">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="local-ai-connector-heading" className="font-serif text-[1.35rem] text-foreground">{copy.localAiTitle}</h2>
+              <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-muted-foreground">
+                {copy.localAiLead}
+              </p>
+            </div>
+            <Link href="/models/local/runtime" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+              {copy.localAiAction}
+              <PlugZap className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        <section className="mt-4 max-w-3xl rounded-[16px] border border-border bg-surface p-4 sm:p-5" aria-labelledby="github-public-connector-heading">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="github-public-connector-heading" className="font-serif text-[1.35rem] text-foreground">{copy.githubPublicTitle}</h2>
+              <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-muted-foreground">
+                {copy.githubPublicLead}
+              </p>
+            </div>
+            <Link href="/connectors/github" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+              {copy.githubPublicAction}
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
 
         <div className="mt-9 flex flex-wrap gap-2" aria-hidden="true">
           {CONNECTOR_CAPABILITIES.map((capability) => (
@@ -132,19 +163,37 @@ export default function ConnectorsPrototypeView() {
                         </dl>
 
                         <div className="mt-4 flex flex-1 flex-col justify-end gap-3 border-t border-border pt-4">
-                          <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
-                            <PlugZap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            {copy.notConnected}
-                          </p>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <button
-                              type="button"
-                              disabled
-                              className={buttonStyles({ variant: 'secondary', size: 'sm' })}
-                            >
-                              {copy.connectDisabled}
-                            </button>
-                            {connector.docUrl ? (
+                          {connector.status === 'available' ? (
+                            <>
+                              <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                                <PlugZap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                {copy.availableActionNote}
+                              </p>
+                              <div className="flex flex-wrap items-center gap-3">
+                                <Link
+                                  href={connector.id === 'github-public' ? '/connectors/github' : '/models/local/runtime'}
+                                  className={buttonStyles({ variant: 'secondary', size: 'sm' })}
+                                >
+                                  {copy.openAvailable}
+                                </Link>
+                                {connector.docUrl ? (
+                                  <a href={connector.docUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 rounded-sm text-[12.5px] font-medium text-accent-strong underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                                    {copy.docs}<ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                  </a>
+                                ) : null}
+                              </div>
+                            </>
+                          ) : (
+                            <>
+                              <p className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                                <PlugZap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                {copy.notConnected}
+                              </p>
+                              <div className="flex flex-wrap items-center gap-3">
+                                <button type="button" disabled className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+                                  {copy.connectDisabled}
+                                </button>
+                                {connector.docUrl ? (
                               <a
                                 href={connector.docUrl}
                                 target="_blank"
@@ -154,8 +203,10 @@ export default function ConnectorsPrototypeView() {
                                 {copy.docs}
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                               </a>
-                            ) : null}
-                          </div>
+                                ) : null}
+                              </div>
+                            </>
+                          )}
                         </div>
                       </article>
                     </li>

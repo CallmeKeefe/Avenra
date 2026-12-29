@@ -243,3 +243,13 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Added English and Indonesian copy and ledger regression coverage. All fields remain optional; learners can skip an action or choose a smaller step. No proof, public performance, check-in, or streak is required.
 - This data remains in the current in-memory session adapter and is lost on reload/close. No persistence, account sync, or analytics were added.
 - Code and automated tests are in PR #32. Browser/device usability and Indonesian human review remain outstanding; implementation is not evidence of actual student transfer or measured learning outcomes.
+
+
+## Local AI, connector and MCP integration — reconciled into main (2026-12-29)
+
+- PR #38 is merged at `9171b8f8123b36187c64fe2dd3ea25925303ec20`; live model discovery and Ollama stream-integrity checks are integrated.
+- PR #33's unique connector/local-AI work is being reconciled onto the post-#38 main baseline. The Local Model Hub route remains `/models/local`; the separate Ollama/LM Studio playground is moved to `/models/local/runtime`.
+- Added loopback-only local runtime adapters, explicit model-download confirmation, bounded user-selected text context, read-only public GitHub metadata/README lookup, first-party learning skills and static plugin manifests, and the fixed Hugging Face `model_search` MCP bridge delegated to LM Studio.
+- These integrations remain Preview. Real local-runtime, browser CORS/local-network permission, model download, LM Studio MCP, mobile/device, and accessibility checks have not been completed.
+- No generic MCP host, arbitrary server/tool execution, OAuth, private GitHub access, database, authentication, analytics, cloud fallback, or paid infrastructure was introduced.
+- CI now includes Chromium route smoke checks in addition to the npm audit, lint, typecheck, Jest, and production build gates.

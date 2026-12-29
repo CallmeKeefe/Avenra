@@ -1,3 +1,12 @@
+## 2026-12-29 — Local AI, public GitHub connector and restricted MCP Preview
+
+- Added loopback-only Ollama and LM Studio discovery, user-approved model downloads, and streaming text inference in a separate Local AI Preview route.
+- Added a read-only public GitHub repository metadata and README connector.
+- Added five first-party learning skills, two statically registered plugin bundles, and a restricted Hugging Face `model_search` MCP bridge delegated to LM Studio.
+- Added Playwright Chromium route smoke coverage at mobile and desktop widths.
+- Preserved the existing Local Model Hub at `/models/local`; the separate playground is available at `/models/local/runtime`.
+- Real external-runtime and device verification remains outstanding; all such integrations are labelled Preview.
+
 ## 2026-12-29 — Dare to Start action-first Companion guidance
 
 - Added the accepted D-021 action-first coaching principles to the server-side Companion prompt.

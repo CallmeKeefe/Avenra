@@ -197,3 +197,18 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Add tests for spoofed-header resistance and the `Retry-After` API contract.
 - [x] P0 — Verify CI for trusted client identity hardening (ESLint, TypeScript, 173 Jest tests across 11 suites, Next.js production build on PR head `c01e0457d780291c3162b5e1c2e9b161ff3450d3`).
 - [x] P0 — Complete advisory PR audit for trusted client identity hardening; PR #23 merged as `4a245d2bc7c85c2f43950ed7500be11f0c8a7eda`.
+
+
+## Local AI / connector Preview — post-merge verification
+
+- [x] Reconcile the connector/local-AI implementation with the current Local Model Hub without overwriting `/models/local`.
+- [x] Keep local runtime endpoints loopback-only and require explicit model-download consent.
+- [x] Keep GitHub access read-only and public-repository-only.
+- [x] Keep Hugging Face MCP fixed to the public `model_search` tool through LM Studio; no generic MCP host.
+- [x] Add Chromium route smoke checks to CI.
+- [ ] Verify Ollama and LM Studio discovery, pull/download, cancellation, streaming inference and failure recovery against installed runtimes.
+- [ ] Verify LM Studio 0.4+ Hugging Face MCP execution and per-request consent on a real installation.
+- [ ] Verify browser local-network/CORS permission behavior and the supported browser matrix.
+- [ ] Complete keyboard, screen-reader, responsive, mobile-memory and accessibility review for the Preview routes.
+- [ ] Recheck Vercel deployment when the account's daily deployment quota is available; verify the exact deployed main SHA before calling it public or production-ready.
+- [ ] Keep all unverified external integrations labelled Preview until the corresponding tests pass.

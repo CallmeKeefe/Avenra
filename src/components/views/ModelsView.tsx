@@ -177,6 +177,7 @@ export default function ModelsView() {
             <Link href="/models/explore" className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">Explore models <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>
             <Link href="/models/local" className="inline-flex items-center rounded-full bg-ink px-4 py-2 text-sm font-medium text-ink-foreground hover:opacity-90">Local Model Hub <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" /></Link>
             <Link href="/models/local/speech" className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">Speech Studio</Link>
+            <Link href="/models/local/runtime" className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-surface-muted">Local AI Preview</Link>
           </div>
         </div>
 

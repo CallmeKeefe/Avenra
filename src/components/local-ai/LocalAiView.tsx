@@ -18,6 +18,7 @@ import {
 } from '@/lib/local-ai'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
+import { getAvenraPlugin } from '@/lib/plugins'
 import { buildLearningSkillInstructions, LEARNING_SKILLS, type LearningSkillId } from '@/lib/learning-skills'
 
 type ConnectionState = 'idle' | 'checking' | 'connected' | 'unavailable' | 'error'
@@ -29,6 +30,7 @@ const DEFAULT_URL: Record<LocalModelProvider, string> = {
 
 export default function LocalAiView() {
   const { language } = useTranslation()
+  const plugin = getAvenraPlugin('local-learning-lab')
   const id = language === 'id'
   const [provider, setProvider] = useState<LocalModelProvider>('ollama')
   const [baseUrl, setBaseUrl] = useState(DEFAULT_URL.ollama)
@@ -229,7 +231,7 @@ export default function LocalAiView() {
         <PageHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.lead}>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Badge variant="sand" size="sm">{statusLabel}</Badge>
-            <Badge variant="outline" size="sm">Ollama · LM Studio</Badge>
+            <Badge variant="outline" size="sm">{plugin?.name ?? (id ? 'Fitur bawaan' : 'Built-in feature')}</Badge>
           </div>
         </PageHeader>
 

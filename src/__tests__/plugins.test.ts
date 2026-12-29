@@ -17,7 +17,7 @@ describe('first-party plugin registry', () => {
     const plugin = getAvenraPlugin('local-learning-lab')
     expect(plugin?.route).toBe('/models/local')
     expect(plugin?.connectorIds).toEqual(
-      expect.arrayContaining(['ollama-local', 'lm-studio-local', 'local-text-file'])
+      expect.arrayContaining(['ollama-local', 'lm-studio-local', 'local-text-file', 'huggingface-mcp'])
     )
     expect(plugin?.permissions).toEqual(
       expect.arrayContaining(['user-selected text files', 'explicit loopback runtime requests'])

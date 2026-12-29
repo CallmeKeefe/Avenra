@@ -226,7 +226,7 @@ export const CONNECTORS: Connector[] = [
     id: 'huggingface-mcp',
     name: 'Hugging Face public model search (MCP)',
     category: 'developer',
-    status: 'available',
+    status: 'preview',
     summary: 'Search public model metadata through the Hugging Face MCP server, delegated to LM Studio.',
     capabilities: ['search', 'read'],
     method: 'mcp-bridge',

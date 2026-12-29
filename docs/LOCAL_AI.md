@@ -1,6 +1,6 @@
 # Avenra Local AI
 
-**Implementation status (2026-12-29):** An opt-in browser-side runtime adapter and a local inference test page are implemented on the feature branch. Ollama and LM Studio model discovery, streaming text inference, and user-approved runtime downloads are implemented in code. GitHub Actions passed ESLint, TypeScript, 225 Jest tests across 15 suites, and the production build. Real runtime execution has not yet been verified against installed runtimes.
+**Implementation status (2026-12-29):** The opt-in browser-side runtime adapter and local inference test page have been ported onto a branch created from the latest main baseline. The earlier feature branch passed CI; CI for this current-main integration is pending. Real runtime execution has not yet been verified against installed runtimes.
 
 ## What is implemented
 
@@ -20,7 +20,7 @@
 - Local inference is not yet a selectable provider for the main Companion route.
 - No automatic fallback to Vercel AI Gateway or any cloud provider exists.
 - Avenra does not directly fetch or store model weights, manage model files, update, or delete models. It sends a user-approved download request to the selected local runtime.
-- Hugging Face Hub search is not implemented. A user can provide an exact Hugging Face repository URL to LM Studio's local download API; the runtime handles the download. Not every Hugging Face repository or file format is compatible.
+- General Hugging Face Hub browsing/search is not implemented. One restricted public `model_search` MCP request is available through LM Studio as described below. A user can also provide an exact Hugging Face repository URL to LM Studio's local download API; the runtime handles the download. Not every Hugging Face repository or file format is compatible.
 - Vision, image understanding, audio, STT, TTS, tool calling, structured outputs, and model-specific reasoning controls are not inferred from a model name and are not tested by this text-only adapter.
 - Generic MCP server discovery and arbitrary MCP execution are not implemented. One fixed Hugging Face model_search MCP tool is available through LM Studio 0.4.0+.
 - No model or conversation settings are persisted.
@@ -38,7 +38,7 @@ Official reference: [LM Studio MCP via API](https://lmstudio.ai/docs/developer/c
 1. Install and start Ollama using its official setup instructions.
 2. Download a model using the Ollama app, CLI, or Avenra's explicit model-download control. Example: `ollama pull qwen3:0.6b`. Model size and performance vary; this example is not a guarantee for any particular computer.
 3. Keep the server bound to loopback. The default local API is `http://127.0.0.1:11434`.
-4. If browser CORS blocks Avenra, configure Ollama's `OLLAMA_ORIGINS` to allow only the exact Avenra origin you use, then restart Ollama. Do not use a wildcard origin for a public deployment.
+4. If browser CORS blocks Avenra, configure Ollama's `OLLAMA_ORIGINS` to allow only `https://avenra-learn.vercel.app`, then restart Ollama. On Windows, set it as a user environment variable, quit Ollama from the system tray, and reopen it. Keep the default loopback bind; do not set `OLLAMA_HOST=0.0.0.0` or expose the runtime to your LAN. Do not use a wildcard origin for a public deployment.
 5. Open Avenra → Models → Local AI, choose Ollama, and check the connection.
 
 Official docs:
@@ -50,8 +50,9 @@ Official docs:
 
 1. Install LM Studio and download a compatible model through its model browser or Avenra's explicit model-download control.
 2. Open the Developer tab and start the local server.
-3. Keep network sharing disabled unless you deliberately need it.
+3. Keep **Serve on Local Network** disabled.
 4. Enable CORS for Avenra's exact origin if required. If API authentication is enabled, enter the token in the page; it is not stored.
+5. Enable **Allow per-request MCPs** only if you want to use the restricted Hugging Face model-search panel.
 5. The default OpenAI-compatible endpoint is `http://127.0.0.1:1234`.
 
 Official docs:
@@ -102,5 +103,5 @@ The developer's reported machine (Intel Core i3-2100, 12 GB RAM, no dedicated GP
 | Restricted Hugging Face MCP model search | Implemented in code | Verify against LM Studio 0.4+ and the real public Hugging Face MCP server |
 | Main Companion provider switch | Not implemented | Consent, privacy review, model adapter integration, full E2E |
 | Hugging Face Hub search | Not implemented | Direct exact-repository download is supported through LM Studio; Hub search and model metadata browsing remain separate work |
-| MCP | Not implemented | Separate MCP host/client architecture and security review |
+| Generic MCP host/client | Not implemented | Separate MCP host/client architecture and security review; the fixed Hugging Face `model_search` bridge is implemented separately |
 | Vision/audio/tool calling | Not implemented by this adapter | Per-runtime/per-model capability checks and dedicated tests |

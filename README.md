@@ -156,6 +156,7 @@ The project submission requires a public repository and a 2–3 minute demo vide
 | Document | Description |
 |---|---|
 | [Product brief](PRODUCT_BRIEF.md) | Problem, target learner, outcomes, and product principles |
+| [Dare to Start](docs/DARE_TO_START.md) | Action-first learning, safe real-world transfer, and model behavior contract |
 | [Product specification](docs/PRODUCT_SPEC_V1.md) | Requirements, journey, constraints, and acceptance criteria |
 | [Research basis](docs/RESEARCH_BASIS.md) | Research findings, hypotheses, and assumptions |
 | [MVP scope](docs/MVP_SCOPE.md) | Included and excluded scope |

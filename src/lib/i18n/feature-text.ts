@@ -371,7 +371,7 @@ const en = {
       suspended: 'Judgement suspended',
     },
     learningTitle: 'Recent learning',
-    learningEmpty: 'Sessions you save on this device appear here until you delete them or clear this browser's site data.',
+    learningEmpty: 'Sessions you save on this device appear here until you delete them or clear this browser’s site data.',
     thinkingTitle: 'Thinking development',
     thinkingEmpty: 'Nothing recorded yet. Your first inquiry or Arena question will start this picture.',
     stats: {

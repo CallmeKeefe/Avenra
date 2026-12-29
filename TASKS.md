@@ -197,3 +197,15 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Add tests for spoofed-header resistance and the `Retry-After` API contract.
 - [x] P0 — Verify CI for trusted client identity hardening (ESLint, TypeScript, 173 Jest tests across 11 suites, Next.js production build on PR head `c01e0457d780291c3162b5e1c2e9b161ff3450d3`).
 - [x] P0 — Complete advisory PR audit for trusted client identity hardening; PR #23 merged as `4a245d2bc7c85c2f43950ed7500be11f0c8a7eda`.
+
+
+## Local AI, connectors and MCP
+
+- [x] Port the loopback-only Ollama and LM Studio adapters, local inference playground, explicit model downloads, bounded selected-text context, public read-only GitHub lookup, five first-party skills, two static first-party plugins, and restricted Hugging Face model-search MCP bridge onto current main.
+- [ ] P0 — Pass CI and portfolio audit on the current-main integration branch before merge.
+- [ ] P0 — Verify Ollama and LM Studio model discovery, streaming inference, cancellation, and explicit model downloads against real installed runtimes.
+- [ ] P0 — Verify browser CORS and local-network permission behavior for loopback endpoints on supported desktop browsers and mobile.
+- [ ] P0 — Verify Hugging Face `model_search` through LM Studio 0.4.0+ with per-request consent, storage disabled, and no local file/session data in the MCP request.
+- [ ] P0 — Complete security review of local endpoint validation, file-context bounds, downloads, and provider error handling.
+- [ ] P1 — Keep generic MCP hosting proposed until SDK compatibility, per-tool consent, credential handling, revocation, and prompt-injection defenses are implemented and tested.
+- [ ] P1 — Do not add Gmail, Drive, Discord, or other OAuth connectors until app credentials, scopes, data minimization, revocation, and privacy review are approved.

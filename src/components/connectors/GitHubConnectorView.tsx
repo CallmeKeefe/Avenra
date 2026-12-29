@@ -9,9 +9,11 @@ import { Notice } from '@/components/Notice'
 import { PageHeader } from '@/components/PageHeader'
 import { fetchPublicGitHubRepository, GitHubConnectorError, type PublicGitHubRepository } from '@/lib/github-public'
 import { useTranslation } from '@/lib/i18n/use-translation'
+import { getAvenraPlugin } from '@/lib/plugins'
 
 export default function GitHubConnectorView() {
   const { language } = useTranslation()
+  const plugin = getAvenraPlugin('public-repository-study')
   const id = language === 'id'
   const [input, setInput] = useState('')
   const [repository, setRepository] = useState<PublicGitHubRepository | null>(null)
@@ -80,7 +82,7 @@ export default function GitHubConnectorView() {
         <PageHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.lead}>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Badge variant="sand" size="sm">{copy.publicOnly}</Badge>
-            <Badge variant="outline" size="sm">Read only</Badge>
+            <Badge variant="outline" size="sm">{plugin?.name ?? (id ? 'Fitur bawaan' : 'Built-in feature')}</Badge>
           </div>
         </PageHeader>
 

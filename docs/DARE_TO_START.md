@@ -112,3 +112,10 @@ Do not use time spent, number of screens visited, streaks, daily check-ins, cont
 Avenra does not only teach students to think critically about the world; it helps them practice using that thinking in the world. The differentiator is the bridge from **understanding to attempting**: students learn to question claims, evaluate evidence, make proportionate decisions, communicate ethically, and take a small real-world step even when they are not perfectly ready.
 
 Avenra should leave learners more capable of acting independently — and needing less time inside Avenra — not more dependent on a self-improvement loop.
+
+
+## Current implementation boundary
+
+The current Reflect form and Thinking Ledger support an optional next action, a general context, a safety/respect check, and optional outcome/adjustment notes. These fields are learner-authored and remain in the existing in-memory session; they are not uploaded or persisted across reloads in the current V1 adapter. The learner can skip any field and does not need to provide proof, names, screenshots, or private details.
+
+This is an implemented UI capability, not evidence that students have attempted actions or achieved measurable transfer. Browser/device usability testing and human review of Indonesian copy remain required.

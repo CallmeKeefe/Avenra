@@ -16,14 +16,14 @@ Implemented in code on this branch:
 
 Not complete or not yet verified:
 - No end-to-end test has yet been run against installed Ollama or LM Studio servers.
-- The new Jest tests have been written but have not yet been run in CI.
+- GitHub Actions CI passed on commit 6029221: ESLint, TypeScript, 222 Jest tests across 15 suites, and the Next.js production build (33 generated pages).
 - Local inference does not replace the main Companion provider.
 - Hugging Face Hub search is not implemented. Avenra can pass an exact Hugging Face repository URL to LM Studio's local download API after explicit confirmation; the runtime manages the downloaded files.
 - No MCP client or server is implemented. D-024 remains Proposed pending SDK/toolchain compatibility and security review.
 - No third-party plugin loader or marketplace is implemented.
 - OAuth connectors, private GitHub access, persistent imports, account storage, and background sync remain disabled.
 
-D-022 and D-023 record the owner's authorization for the optional local-AI extension and first-party learning skills/plugins. D-012 still defines the V1 boundary; D-006, D-018, and D-020 remain separate approval gates. Do not merge or describe this work as production-ready until CI, real-runtime integration tests, browser QA, and the security review pass.
+D-022 and D-023 record the owner's authorization for the optional local-AI extension and first-party learning skills/plugins. D-012 still defines the V1 boundary; D-006, D-018, and D-020 remain separate approval gates. CI is green, but do not merge or describe this work as production-ready until real-runtime integration tests, browser QA, and the security review pass.
 
 
 The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Sessions remain in browser memory and are lost on reload or page close; explicit preferences live in browser localStorage.

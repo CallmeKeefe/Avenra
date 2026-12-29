@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/Button'
 import { Notice } from '@/components/Notice'
+import { LOCAL_RUNTIME_FETCH_OPTIONS, normalizeOllamaBaseUrl } from '@/lib/local-model-hub'
 
 type OllamaModel = { name: string; size?: number; details?: { parameter_size?: string; quantization_level?: string } }
 type Runtime = 'wasm' | 'webgpu'
@@ -59,9 +60,8 @@ export default function LocalModelHub() {
     setError('')
     setOllamaStatus('Connecting…')
     try {
-      const base = ollamaUrl.trim().replace(/\/$/, '')
-      if (!/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(base)) throw new Error('For safety, this page connects only to an Ollama service on this device.')
-      const response = await fetch(`${base}/api/tags`)
+      const base = normalizeOllamaBaseUrl(ollamaUrl)
+      const response = await fetch(`${base}/api/tags`, LOCAL_RUNTIME_FETCH_OPTIONS)
       if (!response.ok) throw new Error(`Ollama returned HTTP ${response.status}.`)
       const data = await response.json() as { models?: OllamaModel[] }
       const models = data.models || []
@@ -77,9 +77,9 @@ export default function LocalModelHub() {
   const pullOllama = async () => {
     setError(''); setPullProgress('Starting download…'); setBusy(true)
     try {
-      const base = ollamaUrl.trim().replace(/\/$/, '')
+      const base = normalizeOllamaBaseUrl(ollamaUrl)
       const controller = new AbortController(); abortRef.current = controller
-      const response = await fetch(`${base}/api/pull`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: pullName.trim(), stream: true }), signal: controller.signal })
+      const response = await fetch(`${base}/api/pull`, { ...LOCAL_RUNTIME_FETCH_OPTIONS, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: pullName.trim(), stream: true }), signal: controller.signal })
       if (!response.ok || !response.body) throw new Error(`Ollama download failed (HTTP ${response.status}).`)
       const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''
       while (true) {
@@ -106,8 +106,8 @@ export default function LocalModelHub() {
     if (!ollamaModel || !prompt.trim()) return
     setError(''); setAnswer(''); setBusy(true)
     try {
-      const base = ollamaUrl.trim().replace(/\/$/, '')
-      const response = await fetch(`${base}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ollamaModel, messages: [{ role: 'user', content: prompt }], stream: true }) })
+      const base = normalizeOllamaBaseUrl(ollamaUrl)
+      const response = await fetch(`${base}/api/chat`, { ...LOCAL_RUNTIME_FETCH_OPTIONS, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ollamaModel, messages: [{ role: 'user', content: prompt }], stream: true }) })
       if (!response.ok || !response.body) throw new Error(`Ollama inference failed (HTTP ${response.status}).`)
       const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''; let output = ''
       while (true) {

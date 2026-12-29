@@ -10,6 +10,8 @@ import { PageHeader } from '@/components/PageHeader'
 import {
   discoverLocalModels,
   LocalAiError,
+  readLocalTextFile,
+  type LocalTextDocument,
   streamLocalChat,
   type LocalModel,
   type LocalModelProvider,
@@ -36,6 +38,8 @@ export default function LocalAiView() {
   const [connection, setConnection] = useState<ConnectionState>('idle')
   const [connectionMessage, setConnectionMessage] = useState('')
   const [selectedSkill, setSelectedSkill] = useState<LearningSkillId>('socratic-questioning')
+  const [document, setDocument] = useState<LocalTextDocument | null>(null)
+  const [documentError, setDocumentError] = useState('')
   const [prompt, setPrompt] = useState('')
   const [answer, setAnswer] = useState('')
   const [generating, setGenerating] = useState(false)
@@ -64,6 +68,9 @@ export default function LocalAiView() {
         chooseModel: 'Pilih model',
         noModels: 'Runtime merespons, tetapi belum ada model yang terdeteksi.',
         skillLabel: 'Keterampilan belajar',
+        attachFile: 'Lampirkan catatan teks',
+        fileHint: 'Pilih satu berkas .txt atau Markdown (maks. 64 KB dan 12.000 karakter). Isinya hanya dikirim ke runtime lokal saat kamu menjalankan model.',
+        removeFile: 'Hapus berkas',
         prompt: 'Uji inferensi lokal',
         promptHint: 'Masukkan pertanyaan pembelajaran. Hanya teks ini yang dikirim dalam uji.',
         placeholder: 'Apa perbedaan antara klaim, bukti, dan kesimpulan?',
@@ -102,6 +109,9 @@ export default function LocalAiView() {
         chooseModel: 'Choose a model',
         noModels: 'The runtime responded, but no models were detected.',
         skillLabel: 'Learning skill',
+        attachFile: 'Attach a text note',
+        fileHint: 'Choose one .txt or Markdown file (max 64 KB and 12,000 characters). Its contents are sent only to the local runtime when you run the model.',
+        removeFile: 'Remove file',
         prompt: 'Test local inference',
         promptHint: 'Enter a learning question. Only this text is sent in this test.',
         placeholder: 'What is the difference between a claim, evidence, and a conclusion?',
@@ -155,6 +165,7 @@ export default function LocalAiView() {
             content:
               'You are Avenra, a learning companion. Help the learner reason independently. Ask a focused question or explain a concept clearly when asked. Distinguish facts from uncertainty. Do not invent sources or citations. Do not pretend to have tools, browsing, memory, or capabilities that are not provided.\\n\\n' + buildLearningSkillInstructions(selectedSkill),
           },
+          ...(document ? [{ role: 'user' as const, content: `User-selected local document: ${document.name}\\n\\n${document.text}` }] : []),
           { role: 'user', content: prompt.trim() },
         ],
         (delta) => setAnswer((current) => current + delta),
@@ -167,6 +178,20 @@ export default function LocalAiView() {
     } finally {
       if (controller.current === nextController) controller.current = null
       setGenerating(false)
+    }
+  }
+
+  const onDocumentSelected = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    setDocumentError('')
+    try {
+      const parsed = await readLocalTextFile(file)
+      setDocument(parsed)
+    } catch (error) {
+      setDocument(null)
+      setDocumentError(error instanceof Error ? error.message : copy.failed)
     }
   }
 
@@ -308,6 +333,26 @@ export default function LocalAiView() {
         <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-test-heading">
           <h2 id="local-test-heading" className="font-serif text-[1.55rem] leading-tight text-foreground">{copy.prompt}</h2>
           <p className="mt-1.5 text-[13px] text-muted-foreground">{copy.promptHint}</p>
+          <div className="mt-4 rounded-[12px] border border-border bg-background p-3.5">
+            <label htmlFor="local-text-file" className="inline-flex min-h-9 cursor-pointer items-center rounded-full border border-border px-3.5 py-2 text-[12.5px] font-medium text-foreground hover:bg-surface-muted focus-within:ring-2 focus-within:ring-ring">
+              {copy.attachFile}
+            </label>
+            <input
+              id="local-text-file"
+              type="file"
+              accept=".txt,.md,.markdown,text/plain,text/markdown"
+              onChange={onDocumentSelected}
+              className="sr-only"
+            />
+            <p className="mt-2 text-[11.5px] leading-relaxed text-muted-foreground">{copy.fileHint}</p>
+            {document ? (
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[9px] border border-border px-3 py-2">
+                <span className="min-w-0 break-all text-[12px] text-foreground">{document.name} · {document.text.length} chars</span>
+                <button type="button" onClick={() => setDocument(null)} className="text-[12px] font-semibold text-accent-strong underline underline-offset-4">{copy.removeFile}</button>
+              </div>
+            ) : null}
+            {documentError ? <p className="mt-2 text-[12px] text-amber-700" role="alert">{documentError}</p> : null}
+          </div>
           <div className="mt-4 max-w-lg">
             <label htmlFor="local-learning-skill" className="mb-1.5 block text-[12px] font-semibold text-foreground">{copy.skillLabel}</label>
             <select

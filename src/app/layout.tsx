@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'Avenra is a student learning environment for independent reasoning, evidence literacy, media intelligence, metacognition, and sound judgement. Explore claims, examine evidence, and reflect on how your thinking changes.',
   applicationName: 'Avenra',
   keywords: ['student learning', 'independent thinking', 'critical thinking', 'evidence literacy', 'media literacy', 'metacognition', 'reasoning'],
-  authors: [{ name: 'Avenra Team' }],
+  authors: [{ name: 'Steven Keefe', url: 'https://github.com/CallmeKeefe' }],
   openGraph: {
     title: 'Avenra — Think independently. Learn deeply.',
     description:

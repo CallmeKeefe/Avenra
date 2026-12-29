@@ -83,6 +83,15 @@ See the [production and competition readiness audit](docs/RELEASE_READINESS_AUDI
 
 Use the guest path to explore the learning workspace. Avoid entering sensitive personal information. Any AI feature that is enabled may send the submitted prompt and selected context to its configured external provider; review the in-product privacy information before using it.
 
+## Platform support
+
+Avenra is currently a **web application with a PWA manifest**, not a set of native apps. You can open it in a supported browser and, where the browser offers installation, add it to your device's home screen or app launcher.
+
+- [Platform compatibility and installation instructions](docs/PLATFORM_SUPPORT.md)
+- [Open Avenra](https://avenra-learn.vercel.app)
+
+There are currently no App Store or Play Store listings and no downloadable `.ipa`, `.apk`, `.dmg`, or `.exe` packages. PWA installation does not provide offline use; learning sessions in the current build are temporary and are lost when the page is reloaded or closed.
+
 ## Technology
 
 The repository uses:

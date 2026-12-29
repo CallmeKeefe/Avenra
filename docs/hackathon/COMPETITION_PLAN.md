@@ -45,7 +45,7 @@ Set an internal feature freeze before the official deadline. Reserve the final h
 | Presentation | 20 |
 | **Base total** | **100** |
 
-Workshop bonus points are separate from the base score. The working notes record up to 3 points per qualifying workshop and a possible maximum of 24. Confirm the current official workshop and submission requirements before relying on bonus points.
+Workshop bonus points are separate from the base score. The current official event pages describe 3 bonus points per team per qualifying workshop, verified through the attendance form. The current event page lists 7 confirmed workshops; do not claim a fixed 24-point maximum. The organiser's live rules take precedence if the workshop list changes.
 
 ## Workshop schedule recorded
 
@@ -81,3 +81,22 @@ AI use must be disclosed honestly. Do not conceal AI-generated work or claim tha
 - https://cosmohacks.com/
 - https://cosmohacks.com/judging.html
 - https://cosmohacks.devpost.com/
+
+
+## Live rules verification — 2026-12-29
+
+The current organiser and Devpost pages were checked on 2026-12-29. They confirm:
+- Submission deadline: January 18, 2027, 4:00 PM CST = January 19, 2027, 5:00 AM WIB.
+- Public GitHub repository with project code.
+- 2–3 minute demo video explaining the idea, how it was built, and how it works.
+- State the division (Middle/High School or College/University) at the beginning of the demo; omission makes the project ineligible for prizes.
+- AI tools are allowed; the team must understand the project and disclose AI use.
+- Work must be produced during the official build window. Disclose prior work and the work added during the event; substantially identical prior hackathon submissions are ineligible.
+- Five base judging criteria: creativity, functionality, technical implementation, impact/theme fit, and presentation (20 points each).
+- Workshop bonus: 3 points per team per qualifying workshop, verified by the attendance form. If a time-zone conflict prevents live attendance, follow the official recording/takeaway process and deadline. The current event page lists 7 confirmed workshops; re-check before relying on the bonus.
+
+Official pages:
+- https://cosmohacks.devpost.com/rules
+- https://cosmohacks.devpost.com/
+- https://www.cosmohacks.com/builder-guide.html
+- https://www.cosmohacks.com/judging.html

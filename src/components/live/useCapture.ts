@@ -130,7 +130,7 @@ export function useCapture(kind: CaptureKind): CaptureChannel {
       }
     } catch (caught) {
       if (ticket !== requestRef.current) return
-      console.warn(`[v0] ${kind} capture unavailable:`, caught)
+      console.warn(`${kind} capture unavailable:`, caught)
       setErrorKind(classifyMediaError(caught))
       replaceStream(null)
       setPhase('error')

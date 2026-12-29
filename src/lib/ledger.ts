@@ -79,6 +79,9 @@ export interface LedgerTransfer {
   promptKind: TransferPromptKind
   response?: string
   opportunities: string[]
+  safetyCheck?: string
+  outcome?: string
+  adjustment?: string
 }
 
 export interface LedgerProgress {
@@ -193,6 +196,9 @@ export function countStageRecords(session: LearningSession): Record<StageId, num
     cleanItems(session.reflect.nextQuestions).length > 0,
     cleanItems(session.reflect.transferOpportunities).length > 0,
     hasText(session.reflect.transferResponse),
+    hasText(session.reflect.transferSafetyCheck),
+    hasText(session.reflect.transferOutcome),
+    hasText(session.reflect.transferAdjustment),
     cleanItems(session.reflect.revisits?.map((revisit) => revisit.note)).length > 0,
   ]
 
@@ -296,6 +302,9 @@ export function buildThinkingLedger(session: LearningSession): ThinkingLedger {
     promptKind: getTransferPromptKind(session),
     ...(hasText(session.reflect.transferResponse) ? { response: session.reflect.transferResponse } : {}),
     opportunities: cleanItems(session.reflect.transferOpportunities),
+    ...(hasText(session.reflect.transferSafetyCheck) ? { safetyCheck: session.reflect.transferSafetyCheck } : {}),
+    ...(hasText(session.reflect.transferOutcome) ? { outcome: session.reflect.transferOutcome } : {}),
+    ...(hasText(session.reflect.transferAdjustment) ? { adjustment: session.reflect.transferAdjustment } : {}),
   }
   const confidence = {
     initial: isConfidence(session.think.confidence) ? session.think.confidence : ('' as const),
@@ -310,7 +319,10 @@ export function buildThinkingLedger(session: LearningSession): ThinkingLedger {
     assumptions.initial.length > 0 ||
     assumptions.revised.length > 0 ||
     Boolean(transfer.response) ||
-    transfer.opportunities.length > 0
+    transfer.opportunities.length > 0 ||
+    Boolean(transfer.safetyCheck) ||
+    Boolean(transfer.outcome) ||
+    Boolean(transfer.adjustment)
 
   return {
     before,

@@ -28,6 +28,9 @@ export function ReflectionForm({ reflect, onUpdate, transferPrompt }: Reflection
   const decisiveEvidenceId = `${baseId}-decisive-evidence`
   const remainingUncertaintyId = `${baseId}-remaining-uncertainty`
   const transferResponseId = `${baseId}-transfer-response`
+  const transferSafetyCheckId = `${baseId}-transfer-safety-check`
+  const transferOutcomeId = `${baseId}-transfer-outcome`
+  const transferAdjustmentId = `${baseId}-transfer-adjustment`
 
   return (
     <div className="overflow-hidden rounded-[18px] border border-border bg-surface shadow-paper">
@@ -208,13 +211,61 @@ export function ReflectionForm({ reflect, onUpdate, transferPrompt }: Reflection
             />
           </Field>
 
-          <Field label={t('reflect.transferOpportunities')} help={t('reflect.transferOpportunitiesHelp')}>
+          <Field label={t('reflect.transferOpportunities')} help={t('reflect.transferOpportunitiesHelp')} optional={t('common.optional')}>
             <ListEditor
               items={reflect.transferOpportunities ?? []}
               onChange={(items) => onUpdate({ transferOpportunities: items })}
               placeholder={t('reflect.transferOpportunitiesPlaceholder')}
               addLabel={t('reflect.addItem')}
               itemLabel={t('reflect.transferOpportunities')}
+            />
+          </Field>
+
+          <Field
+            label={t('reflect.transferSafetyCheck')}
+            htmlFor={transferSafetyCheckId}
+            help={t('reflect.transferSafetyCheckHelp')}
+            optional={t('common.optional')}
+          >
+            <Textarea
+              id={transferSafetyCheckId}
+              ruled
+              value={reflect.transferSafetyCheck ?? ''}
+              onChange={(event) => onUpdate({ transferSafetyCheck: event.target.value })}
+              placeholder={t('reflect.transferSafetyCheckPlaceholder')}
+              rows={2}
+            />
+          </Field>
+
+          <Field
+            label={t('reflect.transferOutcome')}
+            htmlFor={transferOutcomeId}
+            help={t('reflect.transferOutcomeHelp')}
+            optional={t('common.optional')}
+          >
+            <Textarea
+              id={transferOutcomeId}
+              ruled
+              value={reflect.transferOutcome ?? ''}
+              onChange={(event) => onUpdate({ transferOutcome: event.target.value })}
+              placeholder={t('reflect.transferOutcomePlaceholder')}
+              rows={2}
+            />
+          </Field>
+
+          <Field
+            label={t('reflect.transferAdjustment')}
+            htmlFor={transferAdjustmentId}
+            help={t('reflect.transferAdjustmentHelp')}
+            optional={t('common.optional')}
+          >
+            <Textarea
+              id={transferAdjustmentId}
+              ruled
+              value={reflect.transferAdjustment ?? ''}
+              onChange={(event) => onUpdate({ transferAdjustment: event.target.value })}
+              placeholder={t('reflect.transferAdjustmentPlaceholder')}
+              rows={2}
             />
           </Field>
 

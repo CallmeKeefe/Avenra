@@ -1,7 +1,7 @@
 # Avenra — MVP Scope
 
-**Status:** Draft for review. This document is a scope contract, not a feature backlog.
-**Last updated:** 2026-12-20
+**Status:** V1 scope contract. Implementation and release verification are tracked separately in the readiness audit.
+**Last updated:** 2026-12-29
 **Companions:** `PRODUCT_SPEC_V1.md`, `PRODUCT_BRIEF.md`, `TASKS.md`, `STATE.md`, `DECISIONS.md`
 
 ---
@@ -169,3 +169,7 @@ Definition of Done also requires: no known Critical/High defects on the critical
 - `STATE.md` — current build state and known limitations.
 - `DECISIONS.md` — accepted/proposed decisions that constrain scope.
 - `RESEARCH_BASIS.md` — evidence status; none of these sources prove the V1 design works.
+
+### Action transfer acceptance
+
+For suitable learning sessions, Reflect and Transfer should let the learner leave with one concrete, safe, ethical, proportionate next action. It must be optional, pressure-free, and understandable without further AI assistance. A learner may choose a private rehearsal, a smaller step, or no action where the situation is unsafe or high-stakes. Do not require personal evidence, public proof, check-ins, streaks, or time spent in the app. The optional action, general context, safety/respect check, and post-attempt reflection are implemented in Reflect and the Thinking Ledger. Browser/device QA and student usability validation remain release requirements.

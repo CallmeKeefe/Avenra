@@ -35,7 +35,7 @@ The seven stages are a flexible learning framework, not a requirement to force e
 |---|---|---|
 | Guest-first learning workspace | Implemented; persistence is ephemeral | Sessions are held in an in-process Map and are lost on reload/close. No account is required. |
 | Seven-stage learning journey | Implemented in UI and session model | End-to-end usability and completion semantics still need current production browser QA. |
-| Thinking Ledger | Implemented | Derived from learner-authored session fields; verify partial, revisited, and completed states in browser. |
+| Thinking Ledger | Implemented | Derived from learner-authored session fields; optional action, safety/respect check, and post-attempt reflection are included in PR #32. Verify partial, revisited, and completed states in browser. |
 | Opinion Arena | Implemented | Curated practice flow; confirm all cases and citations are reviewed and available in the deployed build. |
 | Media Detective | Implemented | Text-first media-literacy exercises; it is not a live media detector and must not be described as one. |
 | Dashboard | Implemented from actual in-memory sessions | Empty state is honest; data disappears with the in-memory session lifecycle. |
@@ -58,6 +58,7 @@ The seven stages are a flexible learning framework, not a requirement to force e
 ## Critical release blockers
 
 ### P0 — Functional product path
+- Reflect and Transfer now supports an optional next action, general context, safety/respect check, and optional outcome/adjustment notes in PR #32. These fields are in-memory only; browser/device QA and real student usability testing remain outstanding.
 - Test a fresh guest's complete learning session on the current production deployment, including initial reasoning, evidence notes, counterargument, verification, reflection, and Ledger comparison.
 - Verify every primary navigation item and every visible control. Remove or label controls that do not perform their advertised action.
 - Fix any stage-state inconsistencies, lost inputs, dead links, false completion states, or broken error/empty/loading states found in browser testing.

@@ -366,16 +366,16 @@ describe('restricted Hugging Face MCP bridge through LM Studio', () => {
   it('uses only the public model_search tool and streams real MCP events', async () => {
     const fetcher = jest.fn().mockResolvedValue(
       streamResponse([
-        'event: chat.start\\n',
-        'data: {"type":"chat.start","model_instance_id":"local-model"}\\n\\n',
-        'event: tool_call.start\\n',
-        'data: {"type":"tool_call.start","tool":"model_search","provider_info":{"type":"ephemeral_mcp","server_label":"huggingface"}}\\n\\n',
-        'event: tool_call.success\\n',
-        'data: {"type":"tool_call.success","tool":"model_search","output":"public model results","provider_info":{"type":"ephemeral_mcp","server_label":"huggingface"}}\\n\\n',
-        'event: message.delta\\n',
-        'data: {"type":"message.delta","content":"Found public models."}\\n\\n',
-        'event: chat.end\\n',
-        'data: {"type":"chat.end","result":{"output":[]}}\\n\\n',
+        'event: chat.start\n',
+        'data: {"type":"chat.start","model_instance_id":"local-model"}\n\n',
+        'event: tool_call.start\n',
+        'data: {"type":"tool_call.start","tool":"model_search","provider_info":{"type":"ephemeral_mcp","server_label":"huggingface"}}\n\n',
+        'event: tool_call.success\n',
+        'data: {"type":"tool_call.success","tool":"model_search","output":"public model results","provider_info":{"type":"ephemeral_mcp","server_label":"huggingface"}}\n\n',
+        'event: message.delta\n',
+        'data: {"type":"message.delta","content":"Found public models."}\n\n',
+        'event: chat.end\n',
+        'data: {"type":"chat.end","result":{"output":[]}}\n\n',
       ])
     )
     const events: string[] = []
@@ -437,10 +437,10 @@ describe('restricted Hugging Face MCP bridge through LM Studio', () => {
   it('reports MCP connection errors emitted by LM Studio to the event consumer', async () => {
     const fetcher = jest.fn().mockResolvedValue(
       streamResponse([
-        'event: error\\n',
-        'data: {"type":"error","error":{"type":"mcp_connection_error","message":"MCP server unavailable"}}\\n\\n',
-        'event: chat.end\\n',
-        'data: {"type":"chat.end","result":{"output":[]}}\\n\\n',
+        'event: error\n',
+        'data: {"type":"error","error":{"type":"mcp_connection_error","message":"MCP server unavailable"}}\n\n',
+        'event: chat.end\n',
+        'data: {"type":"chat.end","result":{"output":[]}}\n\n',
       ])
     )
     const errors: string[] = []

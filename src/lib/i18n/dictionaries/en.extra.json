@@ -233,7 +233,7 @@
     "privacy4": "Nothing is recorded, stored or uploaded.",
     "privacy5": "All capture stops when you leave this page.",
     "contextTitle": "Session context",
-    "contextEmpty": "No inquiry is open in this tab. Start one and it will appear here for live coaching.",
+    "contextEmpty": "No inquiry is saved on this device yet. Start one and it will appear here for live coaching.",
     "contextOpen": "Open workspace",
     "sessionTitle": "Session board",
     "engineLabel": "Understanding engine",
@@ -365,7 +365,7 @@
     "collectionsTitle": "Collections are on the way",
     "collectionsBadge": "Planned",
     "collectionsBody": "Grouping notes and sources into your own collections needs persistent storage, which is still an open decision (D-006). Nothing is grouped yet.",
-    "savedPrefsNote": "Library items come from sessions in this tab. Interface preferences are saved in this browser separately."
+    "savedPrefsNote": "Library items come from sessions saved on this device. Interface preferences are saved in this browser separately."
   },
   "settings": {
     "eyebrow": "Settings",

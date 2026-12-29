@@ -157,8 +157,8 @@ D-012 remains in force for the V1 release boundary: local inference and model do
 - Only explicitly configured loopback endpoints are allowed; no arbitrary remote URLs, LAN discovery, or port scanning.
 - No automatic fallback to a cloud model.
 - Local model requests are not proxied through Avenra's server.
-- Model downloads and model files remain managed by the selected runtime; Avenra does not download large weights.
-- Hugging Face Hub search/download is not implemented by the initial adapter.
+- Model files remain managed by the selected runtime. Avenra may initiate an explicitly approved Ollama pull or LM Studio catalogue/Hugging Face repository download, but it does not proxy, store, update, or delete model weights.
+- Hugging Face Hub search is not implemented; an exact Hugging Face repository URL can be submitted to LM Studio's local download API after explicit user confirmation.
 - The local playground does not make the main Companion local; a separate privacy and provider-switch review is required.
 - Model capability claims must be verified per runtime/model; text inference does not imply vision, audio, tool calling, or reliable reasoning.
 - No account, database, sync, analytics, or persistent prompt storage is introduced.

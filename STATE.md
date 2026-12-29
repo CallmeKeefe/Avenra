@@ -277,3 +277,10 @@ After each meaningful work session, record what changed, the commit, tests actua
 - GitHub CI passed on main. Vercel deployment status failed due to `build-rate-limit`; no plan upgrade or quota bypass was attempted.
 - Environment names were checked with values kept encrypted. No Gemini or Firebase config variables are present. Current auth API route still returns 410; Better Auth/Neon env inventory is not evidence of active auth or Firebase.
 - Release remains blocked until Vercel can deploy the exact main SHA and production smoke tests are repeated against that deployment.
+
+
+## Browser smoke testing — 2026-12-29
+
+- Added `scripts/e2e-smoke.mjs` using Playwright Chromium, wired into GitHub CI after the production build.
+- CI passed lint, typecheck, Jest, production build, Chromium installation, and 22 route/viewport smoke checks (11 routes at 390px and 1440px) on PR #33 head `823e80d9f723a165a21c7323fb32e2cf0837d635`.
+- Smoke checks cover HTTP 200, non-empty page content, no horizontal overflow, and no uncaught page errors. They do not prove full interactions, accessibility, real media permissions, or external runtime/MCP integrations.

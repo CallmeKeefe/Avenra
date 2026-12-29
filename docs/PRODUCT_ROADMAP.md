@@ -1,6 +1,6 @@
 # Avenra — Product Roadmap
 
-**Updated:** 2026-12-24 · **Branch:** `feature/warm-editorial-redesign` (uncommitted work in progress; PR #8 preserved)
+**Updated:** 2026-12-30 WIB · **Current branch:** `main` (latest verified snapshot `e5b2e3b779438cbb240dc493c5148f04b8701572`)
 **Success framework:** D-016 — independent reasoning, evidence literacy, retention & transfer. Engagement volume is never a success metric.
 
 Avenra is organised around five pillars, not one tab per feature:
@@ -14,6 +14,15 @@ Avenra is organised around five pillars, not one tab per feature:
 | E. Personal Knowledge | Transparent, user-controlled memory of ideas and progress | Thinking Ledger (live), Dashboard (live), Memory prototype (design only) |
 
 ---
+
+## Current implementation snapshot — 2026-12-30 WIB
+
+- D-006 is Accepted for browser IndexedDB learning-session persistence on the current device only. Export and clear/delete controls are implemented; there is no cloud backup or cross-device sync.
+- PR #40 corrected Companion availability copy; PR #41 merged local session persistence; PR #42 merged browser-origin checks and provider-error log redaction; PR #43 corrected privacy and release disclosures.
+- PR #44 is open to reject same-site cross-origin Fetch Metadata when Origin is absent; its exact-head CI and automated risk audit must pass before merge.
+- Current production Companion generation remains blocked/unverified after Vercel AI Gateway HTTP 403. No provider replacement or billing change is authorised.
+- Vercel rejected a new deployment of the current main commit with HTTP 402 due to the free-plan daily deployment API quota (more than 100 requests; retry after 24 hours). The production alias still points to an older commit.
+- Device-local persistence does not solve distributed sessions. Global rate limiting, true Live multimodal AI, local-runtime device validation, accessibility/student evaluation, and production load/soak testing remain open release gates.
 
 ## 1. Release sequence
 

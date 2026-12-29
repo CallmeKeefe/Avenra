@@ -16,7 +16,7 @@ The Field Journal redesign and learning-area expansion are now integrated into `
 ## Security hardening update — 2026-12-29
 
 - PR #41 merged into `main` as `df04eda73ed50a0ac003704080b89bcd62e29884`. Guest learning sessions now persist in browser IndexedDB on the current device, with JSON export and clear/delete controls. The PR's exact head passed npm audit, lint, TypeScript, unit tests, production build, responsive browser smoke tests including reload persistence, and automated PR risk audit.
-- PR #42 merged into `main` as `ef69f8ec41de57ebd26c2f88f174251edc6c4533`; browser-origin checks and provider-error log redaction passed pre-merge CI and the PR risk audit. Post-merge CI is running in this status snapshot.
+- PR #42 merged into `main` as `ef69f8ec41de57ebd26c2f88f174251edc6c4533`; browser-origin checks and provider-error log redaction passed pre-merge CI and the PR risk audit. Post-merge CI passed.
 - Production Companion generation remains unavailable/unverified after the Gateway HTTP 403. Global rate limiting, actual multimodal Live AI, real-device local runtime tests, manual accessibility/student evaluation, and production capacity tests remain open.
 - Vercel's daily deployment quota continues to block preview deployments; merged code has not been verified on a new production deployment.
 
@@ -24,7 +24,7 @@ The Field Journal redesign and learning-area expansion are now integrated into `
 
 - Current `main` at this snapshot: `e5b2e3b779438cbb240dc493c5148f04b8701572`. PR #43 is merged; its post-merge main CI passed.
 - PR #41 provides device-local IndexedDB session persistence, export, and clear/delete controls. This is local-only; Companion threads remain tab-memory-only. D-006 is Accepted for this narrow scope; D-018 cloud accounts/database/sync remains Proposed.
-- PR #42 adds Origin/Fetch Metadata checks and provider-error log redaction. PR #44 is open to reject same-site cross-origin Fetch Metadata when Origin is absent; do not merge until exact-head CI and risk audit pass.
+- PR #42 adds Origin/Fetch Metadata checks and provider-error log redaction. PR #44 merged as `bd8fa2feae893fd9df395236366f6d59c10033b1`; it rejects same-site cross-origin Fetch Metadata when Origin is absent. Exact-head CI and risk audit passed; post-merge CI is running.
 - Direct deployment of current `main` was rejected by Vercel with HTTP 402 `api-deployments-free-per-day` after more than 100 deployment API requests. Vercel reports retry after 24 hours. No billing or plan changes were made. The production alias remains on commit `c2b503c038c4ee1ed0e47c39ebc4cdf9f157e600`.
 - Production Companion generation remains blocked/unverified after the Gateway HTTP 403; the logged response requires a Vercel AI Gateway billing configuration. No provider or billing changes are authorised by this status update.
 - No global rate limit, actual AI-powered Live multimodal pipeline, real-device local runtime validation, manual accessibility audit, supervised student evaluation, or production capacity/load test has been completed. No one-million-DAU or measured learning-outcome claim is supported.

@@ -486,7 +486,7 @@ const en = {
       developer: 'Developer tools',
       'local-ai': 'Local AI runtimes',
     },
-    capabilities: { import: 'Import', search: 'Search', read: 'Read', create: 'Create', update: 'Update', delete: 'Delete', sync: 'Sync', inference: 'Local inference' },
+    capabilities: { import: 'Import', search: 'Search', read: 'Read', create: 'Create', update: 'Update', delete: 'Delete', sync: 'Sync', inference: 'Local inference', download: 'Download' },
     capabilitiesTitle: 'Capabilities',
     noCapabilities: 'No supported path for personal content in V1.',
     status: {
@@ -1161,7 +1161,7 @@ const id: FeatureText = {
       developer: 'Alat pengembang',
       'local-ai': 'Runtime AI lokal',
     },
-    capabilities: { import: 'Impor', search: 'Cari', read: 'Baca', create: 'Buat', update: 'Perbarui', delete: 'Hapus', sync: 'Sinkron', inference: 'Inferensi lokal' },
+    capabilities: { import: 'Impor', search: 'Cari', read: 'Baca', create: 'Buat', update: 'Perbarui', delete: 'Hapus', sync: 'Sinkron', inference: 'Inferensi lokal', download: 'Unduh' },
     capabilitiesTitle: 'Kemampuan',
     noCapabilities: 'Tidak ada jalur resmi yang didukung untuk konten pribadi pada V1.',
     status: {

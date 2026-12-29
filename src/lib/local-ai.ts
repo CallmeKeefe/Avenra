@@ -26,7 +26,7 @@ export interface LocalTextDocument {
 }
 
 export const LOCAL_TEXT_FILE_MAX_BYTES = 64 * 1024
-export const LOCAL_TEXT_FILE_MAX_CHARACTERS = 12_000
+export const LOCAL_TEXT_FILE_MAX_CHARACTERS = 11_500
 
 /**
  * Read only user-selected plain text / Markdown files in the browser.
@@ -52,7 +52,7 @@ export async function readLocalTextFile(
   }
 
   if (text.length > LOCAL_TEXT_FILE_MAX_CHARACTERS) {
-    throw new LocalAiError('request_failed', 'Text content must be 12,000 characters or fewer.')
+    throw new LocalAiError('request_failed', 'Text content must be 11,500 characters or fewer.')
   }
   if (!text.trim() || text.includes('\\u0000')) {
     throw new LocalAiError('request_failed', 'This file is empty or is not valid plain text.')

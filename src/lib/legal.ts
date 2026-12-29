@@ -120,7 +120,7 @@ const PRIVACY_ID: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privasi untuk pelajar dan anak-anak',
       paragraphs: [
-        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun dan tidak menyimpan sesi belajar dalam basis data Avenra pada versi ini. Namun, permintaan Companion keluar dari peramban dan diproses oleh penyedia AI eksternal yang dikonfigurasi. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Wali dan guru dapat mengajukan pertanyaan melalui repositori proyek.',
+        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun. Sesi belajar disimpan di IndexedDB pada profil peramban ini di perangkat ini; data tidak dikirim ke server Avenra, tidak disinkronkan, dan tidak dicadangkan. Menghapus data situs peramban atau menggunakan penjelajahan privat dapat membuat sesi tidak tersedia. Namun, permintaan Companion keluar dari peramban dan diproses oleh penyedia AI eksternal yang dikonfigurasi. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Wali dan guru dapat mengajukan pertanyaan melalui repositori proyek.',
       ],
     },
     {
@@ -271,7 +271,7 @@ const TERMS_ID: LegalDocument = {
       id: 'availability',
       heading: 'Ketersediaan dan perubahan',
       paragraphs: [
-        'Prototipe ini disediakan apa adanya. Sesi bersifat sementara dan hilang saat halaman dimuat ulang. Fitur dapat berubah, berhenti sementara, atau tidak tersedia kapan saja. Alat perekaman langsung bergantung pada peramban, perangkat, dan pengaturan izin Anda.',
+        'Prototipe ini disediakan apa adanya. Sesi belajar disimpan secara lokal di profil peramban ini pada perangkat ini; menghapus data situs atau menggunakan penjelajahan privat dapat membuatnya tidak tersedia. Fitur dapat berubah, berhenti sementara, atau tidak tersedia kapan saja. Alat perekaman langsung bergantung pada peramban, perangkat, dan pengaturan izin Anda.',
       ],
     },
     {
@@ -285,7 +285,7 @@ const TERMS_ID: LegalDocument = {
       id: 'privacy',
       heading: 'Privasi',
       paragraphs: [
-        'Kebijakan Privasi menjelaskan alur data saat ini. Sesi belajar tetap berada di memori tab dan preferensi tersimpan di peramban. Saat Anda menggunakan Companion, pesan yang dikirim dan konteks yang dilampirkan secara eksplisit dikirim ke server Avenra dan penyedia AI eksternal yang dikonfigurasi.',
+        'Kebijakan Privasi menjelaskan alur data saat ini. Sesi belajar disimpan di IndexedDB pada perangkat ini dan preferensi tersimpan di peramban. Saat Anda menggunakan Companion, pesan yang dikirim dan konteks yang dilampirkan secara eksplisit dikirim ke server Avenra dan penyedia AI eksternal yang dikonfigurasi.',
       ],
     },
     {

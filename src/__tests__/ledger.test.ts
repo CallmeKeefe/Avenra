@@ -337,7 +337,7 @@ describe('Thinking Ledger progress across stages', () => {
       investigate: 3,
       challenge: 2,
       verify: 4,
-      reflect: 11,
+      reflect: 14,
     })
   })
 

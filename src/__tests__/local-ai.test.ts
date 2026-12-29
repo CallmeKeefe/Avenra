@@ -1,8 +1,12 @@
 import {
   discoverLocalModels,
+  downloadLmStudioModel,
+  downloadOllamaModel,
   LocalAiError,
   normalizeLocalBaseUrl,
   readLocalTextFile,
+  validateLmStudioModelReference,
+  validateOllamaModelReference,
   streamLocalChat,
 } from '../lib/local-ai'
 
@@ -209,5 +213,137 @@ describe('user-selected local text import', () => {
     await expect(
       readLocalTextFile({ name: 'long.md', size: 20, text: async () => 'x'.repeat(12_001) })
     ).rejects.toMatchObject({ code: 'request_failed' })
+  })
+})
+
+describe('local model download references', () => {
+  it('accepts Ollama model identifiers but not arbitrary URLs', () => {
+    expect(validateOllamaModelReference('qwen3:0.6b')).toBe('qwen3:0.6b')
+    expect(() => validateOllamaModelReference('https://example.com/model')).toThrow(LocalAiError)
+  })
+
+  it('accepts LM Studio catalogue IDs and exact Hugging Face repository URLs', () => {
+    expect(validateLmStudioModelReference('ibm/granite-4-micro')).toBe('ibm/granite-4-micro')
+    expect(validateLmStudioModelReference('https://huggingface.co/lmstudio-community/model-GGUF')).toBe(
+      'https://huggingface.co/lmstudio-community/model-GGUF'
+    )
+  })
+
+  it.each([
+    'http://huggingface.co/owner/model',
+    'https://huggingface.co.evil.example/owner/model',
+    'https://huggingface.co/owner/model/tree/main',
+    'https://huggingface.co/owner/model?token=secret',
+    'https://example.com/owner/model',
+  ])('rejects unsafe Hugging Face model reference %s', (value) => {
+    expect(() => validateLmStudioModelReference(value)).toThrow(LocalAiError)
+  })
+})
+
+describe('local model downloads', () => {
+  it('streams Ollama pull progress and requires a success event', async () => {
+    const fetcher = jest.fn().mockResolvedValue(
+      streamResponse([
+        '{"status":"pulling manifest"}\\n',
+        '{"status":"downloading","completed":50,"total":100}\\n',
+        '{"status":"success"}\\n',
+      ])
+    )
+    const progress: string[] = []
+
+    await downloadOllamaModel(
+      { provider: 'ollama' },
+      'qwen3:0.6b',
+      (event) => progress.push(event.status),
+      fetcher
+    )
+
+    expect(progress).toEqual(['pulling manifest', 'downloading', 'success'])
+    expect(fetcher).toHaveBeenCalledWith(
+      'http://127.0.0.1:11434/api/pull',
+      expect.objectContaining({
+        method: 'POST',
+        credentials: 'omit',
+        body: JSON.stringify({ model: 'qwen3:0.6b', stream: true }),
+      })
+    )
+  })
+
+  it('downloads a Hugging Face repository through the LM Studio API and polls completion', async () => {
+    const fetcher = jest
+      .fn()
+      .mockResolvedValueOnce(
+        jsonResponse({ job_id: 'job_test_1', status: 'downloading', total_size_bytes: 1000 })
+      )
+      .mockResolvedValueOnce(
+        jsonResponse({
+          job_id: 'job_test_1',
+          status: 'completed',
+          downloaded_bytes: 1000,
+          total_size_bytes: 1000,
+        })
+      )
+    const progress: string[] = []
+
+    await downloadLmStudioModel(
+      { provider: 'lm-studio', apiToken: 'temporary-token' },
+      'https://huggingface.co/lmstudio-community/model-GGUF',
+      'Q4_K_M',
+      (event) => progress.push(event.status),
+      fetcher,
+      undefined,
+      0
+    )
+
+    expect(progress).toEqual(['downloading', 'completed'])
+    expect(fetcher).toHaveBeenNthCalledWith(
+      1,
+      'http://127.0.0.1:1234/api/v1/models/download',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({ Authorization: 'Bearer temporary-token' }),
+        body: JSON.stringify({
+          model: 'https://huggingface.co/lmstudio-community/model-GGUF',
+          quantization: 'Q4_K_M',
+        }),
+      })
+    )
+    expect(fetcher).toHaveBeenNthCalledWith(
+      2,
+      'http://127.0.0.1:1234/api/v1/models/download/status/job_test_1',
+      expect.objectContaining({ method: 'GET' })
+    )
+  })
+
+  it('returns immediately when LM Studio reports an existing model', async () => {
+    const fetcher = jest.fn().mockResolvedValue(
+      jsonResponse({ status: 'already_downloaded' })
+    )
+    await expect(
+      downloadLmStudioModel(
+        { provider: 'lm-studio' },
+        'publisher/model',
+        undefined,
+        jest.fn(),
+        fetcher,
+        undefined,
+        0
+      )
+    ).resolves.toBeUndefined()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not make a request for an untrusted Hugging Face URL', async () => {
+    const fetcher = jest.fn()
+    await expect(
+      downloadLmStudioModel(
+        { provider: 'lm-studio' },
+        'https://attacker.example/model/repo',
+        undefined,
+        jest.fn(),
+        fetcher
+      )
+    ).rejects.toMatchObject({ code: 'model_not_found' })
+    expect(fetcher).not.toHaveBeenCalled()
   })
 })

@@ -27,6 +27,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { Switch } from '@/components/Switch'
 import { Tabs, type TabItem } from '@/components/Tabs'
 import { clearAllSessions, getAllSessions, getAllSessionsDetailed } from '@/lib/db'
+import { buildSessionExportPayload } from '@/lib/session-export'
 import { usePreferences, type MotionChoice, type ThemeChoice } from '@/lib/preferences'
 import { useTranslation, type Language } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
@@ -142,12 +143,7 @@ export default function PreferencesView() {
         setAnnouncement(t('settings.exportEmpty'))
         return
       }
-      const payload = {
-        app: 'Avenra',
-        exportedAt: new Date().toISOString(),
-        note: 'Sessions are stored locally in this browser on this device. This export includes learning sessions only; Companion threads are not saved.',
-        sessions: all,
-      }
+      const payload = buildSessionExportPayload(all)
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
       const url = URL.createObjectURL(blob)
       const anchor = document.createElement('a')

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { setTimeout as delay } from 'node:timers/promises'
 import { chromium } from 'playwright'
@@ -135,6 +136,39 @@ async function main() {
     }))
     assert.ok(savedCount >= 1, 'session persistence: IndexedDB should contain the saved inquiry')
     process.stdout.write('PASS browser persistence survives reload\\n')
+
+    await persistencePage.goto(new URL('/preferences', baseUrl).toString(), {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    })
+    await persistencePage.getByRole('tab', { name: 'Privacy & data' }).click()
+    const [download] = await Promise.all([
+      persistencePage.waitForEvent('download'),
+      persistencePage.getByRole('button', { name: 'Export JSON' }).click(),
+    ])
+    const exportPath = await download.path()
+    assert.ok(exportPath, 'privacy export: browser should produce a downloadable file')
+    const exported = JSON.parse(await readFile(exportPath, 'utf8'))
+    assert.ok(
+      JSON.stringify(exported).includes(topic),
+      'privacy export: JSON should contain the saved inquiry'
+    )
+    process.stdout.write('PASS browser session export includes saved inquiry\\n')
+
+    await persistencePage.getByRole('button', { name: 'Clear all sessions' }).click()
+    await persistencePage.getByRole('button', { name: 'Clear all sessions' }).click()
+    const remainingSessions = await persistencePage.evaluate(() => new Promise((resolve, reject) => {
+      const request = indexedDB.open('avenra-local-data', 1)
+      request.onerror = () => reject(request.error)
+      request.onsuccess = () => {
+        const transaction = request.result.transaction('learning-sessions', 'readonly')
+        const countRequest = transaction.objectStore('learning-sessions').count()
+        countRequest.onsuccess = () => resolve(countRequest.result)
+        countRequest.onerror = () => reject(countRequest.error)
+      }
+    }))
+    assert.equal(remainingSessions, 0, 'privacy clear: IndexedDB should contain no saved inquiries')
+    process.stdout.write('PASS browser session clear removes saved inquiry\\n')
   } catch (error) {
     failures.push(`browser persistence: ${String(error)}`)
     process.stderr.write(`FAIL browser persistence: ${String(error)}\\n`)

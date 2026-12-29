@@ -148,6 +148,43 @@ Start with user-initiated exports (ChatGPT/Claude/Gemini) and Markdown/document 
 
 ---
 
+## D-022 — Optional local inference extension
+
+**Status:** Accepted for an optional post-V1 extension (owner authorization on 2026-12-29)
+
+D-012 remains in force for the V1 release boundary: local inference and model downloads are not required to complete V1. Separately, the owner authorised an optional local-AI extension. The first implementation supports user-initiated, browser-direct connections to loopback Ollama and LM Studio runtimes for installed-model discovery and streaming text inference. It must remain optional and must not degrade guest-first learning.
+
+- Only explicitly configured loopback endpoints are allowed; no arbitrary remote URLs, LAN discovery, or port scanning.
+- No automatic fallback to a cloud model.
+- Local model requests are not proxied through Avenra's server.
+- Model downloads and model files remain managed by the selected runtime; Avenra does not download large weights.
+- Hugging Face Hub search/download is not implemented by the initial adapter.
+- The local playground does not make the main Companion local; a separate privacy and provider-switch review is required.
+- Model capability claims must be verified per runtime/model; text inference does not imply vision, audio, tool calling, or reliable reasoning.
+- No account, database, sync, analytics, or persistent prompt storage is introduced.
+
+## D-023 — First-party learning skills and bundled plugins
+
+**Status:** Accepted for reviewed first-party bundles only (owner authorization on 2026-12-29)
+
+Avenra may ship versioned, inspectable first-party learning skills and bundled capability plugins. Initial skills cover Socratic questioning, evidence evaluation, argument mapping, source verification, and metacognitive reflection. The initial plugin bundles compose existing Avenra-owned capabilities.
+
+- Skills shape learning interactions but cannot grant permissions or tools.
+- The first-party registry is static and versioned.
+- Imported third-party skills remain untrusted and disabled until provenance, licence, instruction-injection, compatibility, and permission review.
+- The plugin registry is not a third-party code loader or public marketplace.
+- Third-party plugin execution requires a separate sandbox and supply-chain security decision.
+
+## D-024 — MCP integration
+
+**Status:** Proposed — technical compatibility and security review required
+
+Avenra should evaluate becoming an MCP-capable host/client and potentially exposing a narrowly scoped read-only MCP server. MCP is distinct from Avenra skills and plugins. No MCP client or server is implemented by this decision.
+
+Before implementation, select an official SDK line compatible with the current Next.js, Node, and TypeScript toolchain; define remote transport, local-bridge requirements, per-server and per-tool permissions, credential handling, data minimisation, prompt-injection defenses, revocation, and integration tests. Do not claim MCP support until a real server/client protocol test passes.
+
+---
+
 ## Implementation notes (not new product decisions)
 
 - **Fourth position outcome ("suspended judgement"):** `PositionShift` gained `suspended` (alongside changed/refined/retained) so Opinion Arena can record "the evidence is not enough yet" honestly. Reflect form, Ledger, Companion labels and en/id copy were updated. This extends D-014's existing reflection step; it does not replace the seven-stage model.

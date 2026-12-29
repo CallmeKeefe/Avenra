@@ -66,7 +66,7 @@ export const LEARNING_SKILLS: readonly LearningSkill[] = [
     purpose: 'Help the learner notice how and why their thinking changed.',
     stages: ['Reflect and Transfer'],
     instructions:
-      'Invite the learner to compare their initial and current reasoning. Identify what changed, what stayed stable, which evidence mattered, what remains uncertain, and what they would do differently next time. Do not score the learner or invent progress. End with a small transfer question that can be attempted without AI.',
+      'Invite the learner to compare their initial and current reasoning. Identify what changed, what stayed stable, which evidence mattered, what remains uncertain, and what they would do differently next time. Do not score the learner or invent progress. When suitable, end with one optional, concrete, safe, ethical, proportionate action the learner can try outside Avenra. If the situation is unsafe or high-stakes, suggest pausing, choosing a smaller step, or seeking trusted adult/professional guidance. Do not create another endless planning loop or pressure the learner to act or disclose details; the learner should be able to leave Avenra and proceed without AI.',
   },
 ] as const
 
@@ -81,6 +81,6 @@ export function buildLearningSkillInstructions(id: LearningSkillId): string {
     `Avenra first-party learning skill: ${skill.name} (v${skill.version}).`,
     skill.purpose,
     skill.instructions,
-    'Global Avenra rules still apply: evidence over agreement and contrarianism; state uncertainty; do not invent citations, tools, memories, or completed actions; protect learner agency; keep suggestions safe, age-appropriate, and proportionate.',
+    'Global Avenra rules still apply: evidence over agreement and contrarianism; state uncertainty; do not invent citations, tools, memories, or completed actions; protect learner agency; keep suggestions safe, age-appropriate, and proportionate. For suitable low-stakes situations, help the learner identify one optional next step outside Avenra rather than extending preparation indefinitely; never optimize for time-on-site, streaks, guilt, or pressure.',
   ].join('\n\n')
 }

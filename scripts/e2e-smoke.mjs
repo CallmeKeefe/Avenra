@@ -76,6 +76,11 @@ async function main() {
         const page = await browser.newPage({ viewport })
         const pageErrors = []
         page.on('pageerror', (error) => pageErrors.push(error.message))
+        page.on('console', (message) => {
+          if (message.type() === 'error' && message.text().includes('Content Security Policy')) {
+            pageErrors.push(message.text())
+          }
+        })
 
         try {
           const response = await page.goto(new URL(route, baseUrl).toString(), {
@@ -84,6 +89,11 @@ async function main() {
           })
           assert.ok(response, `${route}: navigation returned no response`)
           assert.equal(response.status(), 200, `${route}: expected HTTP 200, got ${response.status()}`)
+          const csp = response.headers()['content-security-policy']
+          assert.ok(csp, `${route}: Content-Security-Policy header is missing`)
+          assert.match(csp, /object-src 'none'/, `${route}: CSP must block plugin content`)
+          assert.match(csp, /frame-ancestors 'self'/, `${route}: CSP must restrict framing`)
+          assert.match(csp, /connect-src 'self' https:\/\/api\.github\.com/, `${route}: CSP must allow only required remote API connections`)
 
           const bodyText = await page.locator('body').innerText()
           assert.ok(bodyText.trim().length > 20, `${route}: page body is unexpectedly empty`)

@@ -90,12 +90,15 @@ A genuine implementation requires a supported Gemini Live API integration, secur
 - Keep `AI_USAGE.md` accurate, including ChatGPT/GPT-6, Claude Code, other coding agents, AI-generated copy/code, human decisions, review, and what was actually tested.
 - Keep the GitHub repository public and include the live product URL.
 
-## Open pull requests and integration risks
+## Pull-request integration status — 2026-12-29
 
-- **PR #30** — draft local AI/connectors foundation. Reported CI passed at its head (ESLint, TypeScript, 225 Jest tests, production build); live Ollama/LM Studio inference, downloads, MCP execution, browser local-network/CORS behavior, device performance, and security review remain unverified. Do not merge based on unit tests alone.
-- **PR #26** — Dare to Start action-first learning. Its PR description states the latest documentation-only head has no returned GitHub Actions test run; prompt assertions have not been executed in that environment. Verify CI and preview before merge.
-- **PR #25** — repository/toolkit documentation branch. Reconcile its current diff and mergeability against main; do not merge a stale or overlapping branch blindly.
-- **PRs #27 and #28** — dependency updates. Review separately; PR #28 is a Tailwind major-version change and requires a full visual/build regression pass.
+The previously open PRs relevant to this audit have been reconciled and merged:
+- PR #38 (live model discovery and Ollama stream integrity) merged as `9171b8f8123b36187c64fe2dd3ea25925303ec20`.
+- PR #33 (local AI, public GitHub lookup, skills/plugin bundles, restricted Hugging Face MCP bridge) merged as `40ed282bf3a91553f30e55b083e7e4449858302a`.
+- There are no open PRs remaining from that merge pass. Local AI/MCP functionality remains Preview pending real runtime/device verification.
+
+The latest documentation-only main commit is `8ad72495c3963e544e83fdb663ec1eb4a332474d`; its GitHub Actions CI run 52541776638 completed successfully. The CI result verifies the workflow's configured automated checks, not live provider availability, physical-device behavior, accessibility, or production capacity.
+
 
 ## Verification evidence and limitations
 
@@ -146,3 +149,7 @@ The release gate is passed only when the critical user journey and exact deploye
 - Local Ollama/LM Studio, public GitHub repository lookup, first-party learning skills, static plugin bundles, and the fixed Hugging Face `model_search` MCP bridge are Preview integrations. Mocked unit tests and route smoke checks do not establish real runtime or device compatibility.
 - No universal model compatibility, generic MCP host, OAuth connector suite, private GitHub access, persistent storage, or production-scale capacity is claimed.
 - Post-merge CI passed on `40ed282bf3a91553f30e55b083e7e4449858302a`: zero npm audit findings, ESLint, TypeScript, 20 Jest suites / 254 tests, Next.js production build, and 28 Playwright route/viewport checks. Real-device, browser permission, accessibility, and deployment verification remain outstanding before any production-ready claim.
+
+## One-million-DAU target — additional gate
+
+Avenra is not currently provisioned or tested for one million DAU. The in-process session Map, per-instance Companion limiter, unverified live provider, and absence of production load/soak testing are hard blockers for that claim. See [Scale Readiness: One Million DAU](SCALE_READINESS_1M_DAU.md) for workload assumptions, target architecture, approval gates, and phased validation. No paid infrastructure or new data processor is approved by this plan.

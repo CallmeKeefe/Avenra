@@ -47,3 +47,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Install Chromium for browser smoke tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Run responsive browser smoke tests
+        run: npm run test:e2e:smoke

@@ -27,6 +27,9 @@ describe('public GitHub repository input', () => {
     'https://github.com/owner/repo/issues',
     'https://example.com/owner/repo',
     'owner/repo?token=secret',
+    'owner/..',
+    '../repo',
+    'owner/.git',
   ])('rejects non-canonical or unsafe input %s', (value) => {
     expect(() => parsePublicGitHubRepository(value)).toThrow(GitHubConnectorError)
   })

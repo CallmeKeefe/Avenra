@@ -50,6 +50,7 @@ type ModelRecord = {
   updatedLabel?: string | null
   tagCount?: number | null
   parameterSizes?: string[]
+  description?: string
 }
 
 type OllamaLibrarySearchModel = {
@@ -131,8 +132,8 @@ function formatSize(bytes: number | null): string {
   return `${(bytes / 1024 ** 3).toFixed(2)} GB`
 }
 
-function FilterButton({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" aria-pressed={active} onClick={onClick} className={`rounded-full border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? 'border-accent bg-violet-tint text-accent-strong' : 'border-border bg-surface text-foreground/80 hover:bg-surface-muted'}`}>{children}</button>
+function FilterButton({ active, onClick, children, disabled = false }: { active: boolean; onClick: () => void; children: React.ReactNode; disabled?: boolean }) {
+  return <button type="button" aria-pressed={active} disabled={disabled} onClick={onClick} className={`rounded-full border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-40 ${active ? 'border-accent bg-violet-tint text-accent-strong' : 'border-border bg-surface text-foreground/80 hover:bg-surface-muted'}`}>{children}</button>
 }
 
 export default function ModelExplorer() {
@@ -190,6 +191,7 @@ export default function ModelExplorer() {
           updatedLabel: model.updatedLabel,
           tagCount: model.tagCount,
           parameterSizes: model.parameterSizes,
+          description: model.description,
           pipeline: 'Ollama Library',
           url: model.url,
         })))
@@ -322,7 +324,7 @@ export default function ModelExplorer() {
   return (
     <AppShell>
       <main className="mx-auto w-full max-w-[1120px] px-4 pb-12 pt-6 sm:px-7 lg:px-12 lg:pt-10">
-        <PageHeader eyebrow="MODEL DISCOVERY" title="Find a model that fits" description="Search live Hugging Face model metadata and the public Ollama Cloud catalogue. Installation and execution depend on the selected runtime and model format." />
+        <PageHeader eyebrow="MODEL DISCOVERY" title="Find a model that fits" description="Search live Hugging Face metadata, Ollama Library model families, and Ollama Cloud API models. Installation and execution depend on the selected runtime and model format." />
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/models/local" className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-ink-foreground">Local Model Hub</Link>
           <Link href="/models/local/speech" className="rounded-full border border-border px-4 py-2 text-sm font-medium">Local Speech Studio</Link>
@@ -346,7 +348,7 @@ export default function ModelExplorer() {
               <FilterButton active={size === '4to12'} onClick={() => setSize('4to12')}>4–12 GB</FilterButton>
               <FilterButton active={size === 'over12'} onClick={() => setSize('over12')}>Over 12 GB</FilterButton>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Size filtering uses reported Safetensors totals where available. Ollama Cloud does not report local download size in this catalogue; those models are excluded from size-specific results.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Size filtering uses reported Safetensors totals where available. Ollama search exposes parameter-size labels, not a verified download size; Ollama results are excluded from size-specific filters.</p>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Source</span>
@@ -370,6 +372,7 @@ export default function ModelExplorer() {
                 <h2 className="break-all text-sm font-semibold">{model.id}</h2>
                 <p className="mt-1 text-xs text-muted-foreground">{model.pipeline || 'Task not declared'} · {model.license || 'License metadata unavailable'} · {formatSize(model.sizeBytes)}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">{model.capabilities.length ? model.capabilities.map((item) => <span key={item} className="rounded-full bg-surface-muted px-2 py-1 text-[11px]">{item.toUpperCase()}</span>) : <span className="text-xs text-muted-foreground">Capabilities not confidently classified</span>}</div>
+                {model.description ? <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground">{model.description}</p> : null}
                 {model.contextWindow ? <p className="mt-2 text-xs text-muted-foreground">Published context window: {model.contextWindow.toLocaleString()} tokens</p> : null}
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
@@ -398,7 +401,7 @@ export default function ModelExplorer() {
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <FilterButton active={runtime === 'wasm'} onClick={() => setRuntime('wasm')}>CPU · WASM</FilterButton>
-            <FilterButton active={runtime === 'webgpu'} onClick={() => setRuntime('webgpu')} >GPU · WebGPU</FilterButton>
+            <FilterButton active={runtime === 'webgpu'} onClick={() => setRuntime('webgpu')} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)}>GPU · WebGPU</FilterButton>
           </div>
           {workerProgress ? <p className="mt-3 break-all text-xs text-muted-foreground">{workerProgress}</p> : null}
           {workerError ? <p role="alert" className="mt-3 text-sm text-red-700">{workerError}</p> : null}

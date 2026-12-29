@@ -16,13 +16,13 @@ const memorySessions = new Map<string, LearningSession>()
 
 let databasePromise: Promise<IDBDatabase> | null = null
 
-function isBrowserIndexedDbAvailable(): boolean {
-  return typeof window !== 'undefined' && typeof indexedDB !== 'undefined'
+function isBrowserEnvironment(): boolean {
+  return typeof window !== 'undefined'
 }
 
 function openDatabase(): Promise<IDBDatabase> {
-  if (!isBrowserIndexedDbAvailable()) {
-    return Promise.reject(new Error('IndexedDB is not available in this environment'))
+  if (!isBrowserEnvironment() || typeof indexedDB === 'undefined') {
+    return Promise.reject(new Error('IndexedDB is not available in this browser'))
   }
   if (databasePromise) return databasePromise
 
@@ -114,7 +114,7 @@ export async function createSession(input: NewSessionInput = {}): Promise<Learni
     ...(input.caseId ? { caseId: input.caseId } : {}),
   }
 
-  if (isBrowserIndexedDbAvailable()) {
+  if (isBrowserEnvironment()) {
     await runTransaction<void>('readwrite', (store) => store.add(session))
   } else {
     memorySessions.set(session.id, session)
@@ -123,7 +123,7 @@ export async function createSession(input: NewSessionInput = {}): Promise<Learni
 }
 
 export async function getSession(id: string): Promise<LearningSession | undefined> {
-  if (!isBrowserIndexedDbAvailable()) return memorySessions.get(id)
+  if (!isBrowserEnvironment()) return memorySessions.get(id)
   return runTransaction<LearningSession | undefined>('readonly', (store, setResult) => {
     const request = store.get(id)
     request.onsuccess = () => setResult(request.result as LearningSession | undefined)
@@ -134,7 +134,7 @@ export async function updateSession(
   id: string,
   updates: Partial<LearningSession>
 ): Promise<void> {
-  if (!isBrowserIndexedDbAvailable()) {
+  if (!isBrowserEnvironment()) {
     const current = memorySessions.get(id)
     if (!current) return
     memorySessions.set(id, { ...current, ...updates, updatedAt: new Date().toISOString() })
@@ -152,7 +152,7 @@ export async function updateSession(
 }
 
 export async function deleteSession(id: string): Promise<void> {
-  if (!isBrowserIndexedDbAvailable()) {
+  if (!isBrowserEnvironment()) {
     memorySessions.delete(id)
     return
   }
@@ -162,7 +162,7 @@ export async function deleteSession(id: string): Promise<void> {
 }
 
 export async function getAllSessions(): Promise<SessionMetadata[]> {
-  const sessions = isBrowserIndexedDbAvailable()
+  const sessions = isBrowserEnvironment()
     ? await runTransaction<LearningSession[]>('readonly', (store, setResult) => {
         const request = store.getAll()
         request.onsuccess = () => setResult(request.result as LearningSession[])
@@ -184,7 +184,7 @@ export async function getAllSessions(): Promise<SessionMetadata[]> {
 
 /** Full session records for the Knowledge Library, newest first. Read-only. */
 export async function getAllSessionsDetailed(): Promise<LearningSession[]> {
-  const sessions = isBrowserIndexedDbAvailable()
+  const sessions = isBrowserEnvironment()
     ? await runTransaction<LearningSession[]>('readonly', (store, setResult) => {
         const request = store.getAll()
         request.onsuccess = () => setResult(request.result as LearningSession[])
@@ -199,7 +199,7 @@ export async function getMostRecentSession(): Promise<LearningSession | undefine
 }
 
 export async function clearAllSessions(): Promise<void> {
-  if (!isBrowserIndexedDbAvailable()) {
+  if (!isBrowserEnvironment()) {
     memorySessions.clear()
     return
   }

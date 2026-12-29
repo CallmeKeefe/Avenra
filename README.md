@@ -116,9 +116,10 @@ npm run typecheck
 npm test -- --ci
 npm run build
 npm run check
+npm run test:e2e:smoke
 ```
 
-Some integrations require external provider configuration. Do not put private API keys or service-account credentials in client-side variables or commit them to the repository. See [Development](docs/DEVELOPMENT.md) and [Backend Foundation](docs/BACKEND_FOUNDATION.md).
+To run the browser smoke checks locally, install Chromium with `npx playwright install chromium` first. The smoke script starts the built Next.js server and checks 11 routes at mobile and desktop widths. Some integrations require external provider configuration. Do not put private API keys or service-account credentials in client-side variables or commit them to the repository. See [Development](docs/DEVELOPMENT.md) and [Backend Foundation](docs/BACKEND_FOUNDATION.md).
 
 ## Product principles
 

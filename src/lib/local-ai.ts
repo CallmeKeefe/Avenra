@@ -231,6 +231,277 @@ export async function discoverLocalModels(
   return config.provider === 'ollama' ? parseOllamaModels(payload) : parseLmStudioModels(payload)
 }
 
+
+export interface LocalModelDownloadProgress {
+  status: string
+  downloadedBytes?: number
+  totalBytes?: number
+  bytesPerSecond?: number
+  message?: string
+}
+
+export function validateOllamaModelReference(input: string): string {
+  const value = input.trim()
+  if (
+    !value ||
+    value.length > 240 ||
+    !/^[A-Za-z0-9][A-Za-z0-9._/-]*(?::[A-Za-z0-9._-]+)?$/.test(value) ||
+    value.includes('..') ||
+    value.includes('//')
+  ) {
+    throw new LocalAiError('model_not_found', 'Enter a valid Ollama model identifier, not a URL.')
+  }
+  return value
+}
+
+export function validateLmStudioModelReference(input: string): string {
+  const value = input.trim()
+  if (!value || value.length > 500) {
+    throw new LocalAiError('model_not_found', 'Enter an LM Studio catalogue identifier or a Hugging Face model URL.')
+  }
+
+  if (value.startsWith('https://') || value.startsWith('http://')) {
+    let url: URL
+    try {
+      url = new URL(value)
+    } catch {
+      throw new LocalAiError('model_not_found', 'Enter a valid Hugging Face model repository URL.')
+    }
+    const parts = url.pathname.split('/').filter(Boolean)
+    if (
+      url.protocol !== 'https:' ||
+      url.hostname.toLowerCase() !== 'huggingface.co' ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash ||
+      parts.length !== 2 ||
+      !/^[A-Za-z0-9._-]+$/.test(parts[0]) ||
+      !/^[A-Za-z0-9._-]+$/.test(parts[1])
+    ) {
+      throw new LocalAiError('model_not_found', 'Only an exact https://huggingface.co/owner/model repository URL is accepted.')
+    }
+    return url.toString().replace(/\/$/, '')
+  }
+
+  if (!/^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(value)) {
+    throw new LocalAiError('model_not_found', 'Use a publisher/model identifier from the LM Studio catalogue.')
+  }
+  return value
+}
+
+function asNonNegativeNumber(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : undefined
+}
+
+function parseDownloadProgress(payload: unknown): LocalModelDownloadProgress {
+  const root = asRecord(payload)
+  if (!root || typeof root.status !== 'string') {
+    throw new LocalAiError('invalid_response', 'The local runtime returned an unexpected download status.')
+  }
+  return {
+    status: root.status,
+    ...(asNonNegativeNumber(root.downloaded_bytes) !== undefined
+      ? { downloadedBytes: asNonNegativeNumber(root.downloaded_bytes) }
+      : {}),
+    ...(asNonNegativeNumber(root.total_size_bytes) !== undefined
+      ? { totalBytes: asNonNegativeNumber(root.total_size_bytes) }
+      : {}),
+    ...(asNonNegativeNumber(root.bytes_per_second) !== undefined
+      ? { bytesPerSecond: asNonNegativeNumber(root.bytes_per_second) }
+      : {}),
+    ...(typeof root.error === 'string' ? { message: root.error } : {}),
+  }
+}
+
+async function consumeOllamaPullStream(
+  response: Response,
+  onProgress: (progress: LocalModelDownloadProgress) => void,
+  signal?: AbortSignal
+): Promise<void> {
+  if (!response.ok) throw classifyHttpError(response.status)
+  if (!response.body) throw new LocalAiError('invalid_response', 'Ollama did not return download progress.')
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let completed = false
+
+  const processLine = (line: string) => {
+    if (!line.trim()) return
+    let payload: unknown
+    try {
+      payload = JSON.parse(line)
+    } catch {
+      throw new LocalAiError('invalid_response', 'Ollama sent an invalid model-download event.')
+    }
+    const root = asRecord(payload)
+    if (!root) throw new LocalAiError('invalid_response', 'Ollama sent an invalid model-download event.')
+    if (typeof root.error === 'string') {
+      throw new LocalAiError('request_failed', root.error)
+    }
+    const progress: LocalModelDownloadProgress = {
+      status: typeof root.status === 'string' ? root.status : 'downloading',
+      ...(asNonNegativeNumber(root.completed) !== undefined
+        ? { downloadedBytes: asNonNegativeNumber(root.completed) }
+        : {}),
+      ...(asNonNegativeNumber(root.total) !== undefined
+        ? { totalBytes: asNonNegativeNumber(root.total) }
+        : {}),
+    }
+    onProgress(progress)
+    if (progress.status === 'success') completed = true
+  }
+
+  try {
+    while (true) {
+      if (signal?.aborted) {
+        await reader.cancel().catch(() => undefined)
+        throw new LocalAiError('cancelled', 'Model download cancelled.')
+      }
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true })
+      const lines = buffer.split(/\r?\n/)
+      buffer = lines.pop() ?? ''
+      for (const line of lines) processLine(line)
+    }
+    buffer += decoder.decode()
+    if (buffer.trim()) processLine(buffer)
+    if (!completed) {
+      throw new LocalAiError('request_failed', 'Ollama closed the download stream before reporting success.')
+    }
+  } catch (error) {
+    if (error instanceof LocalAiError) throw error
+    if (signal?.aborted) throw new LocalAiError('cancelled', 'Model download cancelled.')
+    throw new LocalAiError('request_failed', 'The Ollama model download stream ended unexpectedly.')
+  } finally {
+    reader.releaseLock()
+  }
+}
+
+export async function downloadOllamaModel(
+  config: LocalRuntimeConfig,
+  modelReference: string,
+  onProgress: (progress: LocalModelDownloadProgress) => void,
+  fetcher: typeof fetch = fetch,
+  signal?: AbortSignal
+): Promise<void> {
+  if (config.provider !== 'ollama') {
+    throw new LocalAiError('request_failed', 'Choose Ollama to download an Ollama model.')
+  }
+  const model = validateOllamaModelReference(modelReference)
+  const baseUrl = normalizeLocalBaseUrl(config.provider, config.baseUrl)
+
+  let response: Response
+  try {
+    response = await fetcher(`${baseUrl}/api/pull`, {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, stream: true }),
+      ...(signal ? { signal } : {}),
+    })
+  } catch {
+    if (signal?.aborted) throw new LocalAiError('cancelled', 'Model download cancelled.')
+    throw new LocalAiError('unavailable', 'Could not reach Ollama to start the model download.')
+  }
+
+  await consumeOllamaPullStream(response, onProgress, signal)
+}
+
+export async function downloadLmStudioModel(
+  config: LocalRuntimeConfig,
+  modelReference: string,
+  quantization: string | undefined,
+  onProgress: (progress: LocalModelDownloadProgress) => void,
+  fetcher: typeof fetch = fetch,
+  signal?: AbortSignal,
+  pollIntervalMs = 1500
+): Promise<void> {
+  if (config.provider !== 'lm-studio') {
+    throw new LocalAiError('request_failed', 'Choose LM Studio to download this model.')
+  }
+  const model = validateLmStudioModelReference(modelReference)
+  const baseUrl = normalizeLocalBaseUrl(config.provider, config.baseUrl)
+  const headers = { ...requestHeaders(config), 'Content-Type': 'application/json' }
+  let startResponse: Response
+
+  try {
+    startResponse = await fetcher(`${baseUrl}/api/v1/models/download`, {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer',
+      headers,
+      body: JSON.stringify({
+        model,
+        ...(model.startsWith('https://huggingface.co/') && quantization
+          ? { quantization }
+          : {}),
+      }),
+      ...(signal ? { signal } : {}),
+    })
+  } catch {
+    if (signal?.aborted) throw new LocalAiError('cancelled', 'Model download cancelled.')
+    throw new LocalAiError('unavailable', 'Could not reach LM Studio to start the model download.')
+  }
+
+  const startPayload = await readJson(startResponse)
+  const start = parseDownloadProgress(startPayload)
+  onProgress(start)
+  if (start.status === 'already_downloaded' || start.status === 'completed') return
+  if (start.status === 'failed') {
+    throw new LocalAiError('request_failed', start.message || 'LM Studio could not download this model.')
+  }
+
+  const startRecord = asRecord(startPayload)
+  const jobId = typeof startRecord?.job_id === 'string' ? startRecord.job_id : ''
+  if (!jobId || !['downloading', 'paused'].includes(start.status)) {
+    throw new LocalAiError('invalid_response', 'LM Studio did not return a valid model-download job.')
+  }
+
+  while (true) {
+    if (signal?.aborted) throw new LocalAiError('cancelled', 'Model download cancelled.')
+    if (pollIntervalMs > 0) {
+      await new Promise<void>((resolve) => setTimeout(resolve, pollIntervalMs))
+    }
+
+    let statusResponse: Response
+    try {
+      statusResponse = await fetcher(
+        `${baseUrl}/api/v1/models/download/status/${encodeURIComponent(jobId)}`,
+        {
+          method: 'GET',
+          mode: 'cors',
+          credentials: 'omit',
+          cache: 'no-store',
+          referrerPolicy: 'no-referrer',
+          headers: requestHeaders(config),
+          ...(signal ? { signal } : {}),
+        }
+      )
+    } catch {
+      if (signal?.aborted) throw new LocalAiError('cancelled', 'Model download cancelled.')
+      throw new LocalAiError('unavailable', 'Lost connection while checking the LM Studio download.')
+    }
+
+    const status = parseDownloadProgress(await readJson(statusResponse))
+    onProgress(status)
+    if (status.status === 'completed' || status.status === 'already_downloaded') return
+    if (status.status === 'failed') {
+      throw new LocalAiError('request_failed', status.message || 'LM Studio could not complete the model download.')
+    }
+    if (!['downloading', 'paused'].includes(status.status)) {
+      throw new LocalAiError('invalid_response', 'LM Studio returned an unknown model-download status.')
+    }
+  }
+}
+
 function validateMessages(messages: LocalChatMessage[]): void {
   if (!Array.isArray(messages) || messages.length === 0 || messages.length > 40) {
     throw new LocalAiError('request_failed', 'Add between 1 and 40 messages before sending.')

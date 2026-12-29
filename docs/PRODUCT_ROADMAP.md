@@ -117,7 +117,7 @@ Each item lists the user problem, evidence, target user, expected benefit, requi
 
 ## 4. Dependencies and approval gates
 
-- **D-006 / OQ-4** — persistence still Proposed. Sessions vanish on reload; prototypes cannot become functional without this and D-018.
+- **D-006 / OQ-4** — this was unresolved when the roadmap was drafted. The 2026-12-29 update below records the accepted browser-local IndexedDB decision; D-018 remains required for cloud accounts or sync.
 - **D-017 live generation** — Gateway billing still blocks model calls; everything in Phase 1 works without live AI (and Companion's preference prompt has not been confirmed against a live reply).
 - **D-019** — memory architecture approved 2026-12-24 (not implemented). **D-018/D-020** — accounts/database/sync and connectors remain proposed; request approval before design lock.
 - **D-010** — Indonesian copy for new screens is AI-drafted and needs human review.

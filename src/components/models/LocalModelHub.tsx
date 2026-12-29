@@ -42,6 +42,14 @@ export default function LocalModelHub() {
   const abortRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const requestedModel = params.get('model')
+    if (requestedModel && requestedModel.length <= 160 && /^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$/.test(requestedModel)) {
+      setPullName(requestedModel)
+    }
+  }, [])
+
+  useEffect(() => {
     const worker = new Worker('/workers/local-model.worker.js', { type: 'module' })
     workerRef.current = worker
     worker.onmessage = (event: MessageEvent<WorkerMessage>) => {

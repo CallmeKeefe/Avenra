@@ -26,7 +26,7 @@ export const AVENRA_PLUGINS: readonly AvenraPluginManifest[] = [
     route: '/models/local',
     source: 'avenra',
     status: 'enabled',
-    connectorIds: ['ollama-local', 'lm-studio-local', 'local-text-file'],
+    connectorIds: ['ollama-local', 'lm-studio-local', 'local-text-file', 'huggingface-mcp'],
     skillIds: ['socratic-questioning', 'evidence-evaluation', 'argument-mapping', 'source-verification', 'metacognitive-reflection'],
     permissions: ['user-selected text files', 'explicit loopback runtime requests'],
   },

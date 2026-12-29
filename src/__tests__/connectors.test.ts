@@ -28,9 +28,10 @@ describe('connector capability registry', () => {
     }
   })
 
-  it('marks the implemented local and public connectors as available', () => {
-    for (const id of ['local-text-file', 'github-public', 'huggingface-mcp', 'ollama-local', 'lm-studio-local']) {
-      expect(getConnector(id)?.status).toBe('available')
+  it('distinguishes the available file reader from unverified external integrations', () => {
+    expect(getConnector('local-text-file')?.status).toBe('available')
+    for (const id of ['github-public', 'huggingface-mcp', 'ollama-local', 'lm-studio-local']) {
+      expect(getConnector(id)?.status).toBe('preview')
     }
     expect(getConnector('github-public')?.capabilities).toEqual(['read'])
     expect(getConnector('huggingface-mcp')?.method).toBe('mcp-bridge')

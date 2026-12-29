@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, ExternalLink, Github, LoaderCircle, Search, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ExternalLink, GitBranch, LoaderCircle, Search, ShieldCheck } from 'lucide-react'
 import AppShell from '@/components/AppShell'
 import { Badge } from '@/components/Badge'
 import { Notice } from '@/components/Notice'
@@ -93,7 +93,7 @@ export default function GitHubConnectorView() {
         <section className="mt-8 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="github-connector-heading">
           <div className="flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-muted text-foreground">
-              <Github className="h-5 w-5" aria-hidden="true" />
+              <GitBranch className="h-5 w-5" aria-hidden="true" />
             </span>
             <h2 id="github-connector-heading" className="font-serif text-[1.5rem] text-foreground">{copy.input}</h2>
           </div>

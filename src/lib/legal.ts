@@ -24,14 +24,14 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'Avenra does not require an account.',
         'There are no analytics, advertising, or third-party trackers.',
-        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Other learning-session content stays in this tab unless you attach it.',
+        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Learning sessions are stored locally in this browser on this device; their content is not sent to Avenra's servers unless you explicitly attach it to a Companion message.',
       ],
     },
     {
       id: 'what-we-process',
       heading: 'What the prototype handles',
       bullets: [
-        'Inquiry content — the topics, positions, notes, sources and reflections you type are kept in memory in the open browser tab only. Reloading or closing the page clears them; nothing is written to a database or disk.',
+        'Inquiry content — topics, positions, notes, sources and reflections are stored in IndexedDB in this browser profile on this device. They are not uploaded to Avenra's servers, synced, or backed up. Clearing browser site data, private browsing, or storage eviction may remove them.',
         'Preferences — your interface language, theme and motion choice are stored in your browser’s localStorage on this device so the app remembers them.',
         'Live capture — if you choose to start the microphone, camera or screen share, the browser streams that media locally for preview and level display. It is not recorded, stored, transcribed, or uploaded by Avenra.',
       ],
@@ -93,14 +93,14 @@ const PRIVACY_ID: LegalDocument = {
       bullets: [
         'Avenra tidak memerlukan akun.',
         'Tidak ada analitik, iklan, atau pelacak pihak ketiga.',
-        'Jika Anda menggunakan Companion, pesan dan konteks yang secara eksplisit Anda lampirkan dikirim ke server Avenra lalu ke penyedia AI yang dikonfigurasi. Konten sesi belajar lainnya tetap di tab ini kecuali Anda melampirkannya.',
+        'Jika Anda menggunakan Companion, pesan dan konteks yang secara eksplisit Anda lampirkan dikirim ke server Avenra lalu ke penyedia AI yang dikonfigurasi. Sesi belajar disimpan secara lokal di peramban ini pada perangkat ini; isinya tidak dikirim ke server Avenra kecuali Anda melampirkannya secara eksplisit ke pesan Companion.',
       ],
     },
     {
       id: 'what-we-process',
       heading: 'Apa yang ditangani prototipe',
       bullets: [
-        'Isi penelusuran — topik, posisi, catatan, sumber, dan refleksi yang Anda ketik hanya disimpan di memori tab peramban yang sedang terbuka. Memuat ulang atau menutup halaman akan menghapusnya; tidak ada yang ditulis ke basis data atau disk.',
+        'Isi penelusuran — topik, posisi, catatan, sumber, dan refleksi disimpan di IndexedDB pada profil peramban ini di perangkat ini. Data tidak diunggah ke server Avenra, tidak disinkronkan, dan tidak dicadangkan. Menghapus data situs, menggunakan penjelajahan privat, atau penghapusan penyimpanan oleh peramban dapat menghapusnya.',
         'Preferensi — bahasa antarmuka, tema, dan pilihan gerakan disimpan di localStorage peramban pada perangkat ini agar aplikasi mengingatnya.',
         'Perekaman langsung — jika Anda memilih menyalakan mikrofon, kamera, atau berbagi layar, peramban mengalirkan media itu secara lokal untuk pratinjau dan pengukur level. Media tidak direkam, disimpan, ditranskripsikan, atau diunggah oleh Avenra.',
       ],
@@ -127,9 +127,9 @@ const PRIVACY_ID: LegalDocument = {
       id: 'your-choices',
       heading: 'Pilihan dan kendali Anda',
       bullets: [
-        'Tinjau apa yang tersimpan di Pengaturan → Privasi & data, termasuk jumlah sesi di tab secara langsung.',
-        'Ekspor sesi di tab sebagai berkas JSON; berkas dibuat di peramban Anda dan tidak pernah diunggah.',
-        'Hapus semua sesi di tab kapan saja; memuat ulang halaman juga menghapusnya.',
+        'Tinjau apa yang tersimpan di Pengaturan → Privasi & data, termasuk jumlah sesi yang tersimpan di perangkat ini.',
+        'Ekspor sesi yang tersimpan di perangkat ini sebagai berkas JSON; berkas dibuat di peramban Anda dan tidak pernah diunggah.',
+        'Hapus semua sesi lokal kapan saja. Memuat ulang halaman tidak menghapusnya.',
         'Hapus preferensi bahasa, tema, dan gerakan dengan membersihkan data situs di peramban Anda.',
         'Tolak atau cabut izin kamera, mikrofon, atau berbagi layar di peramban kapan saja.',
       ],
@@ -138,14 +138,14 @@ const PRIVACY_ID: LegalDocument = {
       id: 'security',
       heading: 'Keamanan',
       paragraphs: [
-        'Karena sesi hanya berada di memori tab, keamanan bergantung pada perangkat dan peramban Anda. Hindari memasukkan informasi pribadi yang sensitif. Avenra tidak dapat melindungi informasi yang Anda tempel di perangkat yang dapat diakses orang lain.',
+        'Sesi tersimpan di profil peramban ini pada perangkat ini. Siapa pun yang dapat mengakses profil peramban atau perangkat yang sama mungkin dapat mengaksesnya. Hindari memasukkan informasi pribadi yang sensitif dan ekspor atau hapus sesi sebelum berbagi perangkat.',
       ],
     },
     {
       id: 'changes',
       heading: 'Perubahan kebijakan ini',
       paragraphs: [
-        'Kebijakan ini harus ditinjau setiap kali perilaku pengelolaan data berubah. Teknologi penyimpanan (D-006), akun, dan penyimpanan persisten masih belum disetujui. Rute Companion sudah diimplementasikan, tetapi keberhasilan generasi langsung di produksi serta pengaturan retensi, pelatihan, wilayah pemrosesan, subprosesor, dan kelayakan usia dari penyedia yang digunakan belum diverifikasi. Periksa pemberitahuan penyedia yang berlaku sebelum menggunakan Companion.',
+        'Kebijakan ini harus ditinjau setiap kali perilaku pengelolaan data berubah. D-006 menyetujui IndexedDB lokal di peramban hanya untuk sesi belajar. Akun, penyimpanan sisi server, dan sinkronisasi masih belum disetujui berdasarkan D-018. Rute Companion sudah diimplementasikan, tetapi keberhasilan generasi langsung di produksi serta pengaturan retensi, pelatihan, wilayah pemrosesan, subprosesor, dan kelayakan usia dari penyedia yang digunakan belum diverifikasi. Periksa pemberitahuan penyedia yang berlaku sebelum menggunakan Companion.',
       ],
     },
   ],

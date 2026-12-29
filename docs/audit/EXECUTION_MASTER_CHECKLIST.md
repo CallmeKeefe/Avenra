@@ -13,10 +13,10 @@
 | Phase | Description | Status | Test Evidence | Blockers / Notes |
 |-------|-------------|--------|---------------|------------------|
 | **Phase 0** | Baseline & v0 Design Restoration | VERIFIED | Build passes, 23/23 Jest tests pass | StageRail and v0 editorial tokens restored |
-| **Phase A** | Feature Inventory & Reality Audit | IN_PROGRESS | FEATURE_INVENTORY.md updated, translation bug fixed | Translation key bug in VerifyStage fixed; routes audited (landing, workspace, history, about) |
+| **Phase A** | Feature Inventory & Reality Audit | IMPLEMENTED_NOT_VERIFIED | Routes audited; translation bug fixed | Routes verified (landing, workspace, history, about), but browser-based testing pending |
 | **Phase B** | Firebase & Session Persistence | IN_PROGRESS | Firebase SDK v10.12.2 installed, AuthProvider wired, `firestore.rules` authored (user-scoped, default-deny) | Rules authored but NOT deployed (owner authorization required); live emulator unavailable (no Java); Firestore persistence wired to localStorage |
 | **Phase C** | Local Model System Audit | VERIFIED | Documented in `LOCAL_MODEL_ARCHITECTURE.md` | Deferred to V2 (hardware constraints: 12GB RAM, no GPU) |
-| **Phase D** | Real STT and TTS | IMPLEMENTED_NOT_VERIFIED | `stt.ts` and `tts.ts` created using Web Speech API (browser-native); unit tests pass | Browser API support varies; requires real device testing for microphone/speaker permission |
+| **Phase D** | Real STT and TTS | IMPLEMENTED_NOT_VERIFIED | `stt.ts` and `tts.ts` created using Web Speech API; integrated into VoiceControls; unit tests pass | Requires real device testing for microphone/speaker permission; Web Speech API browser support varies |
 | **Phase E** | Evidence & Educational Integrity | VERIFIED | Evidence labels (Supported, Contradicted, Mixed, Insufficient) | Core source attribution implemented |
 | **Phase F** | Local AI, Connectors & MCP | IN_PROGRESS | Preview labels added | Connectors/MCP unverified in production |
 | **Phase G** | Security, Privacy & Reliability | VERIFIED | Zero trackers, guest-first architecture, `npm audit` reviewed | Transitive dependency advisories noted |
@@ -35,6 +35,7 @@
 4. **Task 4:** Author Firestore security rules — DONE (`firestore.rules` written, default-deny, user-scoped). NOT deployed (owner authorization required). Live emulator unavailable (no Java runtime).
 5. **Task 5:** Run full test suite — DONE (tsc, ESLint, Jest all pass, production build complete)
 6. **Task 6:** Prepare final submission package — DONE (OWNER_ACCEPTANCE_TEST.md, DEMO_SCRIPT.md created; CI workflow exists; package.json scripts verified)
+7. **Task 7:** Integrate STT/TTS into VoiceControls — DONE (Web Speech API integrated with real-time transcription and TTS playback controls)
 
 ---
 
@@ -51,6 +52,8 @@
 5. **localStorage Session Persistence** — Replaced in-memory Map with durable localStorage-backed adapter (`avenra:sessions:v1`). Added in-memory fallback for SSR/test. 4 new persistence tests added (23 total tests).
 
 6. **Browser-Native STT/TTS Services** — Created `src/lib/stt.ts` (Web Speech API SpeechRecognition) and `src/lib/tts.ts` (window.speechSynthesis). Added 2 unit tests. Both services are browser-native, guest-first, no external API keys required.
+
+7. **VoiceControls STT/TTS Integration** — Wired real-time SpeechRecognition into VoiceControls with transcript display. Added TTS textarea with speak/stop controls. Both use browser-native APIs.
 
 ---
 

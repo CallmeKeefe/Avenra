@@ -174,14 +174,25 @@ function parseOllamaModels(payload: unknown): LocalModel[] {
 
 function parseLmStudioModels(payload: unknown): LocalModel[] {
   const root = asRecord(payload)
-  if (!root || !Array.isArray(root.data)) {
+  const items = Array.isArray(root?.models) ? root.models : Array.isArray(root?.data) ? root.data : null
+  if (!items) {
     throw new LocalAiError('invalid_response', 'LM Studio returned an unexpected model-list response.')
   }
 
-  return root.data.flatMap((item) => {
+  return items.flatMap((item) => {
     const model = asRecord(item)
-    const id = typeof model?.id === 'string' ? model.id : ''
-    const ownedBy = typeof model?.owned_by === 'string' ? model.owned_by : undefined
+    const id =
+      typeof model?.key === 'string'
+        ? model.key
+        : typeof model?.id === 'string'
+          ? model.id
+          : ''
+    const ownedBy =
+      typeof model?.publisher === 'string'
+        ? model.publisher
+        : typeof model?.owned_by === 'string'
+          ? model.owned_by
+          : undefined
     return id ? [{ id, provider: 'lm-studio' as const, ...(ownedBy ? { ownedBy } : {}) }] : []
   })
 }
@@ -211,7 +222,7 @@ export async function discoverLocalModels(
   signal?: AbortSignal
 ): Promise<LocalModel[]> {
   const baseUrl = normalizeLocalBaseUrl(config.provider, config.baseUrl)
-  const path = config.provider === 'ollama' ? '/api/tags' : '/v1/models'
+  const path = config.provider === 'ollama' ? '/api/tags' : '/api/v1/models'
 
   let response: Response
   try {
@@ -219,7 +230,14 @@ export async function discoverLocalModels(
       ...fetchOptions(signal),
       headers: requestHeaders(config),
     })
-  } catch (error) {
+    // Older LM Studio versions may expose only the OpenAI-compatible model list.
+    if (config.provider === 'lm-studio' && response.status === 404) {
+      response = await fetcher(`${baseUrl}/v1/models`, {
+        ...fetchOptions(signal),
+        headers: requestHeaders(config),
+      })
+    }
+  } catch {
     if (signal?.aborted) throw new LocalAiError('cancelled', 'Connection check cancelled.')
     throw new LocalAiError(
       'unavailable',
@@ -230,6 +248,7 @@ export async function discoverLocalModels(
   const payload = await readJson(response)
   return config.provider === 'ollama' ? parseOllamaModels(payload) : parseLmStudioModels(payload)
 }
+
 
 
 export interface LocalModelDownloadProgress {

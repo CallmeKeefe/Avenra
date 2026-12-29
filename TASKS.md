@@ -202,7 +202,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 ## Local AI, connectors and MCP
 
 - [x] Port the loopback-only Ollama and LM Studio adapters, local inference playground, explicit model downloads, bounded selected-text context, public read-only GitHub lookup, five first-party skills, two static first-party plugins, and restricted Hugging Face model-search MCP bridge onto current main.
-- [ ] P0 — Pass CI and portfolio audit on the current-main integration branch before merge.
+- [x] P0 — Pass CI and portfolio audit on the current-main integration branch before merge.
 - [ ] P0 — Verify Ollama and LM Studio model discovery, streaming inference, cancellation, and explicit model downloads against real installed runtimes.
 - [ ] P0 — Verify browser CORS and local-network permission behavior for loopback endpoints on supported desktop browsers and mobile.
 - [ ] P0 — Verify Hugging Face `model_search` through LM Studio 0.4.0+ with per-request consent, storage disabled, and no local file/session data in the MCP request.

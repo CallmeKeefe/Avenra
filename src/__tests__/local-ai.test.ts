@@ -71,7 +71,7 @@ describe('local runtime discovery', () => {
 
   it('parses LM Studio OpenAI-compatible model listings and keeps the token in the request only', async () => {
     const fetcher = jest.fn().mockResolvedValue(
-      jsonResponse({ data: [{ id: 'local-model', owned_by: 'user' }] })
+      jsonResponse({ models: [{ key: 'local-model', publisher: 'user', size_bytes: 123 }] })
     )
 
     await expect(
@@ -84,6 +84,19 @@ describe('local runtime discovery', () => {
       Accept: 'application/json',
       Authorization: 'Bearer temporary-token',
     })
+  })
+
+  it('falls back to the OpenAI-compatible model list on older LM Studio versions', async () => {
+    const fetcher = jest
+      .fn()
+      .mockResolvedValueOnce(jsonResponse({ message: 'not found' }, 404))
+      .mockResolvedValueOnce(jsonResponse({ data: [{ id: 'older-model', owned_by: 'local' }] }))
+
+    await expect(discoverLocalModels({ provider: 'lm-studio' }, fetcher)).resolves.toEqual([
+      { id: 'older-model', provider: 'lm-studio', ownedBy: 'local' },
+    ])
+    expect(fetcher).toHaveBeenNthCalledWith(1, 'http://127.0.0.1:1234/api/v1/models', expect.any(Object))
+    expect(fetcher).toHaveBeenNthCalledWith(2, 'http://127.0.0.1:1234/v1/models', expect.any(Object))
   })
 
   it('reports a clear unavailable error for a stopped runtime', async () => {

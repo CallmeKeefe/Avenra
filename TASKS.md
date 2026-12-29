@@ -11,10 +11,10 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P1 — Add five versioned first-party learning skills and two statically registered first-party plugin bundles.
 - [x] P1 — Reconcile connector registry, UI statuses, and capability documentation.
 - [ ] P1 — Run CI, TypeScript, lint, all Jest tests, and production build on this branch.
-- [ ] P1 — Verify Ollama and LM Studio against real installed runtimes on supported browsers, including CORS/local-network permissions.
+- [ ] P1 — Verify Ollama and LM Studio against real installed runtimes on supported browsers, including model pulls/downloads, CORS, and local-network permissions.
 - [ ] P1 — Verify the public GitHub connector against real repositories and rate-limit responses.
 - [ ] P1 — Conduct a security review of loopback requests, untrusted README/file content, and privacy disclosures.
-- [ ] P2 — Evaluate Hugging Face Hub search/download and model-import UX; do not imply this is implemented yet.
+- [ ] P2 — Evaluate Hugging Face Hub search, richer model metadata, and direct model-import UX; only exact Hugging Face repository downloads through LM Studio are implemented.
 - [ ] P2 — Integrate local inference into the main Companion only after a separate privacy/provider-switch review.
 - [ ] P2 — Implement MCP client/server after SDK compatibility and protocol-security review (D-024 Proposed).
 - [ ] P2 — Evaluate third-party plugin installation only after sandboxing, provenance, licence, and supply-chain review.

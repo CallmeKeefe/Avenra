@@ -49,13 +49,13 @@ export default function ConnectorsPrototypeView() {
         <section className="mt-6 max-w-3xl rounded-[16px] border border-accent/30 bg-violet-tint/40 p-4 sm:p-5" aria-labelledby="local-ai-connector-heading">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 id="local-ai-connector-heading" className="font-serif text-[1.35rem] text-foreground">Local model runtimes</h2>
+              <h2 id="local-ai-connector-heading" className="font-serif text-[1.35rem] text-foreground">{copy.localAiTitle}</h2>
               <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-muted-foreground">
-                Connect to an Ollama or LM Studio server on this device and run a real text-inference check. No cloud fallback.
+                {copy.localAiLead}
               </p>
             </div>
             <Link href="/models/local" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
-              Open local AI setup
+              {copy.localAiAction}
               <PlugZap className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -64,13 +64,13 @@ export default function ConnectorsPrototypeView() {
         <section className="mt-4 max-w-3xl rounded-[16px] border border-border bg-surface p-4 sm:p-5" aria-labelledby="github-public-connector-heading">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 id="github-public-connector-heading" className="font-serif text-[1.35rem] text-foreground">Public GitHub repository</h2>
+              <h2 id="github-public-connector-heading" className="font-serif text-[1.35rem] text-foreground">{copy.githubPublicTitle}</h2>
               <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-muted-foreground">
-                Read metadata and README content from one public repository. No OAuth, token, or private-repository access.
+                {copy.githubPublicLead}
               </p>
             </div>
             <Link href="/connectors/github" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
-              Open GitHub connector
+              {copy.githubPublicAction}
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

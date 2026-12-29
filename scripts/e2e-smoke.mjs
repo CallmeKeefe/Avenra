@@ -121,7 +121,7 @@ async function main() {
     await persistencePage.locator('form').first().locator('button[type="submit"]').click()
     await persistencePage.waitForURL((url) => url.pathname.startsWith('/workspace/') && url.pathname !== '/workspace/new', { timeout: 15_000 })
     await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
-    await persistencePage.getByText(topic, { exact: false }).waitFor({ state: 'visible', timeout: 15_000 })
+    await persistencePage.getByText(topic, { exact: false }).first().waitFor({ state: 'visible', timeout: 15_000 })
 
     const savedCount = await persistencePage.evaluate(() => new Promise((resolve, reject) => {
       const request = indexedDB.open('avenra-local-data', 1)

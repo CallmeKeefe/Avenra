@@ -28,6 +28,7 @@ function openDatabase(): Promise<IDBDatabase> {
 
   databasePromise = new Promise((resolve, reject) => {
     const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION)
+    let wasBlocked = false
 
     request.onupgradeneeded = () => {
       const database = request.result
@@ -38,6 +39,10 @@ function openDatabase(): Promise<IDBDatabase> {
 
     request.onsuccess = () => {
       const database = request.result
+      if (wasBlocked) {
+        database.close()
+        return
+      }
       database.onversionchange = () => {
         database.close()
         databasePromise = null
@@ -51,6 +56,7 @@ function openDatabase(): Promise<IDBDatabase> {
     }
 
     request.onblocked = () => {
+      wasBlocked = true
       databasePromise = null
       reject(new Error('Local session storage is blocked by another open Avenra tab'))
     }

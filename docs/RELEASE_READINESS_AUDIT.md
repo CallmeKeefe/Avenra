@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-29 (WIB)  
 **Repository:** https://github.com/CallmeKeefe/Avenra  
 **Production URL:** https://avenra-learn.vercel.app  
-**Audited baseline:** `main` at `8ee100115e70750ab4643739753e9113a406339a`  
+**Audited baseline:** `main` at `e5b2e3b779438cbb240dc493c5148f04b8701572` (2026-12-30 WIB)  
 **Purpose:** identify what is actually implemented, what is only a preview/proposal, and what remains a release blocker for Cosmo Hacks 2026.
 
 ## Executive finding
@@ -33,7 +33,7 @@ The seven stages are a flexible learning framework, not a requirement to force e
 
 | Capability | Status in audited `main` | Evidence / limitation |
 |---|---|---|
-| Guest-first learning workspace | Implemented; persistence is ephemeral | Sessions are held in an in-process Map and are lost on reload/close. No account is required. |
+| Guest-first learning workspace | Implemented; device-local persistence | Learning sessions persist in browser IndexedDB in the current browser profile on this device, with JSON export and clear/delete controls. No account, cloud backup, or cross-device sync is included. |
 | Seven-stage learning journey | Implemented in UI and session model | End-to-end usability and completion semantics still need current production browser QA. |
 | Thinking Ledger | Implemented | Derived from learner-authored session fields; optional action, safety/respect check, and post-attempt reflection are included in PR #32. Verify partial, revisited, and completed states in browser. |
 | Opinion Arena | Implemented | Curated practice flow; confirm all cases and citations are reviewed and available in the deployed build. |
@@ -52,7 +52,7 @@ The seven stages are a flexible learning framework, not a requirement to force e
 | Hugging Face MCP | Not in audited `main`; restricted bridge in draft PR #30 | Delegated to LM Studio 0.4.0+, fixed to Hugging Face's public model-search tool; not a generic MCP host. Real execution remains unverified. |
 | Skills and plugins | Not a general runtime ecosystem in audited `main` | PR #30 adds five first-party learning skills and two static first-party plugin bundles; no third-party marketplace/loader. |
 | External OAuth connectors | Not implemented | Gmail, Drive, and Discord remain planned; no OAuth routes, scopes, token storage, revocation, or import pipeline. |
-| Persistent sessions / chat history | Not implemented | D-006 remains Proposed. |
+| Persistent learning sessions | Implemented under D-006 (local-only) | Browser IndexedDB on this device; JSON export and clear/delete controls. Companion chat threads remain tab-memory-only. No cloud backup or sync. |
 | Analytics / tracking | Deliberately absent | D-013 prohibits analytics, advertising, and third-party tracking in V1. |
 
 ## Critical release blockers
@@ -152,7 +152,7 @@ The release gate is passed only when the critical user journey and exact deploye
 
 ## One-million-DAU target — additional gate
 
-Avenra is not currently provisioned or tested for one million DAU. The in-process session Map, per-instance Companion limiter, unverified live provider, and absence of production load/soak testing are hard blockers for that claim. See [Scale Readiness: One Million DAU](SCALE_READINESS_1M_DAU.md). No paid infrastructure or new data processor is approved by that plan.
+Avenra is not currently provisioned or tested for one million DAU. Device-local IndexedDB is not a distributed session service; the per-instance Companion limiter, unverified live provider, and absence of production load/soak testing remain hard blockers for that claim. See [Scale Readiness: One Million DAU](SCALE_READINESS_1M_DAU.md). No paid infrastructure or new data processor is approved by that plan.
 
 
 ## Post-audit implementation update — 2026-12-29
@@ -163,6 +163,6 @@ Avenra is not currently provisioned or tested for one million DAU. The in-proces
 - The production Companion provider still returns HTTP 403; no provider configuration, billing, or replacement data processor was changed. The per-instance rate limiter remains best-effort and is not a global quota.
 - Learning sessions are device-local, not backed up or synchronized. Companion threads remain tab-memory-only. Explicitly attached inquiry context and Companion messages are sent to the configured external provider when the learner submits a Companion request.
 - Live remains browser capture/preview, not verified AI-powered audio/video. Local Ollama/LM Studio and MCP integrations remain Preview pending real-device tests.
-- The Vercel daily deployment quota has blocked preview deployments; the exact post-merge deployment has not been verified. Accessibility and real-student usability testing remain incomplete.
+- Vercel rejected a deployment request for the current `main` SHA with HTTP 402: `api-deployments-free-per-day` (more than 100 requests; retry after 24 hours). No billing or plan change was made. The production alias remains on `c2b503c038c4ee1ed0e47c39ebc4cdf9f157e600`, not the current `main` SHA. Accessibility and real-student usability testing remain incomplete.
 
 **Current release decision remains NOT READY for a production-ready or one-million-DAU claim.** No production load/soak test, global rate-limit service, verified AI provider, real-device integration test, manual accessibility review, or measured student learning-outcome study has been completed. The hackathon demo should focus on the verified seven-stage learning workflow and disclose unavailable Companion features honestly.

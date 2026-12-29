@@ -169,7 +169,7 @@ export default function LocalModelHub() {
           <h2 className="font-serif text-xl">Shared test prompt</h2>
           <textarea value={prompt} onChange={(event) => setPrompt(event.target.value)} maxLength={4000} className="mt-3 min-h-28 w-full rounded-xl border border-border bg-background p-3 text-sm" />
           <p className="mt-2 text-xs text-muted-foreground">The prompt is sent directly to the selected local runtime. Avoid entering sensitive information on shared devices.</p>
-          <div className="mt-3 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => { setAnswer(''); setHfAnswer('') }}>Clear results</Button><Button variant="secondary" onClick={() => { abortRef.current?.abort(); workerRef.current?.postMessage({ type: 'cancel' }); setBusy(false) }} disabled={!busy}>Cancel browser task</Button></div>
+          <div className="mt-3 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => { setAnswer(''); setHfAnswer('') }}>Clear results</Button></div>
         </section>
         <section className="mt-6 rounded-2xl border border-border bg-surface p-5">
           <h2 className="font-serif text-xl">Also available: Local Speech Studio</h2>

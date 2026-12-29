@@ -1,6 +1,4 @@
-export type OllamaStreamError = { error?: string }
-
-export async function consumeOllamaJsonStream<T extends OllamaStreamError>(
+export async function consumeOllamaJsonStream<T extends object>(
   body: ReadableStream<Uint8Array>,
   onMessage: (message: T) => void,
   isComplete: (message: T) => boolean,
@@ -12,8 +10,8 @@ export async function consumeOllamaJsonStream<T extends OllamaStreamError>(
 
   const consumeLine = (line: string) => {
     if (!line.trim()) return
-    const message = JSON.parse(line) as T
-    if (message.error) throw new Error(message.error)
+    const message = JSON.parse(line) as T & { error?: string }
+    if (typeof message.error === 'string') throw new Error(message.error)
     onMessage(message)
     if (isComplete(message)) complete = true
   }

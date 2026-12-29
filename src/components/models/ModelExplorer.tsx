@@ -161,8 +161,10 @@ export default function ModelExplorer() {
   const [prompt, setPrompt] = useState('Explain one practical way to check whether an online claim is supported by evidence.')
   const [answer, setAnswer] = useState('')
   const workerRef = useRef<Worker | null>(null)
+  const catalogRequestRef = useRef(0)
 
   const load = useCallback(async () => {
+    const requestId = ++catalogRequestRef.current
     setStatus('loading')
     setError('')
     setModels([])
@@ -178,7 +180,7 @@ export default function ModelExplorer() {
         }
         const payload = await response.json() as { models?: OllamaLibrarySearchModel[]; hasMore?: boolean }
         if (!Array.isArray(payload.models)) throw new Error('Ollama Library returned an unexpected search response.')
-        setModels(payload.models.map((model) => ({
+        const libraryModels = payload.models.map((model) => ({
           id: model.id,
           source: 'ollama-library' as const,
           capabilities: model.capabilities.flatMap((item): Capability[] => {
@@ -197,7 +199,9 @@ export default function ModelExplorer() {
           description: model.description,
           pipeline: 'Ollama Library',
           url: model.url,
-        })))
+        }))
+        if (requestId !== catalogRequestRef.current) return
+        setModels(libraryModels)
         setHasNext(false)
         if (payload.hasMore) setCatalogNote('Ollama reports additional results beyond this page. Refine your search to discover more model families, or open the official Library search.')
       } else if (source === 'ollama-cloud') {
@@ -224,6 +228,7 @@ export default function ModelExplorer() {
             contextWindow: model.contextWindow,
             url: `https://ollama.com/library/${encodeURIComponent(model.id.split(':')[0])}`,
           }))
+        if (requestId !== catalogRequestRef.current) return
         setModels(next)
         setHasNext(false)
       } else {
@@ -258,14 +263,17 @@ export default function ModelExplorer() {
           browserCompatible: model.library_name === 'transformers.js' && model.pipeline_tag === 'text-generation',
           url: `https://huggingface.co/${model.id}`,
         }))
+        if (requestId !== catalogRequestRef.current) return
         setModels(next)
       }
+      if (requestId !== catalogRequestRef.current) return
       setStatus('ready')
     } catch (caught) {
+      if (requestId !== catalogRequestRef.current) return
       setStatus('error')
       setError(caught instanceof Error ? caught.message : 'Could not load the model catalogue.')
     }
-  }, [query, source, page, cursor])
+  }, [query, source, cursor])
 
   useEffect(() => { void load() }, [load])
 
@@ -337,7 +345,7 @@ export default function ModelExplorer() {
           <label className="mb-2 block text-sm font-semibold" htmlFor="model-search">Search models</label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input id="model-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null) }} placeholder="Search model names, e.g. Qwen, Whisper, Llama…" />
-            <Button onClick={() => { setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null); void load() }} disabled={status === 'loading'}>Search</Button>
+            <Button onClick={() => { void load() }} disabled={status === 'loading'}>Search</Button>
           </div>
           <div className="mt-5">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Filter by capability</p>

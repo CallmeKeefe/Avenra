@@ -4,7 +4,7 @@
 
 ## Executive decision
 
-Avenra is not currently architected or tested for one million daily active users (DAU). Sessions are held in a server-process `Map`, so they are ephemeral and inconsistent across instances. Companion rate limiting is process-local, not a global quota. A successful live Companion provider path and production load capacity have not been verified.
+Avenra is not currently architected or tested for one million daily active users (DAU). Learning sessions are stored in browser IndexedDB on each learner's device; this is local persistence, not cloud backup or cross-device sync. Companion rate limiting is process-local, not a global quota. A successful live Companion provider path and production load capacity have not been verified.
 
 Do not claim one-million-DAU support. Reaching that target requires an approved, funded production programme. This document does not provision or select a database, Redis-compatible store, queue, telemetry vendor, AI provider, or paid hosting tier. Those choices affect privacy, student data processing, recurring costs, and operations and require explicit approval.
 
@@ -37,7 +37,7 @@ Do not collect learner reflections, prompts, source text, media, or identifying 
 
 ### Session data
 - Preserve a useful guest-first path without mandatory accounts.
-- Resolve D-006: local-only durable storage/export versus another approved model. Browser storage is not encryption, backup, or cross-device sync.
+- D-006 is implemented as browser-local IndexedDB with JSON export and clear controls. Browser storage is not encryption, backup, or cross-device sync; no server-side session repository exists.
 - If cloud persistence is approved under D-018, require durable storage, tenant isolation, ownership checks, migrations, deletion/export, retention limits, backup/restore, and tested guest migration.
 - Never use process memory as the source of truth in a multi-instance deployment.
 
@@ -86,7 +86,7 @@ A one-million-DAU claim requires all of the following on the exact production ar
 
 ## 5. Current blockers
 
-- In-process ephemeral session Map.
+- Device-local session storage is not backed up or synchronized; browser storage can be cleared or evicted.
 - Per-instance Companion rate limiter, not global.
 - Successful live Companion provider generation unverified.
 - No recorded production load, soak, burst, or failover tests.
@@ -96,7 +96,7 @@ A one-million-DAU claim requires all of the following on the exact production ar
 
 ## 6. Owner decisions before infrastructure work
 
-- Approve/reject durable local storage (D-006).
+- D-006 is accepted for browser-local IndexedDB only; approve/reject cloud persistence and sync separately under D-018.
 - Approve/reject accounts, cloud database, and sync (D-018), including provider and data residency.
 - Decide whether identifiable student data will ever be stored.
 - Approve monthly infrastructure/AI spend ceilings, hard-stop behavior, and payer.

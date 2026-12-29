@@ -2,13 +2,13 @@
 
 ## Current status
 
-The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Sessions remain in browser memory and are lost on reload or page close; explicit preferences live in browser localStorage.
+The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Learning sessions persist in browser IndexedDB on the current device; Companion threads remain tab-memory-only, and explicit preferences live in browser localStorage.
 
 ## Status update — 2026-12-29
 
 - PR #40 merged into `main`; it improves Companion provider status/error disclosure but does not restore the provider.
 - D-006 is accepted for browser-local IndexedDB session persistence only. No server database, account, cloud backup, or cross-device sync is approved.
-- PR #41 contains the IndexedDB implementation, export/privacy-copy updates, and a browser reload-persistence test. It is open for CI and review; it is not yet merged or released in this status snapshot.
+- PR #41 merged into `main` as `df04eda73ed50a0ac003704080b89bcd62e29884`; local IndexedDB persistence, JSON export/clear controls, privacy-copy updates, and the browser reload-persistence test are now in `main`. Pre-merge CI, responsive browser smoke tests, and the PR risk audit passed; post-merge CI also passed.
 - Production Companion generation remains unverified after the Gateway HTTP 403. Companion requests still involve external provider processing when sent.
 - The Vercel daily deployment quota is currently blocking preview deployment. CI/browser smoke tests do not substitute for production deployment verification.
 - Avenra is not certified or load-tested for one million DAU. Real student usability, accessibility, device, and capacity tests remain required.
@@ -16,7 +16,7 @@ The Field Journal redesign and learning-area expansion are now integrated into `
 ## Security hardening update — 2026-12-29
 
 - PR #41 merged into `main` as `df04eda73ed50a0ac003704080b89bcd62e29884`. Guest learning sessions now persist in browser IndexedDB on the current device, with JSON export and clear/delete controls. The PR's exact head passed npm audit, lint, TypeScript, unit tests, production build, responsive browser smoke tests including reload persistence, and automated PR risk audit.
-- PR #42 is in progress: same-origin checks for browser Companion requests and redaction of raw provider error messages from server logs. It is not merged or deployed in this snapshot.
+- PR #42 merged into `main` as `ef69f8ec41de57ebd26c2f88f174251edc6c4533`; browser-origin checks and provider-error log redaction passed pre-merge CI and the PR risk audit. Post-merge CI is running in this status snapshot.
 - Production Companion generation remains unavailable/unverified after the Gateway HTTP 403. Global rate limiting, actual multimodal Live AI, real-device local runtime tests, manual accessibility/student evaluation, and production capacity tests remain open.
 - Vercel's daily deployment quota continues to block preview deployments; merged code has not been verified on a new production deployment.
 

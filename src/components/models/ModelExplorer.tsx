@@ -157,6 +157,7 @@ export default function ModelExplorer() {
   const [workerError, setWorkerError] = useState('')
   const [workerProgress, setWorkerProgress] = useState('')
   const [workerBusy, setWorkerBusy] = useState(false)
+  const [workerAvailable, setWorkerAvailable] = useState(false)
   const [installedModel, setInstalledModel] = useState('')
   const [prompt, setPrompt] = useState('Explain one practical way to check whether an online claim is supported by evidence.')
   const [answer, setAnswer] = useState('')
@@ -278,8 +279,16 @@ export default function ModelExplorer() {
   useEffect(() => { void load() }, [load])
 
   useEffect(() => {
-    const worker = new Worker('/workers/local-model.worker.js', { type: 'module' })
+    let worker: Worker
+    try {
+      worker = new Worker('/workers/local-model.worker.js', { type: 'module' })
+    } catch {
+      setWorkerError('The browser model worker could not be created. Check browser support and site security settings.')
+      setWorkerStatus('Browser runtime unavailable')
+      return
+    }
     workerRef.current = worker
+    setWorkerAvailable(true)
     worker.onmessage = (event: MessageEvent<{ type: string; message?: string; progress?: number; text?: string; modelId?: string; device?: string }>) => {
       const message = event.data
       if (message.type === 'status') setWorkerStatus(message.message || 'Preparing browser model…')
@@ -304,6 +313,7 @@ export default function ModelExplorer() {
     }
     worker.onerror = () => {
       setWorkerError('The browser model worker could not start. Check browser support and network access.')
+      setWorkerAvailable(false)
       setWorkerBusy(false)
       setWorkerStatus('Browser runtime unavailable')
     }
@@ -388,7 +398,7 @@ export default function ModelExplorer() {
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
                 <a href={model.url} target="_blank" rel="noreferrer" className="text-sm font-medium text-accent-strong underline">Model details ↗</a>
-                {model.source !== 'huggingface' ? <Link href={`/models/local?model=${encodeURIComponent(model.id)}`} className="text-sm font-medium text-accent-strong underline">Try local pull</Link> : model.browserCompatible ? <Button size="sm" disabled={workerBusy || installedModel === model.id} onClick={() => { setWorkerError(''); setAnswer(''); setWorkerBusy(true); setWorkerProgress('Starting model download…'); setWorkerStatus('Downloading and loading model…'); workerRef.current?.postMessage({ type: 'load', modelId: model.id, device: runtime }) }}>{installedModel === model.id ? 'Installed in this tab' : 'Download & install'}</Button> : <Link href="/models/local" className="text-sm font-medium text-accent-strong underline">See supported browser models</Link>}
+                {model.source !== 'huggingface' ? <Link href={`/models/local?model=${encodeURIComponent(model.id)}`} className="text-sm font-medium text-accent-strong underline">Try local pull</Link> : model.browserCompatible ? <Button size="sm" disabled={workerBusy || !workerAvailable || installedModel === model.id} onClick={() => { setWorkerError(''); setAnswer(''); setWorkerBusy(true); setWorkerProgress('Starting model download…'); setWorkerStatus('Downloading and loading model…'); workerRef.current?.postMessage({ type: 'load', modelId: model.id, device: runtime }) }}>{installedModel === model.id ? 'Installed in this tab' : 'Download & install'}</Button> : <Link href="/models/local" className="text-sm font-medium text-accent-strong underline">See supported browser models</Link>}
               </div>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">

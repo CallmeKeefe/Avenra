@@ -142,6 +142,9 @@ export default function ModelExplorer() {
   const [size, setSize] = useState<SizeBand>('all')
   const [source, setSource] = useState<Source>('huggingface')
   const [page, setPage] = useState(0)
+  const [cursor, setCursor] = useState<string | null>(null)
+  const [cursorHistory, setCursorHistory] = useState<(string | null)[]>([])
+  const [nextCursor, setNextCursor] = useState<string | null>(null)
   const [models, setModels] = useState<ModelRecord[]>([])
   const [hasNext, setHasNext] = useState(false)
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle')
@@ -224,23 +227,24 @@ export default function ModelExplorer() {
         setModels(next)
         setHasNext(false)
       } else {
-        const params = new URLSearchParams({
-          search: query.trim(),
-          limit: '30',
-          page: String(page + 1),
-          sort: 'downloads',
-          direction: '-1',
-          full: 'true',
-          config: 'true',
-        })
-        const response = await fetch(`https://huggingface.co/api/models?${params.toString()}`, {
+        const params = new URLSearchParams()
+        if (query.trim()) params.set('search', query.trim())
+        if (cursor) params.set('cursor', cursor)
+        const response = await fetch(`/api/models/huggingface?${params.toString()}`, {
           headers: { Accept: 'application/json' },
-          credentials: 'omit',
+          credentials: 'same-origin',
           cache: 'no-store',
-          referrerPolicy: 'no-referrer',
         })
-        if (!response.ok) throw new Error(`Hugging Face Hub returned HTTP ${response.status}.`)
-        const data = await response.json() as HuggingFaceModel[]
+        if (!response.ok) {
+          const body = await response.json().catch(() => null) as { error?: string } | null
+          throw new Error(body?.error || `Hugging Face Hub returned HTTP ${response.status}.`)
+        }
+        const payload = await response.json() as { models?: HuggingFaceModel[]; nextCursor?: string | null }
+        if (!Array.isArray(payload.models)) throw new Error('Hugging Face returned an unexpected model-list response.')
+        const data = payload.models
+        const pageCursor = typeof payload.nextCursor === 'string' ? payload.nextCursor : null
+        setNextCursor(pageCursor)
+        setHasNext(Boolean(pageCursor))
         const next = data.map((model) => ({
           id: model.id,
           source: 'huggingface' as const,
@@ -255,14 +259,13 @@ export default function ModelExplorer() {
           url: `https://huggingface.co/${model.id}`,
         }))
         setModels(next)
-        setHasNext(data.length === 30)
       }
       setStatus('ready')
     } catch (caught) {
       setStatus('error')
       setError(caught instanceof Error ? caught.message : 'Could not load the model catalogue.')
     }
-  }, [query, source, page])
+  }, [query, source, page, cursor])
 
   useEffect(() => { void load() }, [load])
 
@@ -333,8 +336,8 @@ export default function ModelExplorer() {
         <section className="mt-7 rounded-2xl border border-border bg-surface p-4 sm:p-5">
           <label className="mb-2 block text-sm font-semibold" htmlFor="model-search">Search models</label>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Input id="model-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0) }} placeholder="Search model names, e.g. Qwen, Whisper, Llama…" />
-            <Button onClick={() => { setPage(0); void load() }} disabled={status === 'loading'}>Search</Button>
+            <Input id="model-search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null) }} placeholder="Search model names, e.g. Qwen, Whisper, Llama…" />
+            <Button onClick={() => { setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null); void load() }} disabled={status === 'loading'}>Search</Button>
           </div>
           <div className="mt-5">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Filter by capability</p>
@@ -352,15 +355,15 @@ export default function ModelExplorer() {
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Source</span>
-            <FilterButton active={source === 'huggingface'} onClick={() => { setSource('huggingface'); setPage(0) }}>Hugging Face Hub</FilterButton>
-            <FilterButton active={source === 'ollama-library'} onClick={() => { setSource('ollama-library'); setPage(0) }}>Ollama Library</FilterButton>
-            <FilterButton active={source === 'ollama-cloud'} onClick={() => { setSource('ollama-cloud'); setPage(0) }}>Ollama Cloud API</FilterButton>
+            <FilterButton active={source === 'huggingface'} onClick={() => { setSource('huggingface'); setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null) }}>Hugging Face Hub</FilterButton>
+            <FilterButton active={source === 'ollama-library'} onClick={() => { setSource('ollama-library'); setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null) }}>Ollama Library</FilterButton>
+            <FilterButton active={source === 'ollama-cloud'} onClick={() => { setSource('ollama-cloud'); setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null) }}>Ollama Cloud API</FilterButton>
           </div>
         </section>
 
         <section className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted-foreground">{status === 'loading' ? 'Loading live catalogue…' : status === 'error' ? 'Catalogue unavailable' : `${filtered.length} matching result(s)${source === 'huggingface' ? ` on page ${page + 1}` : ''}`}</p>
-          <Button variant="secondary" onClick={() => { setQuery(''); setCapability('all'); setSize('all'); setSource('huggingface'); setPage(0) }}>Reset filters</Button>
+          <Button variant="secondary" onClick={() => { setQuery(''); setCapability('all'); setSize('all'); setSource('huggingface'); setPage(0); setCursor(null); setCursorHistory([]); setNextCursor(null) }}>Reset filters</Button>
         </section>
         {error && <Notice tone="warning" className="mt-4" title="Catalogue request failed">{error}</Notice>}
         {catalogNote && <Notice tone="info" className="mt-4" title="More Ollama results are available">{catalogNote} <a className="underline" href={`https://ollama.com/search?q=${encodeURIComponent(query)}`} target="_blank" rel="noreferrer">Open Ollama search</a></Notice>}
@@ -389,9 +392,19 @@ export default function ModelExplorer() {
           {!filtered.length && <p className="rounded-xl border border-border p-6 text-sm text-muted-foreground">No models match these filters. Try another capability or size band.</p>}
         </div>}
         {status === 'ready' && source === 'huggingface' && <div className="mt-5 flex items-center justify-between">
-          <Button variant="secondary" disabled={page === 0} onClick={() => setPage((value) => Math.max(0, value - 1))}>Previous</Button>
+          <Button variant="secondary" disabled={page === 0} onClick={() => {
+            const previous = cursorHistory[cursorHistory.length - 1] ?? null
+            setCursor(previous)
+            setCursorHistory((history) => history.slice(0, -1))
+            setPage((value) => Math.max(0, value - 1))
+          }}>Previous</Button>
           <span className="text-xs text-muted-foreground">Page {page + 1} · {filtered.length} results</span>
-          <Button variant="secondary" disabled={!hasNext} onClick={() => setPage((value) => value + 1)}>Next</Button>
+          <Button variant="secondary" disabled={!hasNext || !nextCursor} onClick={() => {
+            if (!nextCursor) return
+            setCursorHistory((history) => [...history, cursor])
+            setCursor(nextCursor)
+            setPage((value) => value + 1)
+          }}>Next</Button>
         </div>}
 
         {source === 'huggingface' && <section className="mt-6 rounded-2xl border border-border bg-surface p-4 sm:p-5">

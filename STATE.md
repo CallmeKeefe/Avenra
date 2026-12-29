@@ -7,7 +7,7 @@
 Work is in progress on `feat/connectors-local-ai-foundation-20261229`, separate from the default branch and Claude's independent implementation branch.
 
 Implemented in code on this branch:
-- Browser-direct loopback adapters for Ollama and LM Studio: installed-model discovery and streaming text inference.
+- Browser-direct loopback adapters for Ollama and LM Studio: installed-model discovery, streaming text inference, and explicit user-approved model downloads (Ollama pull; LM Studio catalogue/Hugging Face repository download).
 - User-selected Markdown/plain-text attachment for local inference only (64 KB and 11,500-character limits; no server upload or persistence).
 - Read-only public GitHub repository connector for metadata and README text.
 - Five versioned first-party learning skills, selectable in the local inference playground.
@@ -18,7 +18,7 @@ Not complete or not yet verified:
 - No end-to-end test has yet been run against installed Ollama or LM Studio servers.
 - The new Jest tests have been written but have not yet been run in CI.
 - Local inference does not replace the main Companion provider.
-- Hugging Face Hub search/download and model installation inside Avenra are not implemented; users manage model files through their chosen runtime.
+- Hugging Face Hub search is not implemented. Avenra can pass an exact Hugging Face repository URL to LM Studio's local download API after explicit confirmation; the runtime manages the downloaded files.
 - No MCP client or server is implemented. D-024 remains Proposed pending SDK/toolchain compatibility and security review.
 - No third-party plugin loader or marketplace is implemented.
 - OAuth connectors, private GitHub access, persistent imports, account storage, and background sync remain disabled.

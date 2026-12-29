@@ -2,6 +2,7 @@ import '@/app/globals.css'
 import type { Metadata, Viewport } from 'next'
 import { DM_Serif_Display, Inter } from 'next/font/google'
 import { PreferencesProvider, PREFERENCES_BOOT_SCRIPT } from '@/lib/preferences'
+import { AuthProvider } from '@/context/AuthContext'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -63,7 +64,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <PreferencesProvider>{children}</PreferencesProvider>
+        <PreferencesProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </PreferencesProvider>
       </body>
     </html>
   )

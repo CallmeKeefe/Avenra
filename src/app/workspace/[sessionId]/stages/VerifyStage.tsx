@@ -19,6 +19,13 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
 
   const evidenceLabels: EvidenceLabel[] = ['Supported', 'Contradicted', 'Mixed/Contested', 'Insufficient Evidence']
 
+  const labelToKey: Record<EvidenceLabel, string> = {
+    'Supported': 'Supported',
+    'Contradicted': 'Contradicted',
+    'Mixed/Contested': 'MixedContested',
+    'Insufficient Evidence': 'InsufficientEvidence',
+  }
+
   const isValid = sourcesVerified.trim()
 
   const handleContinue = () => {
@@ -53,7 +60,7 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
                     : 'bg-subtle border-border text-foreground hover:bg-muted'
                 }`}
               >
-                {t(`evidenceLabels.${label}`)}
+                {t(`evidenceLabels.${labelToKey[label]}`)}
               </button>
             ))}
           </div>

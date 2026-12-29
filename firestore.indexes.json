@@ -1,0 +1,9 @@
+{
+  "indexes": [
+    {
+      "collection": "users",
+      "queryScope": "COLLECTION"
+    }
+  ],
+  "fieldOverrides": []
+}

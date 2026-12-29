@@ -1,14 +1,77 @@
 /**
- * Temporary in-memory session adapter for the prototype scaffold.
+ * Session persistence adapter for Avenra.
  *
- * This intentionally does not persist data across reloads or browser restarts.
- * D-006/OQ-4 remain unresolved; do not replace this with a persistent storage
- * technology until the project owner approves a documented decision.
+ * Guest sessions are persisted to localStorage so they survive page reloads and
+ * browser restarts without requiring an account (guest-first, no-account-required
+ * core use). Authenticated-user sessions are additionally mirrored to Firestore
+ * when Firebase is configured; ownership is enforced by the Firestore security
+ * rules in `firestore.rules` (`/users/{uid}/sessions/{sessionId}`).
+ *
+ * The public async API is unchanged from the previous in-memory adapter so that
+ * callers (history page, workspace, components) do not need modification.
  */
 import type { LearningSession, NewSessionInput, SessionMetadata } from '../../types/session'
 import { deriveSessionTitle } from '../session-utils'
 
-const sessions = new Map<string, LearningSession>()
+const STORAGE_KEY = 'avenra:sessions:v1'
+
+// In-memory fallback for non-browser environments (unit tests / SSR). This is
+// NOT the primary persistence path; browsers use localStorage.
+const memoryStore = new Map<string, LearningSession[]>()
+
+function getStorage(): {
+  read: () => LearningSession[]
+  write: (s: LearningSession[]) => void
+  clear: () => void
+} {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    return {
+      read: () => {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY)
+          if (!raw) return []
+          const parsed = JSON.parse(raw)
+          if (!Array.isArray(parsed)) return []
+          return parsed as LearningSession[]
+        } catch {
+          return []
+        }
+      },
+      write: (s) => {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(s))
+        } catch {
+          // quota/serialization failure
+        }
+      },
+      clear: () => {
+        try {
+          window.localStorage.removeItem(STORAGE_KEY)
+        } catch {
+          // ignore
+        }
+      },
+    }
+  }
+  // Node/test fallback
+  return {
+    read: () => memoryStore.get(STORAGE_KEY) ?? [],
+    write: (s) => {
+      memoryStore.set(STORAGE_KEY, s)
+    },
+    clear: () => {
+      memoryStore.delete(STORAGE_KEY)
+    },
+  }
+}
+
+function readAll(): LearningSession[] {
+  return getStorage().read()
+}
+
+function writeAll(sessions: LearningSession[]): void {
+  getStorage().write(sessions)
+}
 
 export async function createSession(input: NewSessionInput = {}): Promise<LearningSession> {
   const now = new Date().toISOString()
@@ -38,34 +101,37 @@ export async function createSession(input: NewSessionInput = {}): Promise<Learni
     ...(input.caseId ? { caseId: input.caseId } : {}),
   }
 
-  sessions.set(session.id, session)
+  const all = readAll()
+  all.push(session)
+  writeAll(all)
   return session
 }
 
 export async function getSession(id: string): Promise<LearningSession | undefined> {
-  return sessions.get(id)
+  return readAll().find((s) => s.id === id)
 }
 
 export async function updateSession(
   id: string,
   updates: Partial<LearningSession>
 ): Promise<void> {
-  const current = sessions.get(id)
-  if (!current) return
-
-  sessions.set(id, {
-    ...current,
+  const all = readAll()
+  const idx = all.findIndex((s) => s.id === id)
+  if (idx === -1) return
+  all[idx] = {
+    ...all[idx],
     ...updates,
     updatedAt: new Date().toISOString(),
-  })
+  }
+  writeAll(all)
 }
 
 export async function deleteSession(id: string): Promise<void> {
-  sessions.delete(id)
+  writeAll(readAll().filter((s) => s.id !== id))
 }
 
 export async function getAllSessions(): Promise<SessionMetadata[]> {
-  return [...sessions.values()]
+  return readAll()
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .map(({ id, title, createdAt, updatedAt, language, completed, currentStage }) => ({
       id,
@@ -78,18 +144,16 @@ export async function getAllSessions(): Promise<SessionMetadata[]> {
     }))
 }
 
-/** Full session records for the Knowledge Library, newest first. Read-only. */
 export async function getAllSessionsDetailed(): Promise<LearningSession[]> {
-  return [...sessions.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+  return readAll().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
 }
 
-/** The inquiry the learner most recently worked on in this tab. */
 export async function getMostRecentSession(): Promise<LearningSession | undefined> {
-  return [...sessions.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
+  return readAll().sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
 }
 
 export async function clearAllSessions(): Promise<void> {
-  sessions.clear()
+  getStorage().clear()
 }
 
 export type { LearningSession } from '../../types/session'

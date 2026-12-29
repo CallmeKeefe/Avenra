@@ -161,10 +161,10 @@
     "finish": "Selesai"
   },
   "evidenceLabels": {
-    "supported": "Didukung",
-    "contradicted": "Dentong",
-    "mixed": "Campuran / Diketegkan",
-    "insufficient": "Bukti Tidak Cukup"
+    "Supported": "Didukung",
+    "Contradicted": "Dentong",
+    "MixedContested": "Campuran / Diketegkan",
+    "InsufficientEvidence": "Bukti Tidak Cukup"
   },
   "confidence": {
     "low": "Rendah",

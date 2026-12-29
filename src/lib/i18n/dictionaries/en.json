@@ -163,8 +163,8 @@
   "evidenceLabels": {
     "Supported": "Supported",
     "Contradicted": "Contradicted",
-    "Mixed/Contested": "Mixed / Contested",
-    "Insufficient Evidence": "Insufficient Evidence"
+    "MixedContested": "Mixed / Contested",
+    "InsufficientEvidence": "Insufficient Evidence"
   },
   "confidence": {
     "low": "Low",

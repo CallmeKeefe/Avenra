@@ -60,6 +60,21 @@ export default function ConnectorsPrototypeView() {
           </div>
         </section>
 
+        <section className="mt-4 max-w-3xl rounded-[16px] border border-border bg-surface p-4 sm:p-5" aria-labelledby="github-public-connector-heading">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="github-public-connector-heading" className="font-serif text-[1.35rem] text-foreground">Public GitHub repository</h2>
+              <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-muted-foreground">
+                Read metadata and README content from one public repository. No OAuth, token, or private-repository access.
+              </p>
+            </div>
+            <Link href="/connectors/github" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+              Open GitHub connector
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
         <div className="mt-9 flex flex-wrap gap-2" aria-hidden="true">
           {CONNECTOR_CAPABILITIES.map((capability) => (
             <Badge key={capability} variant="outline" size="sm">

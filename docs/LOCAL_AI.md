@@ -11,13 +11,16 @@
 - Endpoint validation permits only `localhost`, `127.0.0.1`, and `::1` over HTTP(S). No LAN IPs, arbitrary URLs, port scans, credentials in URLs, or remote endpoints are accepted.
 - The LM Studio token, if supplied, is held in component memory and is not persisted by this feature.
 - A small first-party learning-skill registry can add a selected Avenra learning workflow to the local test prompt.
+- After an explicit confirmation checkbox, Avenra can ask Ollama to pull a model through its local `/api/pull` endpoint.
+- After explicit confirmation, Avenra can ask LM Studio to download a catalogue model or an exact Hugging Face model-repository URL through `/api/v1/models/download`, then poll its download-status endpoint. Quantization is selectable for Hugging Face repository downloads.
+- Model download progress comes from the local runtime; Avenra does not proxy model weights or estimate free disk space.
 
 ## What is not implemented yet
 
 - Local inference is not yet a selectable provider for the main Companion route.
 - No automatic fallback to Vercel AI Gateway or any cloud provider exists.
-- Avenra does not download, install, update, or delete models.
-- Hugging Face Hub search/download is not implemented. Models downloaded or imported through the user's chosen runtime appear in Avenra only if that runtime lists them.
+- Avenra does not directly fetch or store model weights, manage model files, update, or delete models. It sends a user-approved download request to the selected local runtime.
+- Hugging Face Hub search is not implemented. A user can provide an exact Hugging Face repository URL to LM Studio's local download API; the runtime handles the download. Not every Hugging Face repository or file format is compatible.
 - Vision, image understanding, audio, STT, TTS, tool calling, structured outputs, and model-specific reasoning controls are not inferred from a model name and are not tested by this text-only adapter.
 - MCP server discovery or execution is not part of this local runtime adapter.
 - No model or conversation settings are persisted.
@@ -38,7 +41,7 @@ Official docs:
 
 ### LM Studio
 
-1. Install LM Studio and download a compatible model through its model browser.
+1. Install LM Studio and download a compatible model through its model browser or Avenra's explicit model-download control.
 2. Open the Developer tab and start the local server.
 3. Keep network sharing disabled unless you deliberately need it.
 4. Enable CORS for Avenra's exact origin if required. If API authentication is enabled, enter the token in the page; it is not stored.
@@ -51,7 +54,7 @@ Official docs:
 
 ### Hugging Face models
 
-Hugging Face is a model hub, not one universal local inference runtime. Avenra currently does not fetch model weights from the Hub. Download or import a model using the model-management workflow supported by Ollama or LM Studio, check its licence and format, then refresh the installed-model list in Avenra. A model must be compatible with the selected runtime; not every Hub model or format is supported by every runtime.
+Hugging Face is a model hub, not one universal local inference runtime. Avenra does not search the Hub or download model weights itself. For a compatible GGUF repository, you can enter the exact `https://huggingface.co/owner/repository` URL in the LM Studio download control; Avenra sends that URL to LM Studio's local download API. The runtime performs the download and stores the files. Check the model card, licence, format, quantization, file size, and hardware requirements first. Not every Hub repository or file format is compatible.
 
 Official reference: [Hugging Face Transformers model loading](https://huggingface.co/docs/transformers/models).
 
@@ -65,7 +68,8 @@ The runtime must remain on loopback. Do not expose the runtime to the public int
 
 - Only the text entered into the local test and the selected learning-skill instructions are sent to the local runtime.
 - The user chooses the runtime and model.
-- The request is not sent to Avenra's remote Companion endpoint.
+- A model download request is sent only to the explicitly selected local runtime after the user checks the confirmation box; the runtime then contacts its model source.
+- The inference request is not sent to Avenra's remote Companion endpoint.
 - The local runtime may keep its own logs or model cache according to its own settings. Avenra cannot control that.
 - If the user chooses an Ollama cloud model or another remote model endpoint inside a runtime, the processing is no longer entirely local. Avenra currently blocks non-loopback endpoints, but users must also choose a genuinely local model within the runtime.
 
@@ -84,6 +88,8 @@ The developer's reported machine (Intel Core i3-2100, 12 GB RAM, no dedicated GP
 | Ollama streaming text inference | Implemented in code | Test against an installed local Ollama model |
 | LM Studio model discovery | Implemented in code | Test against an installed LM Studio server |
 | LM Studio streaming text inference | Implemented in code | Test against an installed local LM Studio model |
+| Ollama model pull | Implemented in code | Test a user-approved pull against a local Ollama server |
+| LM Studio catalogue/Hugging Face download | Implemented in code | Test a user-approved download and status polling against LM Studio 0.4+ |
 | Main Companion provider switch | Not implemented | Consent, privacy review, model adapter integration, full E2E |
 | Hugging Face Hub search/download | Not implemented | Separate size/licence/format/security design |
 | MCP | Not implemented | Separate MCP host/client architecture and security review |

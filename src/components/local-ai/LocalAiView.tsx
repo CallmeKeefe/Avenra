@@ -54,6 +54,7 @@ export default function LocalAiView() {
   const [downloadProgress, setDownloadProgress] = useState<LocalModelDownloadProgress | null>(null)
   const [downloadError, setDownloadError] = useState('')
   const downloadController = useRef<AbortController | null>(null)
+  const connectionController = useRef<AbortController | null>(null)
   const [prompt, setPrompt] = useState('')
   const [answer, setAnswer] = useState('')
   const [generating, setGenerating] = useState(false)
@@ -70,6 +71,7 @@ export default function LocalAiView() {
     controller.current?.abort()
     downloadController.current?.abort()
     mcpController.current?.abort()
+    connectionController.current?.abort()
   }, [])
 
   const copy = id
@@ -203,19 +205,26 @@ export default function LocalAiView() {
       }
 
   const connect = async () => {
+    connectionController.current?.abort()
+    const nextController = new AbortController()
+    connectionController.current = nextController
     setConnection('checking')
     setConnectionMessage('')
     setModels([])
     setSelectedModel('')
     try {
-      const found = await discoverLocalModels({ provider, baseUrl, apiToken })
+      const found = await discoverLocalModels({ provider, baseUrl, apiToken }, fetch, nextController.signal)
+      if (connectionController.current !== nextController) return
       setModels(found)
       setSelectedModel(found[0]?.id ?? '')
       setConnection('connected')
       setConnectionMessage(found.length ? copy.connected : copy.noModels)
     } catch (error) {
+      if (nextController.signal.aborted || connectionController.current !== nextController) return
       setConnection(error instanceof LocalAiError && error.code === 'unavailable' ? 'unavailable' : 'error')
       setConnectionMessage(error instanceof Error ? error.message : copy.failed)
+    } finally {
+      if (connectionController.current === nextController) connectionController.current = null
     }
   }
 
@@ -254,8 +263,10 @@ export default function LocalAiView() {
       if (error instanceof LocalAiError && error.code === 'cancelled') return
       setDownloadError(error instanceof Error ? error.message : copy.downloadFailed)
     } finally {
-      if (downloadController.current === nextController) downloadController.current = null
-      setDownloading(false)
+      if (downloadController.current === nextController) {
+        downloadController.current = null
+        setDownloading(false)
+      }
     }
   }
 
@@ -298,8 +309,10 @@ export default function LocalAiView() {
       if (error instanceof LocalAiError && error.code === 'cancelled') return
       setMcpError(error instanceof Error ? error.message : copy.failed)
     } finally {
-      if (mcpController.current === nextController) mcpController.current = null
-      setMcpSearching(false)
+      if (mcpController.current === nextController) {
+        mcpController.current = null
+        setMcpSearching(false)
+      }
     }
   }
 
@@ -332,8 +345,10 @@ export default function LocalAiView() {
       if (error instanceof LocalAiError && error.code === 'cancelled') return
       setGenerationError(error instanceof Error ? error.message : copy.failed)
     } finally {
-      if (controller.current === nextController) controller.current = null
-      setGenerating(false)
+      if (controller.current === nextController) {
+        controller.current = null
+        setGenerating(false)
+      }
     }
   }
 
@@ -357,9 +372,24 @@ export default function LocalAiView() {
     setGenerating(false)
   }
 
+  const cancelDownload = () => downloadController.current?.abort()
+  const cancelMcpSearch = () => mcpController.current?.abort()
+  const cancelConnection = () => {
+    connectionController.current?.abort()
+    connectionController.current = null
+    setConnection('idle')
+    setConnectionMessage('')
+  }
+
   const changeProvider = (next: LocalModelProvider) => {
     controller.current?.abort()
+    controller.current = null
+    setGenerating(false)
     mcpController.current?.abort()
+    mcpController.current = null
+    connectionController.current?.abort()
+    connectionController.current = null
+    setMcpSearching(false)
     setProvider(next)
     setBaseUrl(DEFAULT_URL[next])
     setApiToken('')
@@ -460,15 +490,20 @@ export default function LocalAiView() {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={connect}
-              disabled={connection === 'checking' || generating || downloading}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
-            >
-              {connection === 'checking' ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <PlugZap className="h-4 w-4" />}
-              {connection === 'checking' ? copy.checking : copy.connect}
-            </button>
+            {connection === 'checking' ? (
+              <button type="button" onClick={cancelConnection} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-surface-muted">
+                {copy.stop}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={connect}
+                disabled={generating || downloading}
+                className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-55"
+              >
+                <PlugZap className="h-4 w-4" />{copy.connect}
+              </button>
+            )}
             <span className="inline-flex items-center gap-1.5 text-[12px] text-muted-foreground" role="status" aria-live="polite">
               {connection === 'connected' ? <CheckCircle2 className="h-4 w-4 text-emerald-600" /> : connection === 'unavailable' || connection === 'error' ? <CircleAlert className="h-4 w-4 text-amber-600" /> : null}
               {statusLabel}
@@ -548,15 +583,20 @@ export default function LocalAiView() {
             />
             <span>{copy.confirmDownloadLabel}</span>
           </label>
-          <button
-            type="button"
-            onClick={download}
-            disabled={connection !== 'connected' || !downloadReference.trim() || !confirmDownload || downloading || generating}
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {downloading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <span aria-hidden="true">↓</span>}
-            {downloading ? copy.downloading : copy.downloadButton}
-          </button>
+          {downloading ? (
+            <button type="button" onClick={cancelDownload} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-surface-muted">
+              <Square className="h-3.5 w-3.5" aria-hidden="true" />{copy.stop}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={download}
+              disabled={connection !== 'connected' || !downloadReference.trim() || !confirmDownload || generating}
+              className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span aria-hidden="true">↓</span>{copy.downloadButton}
+            </button>
+          )}
           {downloadProgress ? (
             <div className="mt-4 rounded-[12px] border border-border bg-background p-3.5" role="status" aria-live="polite">
               <p className="text-[12px] font-semibold text-foreground">
@@ -605,15 +645,20 @@ export default function LocalAiView() {
               />
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={searchHuggingFaceMcp}
-                disabled={connection !== 'connected' || !selectedModel || mcpQuery.trim().length < 3 || mcpSearching || downloading || generating}
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {mcpSearching ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" aria-hidden="true" />}
-                {mcpSearching ? copy.mcpSearching : copy.mcpButton}
-              </button>
+              {mcpSearching ? (
+                <button type="button" onClick={cancelMcpSearch} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-surface-muted">
+                  <Square className="h-3.5 w-3.5" aria-hidden="true" />{copy.stop}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={searchHuggingFaceMcp}
+                  disabled={connection !== 'connected' || !selectedModel || mcpQuery.trim().length < 3 || downloading || generating}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-foreground hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Search className="h-4 w-4" aria-hidden="true" />{copy.mcpButton}
+                </button>
+              )}
               <a href="https://lmstudio.ai/docs/developer/core/mcp" target="_blank" rel="noreferrer noopener" className="text-[12px] font-semibold text-accent-strong underline underline-offset-4">{copy.mcpDocs}</a>
               {connection !== 'connected' || !selectedModel ? <span className="text-[11px] text-muted-foreground">{copy.mcpDisabled}</span> : null}
             </div>

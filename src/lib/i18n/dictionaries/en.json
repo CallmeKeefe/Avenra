@@ -548,7 +548,7 @@
     "sessionMissingStart": "Start a new inquiry",
     "sessionMissingLibrary": "Open library",
     "errorBoundaryTitle": "Something interrupted this page",
-    "errorBoundaryBody": "An unexpected error occurred. Your other sessions in this tab are unaffected — try loading this view again.",
+    "errorBoundaryBody": "An unexpected error occurred. Your other saved sessions on this device are unaffected — try loading this view again.",
     "tryAgain": "Try again"
   }
 }

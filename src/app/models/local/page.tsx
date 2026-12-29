@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import LocalSpeechStudio from '@/components/models/LocalSpeechStudio'
+import LocalModelHub from '@/components/models/LocalModelHub'
 
 export const metadata: Metadata = {
-  title: 'Local Speech Studio',
-  description: 'Install and run speech-to-text and text-to-speech models locally in your browser.',
+  title: 'Local Model Hub',
+  description: 'Download and run local AI models through Ollama and Hugging Face browser inference.',
 }
 
 export default function LocalModelsPage() {
-  return <LocalSpeechStudio />
+  return <LocalModelHub />
 }

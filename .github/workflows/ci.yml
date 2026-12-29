@@ -96,3 +96,52 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  dependency-remediation-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Generate a patched Jest lockfile candidate
+        run: npm install --package-lock-only --ignore-scripts --save-dev jest@30.4.2
+
+      - name: Install candidate lockfile
+        run: npm ci
+
+      - name: Audit candidate dependencies
+        shell: bash
+        run: |
+          npm audit --json > npm-audit-candidate.json || true
+          node -e "const r=require('./npm-audit-candidate.json'); console.log('Candidate audit counts:', JSON.stringify(r.metadata?.vulnerabilities ?? r.error ?? {}))"
+
+      - name: Lint candidate
+        run: npm run lint
+
+      - name: Type check candidate
+        run: npm run typecheck
+
+      - name: Test candidate
+        run: npm test -- --ci
+
+      - name: Build candidate
+        run: npm run build
+
+      - name: Upload validated dependency candidate
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: dependency-remediation-candidate
+          path: |
+            package.json
+            package-lock.json
+            npm-audit-candidate.json
+          if-no-files-found: error
+          retention-days: 7

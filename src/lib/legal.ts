@@ -24,7 +24,7 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'Avenra does not require an account.',
         'There are no analytics, advertising, or third-party trackers.',
-        'If you use Companion, your message and the context you explicitly attach are sent to Avenra's server and then to the configured AI provider. Other learning-session content stays in this tab unless you attach it.',
+        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Other learning-session content stays in this tab unless you attach it.',
       ],
     },
     {
@@ -42,7 +42,7 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'No accounts, profiles, or sign-in.',
         'No cookies, analytics, crash reporting, or third-party scripts.',
-        'Companion uses a server-side AI integration when available. Submitted chat turns, explicitly attached inquiry context, and selected Companion preferences are sent to the configured Vercel AI Gateway and model provider. Avenra does not control provider-side retention or training settings; review the provider's current terms. Do not submit sensitive or identifying information.',
+        'Companion uses a server-side AI integration when available. Submitted chat turns, explicitly attached inquiry context, and selected Companion preferences are sent to the configured Vercel AI Gateway and model provider. Avenra does not control provider-side retention or training settings; review the provider’s current terms. Do not submit sensitive or identifying information.',
         'No background capture: the microphone, camera and screen only run after you press a start button, and they stop when you press stop, leave the page, or close the tab.',
         'No bot or AI-content detection: Avenra never labels people or accounts as bots.',
       ],
@@ -76,7 +76,7 @@ const PRIVACY_EN: LegalDocument = {
       id: 'changes',
       heading: 'Changes to this policy',
       paragraphs: [
-        'This policy must be reviewed whenever data-handling behavior changes. Storage technology (D-006), accounts, and persistent storage remain unapproved. The Companion route is implemented, but successful live production generation and the deployed provider's current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
+        'This policy must be reviewed whenever data-handling behavior changes. Storage technology (D-006), accounts, and persistent storage remain unapproved. The Companion route is implemented, but successful live production generation and the deployed provider’s current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
       ],
     },
   ],
@@ -208,7 +208,7 @@ const TERMS_EN: LegalDocument = {
       id: 'privacy',
       heading: 'Privacy',
       paragraphs: [
-        'The Privacy Policy explains the current data flow. Learning sessions stay in tab memory and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra's server and the configured external AI provider.',
+        'The Privacy Policy explains the current data flow. Learning sessions stay in tab memory and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra’s server and the configured external AI provider.',
       ],
     },
     {

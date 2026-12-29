@@ -110,9 +110,15 @@ jobs:
           node-version: "22"
           cache: "npm"
 
-      - name: Generate a patched glob and minimatch candidate
+      - name: Generate a patched Jest dependency candidate
         run: |
-          npm pkg set 'overrides.jest.glob=14.0.6' 'overrides.jest.minimatch=11.0.8'
+          npm pkg set \
+            'overrides.@jest/reporters.glob=14.0.6' \
+            'overrides.jest-config.glob=14.0.6' \
+            'overrides.jest-runtime.glob=14.0.6' \
+            'overrides.test-exclude.glob=14.0.6' \
+            'overrides.test-exclude.minimatch=11.0.10' \
+            'overrides.glob.minimatch=11.0.10'
           npm install --package-lock-only --ignore-scripts
 
       - name: Install candidate lockfile

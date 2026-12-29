@@ -14,6 +14,7 @@ export type ConnectorCapability =
   | 'update'
   | 'delete'
   | 'sync'
+  | 'inference'
 
 export const CONNECTOR_CAPABILITIES: ConnectorCapability[] = [
   'import',
@@ -23,6 +24,7 @@ export const CONNECTOR_CAPABILITIES: ConnectorCapability[] = [
   'update',
   'delete',
   'sync',
+  'inference',
 ]
 
 export type ConnectorCategory =
@@ -32,11 +34,12 @@ export type ConnectorCategory =
   | 'email'
   | 'communication'
   | 'developer'
+  | 'local-ai'
 
-export type ConnectorMethod = 'user-export' | 'file-import' | 'oauth' | 'none'
+export type ConnectorMethod = 'user-export' | 'file-import' | 'oauth' | 'public-api' | 'local-runtime' | 'none'
 
 /** 'preview' = import flow could be built without new backend approval. 'planned' = needs OAuth/approval. 'unavailable' = official APIs do not offer personal-history access. */
-export type ConnectorStatus = 'preview' | 'planned' | 'unavailable'
+export type ConnectorStatus = 'available' | 'preview' | 'planned' | 'unavailable'
 
 export interface Connector {
   id: string
@@ -184,6 +187,77 @@ export const CONNECTORS: Connector[] = [
     limitations: ['Not implemented; requires OAuth and connector approval.'],
   },
   {
+    id: 'local-text-file',
+    name: 'Local text file',
+    category: 'documents',
+    status: 'available',
+    summary: 'Attach one user-selected Markdown or plain-text note to a local model test.',
+    capabilities: ['import'],
+    method: 'file-import',
+    permissions: 'Only the file explicitly selected in the browser file picker; content stays in page memory.',
+    dataTypes: ['Markdown (.md)', 'Plain text (.txt)', 'Markdown (.markdown)'],
+    lastSync: null,
+    limitations: [
+      'Maximum 64 KB and 11,500 text characters.',
+      'Sent only to the explicitly selected loopback model runtime when the learner runs inference.',
+      'No PDF, image, audio or video parsing; no upload to Avenra server; no persistence.',
+    ],
+  },
+  {
+    id: 'github-public',
+    name: 'GitHub public repositories',
+    category: 'developer',
+    status: 'available',
+    summary: 'Read public repository metadata and README text through the official GitHub API.',
+    capabilities: ['read'],
+    method: 'public-api',
+    permissions: 'Public repository metadata and README only; no OAuth or token.',
+    dataTypes: ['Repository metadata', 'README text preview'],
+    lastSync: null,
+    limitations: [
+      'Public repositories only; private repositories and account data are inaccessible.',
+      'Subject to GitHub unauthenticated API rate limits.',
+      'README is displayed as plain text and treated as untrusted content.',
+    ],
+    docUrl: 'https://docs.github.com/en/rest/repos/repos',
+  },
+  {
+    id: 'ollama-local',
+    name: 'Ollama local runtime',
+    category: 'local-ai',
+    status: 'available',
+    summary: 'List installed local models and run streaming text inference on this device.',
+    capabilities: ['read', 'inference'],
+    method: 'local-runtime',
+    permissions: 'Explicit loopback requests to the Ollama endpoint selected by the learner.',
+    dataTypes: ['Installed model identifiers', 'Learner-selected prompt and text context'],
+    lastSync: null,
+    limitations: [
+      'Does not download or manage model files from Avenra.',
+      'No automatic cloud fallback; local inference is not yet the main Companion provider.',
+      'Vision, audio, tool calling and model-specific reasoning are not assumed.',
+    ],
+    docUrl: 'https://docs.ollama.com/quickstart',
+  },
+  {
+    id: 'lm-studio-local',
+    name: 'LM Studio local runtime',
+    category: 'local-ai',
+    status: 'available',
+    summary: 'List locally served models and run streaming text inference on this device.',
+    capabilities: ['read', 'inference'],
+    method: 'local-runtime',
+    permissions: 'Explicit loopback requests to the LM Studio endpoint selected by the learner; optional token is memory-only.',
+    dataTypes: ['Installed model identifiers', 'Learner-selected prompt and text context'],
+    lastSync: null,
+    limitations: [
+      'Does not download or manage model files from Avenra.',
+      'No automatic cloud fallback; local inference is not yet the main Companion provider.',
+      'Vision, audio, tool calling and model-specific reasoning are not assumed.',
+    ],
+    docUrl: 'https://lmstudio.ai/docs/developer/core/server',
+  },
+  {
     id: 'discord',
     name: 'Discord',
     category: 'communication',
@@ -248,4 +322,5 @@ export const CONNECTOR_CATEGORY_ORDER: ConnectorCategory[] = [
   'email',
   'communication',
   'developer',
+  'local-ai',
 ]

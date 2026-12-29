@@ -21,7 +21,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
       - name: Check out repository
@@ -35,6 +35,55 @@ jobs:
 
       - name: Install locked dependencies
         run: npm ci
+
+      - name: Inventory npm security advisories
+        id: npm-audit
+        shell: bash
+        run: |
+          npm audit --json > npm-audit.json || true
+          node <<'NODE'
+          const fs = require('node:fs')
+          const summaryPath = process.env.GITHUB_STEP_SUMMARY
+          let report
+          try {
+            report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'))
+          } catch {
+            fs.appendFileSync(summaryPath, '## npm audit\\n\\nThe npm audit report could not be parsed. Check registry/network availability and the workflow log.\\n')
+            process.exit(0)
+          }
+
+          const counts = report.metadata?.vulnerabilities ?? {}
+          const rows = Object.entries(report.vulnerabilities ?? {})
+          const lines = [
+            '## npm audit inventory',
+            '',
+            '| Package | Severity | Direct | Affected range | Fix available |',
+            '| --- | --- | --- | --- | --- |',
+          ]
+          for (const [name, item] of rows) {
+            const direct = item.isDirect ? 'Yes' : 'No'
+            const fix = item.fixAvailable === true ? 'Yes' : item.fixAvailable === false ? 'No' : item.fixAvailable ? 'Yes (version change)' : 'Unknown'
+            lines.push(`| ${name} | ${item.severity ?? 'unknown'} | ${direct} | ${item.range ?? 'unknown'} | ${fix} |`)
+            for (const advisory of item.via ?? []) {
+              if (typeof advisory === 'object' && advisory.title) {
+                lines.push(`| ↳ ${advisory.title.replaceAll('|', '\\\\|')} | ${item.severity ?? 'unknown'} | — | ${advisory.range ?? 'see advisory'} | [Advisory](${advisory.url ?? 'https://www.npmjs.com/advisories'}) |`)
+              }
+            }
+          }
+          lines.push('', `Counts: ${JSON.stringify(counts)}`, '')
+          if (report.error) lines.push(`Audit error: ${report.error.summary ?? report.error.code ?? 'unknown'}`)
+          fs.appendFileSync(summaryPath, lines.join('\\n'))
+          console.log('npm audit counts:', JSON.stringify(counts))
+          NODE
+
+      - name: Upload npm audit report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: npm-audit-report
+          path: npm-audit.json
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Lint
         run: npm run lint

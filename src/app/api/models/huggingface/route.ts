@@ -18,7 +18,7 @@ function nextCursorFromLink(link: string | null): string | null {
   const next = [...link.matchAll(/<([^>]+)>;\s*rel="?next"?/g)][0]?.[1]
   if (!next) return null
 
-  const url = new URL(next)
+  const url = new URL(next, 'https://huggingface.co')
   if (url.origin !== 'https://huggingface.co' || url.pathname !== '/api/models') {
     throw new Error('Hugging Face returned an invalid pagination link.')
   }

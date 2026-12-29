@@ -2,6 +2,7 @@ import '@/app/globals.css'
 import type { Metadata, Viewport } from 'next'
 import { DM_Serif_Display, Inter } from 'next/font/google'
 import { PreferencesProvider, PREFERENCES_BOOT_SCRIPT } from '@/lib/preferences'
+import { FirstRunGuide } from '@/components/FirstRunGuide'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -64,7 +65,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <PreferencesProvider>{children}</PreferencesProvider>
+        <PreferencesProvider>
+          {children}
+          <FirstRunGuide />
+        </PreferencesProvider>
       </body>
     </html>
   )

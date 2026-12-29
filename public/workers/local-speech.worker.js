@@ -7,24 +7,27 @@ env.useBrowserCache = true;
 
 let active = { stt: null, tts: null };
 let loaded = { stt: null, tts: null };
+let loadedDevices = { stt: 'wasm', tts: 'wasm' };
 
 async function loadPipeline(task, modelId, requestedDevice) {
   const pipelineTask = task === 'stt' ? 'automatic-speech-recognition' : 'text-to-speech';
   const progress_callback = (progress) => self.postMessage({ type: 'progress', task, progress });
   try {
-    return await pipeline(pipelineTask, modelId, {
+    const instance = await pipeline(pipelineTask, modelId, {
       device: requestedDevice,
       dtype: requestedDevice === 'webgpu' ? 'fp32' : 'q8',
       progress_callback,
     });
+    return { instance, device: requestedDevice };
   } catch (firstError) {
     if (requestedDevice !== 'webgpu') throw firstError;
     self.postMessage({ type: 'fallback', task, message: 'WebGPU could not load this model. Retrying with CPU/WASM.' });
-    return await pipeline(pipelineTask, modelId, {
+    const instance = await pipeline(pipelineTask, modelId, {
       device: 'wasm',
       dtype: 'q8',
       progress_callback,
     });
+    return { instance, device: 'wasm' };
   }
 }
 
@@ -34,14 +37,15 @@ self.onmessage = async (event) => {
     if (message.type === 'load') {
       const { task, modelId, device = 'wasm' } = message;
       if (loaded[task] === modelId && active[task]) {
-        self.postMessage({ type: 'loaded', task, modelId, device: 'cached' });
+        self.postMessage({ type: 'loaded', task, modelId, device: loadedDevices[task] });
         return;
       }
       self.postMessage({ type: 'status', task, status: 'loading', modelId });
-      const instance = await loadPipeline(task, modelId, device);
-      active[task] = instance;
+      const result = await loadPipeline(task, modelId, device);
+      active[task] = result.instance;
       loaded[task] = modelId;
-      self.postMessage({ type: 'loaded', task, modelId, device });
+      loadedDevices[task] = result.device;
+      self.postMessage({ type: 'loaded', task, modelId, device: result.device });
       return;
     }
     if (message.type === 'transcribe') {

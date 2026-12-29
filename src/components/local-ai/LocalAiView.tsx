@@ -17,6 +17,7 @@ import {
   streamLocalChat,
   type LocalModel,
   type LocalModelProvider,
+  type LocalModelDownloadProgress,
 } from '@/lib/local-ai'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
@@ -166,7 +167,7 @@ export default function LocalAiView() {
         lmSetup: 'Open the Developer tab, start the local server, and enable CORS for Avenra’s origin if the browser blocks requests.',
         docs: 'Official documentation',
         back: 'Back to Model Library',
-        capability: 'Verified on this page: model listing and streaming text inference. Vision, audio, tool calling, and reasoning capabilities are not assumed.',
+        capability: 'Implemented here: model listing, user-approved runtime downloads, and streaming text inference. Real runtime behaviour varies; vision, audio, tool calling, and reasoning capabilities are not assumed.',
         failed: 'Connection failed. Make sure the runtime is running and its CORS settings allow Avenra’s origin.',
       }
 
@@ -549,7 +550,7 @@ export default function LocalAiView() {
               <button
                 type="button"
                 onClick={run}
-                disabled={connection !== 'connected' || !selectedModel || !prompt.trim()}
+                disabled={connection !== 'connected' || !selectedModel || !prompt.trim() || downloading}
                 className="inline-flex min-h-10 items-center gap-2 rounded-full bg-accent px-4 py-2 text-[13px] font-semibold text-accent-foreground hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />{copy.run}

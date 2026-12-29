@@ -156,6 +156,32 @@ Avenra must combine theory, metacognition, and evidence evaluation with practica
 
 ---
 
+## D-024 — MCP integration
+
+**Status:** Proposed — technical compatibility and security review required
+
+Avenra should evaluate becoming an MCP-capable host/client and potentially exposing a narrowly scoped read-only MCP server. MCP is distinct from Avenra skills and plugins. No MCP client or server is implemented by this decision.
+
+Before implementation, select an official SDK line compatible with the current Next.js, Node, and TypeScript toolchain; define remote transport, local-bridge requirements, per-server and per-tool permissions, credential handling, data minimisation, prompt-injection defenses, revocation, and integration tests. Do not claim MCP support until a real server/client protocol test passes.
+
+---
+
+## D-025 — Restricted Hugging Face MCP bridge through LM Studio
+
+**Status:** Accepted for a narrow, read-only local-AI workflow (owner authorization on 2026-12-29)
+
+Avenra may delegate one public Hugging Face model-search MCP request to LM Studio 0.4.0+ using its ephemeral MCP API. This is not a generic Avenra MCP host/client.
+
+- The MCP server is fixed to `https://huggingface.co/mcp`.
+- The only allowlisted tool is `model_search`.
+- The user explicitly enters and submits the public search query.
+- The request does not include local file attachments, session history, private account data, or Hugging Face credentials; LM Studio request storage is disabled.
+- The UI discloses that the query is sent to Hugging Face and requires LM Studio's "Allow per-request MCPs" setting.
+- No arbitrary server URL, tool name, or write-capable MCP integration is allowed.
+- Real runtime verification against LM Studio 0.4.0+ remains required before claiming end-to-end completion.
+
+D-024 remains Proposed for a future generic Avenra MCP host/client, with separate SDK compatibility and security review.
+
 ## Implementation notes (not new product decisions)
 
 - **Fourth position outcome ("suspended judgement"):** `PositionShift` gained `suspended` (alongside changed/refined/retained) so Opinion Arena can record "the evidence is not enough yet" honestly. Reflect form, Ledger, Companion labels and en/id copy were updated. This extends D-014's existing reflection step; it does not replace the seven-stage model.

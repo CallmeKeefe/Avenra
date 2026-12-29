@@ -24,7 +24,7 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'Avenra does not require an account.',
         'There are no analytics, advertising, or third-party trackers.',
-        'Nothing you write is sent to a server by this build.',
+        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Other learning-session content stays in this tab unless you attach it.',
       ],
     },
     {
@@ -42,7 +42,7 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'No accounts, profiles, or sign-in.',
         'No cookies, analytics, crash reporting, or third-party scripts.',
-        'No AI provider is connected; your writing is not sent for model training or inference.',
+        'Companion uses a server-side AI integration when available. Submitted chat turns, explicitly attached inquiry context, and selected Companion preferences are sent to the configured Vercel AI Gateway and model provider. Avenra does not control provider-side retention or training settings; review the provider’s current terms. Do not submit sensitive or identifying information.',
         'No background capture: the microphone, camera and screen only run after you press a start button, and they stop when you press stop, leave the page, or close the tab.',
         'No bot or AI-content detection: Avenra never labels people or accounts as bots.',
       ],
@@ -51,7 +51,7 @@ const PRIVACY_EN: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privacy for students and minors',
       paragraphs: [
-        'Avenra is designed for middle- and high-school learners. Because it stores nothing on a server, there is no student record to lose or share. Please do not enter personal information about yourself or others into inquiry fields. Guardians and teachers can raise questions through the project repository.',
+        'Avenra is designed for middle- and high-school learners. It does not require an account and does not save learning sessions in an Avenra database in this version. However, Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
       ],
     },
     {
@@ -76,7 +76,7 @@ const PRIVACY_EN: LegalDocument = {
       id: 'changes',
       heading: 'Changes to this policy',
       paragraphs: [
-        'This policy will be updated whenever a capability that touches data is added — for example a cloud AI provider, accounts, or persistent storage. Those features require explicit product decisions and will be disclosed before use. Storage technology (D-006) and an AI provider (OQ-1) are currently open decisions and neither is connected.',
+        'This policy must be reviewed whenever data-handling behavior changes. Storage technology (D-006), accounts, and persistent storage remain unapproved. The Companion route is implemented, but successful live production generation and the deployed provider’s current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
       ],
     },
   ],
@@ -93,7 +93,7 @@ const PRIVACY_ID: LegalDocument = {
       bullets: [
         'Avenra tidak memerlukan akun.',
         'Tidak ada analitik, iklan, atau pelacak pihak ketiga.',
-        'Tidak ada yang Anda tulis yang dikirim ke server oleh versi ini.',
+        'Jika Anda menggunakan Companion, pesan dan konteks yang secara eksplisit Anda lampirkan dikirim ke server Avenra lalu ke penyedia AI yang dikonfigurasi. Konten sesi belajar lainnya tetap di tab ini kecuali Anda melampirkannya.',
       ],
     },
     {
@@ -111,7 +111,7 @@ const PRIVACY_ID: LegalDocument = {
       bullets: [
         'Tanpa akun, profil, atau masuk.',
         'Tanpa kuki, analitik, pelaporan kerusakan, atau skrip pihak ketiga.',
-        'Tidak ada penyedia AI yang terhubung; tulisan Anda tidak dikirim untuk pelatihan atau inferensi model.',
+        'Companion menggunakan integrasi AI di sisi server saat tersedia. Pesan percakapan yang dikirim, konteks penelusuran yang Anda lampirkan secara eksplisit, dan preferensi Companion yang dipilih akan dikirim ke Vercel AI Gateway dan penyedia model yang dikonfigurasi. Avenra tidak mengendalikan retensi atau pengaturan pelatihan di pihak penyedia; periksa ketentuan penyedia yang berlaku. Jangan kirim informasi sensitif atau yang dapat mengidentifikasi Anda.',
         'Tanpa perekaman latar: mikrofon, kamera, dan layar hanya berjalan setelah Anda menekan tombol mulai, dan berhenti saat Anda menekan stop, meninggalkan halaman, atau menutup tab.',
         'Tanpa deteksi bot atau konten AI: Avenra tidak pernah melabeli orang atau akun sebagai bot.',
       ],
@@ -120,7 +120,7 @@ const PRIVACY_ID: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privasi untuk pelajar dan anak-anak',
       paragraphs: [
-        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Karena tidak menyimpan apa pun di server, tidak ada catatan siswa yang bisa hilang atau dibagikan. Mohon jangan memasukkan informasi pribadi tentang diri Anda atau orang lain ke kolom penelusuran. Wali dan guru dapat mengajukan pertanyaan melalui repositori proyek.',
+        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun dan tidak menyimpan sesi belajar dalam basis data Avenra pada versi ini. Namun, permintaan Companion keluar dari peramban dan diproses oleh penyedia AI eksternal yang dikonfigurasi. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Wali dan guru dapat mengajukan pertanyaan melalui repositori proyek.',
       ],
     },
     {
@@ -145,7 +145,7 @@ const PRIVACY_ID: LegalDocument = {
       id: 'changes',
       heading: 'Perubahan kebijakan ini',
       paragraphs: [
-        'Kebijakan ini akan diperbarui setiap kali kemampuan yang menyentuh data ditambahkan — misalnya penyedia AI cloud, akun, atau penyimpanan persisten. Kemampuan tersebut memerlukan keputusan produk yang eksplisit dan akan diungkapkan sebelum digunakan. Teknologi penyimpanan (D-006) dan penyedia AI (OQ-1) saat ini masih menjadi keputusan terbuka dan keduanya belum terhubung.',
+        'Kebijakan ini harus ditinjau setiap kali perilaku pengelolaan data berubah. Teknologi penyimpanan (D-006), akun, dan penyimpanan persisten masih belum disetujui. Rute Companion sudah diimplementasikan, tetapi keberhasilan generasi langsung di produksi serta pengaturan retensi, pelatihan, wilayah pemrosesan, subprosesor, dan kelayakan usia dari penyedia yang digunakan belum diverifikasi. Periksa pemberitahuan penyedia yang berlaku sebelum menggunakan Companion.',
       ],
     },
   ],
@@ -168,7 +168,7 @@ const TERMS_EN: LegalDocument = {
       ],
       bullets: [
         'Evidence labels are provisional judgments about narrow claims, not verdicts about people or whole topics.',
-        'No AI provider is connected in this build; prompts are written guidance.',
+        'Companion uses a server-side AI integration when available. Submitted messages and explicitly attached inquiry context may be processed by the configured external AI provider; review the Privacy Policy before using Companion.',
         'Sources are entered manually; nothing is fetched or verified automatically.',
         'Confidence is not correctness, and popularity is not proof.',
       ],
@@ -208,7 +208,7 @@ const TERMS_EN: LegalDocument = {
       id: 'privacy',
       heading: 'Privacy',
       paragraphs: [
-        'The Privacy Policy explains what the prototype handles and what it deliberately avoids. In short: sessions stay in this tab, preferences stay in this browser, and nothing is sent to a server.',
+        'The Privacy Policy explains the current data flow. Learning sessions stay in tab memory and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra’s server and the configured external AI provider.',
       ],
     },
     {
@@ -245,7 +245,7 @@ const TERMS_ID: LegalDocument = {
       ],
       bullets: [
         'Label bukti adalah penilaian sementara atas klaim yang sempit, bukan putusan tentang orang atau topik secara keseluruhan.',
-        'Tidak ada penyedia AI yang terhubung di versi ini; pemicu yang terlihat adalah panduan tertulis.',
+        'Companion menggunakan integrasi AI di sisi server saat tersedia. Pesan yang dikirim dan konteks penelusuran yang Anda lampirkan secara eksplisit dapat diproses oleh penyedia AI eksternal yang dikonfigurasi; baca Kebijakan Privasi sebelum menggunakan Companion.',
         'Sumber dimasukkan secara manual; tidak ada yang diambil atau diverifikasi otomatis.',
         'Keyakinan bukan kebenaran, dan popularitas bukan bukti.',
       ],
@@ -285,7 +285,7 @@ const TERMS_ID: LegalDocument = {
       id: 'privacy',
       heading: 'Privasi',
       paragraphs: [
-        'Kebijakan Privasi menjelaskan apa yang ditangani prototipe dan apa yang sengaja dihindari. Singkatnya: sesi tetap di tab ini, preferensi tetap di peramban ini, dan tidak ada yang dikirim ke server.',
+        'Kebijakan Privasi menjelaskan alur data saat ini. Sesi belajar tetap berada di memori tab dan preferensi tersimpan di peramban. Saat Anda menggunakan Companion, pesan yang dikirim dan konteks yang dilampirkan secara eksplisit dikirim ke server Avenra dan penyedia AI eksternal yang dikonfigurasi.',
       ],
     },
     {

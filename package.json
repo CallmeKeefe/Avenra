@@ -2,7 +2,7 @@
   "name": "avenra",
   "version": "0.1.0",
   "private": true,
-  "description": "Avenra is an AI-powered learning companion being developed to help students strengthen independent thinking, critical reasoning, evidence literacy, and metacognition.",
+  "description": "A guided learning workspace for students to practise independent reasoning, evidence literacy, and metacognitive reflection.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",

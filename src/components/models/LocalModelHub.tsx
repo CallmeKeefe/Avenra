@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/Button'
 import { Notice } from '@/components/Notice'
 import { LOCAL_RUNTIME_FETCH_OPTIONS, normalizeOllamaBaseUrl } from '@/lib/local-model-hub'
+import { consumeOllamaJsonStream } from '@/lib/ollama-stream'
 
 type OllamaModel = { name: string; size?: number; details?: { parameter_size?: string; quantization_level?: string } }
 type Runtime = 'wasm' | 'webgpu'
@@ -89,19 +90,15 @@ export default function LocalModelHub() {
       const controller = new AbortController(); abortRef.current = controller
       const response = await fetch(`${base}/api/pull`, { ...LOCAL_RUNTIME_FETCH_OPTIONS, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: pullName.trim(), stream: true }), signal: controller.signal })
       if (!response.ok || !response.body) throw new Error(`Ollama download failed (HTTP ${response.status}).`)
-      const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''
-      while (true) {
-        const { value, done } = await reader.read()
-        if (done) break
-        buffer += decoder.decode(value, { stream: true })
-        const lines = buffer.split('\n'); buffer = lines.pop() || ''
-        for (const line of lines) {
-          if (!line.trim()) continue
-          const item = JSON.parse(line) as { status?: string; completed?: number; total?: number; error?: string }
-          if (item.error) throw new Error(item.error)
-          setPullProgress(item.total ? `${item.status || 'Downloading'} · ${Math.round((item.completed || 0) / item.total * 100)}%` : item.status || 'Downloading…')
-        }
-      }
+      await consumeOllamaJsonStream(
+        response.body,
+        (item: { status?: string; completed?: number; total?: number }) => {
+          setPullProgress(item.total
+            ? `${item.status || 'Downloading'} · ${Math.round((item.completed || 0) / item.total * 100)}%`
+            : item.status || 'Downloading…')
+        },
+        (item: { status?: string }) => item.status === 'success',
+      )
       setPullProgress('Download complete.')
       await connectOllama()
     } catch (caught) {
@@ -117,19 +114,15 @@ export default function LocalModelHub() {
       const base = normalizeOllamaBaseUrl(ollamaUrl)
       const response = await fetch(`${base}/api/chat`, { ...LOCAL_RUNTIME_FETCH_OPTIONS, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ollamaModel, messages: [{ role: 'user', content: prompt }], stream: true }) })
       if (!response.ok || !response.body) throw new Error(`Ollama inference failed (HTTP ${response.status}).`)
-      const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = ''; let output = ''
-      while (true) {
-        const { value, done } = await reader.read()
-        if (done) break
-        buffer += decoder.decode(value, { stream: true })
-        const lines = buffer.split('\n'); buffer = lines.pop() || ''
-        for (const line of lines) if (line.trim()) {
-          const item = JSON.parse(line) as { message?: { content?: string }; error?: string }
-          if (item.error) throw new Error(item.error)
+      let output = ''
+      await consumeOllamaJsonStream(
+        response.body,
+        (item: { message?: { content?: string }; done?: boolean }) => {
           output += item.message?.content || ''
           setAnswer(output)
-        }
-      }
+        },
+        (item: { done?: boolean }) => item.done === true,
+      )
     } catch (caught) { setError(caught instanceof Error ? caught.message : 'Ollama inference failed.') }
     finally { setBusy(false) }
   }

@@ -54,7 +54,7 @@ export async function readLocalTextFile(
   if (text.length > LOCAL_TEXT_FILE_MAX_CHARACTERS) {
     throw new LocalAiError('request_failed', 'Text content must be 11,500 characters or fewer.')
   }
-  if (!text.trim() || text.includes('\\u0000')) {
+  if (!text.trim() || text.includes(String.fromCharCode(0))) {
     throw new LocalAiError('request_failed', 'This file is empty or is not valid plain text.')
   }
 

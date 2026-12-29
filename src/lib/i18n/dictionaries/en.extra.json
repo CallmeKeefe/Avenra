@@ -568,17 +568,20 @@
     },
     "transfer": {
       "eyebrow": "Transfer",
-      "title": "Try it in another context",
+      "title": "Turn learning into action",
       "optional": "Optional",
       "promptLabel": "Avenra prompt",
       "promptNote": "Written guidance — not AI-generated.",
-      "promptClaim": "Imagine you met a similar claim in a different subject or situation. What would you check first before accepting it?",
-      "promptTopic": "Imagine a friend brought a similar question in a different situation. How would you work it out, and what would you check first?",
-      "promptDefault": "Think of a different subject or situation where this way of thinking could help. What would you do the same way, and what would you check first?",
-      "responseLabel": "Your answer",
-      "responseEmpty": "Not answered yet — this is optional.",
-      "action": "Answer in Reflect",
-      "opportunitiesLabel": "Places I could apply this"
+      "promptClaim": "What is one small, safe step you could take to check or apply this claim in a real situation?",
+      "promptTopic": "What is one small, safe step you could take to use what you learned about this topic?",
+      "promptDefault": "What is one small, safe step you could take to use this way of thinking outside Avenra?",
+      "responseLabel": "Your next step",
+      "responseEmpty": "No next step recorded yet — optional. You can skip it or choose a smaller step.",
+      "action": "Add a next step",
+      "opportunitiesLabel": "Where or when I could try it",
+      "safetyCheckLabel": "Safety and respect check",
+      "outcomeLabel": "What happened",
+      "adjustmentLabel": "What I would adjust next time"
     },
     "companion": {
       "eyebrow": "AI coaching",

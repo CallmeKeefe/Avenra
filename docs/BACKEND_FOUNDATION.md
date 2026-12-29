@@ -11,7 +11,7 @@
 | Request validation | Streaming byte-bounded JSON body, message/history limits, model allowlist, validated preferences and stage context | Unknown top-level fields are ignored; they do not grant capabilities |
 | Response | Newline-delimited JSON stream (`delta`, `done`, `error`) | Provider errors are mapped to safe public codes |
 | Abuse guard | Fixed-window in-memory rate limiter with bounded key storage, a shared overflow bucket, and Vercel-managed client identity in production | Per process/instance only; not a global quota; new client keys share the overflow bucket after capacity is reached |
-| Learning sessions | In-process `Map` in `src/lib/db/index.ts` | Ephemeral; no durability, cross-instance consistency, or database |
+| Learning sessions | Browser IndexedDB in `src/lib/db/index.ts` | Device- and browser-profile-local; no cloud backup, account sync, or cross-device access |
 | Authentication | Disabled; auth API returns HTTP 410 | No accounts, sessions, or identity resolution |
 | Personal memory | Architecture documented under D-019 | No memory storage, retrieval, or Companion injection |
 | Analytics | None in V1 (D-013) | Do not add tracking without a new documented decision |
@@ -36,20 +36,20 @@ The browser cannot choose an arbitrary provider/model or supply a server identit
 - `src/lib/companion-ai.ts`: pure request validation, context projection, prompt construction, and safe error classification.
 - `src/lib/companion.ts`: provider model allowlist and shared model metadata.
 - `src/lib/rate-limit.ts`: process-local fixed-window limiter.
-- `src/lib/db/index.ts`: legacy-named in-memory session adapter only; not a database.
+- `src/lib/db/index.ts`: browser IndexedDB adapter for local learning sessions; its non-browser fallback is in-memory for tests/rendering only.
 
 Keep route handlers thin. Put deterministic parsing and domain rules in testable modules. Keep provider calls and secrets server-side. Do not log learner messages, inquiry notes, or provider prompts.
 
 ## 4. Deferred architecture — approval required
 
-- **D-006 (Proposed):** choose whether/how learning sessions persist locally, including technology, export, retention and deletion behavior.
+- **D-006 (Accepted, local-only):** learning sessions persist in browser IndexedDB on the current device. Export and clear controls are available in Preferences. No cloud storage, sync, account identity, backup, or cross-device access is included.
 - **D-018 (Proposed):** decide whether accounts, server database, and sync are needed; define provider, identity, ownership and guest migration.
 - **D-019 (Accepted architecture only):** personal memory concept and controls are approved, but storage and runtime integration are not.
 - **D-020 (Proposed):** connectors/OAuth and imported-data retention are not enabled.
 - **D-012 (Accepted deferral):** local AI remains outside V1.
 - **D-013 (Accepted):** no analytics, advertising, or third-party tracking in V1.
 
-Do not add a database package, schema, migration, authentication flow, durable repository, background job, or connector as a shortcut around these decisions.
+Do not add a server database, schema/migration, authentication flow, cloud repository, background job, or connector without separate approval under D-018/D-020.
 
 ## 5. Backend readiness backlog
 
@@ -59,7 +59,7 @@ Before a public student pilot:
 - Define request/response contracts and route-level tests for every active API.
 - Complete security review of forwarded-IP handling, request-size enforcement, origin behavior, error handling and provider timeouts.
 - Complete data minimization, retention, export/deletion and age-appropriate consent review before collecting durable data.
-- Add persistence only after D-006/D-018 approval and a documented threat/data-flow review.
+- Browser-local persistence is implemented under D-006. Any server-side persistence or sync still requires D-018 approval and a documented threat/data-flow review.
 - Verify deployed behavior; unit tests and preview smoke checks do not establish provider availability or production readiness.
 
 ## 6. Non-goals for this increment

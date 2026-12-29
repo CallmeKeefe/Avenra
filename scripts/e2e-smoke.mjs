@@ -14,6 +14,9 @@ const routes = [
   '/connectors/github',
   '/models',
   '/models/local',
+  '/models/explore',
+  '/models/local/runtime',
+  '/models/local/speech',
   '/account',
 ]
 

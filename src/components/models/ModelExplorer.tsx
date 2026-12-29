@@ -23,6 +23,17 @@ type HuggingFaceModel = {
   safetensors?: { total?: number; parameters?: number }
 }
 
+type OllamaCatalogModel = {
+  id: string
+  created: number | null
+  ownedBy: string
+  displayName: string
+  contextWindow: number | null
+  inputModalities: string[]
+  reasoningLevels: string[]
+  tools: boolean
+}
+
 type ModelRecord = {
   id: string
   source: Source
@@ -33,6 +44,7 @@ type ModelRecord = {
   updated?: string
   pipeline?: string
   license?: string
+  contextWindow?: number | null
   url: string
 }
 
@@ -52,7 +64,7 @@ const CAPABILITIES: { id: Capability | 'all'; label: string }[] = [
 const PIPELINE_CAPABILITIES: Record<string, Capability[]> = {
   'text-generation': ['chat'],
   'text2text-generation': ['chat'],
-  'conversational': ['chat'],
+  conversational: ['chat'],
   'image-text-to-text': ['vision', 'chat'],
   'image-to-text': ['vision'],
   'visual-question-answering': ['vision'],
@@ -66,7 +78,7 @@ const PIPELINE_CAPABILITIES: Record<string, Capability[]> = {
   'fill-mask': ['chat'],
 }
 
-function capabilitiesFor(model: HuggingFaceModel): Capability[] {
+function capabilitiesForHuggingFace(model: HuggingFaceModel): Capability[] {
   const found = new Set<Capability>(PIPELINE_CAPABILITIES[model.pipeline_tag || ''] || [])
   const tags = (model.tags || []).map((tag) => tag.toLowerCase())
   if (tags.some((tag) => /reasoning|think|math|cot/.test(tag))) found.add('reasoning')
@@ -79,6 +91,16 @@ function capabilitiesFor(model: HuggingFaceModel): Capability[] {
   return [...found]
 }
 
+function capabilitiesForOllama(model: OllamaCatalogModel): Capability[] {
+  const found = new Set<Capability>()
+  if (model.inputModalities.includes('text')) found.add('chat')
+  if (model.inputModalities.includes('image')) found.add('vision')
+  if (model.inputModalities.some((modality) => ['audio', 'video'].includes(modality))) found.add('audio')
+  if (model.reasoningLevels.length > 0) found.add('reasoning')
+  if (model.tools) found.add('tools')
+  return [...found]
+}
+
 function sizeBand(bytes: number | null): SizeBand | 'unknown' {
   if (bytes === null) return 'unknown'
   const gb = bytes / 1024 ** 3
@@ -88,7 +110,7 @@ function sizeBand(bytes: number | null): SizeBand | 'unknown' {
 }
 
 function formatSize(bytes: number | null): string {
-  if (bytes === null) return 'Size not reported by Hub API'
+  if (bytes === null) return 'Size not reported by source'
   if (bytes < 1024 ** 3) return `${(bytes / 1024 ** 2).toFixed(0)} MB`
   return `${(bytes / 1024 ** 3).toFixed(2)} GB`
 }
@@ -101,7 +123,7 @@ export default function ModelExplorer() {
   const [query, setQuery] = useState('')
   const [capability, setCapability] = useState<Capability | 'all'>('all')
   const [size, setSize] = useState<SizeBand>('all')
-  const [source, setSource] = useState<'all' | Source>('all')
+  const [source, setSource] = useState<Source>('huggingface')
   const [page, setPage] = useState(0)
   const [models, setModels] = useState<ModelRecord[]>([])
   const [hasNext, setHasNext] = useState(false)
@@ -111,44 +133,83 @@ export default function ModelExplorer() {
   const [hardware, setHardware] = useState<{ cores: number | null; memoryGb: number | null } | null>(null)
 
   const load = useCallback(async () => {
-    if (source === 'ollama') {
-      setModels([])
-      setStatus('ready')
-      setError('Ollama public catalogue discovery is not exposed by the local runtime API. Open Local Model Hub to discover installed local models and pull a named Ollama model.')
-      return
-    }
     setStatus('loading')
     setError('')
+    setModels([])
     try {
-      const params = new URLSearchParams({ search: query.trim(), limit: '30', page: String(page + 1), sort: 'downloads', direction: '-1', full: 'true', config: 'true' })
-      const response = await fetch(`https://huggingface.co/api/models?${params.toString()}`, { headers: { Accept: 'application/json' }, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })
-      if (!response.ok) throw new Error(`Hugging Face Hub returned HTTP ${response.status}.`)
-      const data = await response.json() as HuggingFaceModel[]
-      const next = data.map((model) => ({
-        id: model.id,
-        source: 'huggingface' as const,
-        capabilities: capabilitiesFor(model),
-        sizeBytes: typeof model.safetensors?.total === 'number' ? model.safetensors.total : null,
-        downloads: model.downloads,
-        likes: model.likes,
-        updated: model.lastModified,
-        pipeline: model.pipeline_tag,
-        license: model.tags?.find((tag) => tag.startsWith('license:'))?.slice(8),
-        url: `https://huggingface.co/${model.id}`,
-      }))
-      setModels(next)
-      setHasNext(data.length === 30)
+      if (source === 'ollama') {
+        const response = await fetch('/api/models/ollama', {
+          headers: { Accept: 'application/json' },
+          credentials: 'same-origin',
+          cache: 'no-store',
+        })
+        if (!response.ok) {
+          const body = await response.json().catch(() => null) as { error?: string } | null
+          throw new Error(body?.error || `Ollama catalogue request failed (HTTP ${response.status}).`)
+        }
+        const payload = await response.json() as { models?: OllamaCatalogModel[] }
+        if (!Array.isArray(payload.models)) throw new Error('Ollama returned an unexpected catalogue response.')
+        const next = payload.models
+          .filter((model) => typeof model.id === 'string' && (!query.trim() || model.id.toLowerCase().includes(query.trim().toLowerCase())))
+          .map((model) => ({
+            id: model.id,
+            source: 'ollama' as const,
+            capabilities: capabilitiesForOllama(model),
+            sizeBytes: null,
+            updated: model.created ? new Date(model.created * 1000).toISOString() : undefined,
+            pipeline: `Ollama Cloud · ${model.inputModalities.join(', ') || 'modality metadata unavailable'}`,
+            contextWindow: model.contextWindow,
+            url: `https://ollama.com/library/${encodeURIComponent(model.id.split(':')[0])}`,
+          }))
+        setModels(next)
+        setHasNext(false)
+      } else {
+        const params = new URLSearchParams({
+          search: query.trim(),
+          limit: '30',
+          page: String(page + 1),
+          sort: 'downloads',
+          direction: '-1',
+          full: 'true',
+          config: 'true',
+        })
+        const response = await fetch(`https://huggingface.co/api/models?${params.toString()}`, {
+          headers: { Accept: 'application/json' },
+          credentials: 'omit',
+          cache: 'no-store',
+          referrerPolicy: 'no-referrer',
+        })
+        if (!response.ok) throw new Error(`Hugging Face Hub returned HTTP ${response.status}.`)
+        const data = await response.json() as HuggingFaceModel[]
+        const next = data.map((model) => ({
+          id: model.id,
+          source: 'huggingface' as const,
+          capabilities: capabilitiesForHuggingFace(model),
+          sizeBytes: typeof model.safetensors?.total === 'number' ? model.safetensors.total : null,
+          downloads: model.downloads,
+          likes: model.likes,
+          updated: model.lastModified,
+          pipeline: model.pipeline_tag,
+          license: model.tags?.find((tag) => tag.startsWith('license:'))?.slice(8),
+          url: `https://huggingface.co/${model.id}`,
+        }))
+        setModels(next)
+        setHasNext(data.length === 30)
+      }
       setStatus('ready')
     } catch (caught) {
       setStatus('error')
-      setError(caught instanceof Error ? caught.message : 'Could not load the Hugging Face catalogue.')
+      setError(caught instanceof Error ? caught.message : 'Could not load the model catalogue.')
     }
   }, [query, source, page])
 
   useEffect(() => { void load() }, [load])
 
   useEffect(() => {
-    if (!hardwareConsent) return
+    if (!hardwareConsent) {
+      setHardware(null)
+      return
+    }
     const nav = navigator as Navigator & { deviceMemory?: number }
     setHardware({
       cores: typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : null,
@@ -163,12 +224,10 @@ export default function ModelExplorer() {
     return capabilityMatch && sizeMatch
   }), [models, capability, size])
 
-  const visible = filtered
-
   return (
     <AppShell>
       <main className="mx-auto w-full max-w-[1120px] px-4 pb-12 pt-6 sm:px-7 lg:px-12 lg:pt-10">
-        <PageHeader eyebrow="MODEL DISCOVERY" title="Find a model that fits" description="Search Hugging Face model metadata, compare declared tasks, and inspect what is known before downloading. This is a searchable catalogue, not a guarantee that every repository runs in Avenra." />
+        <PageHeader eyebrow="MODEL DISCOVERY" title="Find a model that fits" description="Search live Hugging Face model metadata and the public Ollama Cloud catalogue. Installation and execution depend on the selected runtime and model format." />
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/models/local" className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-ink-foreground">Local Model Hub</Link>
           <Link href="/models/local/speech" className="rounded-full border border-border px-4 py-2 text-sm font-medium">Local Speech Studio</Link>
@@ -192,38 +251,46 @@ export default function ModelExplorer() {
               <FilterButton active={size === '4to12'} onClick={() => setSize('4to12')}>4–12 GB</FilterButton>
               <FilterButton active={size === 'over12'} onClick={() => setSize('over12')}>Over 12 GB</FilterButton>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Size filtering uses the Hub's reported Safetensors total where available. Unknown sizes are excluded from size-specific results, not treated as zero. Actual download size depends on the chosen files and quantization.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Size filtering uses reported Safetensors totals where available. Ollama Cloud does not report local download size in this catalogue; those models are excluded from size-specific results.</p>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Source</span>
-            <FilterButton active={source === 'all' || source === 'huggingface'} onClick={() => { setSource('huggingface'); setPage(0) }}>Hugging Face Hub</FilterButton>
-            <FilterButton active={source === 'ollama'} onClick={() => { setSource('ollama'); setPage(0) }}>Ollama local</FilterButton>
+            <FilterButton active={source === 'huggingface'} onClick={() => { setSource('huggingface'); setPage(0) }}>Hugging Face Hub</FilterButton>
+            <FilterButton active={source === 'ollama'} onClick={() => { setSource('ollama'); setPage(0) }}>Ollama Cloud catalogue</FilterButton>
           </div>
         </section>
 
         <section className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted-foreground">{status === 'loading' ? 'Loading live catalogue…' : status === 'error' ? 'Catalogue unavailable' : `${filtered.length} matching result(s) on this page of Hub results`}</p>
+          <p className="text-sm text-muted-foreground">{status === 'loading' ? 'Loading live catalogue…' : status === 'error' ? 'Catalogue unavailable' : `${filtered.length} matching result(s)${source === 'huggingface' ? ` on page ${page + 1}` : ''}`}</p>
           <Button variant="secondary" onClick={() => { setQuery(''); setCapability('all'); setSize('all'); setSource('huggingface'); setPage(0) }}>Reset filters</Button>
         </section>
-        {error && <Notice tone={status === 'error' ? 'warning' : 'info'} className="mt-4" title={status === 'error' ? 'Catalogue request failed' : 'Ollama catalogue scope'}>{error}</Notice>}
+        {error && <Notice tone="warning" className="mt-4" title="Catalogue request failed">{error}</Notice>}
         {status === 'loading' && <p className="py-10 text-center text-sm text-muted-foreground">Fetching public model metadata…</p>}
-        {status === 'ready' && source === 'huggingface' && <div className="mt-4 grid gap-3">
-          {visible.map((model) => <article key={model.id} className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+        {status === 'ready' && <div className="mt-4 grid gap-3">
+          {filtered.map((model) => <article key={model.id} className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div className="min-w-0">
                 <h2 className="break-all text-sm font-semibold">{model.id}</h2>
                 <p className="mt-1 text-xs text-muted-foreground">{model.pipeline || 'Task not declared'} · {model.license || 'License metadata unavailable'} · {formatSize(model.sizeBytes)}</p>
                 <div className="mt-3 flex flex-wrap gap-1.5">{model.capabilities.length ? model.capabilities.map((item) => <span key={item} className="rounded-full bg-surface-muted px-2 py-1 text-[11px]">{item.toUpperCase()}</span>) : <span className="text-xs text-muted-foreground">Capabilities not confidently classified</span>}</div>
+                {model.contextWindow ? <p className="mt-2 text-xs text-muted-foreground">Published context window: {model.contextWindow.toLocaleString()} tokens</p> : null}
               </div>
-              <a href={model.url} target="_blank" rel="noreferrer" className="shrink-0 text-sm font-medium text-accent-strong underline">Model card ↗</a>
+              <div className="flex shrink-0 flex-wrap gap-3">
+                <a href={model.url} target="_blank" rel="noreferrer" className="text-sm font-medium text-accent-strong underline">Model details ↗</a>
+                {model.source === 'ollama' ? <Link href={`/models/local?model=${encodeURIComponent(model.id)}`} className="text-sm font-medium text-accent-strong underline">Prepare local install</Link> : <Link href="/models/local" className="text-sm font-medium text-accent-strong underline">Open compatible local models</Link>}
+              </div>
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">Downloads: {typeof model.downloads === 'number' ? model.downloads.toLocaleString() : 'Unknown'} · Updated: {model.updated ? new Date(model.updated).toLocaleDateString() : 'Unknown'}</p>
+            <p className="mt-3 text-xs text-muted-foreground">
+              {model.source === 'huggingface'
+                ? `Downloads: ${typeof model.downloads === 'number' ? model.downloads.toLocaleString() : 'Unknown'} · Updated: ${model.updated ? new Date(model.updated).toLocaleDateString() : 'Unknown'}`
+                : `Provider: Ollama · Updated: ${model.updated ? new Date(model.updated).toLocaleDateString() : 'Unknown'}`}
+            </p>
           </article>)}
-          {!visible.length && <p className="rounded-xl border border-border p-6 text-sm text-muted-foreground">No models match these filters. Try another capability or size band.</p>}
+          {!filtered.length && <p className="rounded-xl border border-border p-6 text-sm text-muted-foreground">No models match these filters. Try another capability or size band.</p>}
         </div>}
         {status === 'ready' && source === 'huggingface' && <div className="mt-5 flex items-center justify-between">
           <Button variant="secondary" disabled={page === 0} onClick={() => setPage((value) => Math.max(0, value - 1))}>Previous</Button>
-          <span className="text-xs text-muted-foreground">Page {page + 1} · {visible.length} results</span>
+          <span className="text-xs text-muted-foreground">Page {page + 1} · {filtered.length} results</span>
           <Button variant="secondary" disabled={!hasNext} onClick={() => setPage((value) => value + 1)}>Next</Button>
         </div>}
 
@@ -234,7 +301,9 @@ export default function ModelExplorer() {
           {hardware && <p className="mt-2 text-xs text-muted-foreground">Logical CPU threads: {hardware.cores ?? 'Not exposed'} · Approximate device memory: {hardware.memoryGb ? `about ${hardware.memoryGb} GB` : 'Not exposed'}. Treat this as a rough hint, not a compatibility verdict.</p>}
         </section>
 
-        <Notice tone="info" className="mt-6" title="Discovery is not installation">The public Hugging Face catalogue contains many model formats and tasks that cannot run in a browser. Avenra's current Hugging Face installer supports only its explicitly curated ONNX models. Ollama installation requires the Ollama application running on the same device. Do not assume a model shown here can be installed or executed by Avenra.</Notice>
+        <Notice tone="info" className="mt-6" title="Model compatibility is runtime-specific">
+          Hugging Face search includes many formats and tasks; this web app's browser installer can run only compatible Transformers.js/ONNX models. The Ollama endpoint currently exposes its public API catalogue, not every community model page or every quantized tag. “Prepare local install” pre-fills the selected model ID in Local Model Hub; the local Ollama runtime must still confirm that the tag is pullable. No model weights are stored on Avenra or Vercel.
+        </Notice>
       </main>
     </AppShell>
   )

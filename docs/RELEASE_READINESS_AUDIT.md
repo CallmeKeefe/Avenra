@@ -98,6 +98,8 @@ A genuine implementation requires a supported Gemini Live API integration, secur
 
 ## Verification evidence and limitations
 
+A production HTTP smoke check was performed on 2026-12-29 against `https://avenra-learn.vercel.app`: `/`, `/live`, `/companion`, `/workspace/new`, `/arena`, `/detective`, and `/account` returned HTTP 200. A GET to `/api/companion` returned HTTP 405, consistent with the route being POST-only; this did not exercise a real provider request. `/api/auth` returned 404 at the tested base path, which does not establish the status of every nested auth route. These checks verify HTTP reachability only, not client-side hydration, interaction correctness, authentication, provider success, or the complete learning workflow.
+
 At the time of this audit, GitHub Actions showed successful CI and Portfolio PR Audit runs for PR #30 head `63a9f4e26aa4d884657bab0bf98e21fa039dde4c`. This verifies that the reported CI workflow completed for that branch head; it does **not** verify:
 - the exact production deployment,
 - successful live Companion generation,

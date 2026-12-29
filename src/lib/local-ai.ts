@@ -445,6 +445,10 @@ export async function downloadLmStudioModel(
     throw new LocalAiError('request_failed', 'Choose LM Studio to download this model.')
   }
   const model = validateLmStudioModelReference(modelReference)
+  const allowedQuantizations = new Set(['Q4_K_M', 'Q5_K_M', 'Q6_K', 'Q8_0', 'F16'])
+  if (quantization && !allowedQuantizations.has(quantization)) {
+    throw new LocalAiError('request_failed', 'Choose a supported quantization option.')
+  }
   const baseUrl = normalizeLocalBaseUrl(config.provider, config.baseUrl)
   const headers = { ...requestHeaders(config), 'Content-Type': 'application/json' }
   let startResponse: Response

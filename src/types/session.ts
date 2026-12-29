@@ -97,6 +97,12 @@ export interface ReflectStage {
   positionShift?: PositionShift
   /** Optional answer to the single transfer question in the Thinking Ledger. */
   transferResponse?: string
+  /** Optional check that a real-world step is safe, respectful, and proportionate. */
+  transferSafetyCheck?: string
+  /** Optional, minimal reflection after trying the action outside Avenra. */
+  transferOutcome?: string
+  /** One adjustment the learner may make next time. */
+  transferAdjustment?: string
   /** Later belief-revision notes written when the learner returns to an old conclusion. */
   revisits?: BeliefRevisit[]
 }

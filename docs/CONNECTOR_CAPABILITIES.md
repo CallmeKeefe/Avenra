@@ -4,7 +4,7 @@
 
 ## 1. Capability vocabulary
 
-Import · Search · Read · Inference · Create · Update · Delete · Sync.
+Import · Search · Read · Inference · Download · Create · Update · Delete · Sync.
 
 A capability is shown only when the corresponding code path exists. "Available" means a real, user-initiated path is implemented; it does not imply background access, continuous sync, or persistent storage.
 

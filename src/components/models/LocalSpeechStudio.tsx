@@ -108,20 +108,27 @@ export default function LocalSpeechStudio() {
   const transcribe = async (file: File) => {
     if (!workerRef.current || !sttReady) return
     setError(''); setBusy(true); setStatus('Preparing audio…')
+    if (file.size > 25 * 1024 * 1024) {
+      setError('Choose an audio file smaller than 25 MB.')
+      setBusy(false)
+      return
+    }
+    const context = new AudioContext()
     try {
-      const context = new AudioContext()
       const decoded = await context.decodeAudioData(await file.arrayBuffer())
+      if (decoded.duration > 10 * 60) throw new Error('Audio must be 10 minutes or shorter for this browser-local preview.')
       const mono = new Float32Array(decoded.length)
       for (let channel = 0; channel < decoded.numberOfChannels; channel++) {
         const data = decoded.getChannelData(channel)
         for (let i = 0; i < data.length; i++) mono[i] += data[i] / decoded.numberOfChannels
       }
       const samples = resample(mono, decoded.sampleRate, 16000)
-      await context.close()
       workerRef.current.postMessage({ type: 'transcribe', audio: samples, samplingRate: 16000 }, [samples.buffer])
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not decode this audio file.')
       setBusy(false)
+    } finally {
+      await context.close().catch(() => undefined)
     }
   }
 

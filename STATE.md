@@ -268,3 +268,12 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Reviewed Google's current Gemini API Additional Terms and Google Cloud Service Specific Terms. Both contain under-18 restrictions relevant to Avenra's intended middle/high-school audience.
 - Gemini Live is therefore not a permissible implementation target for the current product absent explicit written authorization or an applicable contractual exception from Google. No Gemini API credential or live endpoint was configured in Vercel's environment inventory.
 - Keep Live as browser capture/preview only. Any alternative provider requires its own terms, age, privacy, retention, and cost review before implementation.
+
+
+## Production deployment drift — 2026-12-29
+
+- GitHub `main`: `8e1796397da6bda1cf4e110c13ee291fadc05fcb` (PR #31 and #32 merged).
+- Latest Vercel production deployment: `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`, four commits behind main.
+- GitHub CI passed on main. Vercel deployment status failed due to `build-rate-limit`; no plan upgrade or quota bypass was attempted.
+- Environment names were checked with values kept encrypted. No Gemini or Firebase config variables are present. Current auth API route still returns 410; Better Auth/Neon env inventory is not evidence of active auth or Firebase.
+- Release remains blocked until Vercel can deploy the exact main SHA and production smoke tests are repeated against that deployment.

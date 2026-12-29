@@ -2,6 +2,23 @@
 
 Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 
+## Connector, local AI, skills and plugin extension — 2026-12-29
+
+- [x] P1 — Add loopback-only Ollama and LM Studio model discovery and streaming text inference adapters.
+- [x] P1 — Add a local inference playground with explicit runtime selection, model listing, cancellation, and honest capability boundaries.
+- [x] P1 — Add user-selected Markdown/plain-text context for local inference with size/type limits and no server upload.
+- [x] P1 — Add a read-only public GitHub repository connector (metadata + README; no OAuth/private access).
+- [x] P1 — Add five versioned first-party learning skills and two statically registered first-party plugin bundles.
+- [x] P1 — Reconcile connector registry, UI statuses, and capability documentation.
+- [ ] P1 — Run CI, TypeScript, lint, all Jest tests, and production build on this branch.
+- [ ] P1 — Verify Ollama and LM Studio against real installed runtimes on supported browsers, including CORS/local-network permissions.
+- [ ] P1 — Verify the public GitHub connector against real repositories and rate-limit responses.
+- [ ] P1 — Conduct a security review of loopback requests, untrusted README/file content, and privacy disclosures.
+- [ ] P2 — Evaluate Hugging Face Hub search/download and model-import UX; do not imply this is implemented yet.
+- [ ] P2 — Integrate local inference into the main Companion only after a separate privacy/provider-switch review.
+- [ ] P2 — Implement MCP client/server after SDK compatibility and protocol-security review (D-024 Proposed).
+- [ ] P2 — Evaluate third-party plugin installation only after sandboxing, provenance, licence, and supply-chain review.
+
 ## Foundation
 
 - [x] P0 — Inspect repository and confirm default branch.

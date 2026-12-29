@@ -214,7 +214,7 @@ function SessionWorkspace({
   const [session, setSession] = useState<LearningSession>(initialSession)
   const [view, setView] = useState<WorkspaceView>(initialView)
 
-  // Persist every change to the temporary in-memory adapter (lost on reload).
+  // Persist every change to the device-local IndexedDB session store.
   useEffect(() => {
     void updateSession(sessionId, session)
   }, [sessionId, session])

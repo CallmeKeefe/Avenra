@@ -24,14 +24,14 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'Avenra does not require an account.',
         'There are no analytics, advertising, or third-party trackers.',
-        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Other learning-session content stays in this tab unless you attach it.',
+        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Learning sessions are stored locally in this browser on this device; their content is not sent to Avenra’s servers unless you explicitly attach it to a Companion message.',
       ],
     },
     {
       id: 'what-we-process',
       heading: 'What the prototype handles',
       bullets: [
-        'Inquiry content — the topics, positions, notes, sources and reflections you type are kept in memory in the open browser tab only. Reloading or closing the page clears them; nothing is written to a database or disk.',
+        'Inquiry content — topics, positions, notes, sources and reflections are stored in IndexedDB in this browser profile on this device. They are not uploaded to Avenra’s servers, synced, or backed up. Clearing browser site data, private browsing, or storage eviction may remove them.',
         'Preferences — your interface language, theme and motion choice are stored in your browser’s localStorage on this device so the app remembers them.',
         'Live capture — if you choose to start the microphone, camera or screen share, the browser streams that media locally for preview and level display. It is not recorded, stored, transcribed, or uploaded by Avenra.',
       ],
@@ -51,16 +51,16 @@ const PRIVACY_EN: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privacy for students and minors',
       paragraphs: [
-        'Avenra is designed for middle- and high-school learners. It does not require an account and does not save learning sessions in an Avenra database in this version. However, Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
+        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not sent to Avenra’s servers, synced, or backed up. Clearing browser site data or using private browsing may remove them. Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
       ],
     },
     {
       id: 'your-choices',
       heading: 'Your choices and controls',
       bullets: [
-        'Review what is stored in Settings → Privacy & data, including a live count of in-tab sessions.',
-        'Export in-tab sessions as a JSON file; the file is created in your browser and never uploaded.',
-        'Clear all in-tab sessions at any time; reloading the page also clears them.',
+        'Review what is stored in Settings → Privacy & data, including a live count of sessions saved on this device.',
+        'Export sessions saved on this device as a JSON file; the file is created in your browser and never uploaded.',
+        'Clear all locally saved sessions at any time. Reloading the page does not clear them.',
         'Clear language, theme and motion preferences by clearing site data in your browser.',
         'Deny or revoke camera, microphone or screen-sharing permission in your browser at any time.',
       ],
@@ -69,14 +69,14 @@ const PRIVACY_EN: LegalDocument = {
       id: 'security',
       heading: 'Security',
       paragraphs: [
-        'Because sessions stay in the tab’s memory, security depends on your device and browser. Avoid entering sensitive personal information. Avenra cannot protect information you paste into a device that other people can access.',
+        'Sessions stay in this browser profile on this device. Anyone with access to the same browser profile or device may be able to access them. Avoid entering sensitive personal information and clear or export your sessions before sharing the device.',
       ],
     },
     {
       id: 'changes',
       heading: 'Changes to this policy',
       paragraphs: [
-        'This policy must be reviewed whenever data-handling behavior changes. Storage technology (D-006), accounts, and persistent storage remain unapproved. The Companion route is implemented, but successful live production generation and the deployed provider’s current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
+        'This policy must be reviewed whenever data-handling behavior changes. D-006 approves browser-local IndexedDB for learning sessions only. Accounts, server-side storage, and sync remain unapproved under D-018. The Companion route is implemented, but successful live production generation and the deployed provider’s current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
       ],
     },
   ],
@@ -93,14 +93,14 @@ const PRIVACY_ID: LegalDocument = {
       bullets: [
         'Avenra tidak memerlukan akun.',
         'Tidak ada analitik, iklan, atau pelacak pihak ketiga.',
-        'Jika Anda menggunakan Companion, pesan dan konteks yang secara eksplisit Anda lampirkan dikirim ke server Avenra lalu ke penyedia AI yang dikonfigurasi. Konten sesi belajar lainnya tetap di tab ini kecuali Anda melampirkannya.',
+        'Jika Anda menggunakan Companion, pesan dan konteks yang secara eksplisit Anda lampirkan dikirim ke server Avenra lalu ke penyedia AI yang dikonfigurasi. Sesi belajar disimpan secara lokal di peramban ini pada perangkat ini; isinya tidak dikirim ke server Avenra kecuali Anda melampirkannya secara eksplisit ke pesan Companion.',
       ],
     },
     {
       id: 'what-we-process',
       heading: 'Apa yang ditangani prototipe',
       bullets: [
-        'Isi penelusuran — topik, posisi, catatan, sumber, dan refleksi yang Anda ketik hanya disimpan di memori tab peramban yang sedang terbuka. Memuat ulang atau menutup halaman akan menghapusnya; tidak ada yang ditulis ke basis data atau disk.',
+        'Isi penelusuran — topik, posisi, catatan, sumber, dan refleksi disimpan di IndexedDB pada profil peramban ini di perangkat ini. Data tidak diunggah ke server Avenra, tidak disinkronkan, dan tidak dicadangkan. Menghapus data situs, menggunakan penjelajahan privat, atau penghapusan penyimpanan oleh peramban dapat menghapusnya.',
         'Preferensi — bahasa antarmuka, tema, dan pilihan gerakan disimpan di localStorage peramban pada perangkat ini agar aplikasi mengingatnya.',
         'Perekaman langsung — jika Anda memilih menyalakan mikrofon, kamera, atau berbagi layar, peramban mengalirkan media itu secara lokal untuk pratinjau dan pengukur level. Media tidak direkam, disimpan, ditranskripsikan, atau diunggah oleh Avenra.',
       ],
@@ -120,16 +120,16 @@ const PRIVACY_ID: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privasi untuk pelajar dan anak-anak',
       paragraphs: [
-        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun dan tidak menyimpan sesi belajar dalam basis data Avenra pada versi ini. Namun, permintaan Companion keluar dari peramban dan diproses oleh penyedia AI eksternal yang dikonfigurasi. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Wali dan guru dapat mengajukan pertanyaan melalui repositori proyek.',
+        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun. Sesi belajar disimpan di IndexedDB pada profil peramban ini di perangkat ini; data tidak dikirim ke server Avenra, tidak disinkronkan, dan tidak dicadangkan. Menghapus data situs peramban atau menggunakan penjelajahan privat dapat membuat sesi tidak tersedia. Namun, permintaan Companion keluar dari peramban dan diproses oleh penyedia AI eksternal yang dikonfigurasi. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Wali dan guru dapat mengajukan pertanyaan melalui repositori proyek.',
       ],
     },
     {
       id: 'your-choices',
       heading: 'Pilihan dan kendali Anda',
       bullets: [
-        'Tinjau apa yang tersimpan di Pengaturan → Privasi & data, termasuk jumlah sesi di tab secara langsung.',
-        'Ekspor sesi di tab sebagai berkas JSON; berkas dibuat di peramban Anda dan tidak pernah diunggah.',
-        'Hapus semua sesi di tab kapan saja; memuat ulang halaman juga menghapusnya.',
+        'Tinjau apa yang tersimpan di Pengaturan → Privasi & data, termasuk jumlah sesi yang tersimpan di perangkat ini.',
+        'Ekspor sesi yang tersimpan di perangkat ini sebagai berkas JSON; berkas dibuat di peramban Anda dan tidak pernah diunggah.',
+        'Hapus semua sesi lokal kapan saja. Memuat ulang halaman tidak menghapusnya.',
         'Hapus preferensi bahasa, tema, dan gerakan dengan membersihkan data situs di peramban Anda.',
         'Tolak atau cabut izin kamera, mikrofon, atau berbagi layar di peramban kapan saja.',
       ],
@@ -138,14 +138,14 @@ const PRIVACY_ID: LegalDocument = {
       id: 'security',
       heading: 'Keamanan',
       paragraphs: [
-        'Karena sesi hanya berada di memori tab, keamanan bergantung pada perangkat dan peramban Anda. Hindari memasukkan informasi pribadi yang sensitif. Avenra tidak dapat melindungi informasi yang Anda tempel di perangkat yang dapat diakses orang lain.',
+        'Sesi tersimpan di profil peramban ini pada perangkat ini. Siapa pun yang dapat mengakses profil peramban atau perangkat yang sama mungkin dapat mengaksesnya. Hindari memasukkan informasi pribadi yang sensitif dan ekspor atau hapus sesi sebelum berbagi perangkat.',
       ],
     },
     {
       id: 'changes',
       heading: 'Perubahan kebijakan ini',
       paragraphs: [
-        'Kebijakan ini harus ditinjau setiap kali perilaku pengelolaan data berubah. Teknologi penyimpanan (D-006), akun, dan penyimpanan persisten masih belum disetujui. Rute Companion sudah diimplementasikan, tetapi keberhasilan generasi langsung di produksi serta pengaturan retensi, pelatihan, wilayah pemrosesan, subprosesor, dan kelayakan usia dari penyedia yang digunakan belum diverifikasi. Periksa pemberitahuan penyedia yang berlaku sebelum menggunakan Companion.',
+        'Kebijakan ini harus ditinjau setiap kali perilaku pengelolaan data berubah. D-006 menyetujui IndexedDB lokal di peramban hanya untuk sesi belajar. Akun, penyimpanan sisi server, dan sinkronisasi masih belum disetujui berdasarkan D-018. Rute Companion sudah diimplementasikan, tetapi keberhasilan generasi langsung di produksi serta pengaturan retensi, pelatihan, wilayah pemrosesan, subprosesor, dan kelayakan usia dari penyedia yang digunakan belum diverifikasi. Periksa pemberitahuan penyedia yang berlaku sebelum menggunakan Companion.',
       ],
     },
   ],
@@ -194,7 +194,7 @@ const TERMS_EN: LegalDocument = {
       id: 'availability',
       heading: 'Availability and changes',
       paragraphs: [
-        'The prototype is provided as is. Sessions are temporary and disappear when the page reloads. Features may change, pause, or be unavailable at any time. Live capture tools depend on your browser, device and permission settings.',
+        'The prototype is provided as is. Learning sessions persist locally in this browser profile on this device; clearing browser site data or using private browsing may make them unavailable. Features may change, pause, or be unavailable at any time. Live capture tools depend on your browser, device and permission settings.',
       ],
     },
     {
@@ -208,7 +208,7 @@ const TERMS_EN: LegalDocument = {
       id: 'privacy',
       heading: 'Privacy',
       paragraphs: [
-        'The Privacy Policy explains the current data flow. Learning sessions stay in tab memory and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra’s server and the configured external AI provider.',
+        'The Privacy Policy explains the current data flow. Learning sessions stay in browser IndexedDB on this device and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra’s server and the configured external AI provider.',
       ],
     },
     {
@@ -271,7 +271,7 @@ const TERMS_ID: LegalDocument = {
       id: 'availability',
       heading: 'Ketersediaan dan perubahan',
       paragraphs: [
-        'Prototipe ini disediakan apa adanya. Sesi bersifat sementara dan hilang saat halaman dimuat ulang. Fitur dapat berubah, berhenti sementara, atau tidak tersedia kapan saja. Alat perekaman langsung bergantung pada peramban, perangkat, dan pengaturan izin Anda.',
+        'Prototipe ini disediakan apa adanya. Sesi belajar disimpan secara lokal di profil peramban ini pada perangkat ini; menghapus data situs atau menggunakan penjelajahan privat dapat membuatnya tidak tersedia. Fitur dapat berubah, berhenti sementara, atau tidak tersedia kapan saja. Alat perekaman langsung bergantung pada peramban, perangkat, dan pengaturan izin Anda.',
       ],
     },
     {
@@ -285,7 +285,7 @@ const TERMS_ID: LegalDocument = {
       id: 'privacy',
       heading: 'Privasi',
       paragraphs: [
-        'Kebijakan Privasi menjelaskan alur data saat ini. Sesi belajar tetap berada di memori tab dan preferensi tersimpan di peramban. Saat Anda menggunakan Companion, pesan yang dikirim dan konteks yang dilampirkan secara eksplisit dikirim ke server Avenra dan penyedia AI eksternal yang dikonfigurasi.',
+        'Kebijakan Privasi menjelaskan alur data saat ini. Sesi belajar disimpan di IndexedDB pada perangkat ini dan preferensi tersimpan di peramban. Saat Anda menggunakan Companion, pesan yang dikirim dan konteks yang dilampirkan secara eksplisit dikirim ke server Avenra dan penyedia AI eksternal yang dikonfigurasi.',
       ],
     },
     {

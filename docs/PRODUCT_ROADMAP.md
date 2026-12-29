@@ -33,7 +33,7 @@ No database, auth, OAuth, sync, analytics, memory storage or connector import wa
 
 ### Phase 2 — Account and personal knowledge foundation (D-019 approved; storage/account approval still required)
 - Login/account UI built from the prototype; database architecture; user-controlled memory; knowledge graph; conversation archive & summaries; export and deletion.
-- **Gate:** D-019 approved (2026-12-24); D-018 or D-006 still must be approved, a provider chosen and documented, and retention/child-privacy review completed. Not started.
+- **Gate:** D-019 approves the architecture only. D-018 (accounts/server database/sync) remains Proposed; D-006 covers learning-session storage only and does not approve memory storage. A separate storage decision, provider review, retention design, and child-privacy review are still required. Not started.
 
 ### Phase 3 — Connector ecosystem (requires owner approval)
 - User-initiated imports first: ChatGPT export, Claude export, Gemini export, Obsidian Markdown vault, manual document import.
@@ -53,14 +53,14 @@ Each item lists the user problem, evidence, target user, expected benefit, requi
 
 | Feature | User problem | Evidence | Target user | Benefit | Data used | Privacy risk | Dependencies | Complexity | Evaluation | Release |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Opinion Arena | Users outsource opinions to crowds/AI; don't examine assumptions | Asch; Pennycook & Rand; Rogers et al.; metacognition literature | Students & adults | Practise forming/testing/revising a position before AI input | Learner's own text + confidence; created session in memory | Learner writes personal views; no analytics; lost on reload (documented) | Session model, Ledger, ConfidenceSelector | Medium | Position change + rationale quality rubric; assumption identification | **Phase 1 done** |
+| Opinion Arena | Users outsource opinions to crowds/AI; don't examine assumptions | Asch; Pennycook & Rand; Rogers et al.; metacognition literature | Students & adults | Practise forming/testing/revising a position before AI input | Learner's own text + confidence; session stored in browser IndexedDB on this device | Learner writes personal views; no analytics; device-local storage survives reload but is not synced or backed up | Session model, Ledger, ConfidenceSelector | Medium | Position change + rationale quality rubric; assumption identification | **Phase 1 done** |
 | Media Detective — case files | Misinformation literacy needs repeated, technique-based practice | Huang et al. (2024); Simchon et al. (2025); Axelsson et al. (2024); Wineburg & McGrew (2019) | Students & adults | Practise source evaluation & technique recognition with real citations | Learner notes, chosen label, PDD (personal data): none beyond notes; curated static data | Notes are free text; no analytics | Evidence labels, Ledger, static dataset | Medium–High | Label justification, technique transfer to new examples | **Phase 1 done** |
 | Media Detective — claim workbench | People meet arbitrary claims between cases | Same + paltering (Rogers et al.) | Students & adults | Structure a self-investigation of a pasted text claim | Pasted text + learner notes (kept only in memory unless learner exports) | Pasted text may contain sensitive info; no upload to AI; temporary; copy summary user-initiated | Local claim-spotting helper | Low–Medium | Checklist completeness, source traces | **Phase 1 done** |
 | Technique library + synthetic media guide + practice | Learners need reference and retrieval | Simchon et al.; Ecker et al. (2022) | All | Recognition without blanket scepticism | Static content | None | — | Low | Practice accuracy/explanation quality | **Phase 1 done** |
 | Teach Avenra (`/personalise`) | Users can't say how they want AI to explain/challenge | Right-to-control principle; Bastani et al. caution | All Companion users | Explicit, inspectable preferences; temporary modes | Explicit settings + optional own-words note in `localStorage` | Browser-only; free-text note; re-validated server-side; no inference | Companion route/prompt, localStorage | Medium | User can predict/verify prompt block; prefs persist & sanitize | **Phase 1 done** |
 | Companion preference integration | AI defaults don't fit every learner | Same | All Companion users | Prompt adapts to explicit settings; override per chat; badge shows applied style | Sends sanitized preferences only when user sends a message | Server receives settings; not logged; no provider until send | AI Gateway; safe failure | Low–Medium | Prompt unit tests; browser send → provider-unavailable + style badge | **Phase 1 done** |
-| Thinking Ledger evolution | Learner reasoning must stay central | Metacognition; retrieval/transfer | All users | Labelled notes, revisits, "suspended judgement" outcome | Session data in memory | Same as existing | Existing Ledger | Low | Unit tests for notes/revisits/shift; browser flow | **Phase 1 done** |
-| Personal Dashboard | Users need a trustworthy picture of progress | D-016 | All users | Surfaces active inquiries, open questions, investigations, real counts, personalisation & memory status | In-memory sessions + explicit profile | No invented stats; all local | Session utils, Ledger, profile | Low | Empty/partial/full states; unit tests on derivations | **Phase 1 done** |
+| Thinking Ledger evolution | Learner reasoning must stay central | Metacognition; retrieval/transfer | All users | Labelled notes, revisits, "suspended judgement" outcome | Session data in browser IndexedDB on this device | Same as existing | Existing Ledger | Low | Unit tests for notes/revisits/shift; browser flow | **Phase 1 done** |
+| Personal Dashboard | Users need a trustworthy picture of progress | D-016 | All users | Surfaces active inquiries, open questions, investigations, real counts, personalisation & memory status | Device-local IndexedDB sessions + explicit profile | No invented stats; all local | Session utils, Ledger, profile | Low | Empty/partial/full states; unit tests on derivations | **Phase 1 done** |
 
 ### Design-only prototypes (shipped Phase 1, clearly labelled, non-functional)
 
@@ -117,7 +117,7 @@ Each item lists the user problem, evidence, target user, expected benefit, requi
 
 ## 4. Dependencies and approval gates
 
-- **D-006 / OQ-4** — persistence still Proposed. Sessions vanish on reload; prototypes cannot become functional without this and D-018.
+- **D-006 / OQ-4** — this was unresolved when the roadmap was drafted. The 2026-12-29 update below records the accepted browser-local IndexedDB decision; D-018 remains required for cloud accounts or sync.
 - **D-017 live generation** — Gateway billing still blocks model calls; everything in Phase 1 works without live AI (and Companion's preference prompt has not been confirmed against a live reply).
 - **D-019** — memory architecture approved 2026-12-24 (not implemented). **D-018/D-020** — accounts/database/sync and connectors remain proposed; request approval before design lock.
 - **D-010** — Indonesian copy for new screens is AI-drafted and needs human review.
@@ -129,3 +129,10 @@ Each item lists the user problem, evidence, target user, expected benefit, requi
 2. Enable AI Gateway billing and verify one live Companion reply using the chosen preferences + temporary mode, checking that settings are respected and that the provider-unavailable path is unchanged.
 3. D-019 is approved; choose the storage/persistence direction (D-018 server/database, D-006 browser-local, or another documented option) to unblock memory implementation, and approve (or reject) D-018/D-006 as needed — also the prerequisite for connectors and durable Ledger history.
 4. Human review of Indonesian strings; schedule repeated media-literacy practice evaluation.
+
+
+## Implementation status update — 2026-12-29
+
+- D-006 is now accepted for browser IndexedDB session persistence on the current device only. JSON export and clear/delete controls are implemented; there is no cloud backup or cross-device sync.
+- The local persistence implementation and reload smoke test are proposed in PR #41; do not describe them as released until the PR is merged and its checks pass.
+- D-018 (accounts, server database and sync) and D-020 (OAuth connectors) remain proposed. Companion provider availability, global rate limiting, true multimodal Live AI, local-runtime device verification, accessibility review, and production load testing remain separate release gates.

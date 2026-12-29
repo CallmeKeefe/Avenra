@@ -68,10 +68,10 @@ The following areas exist in the current application. Their operational boundari
 
 Avenra is actively being developed. Do not interpret a visible screen or design prototype as proof that its backend capability is connected.
 
-- **Guest-first use:** implemented. Core learning does not require an account. Sessions currently live in a server-process `Map`; they are ephemeral, not durable across reloads/restarts, and not consistent across server instances.
-- **Companion:** a server-side streaming route exists with bounded input, model allowlisting, timeout, and safe error mapping. A successful live provider response has not yet been verified; a previous Gateway request failed because billing was unavailable.
+- **Guest-first use:** implemented. Core learning does not require an account. Learning sessions and stage answers are stored in browser IndexedDB on the current device. They are not uploaded by default; if a learner explicitly attaches inquiry context to a Companion message, only the selected context is sent with that request to the configured external provider through Avenra's server. Sessions survive reloads and browser restarts in the same browser profile, but are not synced or backed up; clearing site data, private browsing, storage eviction, or changing devices/browsers can make them unavailable. JSON export and clear/delete controls are available in Preferences.
+- **Companion:** a server-side streaming route exists with bounded input, model allowlisting, timeout, and safe error mapping. Production generation remains unavailable/unverified after a Gateway HTTP 403 related to billing configuration. PR #40 improved the status and failure disclosure; it did not restore the provider.
 - **Gemini Live:** not implemented. The Live page provides local browser capture and preview, not AI-powered real-time audio, camera, or screen understanding.
-- **Accounts, database, durable memory, and cloud sync:** not active. Account and Memory surfaces are prototypes; auth and memory APIs are disabled. D-006, D-018, and D-020 remain Proposed where applicable.
+- **Accounts, server database, durable memory, and cloud sync:** not active. Account and Memory surfaces are prototypes; auth and memory APIs are disabled. D-006 accepts device-local IndexedDB for learning sessions only; D-018 (accounts/server database/sync) and D-020 (OAuth connectors) remain Proposed.
 - **Local AI, public GitHub lookup, learning skills, plugin bundles, and the restricted Hugging Face MCP bridge:** merged into `main` through PR #33, but remain Preview pending real runtime/device verification.
 - **Live model discovery and Ollama stream-integrity work:** merged through PR #38. This does not establish universal model compatibility or production-scale model downloads.
 - **Memory and external OAuth connectors:** previews/proposals only.
@@ -91,7 +91,7 @@ Avenra is currently a **web application with a PWA manifest**, not a set of nati
 - [Platform compatibility and installation instructions](docs/PLATFORM_SUPPORT.md)
 - [Open Avenra](https://avenra-learn.vercel.app)
 
-There are currently no App Store or Play Store listings and no downloadable `.ipa`, `.apk`, `.dmg`, or `.exe` packages. PWA installation does not provide offline use; learning sessions in the current build are temporary and are lost when the page is reloaded or closed.
+There are currently no App Store or Play Store listings and no downloadable `.ipa`, `.apk`, `.dmg`, or `.exe` packages. PWA installation does not provide offline use. Learning sessions persist locally in the current browser profile, but they are not synced or backed up.
 
 ## Technology
 
@@ -143,7 +143,7 @@ Some integrations require external provider configuration. Do not put private AP
 
 ## Privacy and safety
 
-The current V1 direction is guest-first and does not include analytics, advertising, or third-party tracking. Learning sessions are currently held in an in-process Map and are not durable or consistent across server instances. Companion requests may be processed by the configured remote AI provider. Browser media capture is user-initiated; the current Live capture preview does not itself connect captured media to Gemini or another AI model.
+The current V1 direction is guest-first and does not include analytics, advertising, or third-party tracking. Learning sessions are stored in browser IndexedDB on the current device and are not uploaded by default. If a learner explicitly attaches inquiry context to Companion, the selected context is sent with the message to the configured remote AI provider through Avenra's server. Sessions are not synced or backed up. Live provider availability is currently unresolved. Browser media capture is user-initiated; the current Live capture preview does not itself connect captured media to Gemini or another AI model.
 
 Avenra is intended for students, including minors. Provider eligibility, data retention, consent, and legal/privacy requirements must be reviewed before a public student pilot. The Privacy and Terms pages are starter materials and are not legal advice or evidence of completed legal review.
 

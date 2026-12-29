@@ -8,7 +8,7 @@
 const en = {
   common: {
     contentLanguageNote: 'Curated case content is written in English in this build.',
-    temporary: 'Sessions are temporary in this build and disappear when you reload.',
+    temporary: 'Sessions are saved in this browser on this device. They are not synced or backed up.',
     savedLocally: 'Saved in this browser.',
     prototypeBadge: 'Prototype — not functional',
     notImplemented: 'Not implemented in this build',
@@ -118,7 +118,7 @@ const en = {
     recordAction: 'Record in my Thinking Ledger',
     recording: 'Recording…',
     needFinal: 'Add your position and your reasoning to record it.',
-    saveError: 'Could not record this in the temporary session store. Please try again.',
+    saveError: 'Could not save this inquiry to local browser storage. Check available browser storage and try again.',
     recordedEyebrow: 'Recorded',
     recordedTitle: 'Your reasoning is in the Thinking Ledger.',
     recordedBody: 'It sits in your own words, beside your other inquiries. Nothing here was written by AI.',
@@ -371,7 +371,7 @@ const en = {
       suspended: 'Judgement suspended',
     },
     learningTitle: 'Recent learning',
-    learningEmpty: 'Sessions you work on appear here until you reload — sessions are temporary in this build.',
+    learningEmpty: 'Sessions you save on this device appear here until you delete them or clear this browser’s site data.',
     thinkingTitle: 'Thinking development',
     thinkingEmpty: 'Nothing recorded yet. Your first inquiry or Arena question will start this picture.',
     stats: {
@@ -388,7 +388,7 @@ const en = {
     personalNote: 'Personal note added',
     openPersonalise: 'Teach Avenra how you think',
     memoryTitle: 'Memory',
-    memoryBody: 'No long-term memory exists in this build. Only the current conversation and temporary sessions are used.',
+    memoryBody: 'No long-term memory exists in this build. Only the current conversation and sessions saved locally on this device are used.',
     memoryValues: { off: 'Off', selected: 'Selected notes only (design)', approved: 'Notes I approve (design)' },
     openMemory: 'Memory prototype',
     goalsNone: 'none chosen',
@@ -397,7 +397,7 @@ const en = {
     eyebrow: 'Memory · Design prototype',
     title: 'What Avenra could remember — if you allowed it',
     lead: 'There is no long-term memory in this build. Everything below describes a proposed design in which you inspect, approve and delete every retained memory.',
-    notFunctional: 'No memory is stored, read or sent to Companion. Sessions are temporary and disappear on reload.',
+    notFunctional: 'No personal memory is stored, read or sent to Companion. Learning sessions are saved locally in this browser on this device.',
     layersTitle: 'Memory layers',
     layers: {
       preference: 'Preference memory',
@@ -444,7 +444,7 @@ const en = {
     screenLabel: 'Choose a screen to preview',
     screens: {
       welcome: { label: 'Welcome', body: 'A calm first screen: continue as guest, sign in, or create an account.' },
-      guest: { label: 'Guest entry', body: 'Guests keep the full seven-stage workspace, Opinion Arena and Media Detective. Sessions are temporary.' },
+      guest: { label: 'Guest entry', body: 'Guests keep the full seven-stage workspace, Opinion Arena and Media Detective. Learning sessions are saved locally on this device.' },
       signIn: { label: 'Sign in', body: 'Email and password. Sign-in is a UI design only in this build.' },
       createAccount: { label: 'Create account', body: 'Email and password, with an honest statement of what would be stored and where.' },
       verifyEmail: { label: 'Email verification', body: 'A six-digit code or link with a clear resend path and expiry.' },

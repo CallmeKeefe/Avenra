@@ -31,7 +31,7 @@ For the latest browser baseline, see the [Next.js supported browsers documentati
 - **No native binaries:** the repository does not contain Xcode, Android Studio, Tauri, Electron, or other native packaging projects.
 - **No app-store release:** there are no verified Apple App Store, Google Play, Microsoft Store, or Mac App Store listings.
 - **No offline mode:** a PWA manifest is present, but the audited source tree does not include a service worker or an offline data strategy. Do not promise offline access.
-- **Temporary sessions:** learning sessions are held in memory in the current V1 implementation. Reloading or closing the page can discard them.
+- **Device-local sessions:** learning sessions persist in IndexedDB in the current browser profile on this device and survive reloads. They are not synced or backed up; clearing site data, private browsing, browser storage eviction, or changing devices/browsers may make them unavailable. Export a copy from Preferences → Privacy & data.
 - **No model installer in V1:** the Model Library's download control is deliberately disabled. Do not present it as a model downloader.
 - **Permissions:** microphone, camera, and screen capture depend on browser support, a secure HTTPS context, and explicit user permission. Browser capture previews are not equivalent to an AI-powered live session.
 - **Install is not verification:** a browser showing an install option does not establish that every workflow, permission, or screen works correctly on that device.

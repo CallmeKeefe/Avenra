@@ -32,9 +32,9 @@ Target Vercel for hosting. Do not create paid resources or add integrations with
 
 ## D-006 — Local-first initial persistence
 
-**Status:** Proposed
+**Status:** Accepted — browser IndexedDB, device-local only (2026-12-29)
 
-Prefer browser-local session persistence for the first prototype. The storage technology (including whether to use IndexedDB/Dexie.js), export format, and retention behavior remain unresolved. Evaluate options against privacy, reliability, export/delete requirements, and implementation complexity before accepting a decision.
+Learning sessions and stage answers are stored in IndexedDB in the current browser profile on the current device. The implementation includes JSON export and clear/delete controls. Data is not uploaded by default; selected inquiry fields are sent only when the learner explicitly attaches them to a Companion message. Sessions are not synced or backed up. Browser site-data clearing, private browsing, storage eviction, or changing devices/browsers can make sessions unavailable. Companion threads remain tab-memory-only. This decision does not approve accounts, cloud databases, server-side persistence, or synchronization; those remain under D-018.
 
 ## D-007 — No definitive bot/AI-content detector
 
@@ -115,7 +115,7 @@ Companion generates replies through Vercel AI Gateway using the Vercel AI SDK, s
 
 ## D-019 — Personal memory and knowledge graph
 
-**Status:** Accepted (owner approved the architecture on 2026-12-24 via chat; implementation not started). Storage/account architecture (D-018) and local-first persistence (D-006) remain Proposed; no storage provider is selected and no memory is stored yet.
+**Status:** Accepted (owner approved the architecture on 2026-12-24 via chat; implementation not started). Storage/account architecture (D-018) remains Proposed; D-006 separately approves only local browser IndexedDB for learning sessions. No personal memory is stored yet.
 
 Avenra's personal memory is an explicit, opt-in, source-linked knowledge layer — never a hidden neural replica, fine-tune, or inferred personality model. The approved architecture in `docs/MEMORY_ARCHITECTURE.md` covers:
 
@@ -126,7 +126,7 @@ Avenra's personal memory is an explicit, opt-in, source-linked knowledge layer �
 - **Companion context rules:** only explicitly permitted, active records in scope; abstain when memory is missing; never send the whole knowledge graph.
 - **Evaluation before reliability claims:** LongMemEval-referenced tests for retrieval, temporal reasoning, changed preferences, contradictions, project separation, abstention, source attribution, excluded and deleted records.
 
-**What this approval does not do:** it does not approve D-018 (accounts/database/sync), D-020 (connectors) or D-006 (local-first persistence), does not select a storage technology, and does not make `/memory` functional. Implementing it requires a separate approved storage/persistence decision and privacy review.
+**What this approval does not do:** it does not approve D-018 (accounts/database/sync) or D-020 (connectors), and does not make `/memory` functional. Any memory implementation requires a separate approved storage/persistence decision and privacy review.
 
 ---
 
@@ -138,7 +138,7 @@ The 2026-12-24 Phase 1 pass designed prototype screens for these areas but imple
 
 **Status:** Proposed — not approved; no provider selected.
 
-Guest use remains first-class. A future account layer would require an explicit choice of authentication and database provider(s), a documented data model (see `docs/MEMORY_ARCHITECTURE.md` §3), retention/deletion behaviour, export format, child-privacy review and security review. Trade-offs such as browser-only IndexedDB/Dexie (not approved), server PostgreSQL, Supabase or local Markdown files are listed in `docs/MEMORY_ARCHITECTURE.md` §8. `/account` is a disabled design prototype only. This proposal does not resolve D-006/OQ-4.
+Guest use remains first-class. A future account layer would require an explicit choice of authentication and database provider(s), a documented data model (see `docs/MEMORY_ARCHITECTURE.md` §3), retention/deletion behaviour, export format, child-privacy review and security review. Trade-offs such as server PostgreSQL, Supabase or local Markdown files are listed in `docs/MEMORY_ARCHITECTURE.md` §8. Browser-only IndexedDB is already selected for learning sessions under D-006; it does not provide accounts, cloud persistence, or sync. `/account` is a disabled design prototype only.
 
 ### D-020 — Connector OAuth and imported-data retention (Proposed)
 

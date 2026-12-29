@@ -15,11 +15,11 @@ The current V1 backend is deliberately narrow and guest-first:
 - `/api/companion` is the only active application API that calls an external AI provider. It validates bounded JSON requests, enforces a model allowlist, streams newline-delimited JSON, and maps provider failures to safe public error codes.
 - Companion calls Vercel AI Gateway server-side. Provider credentials must never enter browser code.
 - Authentication and persistent-memory API routes are disabled (HTTP 410). Account and Memory screens are static prototypes.
-- Learning sessions currently live in an in-process `Map` in `src/lib/db/index.ts`. Despite the legacy module name, this is not a database and does not survive a server restart or provide cross-instance consistency.
+- Learning sessions and stage answers are stored in browser IndexedDB on the current device by `src/lib/db/index.ts`. This is device-local storage, not a server database, cloud backup, or cross-device sync; the non-browser in-memory fallback is used only for tests and server rendering.
 - Companion request context is limited to the current request, explicit preferences, and inquiry fields the learner deliberately attaches. The API does not resolve identity or load memory records.
 - The Companion rate limiter is process-local and best-effort. It is not a global quota or a production-grade abuse-control system.
 
-Do not add a database client, account/session system, persistent memory, cross-device sync, or storage adapter until the relevant decisions are accepted. D-006 and D-018 remain Proposed; D-019 approves the memory architecture only, not its implementation or storage provider.
+D-006 accepts browser IndexedDB for device-local learning sessions only. Do not add a server database, account/session system, persistent personal memory, or cross-device sync without separate approval under D-018/D-019.
 
 ## Proposed layers
 
@@ -27,7 +27,7 @@ Do not add a database client, account/session system, persistent memory, cross-d
 2. **Workflow/domain:** typed learning-session state, stage transitions, validation, and feedback rules. Stage flexibility follows D-015: the seven stages remain canonical, but students may revisit, skip, or combine stages when pedagogically appropriate; avoid unnecessary stage locks.
 3. **AI service:** server-only model calls through a provider-independent interface, with structured input/output validation. The model adapter abstracts provider, model, and request parameters so the workflow does not depend on one vendor.
 4. **Evidence service:** source retrieval, URL metadata, passages, citations, and provenance. Retrieval is optional in V1; the manual-source workflow is a complete fallback.
-5. **Persistence:** no durable session persistence is active. Session objects currently live in an in-process `Map`; storage technology (including IndexedDB/Dexie.js), export format, retention, and deletion behavior remain open under D-006/OQ-4. Do not adopt a persistence library until the decision is accepted.
+5. **Persistence:** learning sessions are stored in browser IndexedDB on the current device. JSON export and clear/delete controls are available in Preferences. Data is not sent to Avenra's servers, backed up, or synchronized. Browser site-data clearing, private browsing, storage eviction, or changing devices/browsers can make sessions unavailable. D-018 still governs any server-side persistence or sync.
 
 ### AI and memory scoping
 
@@ -38,7 +38,7 @@ Do not add a database client, account/session system, persistent memory, cross-d
 
 ### Accounts, guests, and data retention
 
-- V1 has no accounts. Guest mode is a first-class path, but learning-session state is currently ephemeral in process memory and is lost on reload or server restart. Browser preferences are stored separately.
+- V1 has no accounts. Guest mode is a first-class path; learning sessions persist in browser IndexedDB on this device. Browser preferences are stored separately. Companion threads remain tab-memory-only.
 - Any future accounts require explicit consent, age-appropriate disclosure, child-privacy/data-protection review, and a tested guest-to-account migration that preserves session data.
 - Define retention before collection. Provide deletion and export; state honestly when deletion cannot reach backups or third-party processors.
 - Reflections are treated as sensitive and private by default.

@@ -4,6 +4,15 @@
 
 The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Sessions remain in browser memory and are lost on reload or page close; explicit preferences live in browser localStorage.
 
+## Status update — 2026-12-29
+
+- PR #40 merged into `main`; it improves Companion provider status/error disclosure but does not restore the provider.
+- D-006 is accepted for browser-local IndexedDB session persistence only. No server database, account, cloud backup, or cross-device sync is approved.
+- PR #41 contains the IndexedDB implementation, export/privacy-copy updates, and a browser reload-persistence test. It is open for CI and review; it is not yet merged or released in this status snapshot.
+- Production Companion generation remains unverified after the Gateway HTTP 403. Companion requests still involve external provider processing when sent.
+- The Vercel daily deployment quota is currently blocking preview deployment. CI/browser smoke tests do not substitute for production deployment verification.
+- Avenra is not certified or load-tested for one million DAU. Real student usability, accessibility, device, and capacity tests remain required.
+
 ## V1 runtime boundary — 2026-12-25
 
 - **Guest-first:** account creation, sign-in and account sessions are disabled. `/account` is a labelled design prototype; `/sign-in` and `/sign-up` redirect to it. The auth API returns HTTP 410 and active routes do not initialise Better Auth or a database connection.

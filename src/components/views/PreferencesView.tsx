@@ -145,7 +145,7 @@ export default function PreferencesView() {
       const payload = {
         app: 'Avenra',
         exportedAt: new Date().toISOString(),
-        note: 'In-tab sessions only. Avenra does not generate AI output in this build.',
+        note: 'Sessions are stored locally in this browser on this device. This export includes learning sessions only; Companion threads are not saved.',
         sessions: all,
       }
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })

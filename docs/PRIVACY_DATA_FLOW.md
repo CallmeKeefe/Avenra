@@ -6,7 +6,7 @@
 
 | Data | Location / recipient | Persistence | Notes |
 |---|---|---|---|
-| Learning sessions and stage answers | Browser application memory | Lost on reload or tab close | No account or server-side session store is active. |
+| Learning sessions and stage answers | Browser IndexedDB on the learner's device | Persists in that browser profile until deleted or browser site data is cleared | Not uploaded by default. Selected inquiry fields leave the browser only when the learner explicitly attaches them to a Companion message; no cloud backup or cross-device sync. Private browsing or browser storage eviction may remove it. |
 | Theme and motion preferences | Browser localStorage | Until cleared by the learner | Display preferences only. |
 | Interface language | Browser localStorage | Until cleared by the learner | UI preference. |
 | Explicit Companion profile | Browser localStorage (avenra-companion-profile) | Until reset or browser storage is cleared | Learner-selected goals/preferences and optional learner-written note. |
@@ -15,7 +15,7 @@
 | Live camera/microphone preview | Browser/device only | Not recorded by Avenra | Permission is requested only after the learner initiates capture; no background capture. |
 | Memory/account prototype examples | Static source code | Not personal data | Illustrative only; no forms submit or records are collected. |
 
-**Not enabled in V1:** account registration, sign-in sessions, database-backed memory, persistent chat history, cloud sync, connectors/OAuth, analytics, advertising, session replay, heatmaps, or server-side recording.
+**Not enabled in V1:** account registration, sign-in sessions, database-backed memory, persistent Companion chat history, cloud sync, connectors/OAuth, analytics, advertising, session replay, heatmaps, or server-side recording. Learning sessions are stored only in device-local IndexedDB.
 
 ## 2. Companion request flow
 
@@ -42,7 +42,7 @@ The server validates request shape, size, message count, model allowlist, prefer
 - Companion's memory panel links to the architecture preview; it cannot load or send stored memory.
 - The unapproved Better Auth, Drizzle/Postgres, account-form and database-memory repository modules were removed from the active source tree. Related packages may remain unused in the lockfile until dependency cleanup; no route initialises them.
 
-D-019 approves the conceptual memory architecture only. D-006 (persistence/local-first implementation) and D-018 (accounts/database/sync) remain Proposed. No storage provider has been selected. A future implementation requires a separate approved decision, data-flow and threat review, age-appropriate consent, retention/deletion/export design, migration and ownership controls, and verification before collecting real learner data.
+D-019 approves the conceptual memory architecture only. D-006 is accepted for browser-local IndexedDB session persistence only; this is not cloud storage, backup, or sync. D-018 (accounts/server database/sync) remains Proposed. Any future server-side storage requires a separate approved decision, data-flow and threat review, age-appropriate consent, retention/deletion/export design, migration and ownership controls, and verification before collecting real learner data.
 
 ## 4. Other product areas
 

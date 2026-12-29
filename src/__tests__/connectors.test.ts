@@ -12,7 +12,7 @@ describe('connector capability registry', () => {
     expect(new Set(CONNECTORS.map((connector) => connector.id)).size).toBe(CONNECTORS.length)
     for (const connector of CONNECTORS) {
       expect(CONNECTOR_CATEGORY_ORDER).toContain(connector.category)
-      expect(['preview', 'planned', 'unavailable']).toContain(connector.status)
+      expect(['available', 'preview', 'planned', 'unavailable']).toContain(connector.status)
       expect(connector.summary.length).toBeGreaterThan(20)
       expect(connector.permissions.length).toBeGreaterThan(15)
       expect(connector.limitations.length).toBeGreaterThan(0)
@@ -20,12 +20,24 @@ describe('connector capability registry', () => {
     }
   })
 
-  it('only advertises capabilities that exist in the seven-capability vocabulary', () => {
+  it('only advertises capabilities that exist in the connector capability vocabulary', () => {
     for (const connector of CONNECTORS) {
       for (const capability of connector.capabilities) {
         expect(CONNECTOR_CAPABILITIES).toContain(capability)
       }
     }
+  })
+
+  it('marks the implemented local and public connectors as available', () => {
+    for (const id of ['local-text-file', 'github-public', 'huggingface-mcp', 'ollama-local', 'lm-studio-local']) {
+      expect(getConnector(id)?.status).toBe('available')
+    }
+    expect(getConnector('github-public')?.capabilities).toEqual(['read'])
+    expect(getConnector('huggingface-mcp')?.method).toBe('mcp-bridge')
+    expect(getConnector('huggingface-mcp')?.capabilities).toEqual(['search', 'read'])
+    expect(getConnector('ollama-local')?.capabilities).toEqual(expect.arrayContaining(['inference', 'download']))
+    expect(getConnector('lm-studio-local')?.capabilities).toEqual(expect.arrayContaining(['inference', 'download']))
+    expect(getConnector('local-text-file')?.method).toBe('file-import')
   })
 
   it('does not promise sync, create, update or delete anywhere in this phase', () => {

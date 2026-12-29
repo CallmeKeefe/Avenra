@@ -2,7 +2,7 @@
   "name": "avenra",
   "version": "0.1.0",
   "private": true,
-  "description": "Avenra is an AI-powered learning companion being developed to help students strengthen independent thinking, critical reasoning, evidence literacy, and metacognition.",
+  "description": "A guided learning workspace for students to practise independent reasoning, evidence literacy, and metacognitive reflection.",
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
@@ -22,7 +22,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
-    "lucide-react": "^1.95.0",
+    "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "pg": "^8.23.1",
     "playwright": "^1.66.1",
@@ -55,7 +55,7 @@
     ],
     "testMatch": [
       "**/__tests__/**/*.{ts,tsx}",
-      "**/?test.{ts,tsx}"
+      "**/*.test.{ts,tsx}"
     ],
     "transform": {
       "^.+\\.(ts|tsx)$": [
@@ -80,5 +80,23 @@
       "!src/app/**/page.{ts,tsx}"
     ],
     "coverageDirectory": "coverage"
+  },
+  "overrides": {
+    "@jest/reporters": {
+      "glob": "14.0.6"
+    },
+    "jest-config": {
+      "glob": "14.0.6"
+    },
+    "jest-runtime": {
+      "glob": "14.0.6"
+    },
+    "test-exclude": {
+      "glob": "14.0.6",
+      "minimatch": "11.0.10"
+    },
+    "glob": {
+      "minimatch": "11.0.10"
+    }
   }
 }

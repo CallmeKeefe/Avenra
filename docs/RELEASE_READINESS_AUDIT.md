@@ -99,8 +99,6 @@ A genuine implementation requires a supported Gemini Live API integration, secur
 
 ## Verification evidence and limitations
 
-The current-main connector integration branch passed GitHub CI and Portfolio PR Audit on head `823e80d9f723a165a21c7323fb32e2cf0837d635`. CI includes ESLint, TypeScript, Jest, a Next.js production build, and Playwright Chromium browser smoke checks: 11 application routes at 390px and 1440px (22 route/viewport combinations). All 22 checks passed for HTTP 200, non-empty body content, no horizontal overflow, and no uncaught page errors. This is a route/render smoke test, not full interaction or accessibility certification. Other breakpoints, complete learning workflows, media permission flows, and real Ollama/LM Studio/MCP runtime behavior remain unverified.
-
 A production HTTP smoke check was performed on 2026-12-29 against `https://avenra-learn.vercel.app`: `/`, `/live`, `/companion`, `/workspace/new`, `/arena`, `/detective`, and `/account` returned HTTP 200. A GET to `/api/companion` returned HTTP 405, consistent with the route being POST-only; this did not exercise a real provider request. `/api/auth` returned 404 at the tested base path, which does not establish the status of every nested auth route. These checks verify HTTP reachability only, not client-side hydration, interaction correctness, authentication, provider success, or the complete learning workflow.
 
 At the time of this audit, GitHub Actions showed successful CI and Portfolio PR Audit runs for PR #30 head `63a9f4e26aa4d884657bab0bf98e21fa039dde4c`. This verifies that the reported CI workflow completed for that branch head; it does **not** verify:
@@ -141,35 +139,10 @@ A full production browser/device pass and exact deployment-SHA comparison remain
 The release gate is passed only when the critical user journey and exact deployed build have been tested, all advertised controls are real, known limitations are visible, and competition materials match the implementation.
 
 
-## External configuration and deployment status — 2026-12-29
+## PR integration update — 2026-12-29
 
-- **Firebase:** The owner has a Firebase project, but the correct Web App configuration is not available in this workspace. The previously shared Android App ID cannot configure the Next.js Web SDK. No Firebase project-admin/MCP connector is available in this session. Authentication and sync remain unimplemented on main.
-- **Gemini Live:** No `GEMINI_API_KEY` or `GOOGLE_API_KEY` exists in the inspected Vercel environment inventory (decryption disabled). No real Gemini Live session is implemented or verified. A paid-tier integration must not be enabled without explicit approval.
-- **Vercel production:** The current production deployment is `dpl_2sBYtKuC8PvUDcu6UxtRU44BZHP6`, commit `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`, while main is `8e1796397da6bda1cf4e110c13ee291fadc05fcb`. Deployment creation for main was blocked by Vercel's HTTP 402 deployment API limit (>100 deployments/day; retry after 24 hours). No billing change was made and no CLI sandbox was available. The production URL therefore still serves the older commit.
-- **Environment hygiene:** 33 Vercel environment-variable entries were inspected with decryption disabled. No Gemini or Firebase configuration keys were present. Legacy database, auth, and object-storage entries remain; repository searches found no direct code references to those variable names. They require owner review before removal or rotation; values were not accessed.
-- **Release implication:** The merged documentation and action-transfer code are on main but are not yet in the production deployment. Do not record a production release until the deployment SHA is verified and a post-deploy smoke test is completed.
-
-
-## Gemini Live policy and age-eligibility gate — 2026-12-29
-
-**Decision: do not integrate or enable Gemini Live in Avenra for its current intended audience unless Google provides explicit written authorization or a contract that permits this use.** Gemini Live is part of Google's Gemini API/Google AI developer services. The current Gemini API Additional Terms (effective March 23, 2026) require API users to be at least 18 and prohibit use as part of an application directed toward or likely to be accessed by people under 18. Avenra is intentionally designed for middle- and high-school students, including minors. The Google Cloud Service Specific Terms also prohibit end-user use of Generative AI Services in applications directed toward or likely to be accessed by under-18s. This is a direct product/terms conflict, not merely a missing API key.
-
-- Do not add a Gemini API key, token-minting route, Live SDK, WebSocket/WebRTC client, or Gemini model selector to this minor-facing product under the current terms.
-- Do not assume that an adult developer account, paid billing, parent/guardian consent, or a UI age toggle overrides the API Client age restriction. Obtain written confirmation from Google or an appropriate contractual exception before reconsidering.
-- Do not send student audio, video, screen content, prompts, or account data to Gemini API/AI Studio or Vertex AI as part of Avenra unless the relevant provider terms explicitly allow the intended minor-facing use.
-- Keep the existing Live page clearly described as browser media capture/preview only. It must not be represented as Gemini Live or AI-powered media understanding.
-- If real-time multimodal assistance remains a product requirement, evaluate another provider only after reviewing its current developer terms, end-user age restrictions, privacy/retention settings, supported regions, and pricing. Do not assume any provider is suitable by default.
-
-Sources checked on 2026-12-29:
-- Gemini API Additional Terms: https://ai.google.dev/gemini-api/terms (Age Requirements and Use Restrictions)
-- Google Cloud Service Specific Terms: https://cloud.google.com/terms/service-terms (Generative AI Services, Age Restrictions)
-
-This is a product compliance gate, not legal advice. Obtain qualified legal/privacy review for public student deployment.
-
-
-## Production deployment and environment verification — 2026-12-29
-
-- GitHub `main` is `8e1796397da6bda1cf4e110c13ee291fadc05fcb` after PR #31 and PR #32. Vercel's latest production deployment is READY but was built from `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`, which is four commits behind current GitHub `main`.
-- GitHub commit status for current `main` shows the GitHub CI run passed, but Vercel deployment checks failed with a `build-rate-limit` account/plan limit. Do not bypass this limit or upgrade the plan without owner approval. The live hostname returns HTTP 200, but it serves the older deployment; therefore it is not verified as the latest main build.
-- Vercel environment-variable names were inventoried with decryption disabled. No `GEMINI_API_KEY`, Firebase client configuration, or Firebase service configuration keys were present. No secret values were decrypted or copied. The repository's current `/api/auth/[...all]` route deliberately returns HTTP 410, so the existing auth/database environment inventory does not mean Firebase or account auth is operational.
-- Do not claim the production site includes PR #31/#32 changes until the exact current-main SHA is deployed and checked. Resolve the Vercel build-rate limit through the account owner/provider's normal quota process; no paid plan upgrade is authorized by this work.
+- PR #38 was merged into `main` as `9171b8f8123b36187c64fe2dd3ea25925303ec20`. Its exact pre-merge head passed npm audit (zero findings), ESLint, TypeScript, 16 Jest suites / 199 tests, and the Next.js production build. Vercel deployment checks were blocked by the account's daily deployment quota.
+- PR #33's unique local-AI and connector work is being reconciled with the post-#38 main tree. The current Local Model Hub route remains `/models/local`; the distinct playground is `/models/local/runtime`.
+- Local Ollama/LM Studio, public GitHub repository lookup, first-party learning skills, static plugin bundles, and the fixed Hugging Face `model_search` MCP bridge are Preview integrations. Mocked unit tests and route smoke checks do not establish real runtime or device compatibility.
+- No universal model compatibility, generic MCP host, OAuth connector suite, private GitHub access, persistent storage, or production-scale capacity is claimed.
+- Re-run the full CI and advisory audit on the reconciled merge commit. Re-run real-device, browser permission, accessibility, and deployment verification before any production-ready claim.

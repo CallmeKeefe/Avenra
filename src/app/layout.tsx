@@ -2,6 +2,7 @@ import '@/app/globals.css'
 import type { Metadata, Viewport } from 'next'
 import { DM_Serif_Display, Inter } from 'next/font/google'
 import { PreferencesProvider, PREFERENCES_BOOT_SCRIPT } from '@/lib/preferences'
+import { FirstRunGuide } from '@/components/FirstRunGuide'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     'Avenra is a student learning environment for independent reasoning, evidence literacy, media intelligence, metacognition, and sound judgement. Explore claims, examine evidence, and reflect on how your thinking changes.',
   applicationName: 'Avenra',
   keywords: ['student learning', 'independent thinking', 'critical thinking', 'evidence literacy', 'media literacy', 'metacognition', 'reasoning'],
-  authors: [{ name: 'Avenra Team' }],
+  authors: [{ name: 'Steven Keefe', url: 'https://github.com/CallmeKeefe' }],
   openGraph: {
     title: 'Avenra — Think independently. Learn deeply.',
     description:
@@ -64,7 +65,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <PreferencesProvider>{children}</PreferencesProvider>
+        <PreferencesProvider>
+          {children}
+          <FirstRunGuide />
+        </PreferencesProvider>
       </body>
     </html>
   )

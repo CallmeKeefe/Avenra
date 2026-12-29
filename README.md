@@ -70,9 +70,9 @@ Avenra is actively being developed. Do not interpret a visible screen or design 
 
 - **Guest-first use:** implemented. Core learning does not require an account. Current sessions are in-memory and are not durable across reloads or page close.
 - **Companion:** the server-side streaming route is implemented, but a successful live provider response has not yet been verified; a previous Gateway request failed because billing was unavailable.
-- **Gemini Live:** not implemented and currently blocked for Avenra's intended minor audience. Google's Gemini API terms prohibit use in apps directed toward or likely to be accessed by under-18s. Do not enable Gemini Live without explicit written authorization/contractual exception. The Live page is browser capture and preview only.
+- **Gemini Live:** not implemented in the audited `main` branch. The Live page currently provides local browser capture and preview, not AI-powered real-time audio, camera, or screen understanding.
 - **Firebase accounts and sync:** requested and under configuration/review; not yet an active, verified feature in the audited `main` branch. Guest mode must remain available.
-- **Connectors, local AI, MCP, skills, and plugins:** a limited implementation is under review in [PR #33](https://github.com/CallmeKeefe/Avenra/pull/33), ported onto the current main baseline. It is not merged into `main`; live runtime, MCP, CORS, device, and security verification remain outstanding. The original [PR #30](https://github.com/CallmeKeefe/Avenra/pull/30) is the superseded source branch.
+- **Connectors, local AI, MCP, skills, and plugins:** a limited implementation is being developed in [PR #30](https://github.com/CallmeKeefe/Avenra/pull/30). It is not merged into `main`; live runtime, MCP, CORS, device, and security verification remain outstanding.
 - **Memory and external OAuth connectors:** previews/proposals only. Do not rely on them as working features.
 
 See the [production and competition readiness audit](docs/RELEASE_READINESS_AUDIT.md) for the complete status and release blockers.
@@ -82,6 +82,15 @@ See the [production and competition readiness audit](docs/RELEASE_READINESS_AUDI
 **Live application:** https://avenra-learn.vercel.app
 
 Use the guest path to explore the learning workspace. Avoid entering sensitive personal information. Any AI feature that is enabled may send the submitted prompt and selected context to its configured external provider; review the in-product privacy information before using it.
+
+## Platform support
+
+Avenra is currently a **web application with a PWA manifest**, not a set of native apps. You can open it in a supported browser and, where the browser offers installation, add it to your device's home screen or app launcher.
+
+- [Platform compatibility and installation instructions](docs/PLATFORM_SUPPORT.md)
+- [Open Avenra](https://avenra-learn.vercel.app)
+
+There are currently no App Store or Play Store listings and no downloadable `.ipa`, `.apk`, `.dmg`, or `.exe` packages. PWA installation does not provide offline use; learning sessions in the current build are temporary and are lost when the page is reloaded or closed.
 
 ## Technology
 
@@ -116,10 +125,9 @@ npm run typecheck
 npm test -- --ci
 npm run build
 npm run check
-npm run test:e2e:smoke
 ```
 
-To run the browser smoke checks locally, install Chromium with `npx playwright install chromium` first. The smoke script starts the built Next.js server and checks 11 routes at mobile and desktop widths. Some integrations require external provider configuration. Do not put private API keys or service-account credentials in client-side variables or commit them to the repository. See [Development](docs/DEVELOPMENT.md) and [Backend Foundation](docs/BACKEND_FOUNDATION.md).
+Some integrations require external provider configuration. Do not put private API keys or service-account credentials in client-side variables or commit them to the repository. See [Development](docs/DEVELOPMENT.md) and [Backend Foundation](docs/BACKEND_FOUNDATION.md).
 
 ## Product principles
 
@@ -167,6 +175,7 @@ The project submission requires a public repository and a 2–3 minute demo vide
 | [Connector capabilities](docs/CONNECTOR_CAPABILITIES.md) | Connector status and approval requirements |
 | [Release readiness audit](docs/RELEASE_READINESS_AUDIT.md) | Implemented vs. planned features and blockers |
 | [Competition plan](docs/hackathon/COMPETITION_PLAN.md) | Submission checklist and judging plan |
+| [Licensing](docs/LICENSING.md) | Project license, third-party dependency metadata, fonts, and distribution notes |
 | [AI usage disclosure](AI_USAGE.md) | AI tools and contributions |
 | [Decisions](DECISIONS.md) | Accepted and proposed product/architecture decisions |
 | [Tasks](TASKS.md) | Prioritised implementation backlog |
@@ -179,3 +188,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.
 ## License
 
 Avenra is licensed under the MIT License. See [LICENSE](LICENSE).
+
+
+## Optional local AI and connector previews
+
+Avenra includes optional, explicitly user-initiated Preview integrations:
+
+- [Local AI Preview](/models/local/runtime) — browser-direct Ollama and LM Studio text inference, with loopback-only endpoints and explicit model-download consent.
+- [Public GitHub connector](/connectors/github) — read-only metadata and README lookup for public repositories.
+- [Local AI implementation boundaries](docs/LOCAL_AI.md)
+- [MCP, skills and plugin boundaries](docs/MCP_SKILLS_PLUGINS.md)
+
+These previews do not replace the main Companion provider, do not create accounts or persistent storage, and do not provide a generic MCP host or third-party plugin marketplace. Real runtime/device verification remains outstanding. The Local Model Hub at `/models/local` remains the primary hub; the separate local-AI playground lives at `/models/local/runtime`.

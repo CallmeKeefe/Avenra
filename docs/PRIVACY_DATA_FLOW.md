@@ -1,6 +1,6 @@
 # Avenra — Privacy and Data Flow
 
-**Updated:** 2026-12-25. This document describes the guest-first V1 runtime after the account and memory routes were disabled. D-013 (no analytics or tracking in V1) remains accepted.
+**Updated:** 2026-12-29. This document describes the guest-first V1 runtime after the account and memory routes were disabled. D-013 (no analytics or tracking in V1) remains accepted.
 
 ## 1. V1 data inventory
 

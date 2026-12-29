@@ -199,42 +199,16 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Complete advisory PR audit for trusted client identity hardening; PR #23 merged as `4a245d2bc7c85c2f43950ed7500be11f0c8a7eda`.
 
 
-## Local AI, connectors and MCP
+## Local AI / connector Preview — post-merge verification
 
-- [x] Port the loopback-only Ollama and LM Studio adapters, local inference playground, explicit model downloads, bounded selected-text context, public read-only GitHub lookup, five first-party skills, two static first-party plugins, and restricted Hugging Face model-search MCP bridge onto current main.
-- [x] P0 — Pass CI and portfolio audit on the current-main integration branch before merge.
-- [ ] P0 — Verify Ollama and LM Studio model discovery, streaming inference, cancellation, and explicit model downloads against real installed runtimes.
-- [ ] P0 — Verify browser CORS and local-network permission behavior for loopback endpoints on supported desktop browsers and mobile.
-- [ ] P0 — Verify Hugging Face `model_search` through LM Studio 0.4.0+ with per-request consent, storage disabled, and no local file/session data in the MCP request.
-- [ ] P0 — Complete security review of local endpoint validation, file-context bounds, downloads, and provider error handling.
-- [ ] P1 — Keep generic MCP hosting proposed until SDK compatibility, per-tool consent, credential handling, revocation, and prompt-injection defenses are implemented and tested.
-- [ ] P1 — Do not add Gmail, Drive, Discord, or other OAuth connectors until app credentials, scopes, data minimization, revocation, and privacy review are approved.
-
-
-## External provider and deployment readiness
-
-- [ ] P0 — Obtain the correct Firebase Web App configuration for project `avenra-ai` and authenticated Firebase project access; do not substitute the Android App ID or place service-account credentials in browser code.
-- [ ] P0 — Implement optional Firebase Auth/Firestore only after project inspection, rules review, and explicit consent/data-retention design; guest learning must remain fully usable.
-- [ ] P0 — Obtain a project-owned Gemini API key through an eligible account, confirm the selected Live API model's current terms and pricing, and keep the key server-side. No paid billing or upgrade without explicit approval.
-- [ ] P0 — Implement and test a real Gemini Live session: short-lived session credentials, bidirectional audio, explicit media consent, visible mute/end controls, interruption/reconnect/error handling, and bounded data flow.
-- [ ] P0 — Review the 33 Vercel environment-variable entries: identify which legacy database/auth/object-storage values are still required, then remove/rotate only with owner approval and a tested rollback plan. Values were not decrypted during the inventory.
-- [ ] P0 — Retry production deployment after the Vercel deployment API rate limit resets, or have the owner deploy the linked repository using the Vercel CLI. Verify the deployed commit SHA matches main before claiming the production site is updated.
-- [ ] P0 — Complete real browser/device QA for the deployed build, including guest session completion, mobile layouts, accessibility, Companion provider success, and error states.
-
-
-## Gemini Live compliance gate
-
-- [ ] P0 — Do not integrate or enable Gemini Live in the current minor-facing Avenra product unless Google provides written authorization or an applicable contractual exception. Current Gemini API terms require API users to be 18+ and prohibit use in applications directed to or likely to be accessed by under-18s; Google Cloud Generative AI service terms contain a corresponding end-user age restriction.
-- [ ] P0 — If real-time multimodal AI remains in scope, complete a provider terms, age-eligibility, privacy/retention, regional, and pricing review before selecting an alternative. Do not assume parental consent or paid billing overrides provider terms.
-- [x] Keep the existing Live capture/preview feature accurately labelled; do not claim Gemini Live, AI transcription, or media understanding.
-
-
-- **Production deployment note (2026-12-29):** the Vercel production alias currently points to a deployment four commits behind GitHub `main`. The latest main commit passed GitHub CI, but Vercel's deployment check failed due to an account build-rate limit. The live URL is reachable but is not yet verified as the latest source. See [release readiness audit](docs/RELEASE_READINESS_AUDIT.md).
-
-- [ ] P0 — Resolve the Vercel production build-rate-limit through the normal account quota process; do not bypass limits or upgrade billing without owner approval.
-- [ ] P0 — Deploy the exact current GitHub main SHA `8e1796397da6bda1cf4e110c13ee291fadc05fcb` to production, verify the deployment commit, then repeat route and browser end-to-end smoke tests.
-- [ ] P0 — Retrieve the correct Firebase Web App config through the authorized project owner/MCP path and implement optional auth only after confirming current project configuration, rules, and guest-first acceptance tests.
-
-- [x] Add Playwright Chromium route smoke coverage for 11 app routes at 390px and 1440px (22 route/viewport checks); GitHub CI passed on PR #33 head `823e80d9f723a165a21c7323fb32e2cf0837d635`.
-- [ ] P0 — Expand browser tests from route smoke checks to full guest learning workflow, form persistence across stages, navigation, error/empty/loading states, keyboard accessibility, and real media permission interactions.
-- [ ] P0 — Complete live Ollama/LM Studio model discovery, inference, downloads, and LM Studio Hugging Face MCP execution against real runtimes; unit tests do not replace these tests.
+- [x] Reconcile the connector/local-AI implementation with the current Local Model Hub without overwriting `/models/local`.
+- [x] Keep local runtime endpoints loopback-only and require explicit model-download consent.
+- [x] Keep GitHub access read-only and public-repository-only.
+- [x] Keep Hugging Face MCP fixed to the public `model_search` tool through LM Studio; no generic MCP host.
+- [x] Add Chromium route smoke checks to CI.
+- [ ] Verify Ollama and LM Studio discovery, pull/download, cancellation, streaming inference and failure recovery against installed runtimes.
+- [ ] Verify LM Studio 0.4+ Hugging Face MCP execution and per-request consent on a real installation.
+- [ ] Verify browser local-network/CORS permission behavior and the supported browser matrix.
+- [ ] Complete keyboard, screen-reader, responsive, mobile-memory and accessibility review for the Preview routes.
+- [ ] Recheck Vercel deployment when the account's daily deployment quota is available; verify the exact deployed main SHA before calling it public or production-ready.
+- [ ] Keep all unverified external integrations labelled Preview until the corresponding tests pass.

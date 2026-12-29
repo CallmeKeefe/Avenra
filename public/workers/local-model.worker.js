@@ -1,0 +1,70 @@
+import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+env.allowLocalModels = false;
+env.allowRemoteModels = true;
+env.useBrowserCache = true;
+
+let generator = null;
+let activeModel = null;
+let activeDevice = 'wasm';
+let abortController = null;
+
+self.onmessage = async (event) => {
+  const message = event.data;
+  try {
+    if (message.type === 'load') {
+      if (activeModel === message.modelId && generator) {
+        self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
+        return;
+      }
+      self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
+      const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
+      let actualDevice = requestedDevice;
+      const options = {
+        device: requestedDevice,
+        dtype: requestedDevice === 'webgpu' ? 'fp16' : 'q4',
+        progress_callback: (progress) => {
+          const percent = typeof progress.progress === 'number' ? progress.progress : undefined;
+          self.postMessage({ type: 'progress', progress: percent, message: progress.file ? `${progress.file}${percent === undefined ? '' : ` · ${Math.round(percent)}%`}` : progress.status || 'Downloading model files…' });
+        },
+      };
+      try {
+        generator = await pipeline('text-generation', message.modelId, options);
+      } catch (error) {
+        if (requestedDevice !== 'webgpu') throw error;
+        self.postMessage({ type: 'status', message: 'WebGPU load failed; retrying with CPU/WASM…' });
+        actualDevice = 'wasm';
+        generator = await pipeline('text-generation', message.modelId, {
+          device: 'wasm',
+          dtype: 'q4',
+          progress_callback: options.progress_callback,
+        });
+      }
+      activeModel = message.modelId;
+      activeDevice = actualDevice;
+      self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
+      return;
+    }
+    if (message.type === 'generate') {
+      if (!generator) throw new Error('Download and install a browser model first.');
+      abortController = new AbortController();
+      self.postMessage({ type: 'status', message: 'Running inference on this device…' });
+      const result = await generator(message.prompt, {
+        max_new_tokens: 256,
+        do_sample: false,
+        abort_signal: abortController.signal,
+      });
+      const first = Array.isArray(result) ? result[0] : result;
+      self.postMessage({ type: 'result', text: first?.generated_text || '' });
+      abortController = null;
+      return;
+    }
+    if (message.type === 'cancel') {
+      abortController?.abort();
+    }
+  } catch (error) {
+    self.postMessage({ type: 'error', message: error instanceof Error ? error.message : String(error) });
+  }
+};
+
+self.postMessage({ type: 'status', message: 'Browser model worker ready.' });

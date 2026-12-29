@@ -245,42 +245,11 @@ After each meaningful work session, record what changed, the commit, tests actua
 - Code and automated tests are in PR #32. Browser/device usability and Indonesian human review remain outstanding; implementation is not evidence of actual student transfer or measured learning outcomes.
 
 
-## Local AI, connectors and restricted MCP integration — current-main port
+## Local AI, connector and MCP integration — reconciled into main (2026-12-29)
 
-- Ported the draft PR #30 code and documentation onto a branch created from current main after PR #32. The integration includes loopback-only Ollama/LM Studio discovery and inference, explicit downloads, bounded user-selected text context, read-only public GitHub lookup, five first-party learning skills, two static first-party plugin bundles, and the restricted Hugging Face `model_search` MCP bridge through LM Studio.
-- The branch is not merged. CI and Portfolio PR Audit passed on head `10c5bb19fe8ae2a82873bd4ba52f5f0b41806852`; real runtime and device/security verification remain pending.
-- No generic MCP host, arbitrary MCP server URL/tool execution, OAuth, private GitHub access, third-party plugin loader, cloud fallback, or persistent file/session storage is included.
-- Real Ollama/LM Studio runtime, download, browser CORS/local-network permissions, LM Studio 0.4+ Hugging Face MCP execution, and device QA have not been tested here. Do not claim end-to-end integration until those tests pass.
-
-
-## External provider and deployment blockers — 2026-12-29
-
-- Main includes PR #31 and PR #32; current main SHA is `8e1796397da6bda1cf4e110c13ee291fadc05fcb`. Main CI passed after the PR #32 merge.
-- The Vercel production deployment is still `dpl_2sBYtKuC8PvUDcu6UxtRU44BZHP6`, READY but deployed from older commit `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`. It does not contain PR #31/#32.
-- Creating a deployment for the current main SHA was rejected by Vercel with HTTP 402 because the deployment API limit exceeded 100 deployments/day; the response said retry after 24 hours. No billing setting was changed. No existing Vercel CLI sandbox session was available for a CLI deployment fallback.
-- A Vercel environment inventory was read with decryption disabled: 33 environment-variable entries; no `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or Firebase configuration keys were present. Legacy database, auth, and object-storage environment entries remain configured. Repository search found no direct code references to those legacy variable names; do not delete or rotate them until linked integrations and ownership are reviewed.
-- No Firebase administration/MCP connector is available in this session, and the registered Firebase Web App configuration was not supplied. The previously shared Android App ID is not a Web App ID and must not be reused.
-- Gemini Live has not been implemented or tested. No server-side Gemini API key is configured. Do not enable a paid tier or add billing without explicit owner approval.
-
-
-## Gemini Live policy review — 2026-12-29
-
-- Reviewed Google's current Gemini API Additional Terms and Google Cloud Service Specific Terms. Both contain under-18 restrictions relevant to Avenra's intended middle/high-school audience.
-- Gemini Live is therefore not a permissible implementation target for the current product absent explicit written authorization or an applicable contractual exception from Google. No Gemini API credential or live endpoint was configured in Vercel's environment inventory.
-- Keep Live as browser capture/preview only. Any alternative provider requires its own terms, age, privacy, retention, and cost review before implementation.
-
-
-## Production deployment drift — 2026-12-29
-
-- GitHub `main`: `8e1796397da6bda1cf4e110c13ee291fadc05fcb` (PR #31 and #32 merged).
-- Latest Vercel production deployment: `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`, four commits behind main.
-- GitHub CI passed on main. Vercel deployment status failed due to `build-rate-limit`; no plan upgrade or quota bypass was attempted.
-- Environment names were checked with values kept encrypted. No Gemini or Firebase config variables are present. Current auth API route still returns 410; Better Auth/Neon env inventory is not evidence of active auth or Firebase.
-- Release remains blocked until Vercel can deploy the exact main SHA and production smoke tests are repeated against that deployment.
-
-
-## Browser smoke testing — 2026-12-29
-
-- Added `scripts/e2e-smoke.mjs` using Playwright Chromium, wired into GitHub CI after the production build.
-- CI passed lint, typecheck, Jest, production build, Chromium installation, and 22 route/viewport smoke checks (11 routes at 390px and 1440px) on PR #33 head `823e80d9f723a165a21c7323fb32e2cf0837d635`.
-- Smoke checks cover HTTP 200, non-empty page content, no horizontal overflow, and no uncaught page errors. They do not prove full interactions, accessibility, real media permissions, or external runtime/MCP integrations.
+- PR #38 is merged at `9171b8f8123b36187c64fe2dd3ea25925303ec20`; live model discovery and Ollama stream-integrity checks are integrated.
+- PR #33's unique connector/local-AI work is being reconciled onto the post-#38 main baseline. The Local Model Hub route remains `/models/local`; the separate Ollama/LM Studio playground is moved to `/models/local/runtime`.
+- Added loopback-only local runtime adapters, explicit model-download confirmation, bounded user-selected text context, read-only public GitHub metadata/README lookup, first-party learning skills and static plugin manifests, and the fixed Hugging Face `model_search` MCP bridge delegated to LM Studio.
+- These integrations remain Preview. Real local-runtime, browser CORS/local-network permission, model download, LM Studio MCP, mobile/device, and accessibility checks have not been completed.
+- No generic MCP host, arbitrary server/tool execution, OAuth, private GitHub access, database, authentication, analytics, cloud fallback, or paid infrastructure was introduced.
+- CI now includes Chromium route smoke checks in addition to the npm audit, lint, typecheck, Jest, and production build gates.

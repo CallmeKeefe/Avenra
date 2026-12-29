@@ -1,17 +1,11 @@
-## 2026-12-29 — Responsive browser smoke coverage
+## 2026-12-29 — Local AI, public GitHub connector and restricted MCP Preview
 
-- Added a Playwright Chromium smoke script for 11 application routes at mobile (390px) and desktop (1440px) widths.
-- Added the smoke test to GitHub Actions after the Next.js production build.
-- CI passed on PR #33 head `823e80d9f723a165a21c7323fb32e2cf0837d635`: ESLint, TypeScript, Jest, production build, Chromium install, and all 22 route/viewport smoke checks.
-- These are route/render smoke checks only; full workflow, accessibility, media permissions, and external runtime integrations remain outstanding.
-
-## 2026-12-29 — Connector and local-AI foundation (integration branch; runtime verification pending)
-
-- Ported loopback-only Ollama and LM Studio adapters for installed-model discovery, streaming text inference, and explicit user-approved model downloads.
-- Added a local inference playground and explicit user-selected Markdown/plain-text context; selected text is sent only to the chosen local runtime when the learner starts inference.
-- Added read-only public GitHub metadata and README lookup, five first-party learning skills, two static first-party plugin bundles, and a restricted Hugging Face model-search MCP bridge delegated to LM Studio.
-- Added connector, local AI, MCP, skills, plugin documentation and automated tests. The current-main integration passed CI and Portfolio PR Audit on head `10c5bb19fe8ae2a82873bd4ba52f5f0b41806852`.
-- Real Ollama/LM Studio runtime, browser CORS/local-network permissions, model download, LM Studio 0.4+ MCP execution, device behavior, and security review remain unverified. This is not a generic MCP host, OAuth connector suite, private GitHub integration, or third-party plugin marketplace.
+- Added loopback-only Ollama and LM Studio discovery, user-approved model downloads, and streaming text inference in a separate Local AI Preview route.
+- Added a read-only public GitHub repository metadata and README connector.
+- Added five first-party learning skills, two statically registered plugin bundles, and a restricted Hugging Face `model_search` MCP bridge delegated to LM Studio.
+- Added Playwright Chromium route smoke coverage at mobile and desktop widths.
+- Preserved the existing Local Model Hub at `/models/local`; the separate playground is available at `/models/local/runtime`.
+- Real external-runtime and device verification remains outstanding; all such integrations are labelled Preview.
 
 ## 2026-12-29 — Dare to Start action-first Companion guidance
 

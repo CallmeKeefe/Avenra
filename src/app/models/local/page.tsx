@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import LocalAiView from '@/components/local-ai/LocalAiView'
+import LocalModelHub from '@/components/models/LocalModelHub'
 
 export const metadata: Metadata = {
-  title: 'Local AI',
-  description:
-    'Connect Avenra to an explicitly configured Ollama or LM Studio runtime on your own device.',
+  title: 'Local Model Hub',
+  description: 'Download and run local AI models through Ollama and Hugging Face browser inference.',
 }
 
-export default function LocalAiPage() {
-  return <LocalAiView />
+export default function LocalModelsPage() {
+  return <LocalModelHub />
 }

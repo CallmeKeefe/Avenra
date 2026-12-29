@@ -23,7 +23,7 @@ export const AVENRA_PLUGINS: readonly AvenraPluginManifest[] = [
     version: '1.0.0',
     name: 'Local Learning Lab',
     description: 'Run selected first-party learning skills against a model on the learner’s device.',
-    route: '/models/local',
+    route: '/models/local/runtime',
     source: 'avenra',
     status: 'enabled',
     connectorIds: ['ollama-local', 'lm-studio-local', 'local-text-file', 'huggingface-mcp'],

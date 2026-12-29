@@ -54,7 +54,7 @@ export default function ConnectorsPrototypeView() {
                 {copy.localAiLead}
               </p>
             </div>
-            <Link href="/models/local" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
+            <Link href="/models/local/runtime" className={buttonStyles({ variant: 'secondary', size: 'sm' })}>
               {copy.localAiAction}
               <PlugZap className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
@@ -171,7 +171,7 @@ export default function ConnectorsPrototypeView() {
                               </p>
                               <div className="flex flex-wrap items-center gap-3">
                                 <Link
-                                  href={connector.id === 'github-public' ? '/connectors/github' : '/models/local'}
+                                  href={connector.id === 'github-public' ? '/connectors/github' : '/models/local/runtime'}
                                   className={buttonStyles({ variant: 'secondary', size: 'sm' })}
                                 >
                                   {copy.openAvailable}

@@ -407,14 +407,19 @@ describe('provider error classification', () => {
     expect(classifyProviderError(null)).toBe('provider_unavailable')
   })
 
-  it('truncates structured error details for logs', () => {
+  it('redacts provider error messages from logs', () => {
+    const privatePrompt = 'learner prompt that must never appear in logs'
     const detail = describeProviderError(
-      Object.assign(new Error('x'.repeat(500)), { name: 'GatewayInternalServerError', statusCode: 403 })
+      Object.assign(new Error(privatePrompt), { name: 'GatewayInternalServerError', statusCode: 403 })
     )
     expect(detail.name).toBe('GatewayInternalServerError')
     expect(detail.status).toBe(403)
-    expect(detail.message.length).toBeLessThanOrEqual(300)
-    expect(describeProviderError('plain').name).toBe('UnknownError')
+    expect(detail.message).toBe('Provider error details redacted.')
+    expect(JSON.stringify(detail)).not.toContain(privatePrompt)
+    expect(describeProviderError('plain')).toEqual({
+      name: 'UnknownError',
+      message: 'Provider error details redacted.',
+    })
   })
 })
 
@@ -515,11 +520,15 @@ describe('POST /api/companion', () => {
     mockStreamScenario = { chunks: ['Think ', 'it ', 'through.'] }
   })
 
-  function post(handler: ReturnType<typeof createCompanionPost>, body: unknown) {
+  function post(
+    handler: ReturnType<typeof createCompanionPost>,
+    body: unknown,
+    extraHeaders: Record<string, string> = {}
+  ) {
     return handler(
       new Request('http://localhost/api/companion', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', ...extraHeaders },
         body: JSON.stringify(body),
       })
     )
@@ -531,6 +540,30 @@ describe('POST /api/companion', () => {
       onProviderError,
     })
   }
+
+  it('rejects cross-origin requests before consuming the rate limit or calling the provider', async () => {
+    const handler = createCompanionPost({
+      limiter: createRateLimiter({ limit: 1, windowMs: 60_000 }),
+      onProviderError: jest.fn(),
+    })
+
+    const blocked = await post(handler, chat(), { origin: 'https://attacker.example' })
+    expect(blocked.status).toBe(403)
+    expect(await blocked.json()).toEqual({ error: 'invalid_request' })
+    expect(mockStreamTextCalls).toHaveLength(0)
+
+    const sameOrigin = await post(handler, chat(), { origin: 'http://localhost' })
+    expect(sameOrigin.status).toBe(200)
+    await sameOrigin.text()
+    expect(mockStreamTextCalls).toHaveLength(1)
+  })
+
+  it('rejects cross-site Fetch Metadata even when Origin is absent', async () => {
+    const response = await post(freshHandler(), chat(), { 'sec-fetch-site': 'cross-site' })
+    expect(response.status).toBe(403)
+    expect(await response.json()).toEqual({ error: 'invalid_request' })
+    expect(mockStreamTextCalls).toHaveLength(0)
+  })
 
   it('returns Retry-After when the Companion rate limit is exhausted', async () => {
     const handler = createCompanionPost({

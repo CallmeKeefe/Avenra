@@ -163,3 +163,11 @@ Sources checked on 2026-12-29:
 - Google Cloud Service Specific Terms: https://cloud.google.com/terms/service-terms (Generative AI Services, Age Restrictions)
 
 This is a product compliance gate, not legal advice. Obtain qualified legal/privacy review for public student deployment.
+
+
+## Production deployment and environment verification — 2026-12-29
+
+- GitHub `main` is `8e1796397da6bda1cf4e110c13ee291fadc05fcb` after PR #31 and PR #32. Vercel's latest production deployment is READY but was built from `2790628c759f4ec69d9f33ad03f9a9f46a6dcb41`, which is four commits behind current GitHub `main`.
+- GitHub commit status for current `main` shows the GitHub CI run passed, but Vercel deployment checks failed with a `build-rate-limit` account/plan limit. Do not bypass this limit or upgrade the plan without owner approval. The live hostname returns HTTP 200, but it serves the older deployment; therefore it is not verified as the latest main build.
+- Vercel environment-variable names were inventoried with decryption disabled. No `GEMINI_API_KEY`, Firebase client configuration, or Firebase service configuration keys were present. No secret values were decrypted or copied. The repository's current `/api/auth/[...all]` route deliberately returns HTTP 410, so the existing auth/database environment inventory does not mean Firebase or account auth is operational.
+- Do not claim the production site includes PR #31/#32 changes until the exact current-main SHA is deployed and checked. Resolve the Vercel build-rate limit through the account owner/provider's normal quota process; no paid plan upgrade is authorized by this work.

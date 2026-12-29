@@ -20,9 +20,9 @@ The browser worker uses Transformers.js 3.8.1 and ONNX model repositories. It do
 
 Initial catalogue:
 - `onnx-community/Qwen2.5-0.5B-Instruct`
-- `onnx-community/SmolLM2-360M-Instruct`
+- `HuggingFaceTB/SmolLM2-360M-Instruct`
 
-The catalogue size figures are rough estimates, not verified artifact sizes. Before public release, verify each repository's current model card, supported task, exact revision, license, file sizes, and hashes. The runtime attempts WebGPU with fp16 and falls back to WASM CPU with q4. WebGPU support varies by browser, operating system, GPU, and driver. The UI does not guarantee that the device has enough free memory.
+The approximate catalogue sizes are based on the upstream Q4 ONNX artifacts and can vary by selected backend and tokenizer/config files. Re-check upstream file sizes before release. Before public release, verify each repository's current model card, supported task, exact revision, license, file sizes, and hashes. The runtime attempts WebGPU with fp16 and falls back to WASM CPU with q4. WebGPU support varies by browser, operating system, GPU, and driver. The UI does not guarantee that the device has enough free memory.
 
 ## Storage and privacy
 

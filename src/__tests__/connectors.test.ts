@@ -33,8 +33,8 @@ describe('connector capability registry', () => {
       expect(getConnector(id)?.status).toBe('available')
     }
     expect(getConnector('github-public')?.capabilities).toEqual(['read'])
-    expect(getConnector('ollama-local')?.capabilities).toContain('inference')
-    expect(getConnector('lm-studio-local')?.capabilities).toContain('inference')
+    expect(getConnector('ollama-local')?.capabilities).toEqual(expect.arrayContaining(['inference', 'download']))
+    expect(getConnector('lm-studio-local')?.capabilities).toEqual(expect.arrayContaining(['inference', 'download']))
     expect(getConnector('local-text-file')?.method).toBe('file-import')
   })
 

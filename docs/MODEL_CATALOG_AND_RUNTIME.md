@@ -4,7 +4,7 @@
 
 Avenra's Model Explorer reads three live sources:
 
-1. **Hugging Face Hub** — public model metadata from the Hub models API. Results are paginated in the UI. The displayed Safetensors total is upstream metadata, not a promise of the exact download size for a selected quantization or file set.
+1. **Hugging Face Hub** — public model metadata from the Hub models API, fetched through a Vercel route with a short shared cache. Results use the Hub's opaque Link-header cursor; Avenra does not invent page numbers or decode cursor contents. The displayed Safetensors total is upstream metadata, not a promise of the exact download size for a selected quantization or file set.
 2. **Ollama Library** — public model-family search results from https://ollama.com/search. Ollama does not document this page as a JSON API. Avenra parses its server-rendered search cards, caches the result briefly, and fails closed if the page structure changes. The page currently returns 20 results per search request; narrow the query or use the official search page to continue exploring. This is not a complete export of every model tag.
 3. **Ollama Cloud API catalogue** — public model metadata from GET https://ollama.com/v1/models, filtered to entries the API marks visible and supported. This is a cloud API catalogue, not the complete Ollama Library and not proof that a model can be pulled locally.
 

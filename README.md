@@ -126,6 +126,39 @@ Check the official event pages for the latest requirements:
 - https://cosmohacks.com/judging.html
 - https://cosmohacks.devpost.com/
 
+## Deployment
+
+**Live Demo:** [https://avenra-learn.vercel.app](https://avenra-learn.vercel.app)
+
+A production deployment is available at the link above. The application is configured for:
+- Email/password authentication
+- Google OAuth sign-in
+- GitHub OAuth sign-in
+
+### Firebase Authentication Setup
+
+To configure authentication locally:
+
+1. **Sign in method** → Enable in Firebase Console:
+   - Email/Password
+   - Google
+   - GitHub
+
+2. **GitHub OAuth** → Create OAuth App at https://github.com/settings/developers:
+   - Homepage URL: `https://avenra-learn.vercel.app`
+   - Authorization callback: `https://avenra-ai.firebaseapp.com/__/auth/handler`
+
+3. **Environment variables** → Set in Vercel → Project Settings → Environment Variables:
+   ```
+   NEXT_PUBLIC_FIREBASE_API_KEY
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=avenra-ai.firebaseapp.com
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=avenra-ai
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=avenra-ai.firebasestorage.app
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=649021011720
+   NEXT_PUBLIC_FIREBASE_APP_ID
+   NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+   ```
+
 ## License
 
 Avenra is licensed under the MIT License. See [LICENSE](LICENSE).

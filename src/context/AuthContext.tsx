@@ -17,7 +17,7 @@ import {
   createUserWithEmailAndPassword,
   type User,
 } from 'firebase/auth'
-import { getFirebaseAuth, googleProvider, initializeFirebase } from '../lib/firebase'
+import { getFirebaseAuth, googleProvider, githubProvider, initializeFirebase } from '../lib/firebase'
 
 export interface AuthContextValue {
   user: User | null
@@ -25,6 +25,7 @@ export interface AuthContextValue {
   signInWithEmail: (email: string, password: string) => Promise<void>
   signUpWithEmail: (email: string, password: string) => Promise<void>
   signInWithGoogle: () => Promise<void>
+  signInWithGitHub: () => Promise<void>
   signOut: () => Promise<void>
 }
 
@@ -67,6 +68,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await signInWithPopup(auth, googleProvider)
   }, [])
 
+  const signInWithGitHub = useCallback(async () => {
+    const auth = getFirebaseAuth()
+    if (!auth) throw new Error('Firebase auth not initialized')
+    await signInWithPopup(auth, githubProvider)
+  }, [])
+
   const signOut = useCallback(async () => {
     const auth = getFirebaseAuth()
     if (!auth) return
@@ -74,8 +81,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo<AuthContextValue>(
-    () => ({ user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, signOut }),
-    [user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, signOut]
+    () => ({ user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, signInWithGitHub, signOut }),
+    [user, loading, signInWithEmail, signUpWithEmail, signInWithGoogle, signInWithGitHub, signOut]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

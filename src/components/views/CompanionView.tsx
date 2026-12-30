@@ -45,6 +45,7 @@ import {
   DEFAULT_BROWSER_MODEL_ID,
   getBrowserModelLabel,
 } from '@/lib/browser-model-catalog'
+import { buildLocalCompanionPrompt } from '@/lib/local-companion'
 import {
   COMPANION_MAX_MESSAGE_CHARS,
   buildCompanionContext,
@@ -287,19 +288,13 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
         return
       }
 
-      const transcript = history.slice(-8).map((turn) =>
-        `${turn.role === 'user' ? 'Learner' : 'Avenra'}: ${turn.text}`
-      ).join('\n')
-      const prompt = [
-        'Continue this learning conversation. Respond in the learner’s language. Coach independent thinking rather than replacing it. Ask at most one useful question. Distinguish evidence from assumptions, never invent sources or claim to have browsed, and suggest one small ethical next step when appropriate.',
-        context ? `Current Avenra seven-stage inquiry context (learner-provided): ${JSON.stringify(context).slice(0, 3500)}` : '',
-        `Learner preferences: ${JSON.stringify(preferences).slice(0, 1200)}`,
-        mode ? `Requested coaching mode: ${mode}` : '',
-        `Selected local model: ${replyModelId}` ,
-        'Conversation:',
-        transcript,
-        'Avenra:',
-      ].filter(Boolean).join('\n\n').slice(-9000)
+      const prompt = buildLocalCompanionPrompt({
+        history,
+        context,
+        preferences,
+        mode,
+        modelId: replyModelId,
+      })
 
       activeWorkerRequestRef.current = { threadId, assistantId }
       worker.postMessage({ type: 'generate', prompt, maxNewTokens: 96 })
@@ -421,7 +416,7 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
       const history = toChatHistory(before)
       if (history[history.length - 1]?.role !== 'user') return
 
-      const replyModelId = failed.modelId ?? modelId
+      const replyModelId = modelId
       if (!localModelLoaded) { setModelOpen(true); return }
       const replacement: CompanionMessage = {
         id: newId(),

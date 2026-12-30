@@ -138,7 +138,7 @@ export function ModelDetail({ model, memoryGb }: ModelDetailProps) {
         </h3>
         <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{t('models.plannedBody')}</p>
         <Link href="/models/local" className="mt-3 inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-ink-foreground hover:opacity-90">
-          Open Local Model Hub
+          {t('models.openLocalHub')}
         </Link>
       </div>
 

@@ -1,0 +1,36 @@
+# Text normalization
+* text=auto eol=lf
+
+# Force specific line endings for certain files
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg binary
+*.ico binary
+*.webp binary
+
+# Large files (use Git LFS if needed)
+*.zip binary
+*.tar.gz binary
+
+# Editor files
+*.swp binary
+*.swo binary
+*~ binary
+
+# Environment files (never commit)
+.env text eol=lf
+.env.* text eol=lf
+!.env.example

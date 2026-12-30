@@ -1,0 +1,25 @@
+# Normalize line endings for cross-platform compatibility
+# https://git-scm.com/docs/git-attributes
+
+# Always normalize to LF for text files
+* text=lf
+
+# Specify merge strategies for certain files
+*.lock merge=union
+
+# Binary files should not be modified
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar.gz binary
+
+# Editor/IDE files
+*.swp binary
+*.swo binary
+*~ binary
+.DS_Store text=lf
+Thumbs.db text=lcrlf

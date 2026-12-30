@@ -1,7 +1,14 @@
-import { createCompanionPost } from '@/lib/companion-route'
-
-export const maxDuration = 30
-
-// V1 is guest-first. Companion accepts only the current request context and
-// explicit preferences; it has no account or persistent-memory dependency.
-export const POST = createCompanionPost()
+// V1 competition boundary: the main Companion uses browser-local Hugging Face
+// inference. Hosted AI providers are reserved for a separately reviewed V2.
+export async function POST() {
+  return Response.json(
+    { error: 'disabled_for_v1', message: 'Hosted Companion inference is not enabled in V1.' },
+    {
+      status: 410,
+      headers: {
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    }
+  )
+}

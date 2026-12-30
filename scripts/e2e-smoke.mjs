@@ -150,6 +150,62 @@ async function main() {
     await localModelPage.close()
   }
 
+  // Verify that the main Companion uses the local browser worker and never calls the hosted companion API.
+  const localCompanionPage = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  let hostedCompanionRequest = false
+  try {
+    await localCompanionPage.route('**/api/companion', (route) => {
+      hostedCompanionRequest = true
+      return route.abort()
+    })
+    await localCompanionPage.route('**/workers/local-model.worker.js', (route) => route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `
+        self.postMessage({ type: 'status', message: 'Browser model worker ready.' });
+        self.onmessage = (event) => {
+          if (event.data.type === 'load') {
+            self.postMessage({ type: 'loaded', modelId: event.data.modelId, device: event.data.device });
+          }
+          if (event.data.type === 'generate') {
+            self.postMessage({ type: 'token', text: 'Try one small evidence check before deciding.' });
+            self.postMessage({ type: 'result', text: 'Try one small evidence check before deciding.' });
+          }
+          if (event.data.type === 'cancel') {
+            self.postMessage({ type: 'error', message: 'Inference was cancelled.' });
+          }
+        };
+      `,
+    }))
+    const response = await localCompanionPage.goto(new URL('/companion', baseUrl).toString(), {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    })
+    assert.equal(response?.status(), 200, 'local Companion: page should load')
+    const firstRun = localCompanionPage.getByRole('button', { name: 'Start learning' })
+    await firstRun.waitFor({ state: 'visible', timeout: 2_000 }).catch(() => undefined)
+    if (await firstRun.isVisible().catch(() => false)) await firstRun.click()
+    await localCompanionPage.getByRole('button', { name: /Qwen 2\.5/ }).click()
+    await localCompanionPage.getByRole('heading', { name: 'Choose your on-device learning model' }).waitFor({ state: 'visible' })
+    await localCompanionPage.getByRole('button', { name: 'Load selected model' }).click()
+    await localCompanionPage.getByText(/Ready on (this device|wasm|webgpu)/i).waitFor({ state: 'visible' })
+    const modelDialog = localCompanionPage.getByRole('dialog')
+    await modelDialog.getByRole('button', { name: 'Close' }).click()
+    await localCompanionPage.getByRole('heading', { name: 'Choose your on-device learning model' }).waitFor({ state: 'hidden' })
+    await localCompanionPage.locator('#companion-composer').fill('Help me test a claim using evidence.')
+    await localCompanionPage.getByRole('button', { name: 'Send message' }).click()
+    await localCompanionPage.getByText(/Try one small evidence check/).waitFor({ state: 'visible' })
+    assert.equal(hostedCompanionRequest, false, 'local Companion must not call the hosted companion API')
+    const companionText = await localCompanionPage.locator('body').innerText()
+    assert.doesNotMatch(companionText, /Vercel AI Gateway/)
+    process.stdout.write('PASS main Companion loads and streams through the local browser model worker\\n')
+  } catch (error) {
+    failures.push(`local Companion integration: ${String(error)}`)
+    process.stderr.write(`FAIL local Companion integration: ${String(error)}\\n`)
+  } finally {
+    await localCompanionPage.close()
+  }
+
   // Verify that the Local AI page exposes a clear setup sequence and honest status explanation.
   const localAiGuidePage = await browser.newPage({ viewport: { width: 390, height: 844 } })
   try {
@@ -185,6 +241,15 @@ async function main() {
     await persistencePage.waitForURL((url) => url.pathname.startsWith('/workspace/') && url.pathname !== '/workspace/new', { timeout: 15_000 })
     await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
     await persistencePage.getByText(topic, { exact: false }).first().waitFor({ state: 'visible', timeout: 15_000 })
+
+    // Walk all seven stages by URL state, reloading between each stage to exercise session recovery.
+    for (const stage of ['encounter', 'think', 'attempt', 'investigate', 'challenge', 'verify', 'reflect']) {
+      await persistencePage.evaluate((nextStage) => { window.location.hash = nextStage }, stage)
+      await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+      await persistencePage.locator(`#stage-title-${stage}`).waitFor({ state: 'visible', timeout: 15_000 })
+      await delay(150)
+    }
+    process.stdout.write('PASS seven-stage journey restores the selected stage after reload\\n')
 
     const savedCount = await persistencePage.evaluate(() => new Promise((resolve, reject) => {
       const request = indexedDB.open('avenra-local-data', 1)

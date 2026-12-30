@@ -20,11 +20,23 @@ The browser worker uses Transformers.js 3.8.1, loaded as an ES module from jsDel
 
 The production Content Security Policy must allow the Transformers.js module origin (`cdn.jsdelivr.net`) in `script-src`, and Hugging Face model/config/tokenizer delivery hosts in `connect-src`. The current allowlist includes `huggingface.co`, its subdomains, `hf.co`, its subdomains, and the Xet model-file delivery subdomains. This is a network permission only: it does not proxy model files through Avenra or guarantee that every upstream repository is CORS-compatible.
 
-Initial catalogue:
-- `onnx-community/Qwen2.5-0.5B-Instruct`
-- `HuggingFaceTB/SmolLM2-360M-Instruct`
+Curated catalogue (not an unrestricted Hugging Face browser):
+- `onnx-community/Qwen2.5-0.5B-Instruct` — recommended balanced multilingual starting point.
+- `onnx-community/SmolLM2-135M-Instruct-ONNX-GQA` — ultra-light quick tests; weaker reasoning and language coverage.
+- `HuggingFaceTB/SmolLM2-360M-Instruct` — small English-first model; Q4 is about 388 MB on CPU and Q4F16 about 273 MB on WebGPU.
+- `onnx-community/Qwen2.5-Coder-0.5B-Instruct` — coding-practice specialist; Q4 about 862 MB on CPU and Q4F16 about 555 MB on WebGPU.
+- `onnx-community/Qwen2.5-1.5B-Instruct` — higher-capacity general option; heavier memory and download cost.
 
-The approximate catalogue sizes are based on the upstream Q4 ONNX artifacts and can vary by selected backend and tokenizer/config files. Re-check upstream file sizes before release. Before public release, verify each repository's current model card, supported task, exact revision, license, file sizes, and hashes. The runtime attempts WebGPU with fp16 and falls back to WASM CPU with q4. WebGPU support varies by browser, operating system, GPU, and driver. The UI does not guarantee that the device has enough free memory.
+The model picker supports search plus filters for fast/lightweight, balanced learning, stronger reasoning, coding practice, and approximate download-size bands. These labels are guidance, not benchmark claims. The SmolLM2 card describes the 360M family as primarily English, so Avenra's multilingual Qwen model remains the default recommendation for Indonesian-first use.
+
+The approximate catalogue sizes are based on the upstream Q4 ONNX artifacts and can vary by selected backend and tokenizer/config files. Re-check upstream file sizes before release. Before public release, verify each repository's current model card, supported task, exact revision, license, file sizes, and hashes. The runtime attempts WebGPU with q4f16 and falls back to WASM CPU with q4. WebGPU support varies by browser, operating system, GPU, and driver. The UI does not guarantee that the device has enough free memory.
+
+## Generation responsiveness
+
+- Text generation streams decoded output to the page as it is produced, so learners can see the first words before the full response completes.
+- The default generation budget is 64 new tokens. The learner can choose 48, 64, 96, or 160 tokens; longer answers necessarily take longer.
+- The UI reports first-visible-text latency and total generation time when the worker completes. Streaming improves perceived responsiveness; it does not increase the model's underlying token throughput.
+- WebGPU uses the `q4f16` quantized path when selected; CPU/WASM uses `q4`. Hardware and model support vary, and WebGPU failures fall back to WASM.
 
 ## Storage and privacy
 
@@ -32,7 +44,7 @@ The approximate catalogue sizes are based on the upstream Q4 ONNX artifacts and 
 - Inference requests are sent to the selected local runtime, not to an Avenra model proxy.
 - Browser cache may be evicted by browser storage policies. Clearing site data removes cached browser models.
 - Ollama manages its own model storage and removal; this UI currently lists and downloads models but does not yet expose an uninstall action.
-- The browser runtime currently does not provide a complete model-size preflight, robust download resume, checksum verification, or persistent per-model installation inventory.
+- The browser runtime currently does not provide a complete model-size preflight, robust download resume, checksum verification, or a verified inventory of cached weight files. IndexedDB records successful loads, but a record cannot prove that the browser cache still contains every model file. The curated list is deliberately limited to repositories with a Transformers.js text-generation path. Arbitrary Hugging Face repositories, Safetensors, GGUF, vision-language, embedding, and speech models are not automatically interchangeable. The current V1 Local Model Hub catalogue is text-generation only.
 - Do not enter sensitive content on shared devices. Other software on the user's device may have access to local model files or prompts.
 
 ## Important compatibility boundary

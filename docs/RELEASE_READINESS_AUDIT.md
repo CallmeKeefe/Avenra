@@ -1,9 +1,11 @@
 # Avenra — Production and Competition Readiness Audit
 
-**Audit date:** 2026-12-29 (WIB)  
+> **Current status:** this document preserves an earlier capability audit. The authoritative 2026-12-30 status, current production deployment, and remaining release gates are in [docs/CURRENT_STATUS.md](CURRENT_STATUS.md). The historical capability table below must not be treated as the current mainline snapshot.
+
+**Audit date:** 2026-12-30 (WIB)  
 **Repository:** https://github.com/CallmeKeefe/Avenra  
 **Production URL:** https://avenra-learn.vercel.app  
-**Audited baseline:** `main` at `e5b2e3b779438cbb240dc493c5148f04b8701572` (2026-12-30 WIB)  
+**Historical audited baseline:** `main` at `e5b2e3b779438cbb240dc493c5148f04b8701572` (superseded)  
 **Purpose:** identify what is actually implemented, what is only a preview/proposal, and what remains a release blocker for Cosmo Hacks 2026.
 
 ## Executive finding

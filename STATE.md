@@ -1,6 +1,9 @@
 # Project State
 
-## Current status
+> **Authoritative current snapshot:** [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) — main `806fa81b6fc555b4b0ae8d1b54865769d682fb30`, PR #51 merged, matching Vercel production deployment READY. The dated entries below are historical progress records; consult the current snapshot before relying on a status claim.
+
+
+## Historical project baseline — 2026-12-24
 
 The Field Journal redesign and learning-area expansion are now integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11), squash commit `2b8eff029db91f178cde00cea7f09381eee55388` (2026-12-24). PR #8 is closed as superseded; its original branch is preserved. The app includes the seven-stage learning surfaces, Companion, Live capture, Model Library, Knowledge Library, Settings, Privacy and Terms. Learning sessions persist in browser IndexedDB on the current device; Companion threads remain tab-memory-only, and explicit preferences live in browser localStorage.
 

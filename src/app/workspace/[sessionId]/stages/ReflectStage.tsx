@@ -48,51 +48,21 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
     onComplete()
   }
 
+  const handleKeyInsightsChange = (val: string[]) => {
+    setComparison(prev => ({ ...prev, keyInsights: val }))
+    onUpdate?.({ keyInsights: val })
+  }
+
+  const handleTransferChange = (val: string[]) => {
+    setComparison(prev => ({ ...prev, transferOpportunities: val }))
+    onUpdate?.({ transferOpportunities: val })
+  }
+
   return (
     <section className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold mb-4">{t('reflect.title')}</h2>
         <p className="text-secondary mb-4">{t('reflect.description')}</p>
-      </div>
-
-      <div className="space-y-4">
-        {/* Key Insights */}
-        <div>
-          <label htmlFor="keyInsights" className="block text-sm font-medium mb-1.5">
-            {t('reflect.keyInsights')}
-          </label>
-          <textarea
-            id="keyInsights"
-            value={comparison.keyInsights || ''}
-            onChange={(e) => {
-              const val = e.target.value.split('\n').filter(i => i.trim())
-              setComparison(prev => ({ ...prev, keyInsights: val }))
-              onUpdate?.({ keyInsights: val })
-            }}
-            placeholder={t('reflect.keyInsightsPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={4}
-          />
-        </div>
-
-        {/* Transfer Opportunities */}
-        <div>
-          <label htmlFor="transferOpportunities" className="block text-sm font-medium mb-1.5">
-            {t('reflect.transferOpportunities')}
-          </label>
-          <textarea
-            id="transferOpportunities"
-            value={comparison.transferOpportunities || ''}
-            onChange={(e) => {
-              const val = e.target.value.split('\n').filter(t => t.trim())
-              setComparison(prev => ({ ...prev, transferOpportunities: val }))
-              onUpdate?.({ transferOpportunities: val })
-            }}
-            placeholder={t('reflect.transferOpportunitiesPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={3}
-          />
-        </div>
       </div>
 
       <div className="rounded-lg bg-subtle p-4 mb-4">
@@ -109,10 +79,10 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
 
           {/* Position Change */}
           <div>
-            <p className="text-xs text-secondary mb-1">Changed</p>
+            <p className="text-xs text-secondary mb-1">Change</p>
             {comparison.initialPosition && comparison.finalPosition && comparison.initialPosition !== comparison.finalPosition ? (
               <>
-                {t('reflect.positionChanged')}:
+                {t('reflect.positionChanged')}:{' '}
                 <span className="font-medium break-all">{comparison.initialPosition}</span>
                 →
                 <span className="font-medium break-all">{comparison.finalPosition}</span>
@@ -130,11 +100,11 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
 
           {/* Rationale Change */}
           <div>
-            <p className="text-xs text-secondary mb-1">Changed</p>
+            <p className="text-xs text-secondary mb-1">Change</p>
             {comparison.initialRationale && comparison.finalRationale && comparison.initialRationale !== comparison.finalRationale ? (
               <>
                 <span className="font-medium break-all">{comparison.initialRationale}</span>
-                →
+                {' → '}
                 <span className="font-medium break-all">{comparison.finalRationale}</span>
               </>
             ) : (
@@ -149,23 +119,21 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
               {comparison.initialConfidence ? (
                 <>
                   <strong>{comparison.initialConfidence}</strong>
-                  {comparison.initialConfidence < 33 ? ' (' + t('confidence.low') + ')' : ''}
-                  {comparison.initialConfidence >= 33 && comparison.initialConfidence < 67 ? ' (' + t('confidence.medium') + ')' : ''}
-                  {comparison.initialConfidence >= 67 ? ' (' + t('confidence.high') + ')' : ''}
+                  {comparison.initialConfidence < 33 ? ` (${t('confidence.low')})` : ''}
+                  {comparison.initialConfidence >= 33 && comparison.initialConfidence < 67 ? ` (${t('confidence.medium')})` : ''}
+                  {comparison.initialConfidence >= 67 ? ` (${t('confidence.high')})` : ''}
                 </>
               ) : (
                 '—'
-              )
-            }
+              )}
+            </div>
           </div>
 
           {/* Confidence Change */}
           <div>
-            <p className="text-xs text-secondary mb-1">Changed</p>
+            <p className="text-xs text-secondary mb-1">Change</p>
             {comparison.initialConfidence !== comparison.finalConfidence ? (
-              <>
-                <span className="font-medium">{comparison.initialConfidence || '—'} → {comparison.finalConfidence || '—'}</span>
-              </>
+              <span className="font-medium">{comparison.initialConfidence || '—'} → {comparison.finalConfidence || '—'}</span>
             ) : (
               <span className="text-secondary">—</span>
             )}
@@ -173,43 +141,40 @@ export default function ReflectStage({ session, onUpdate, onComplete }: ReflectS
         </div>
       </div>
 
-        {/* Key Insights */}
-        <div>
-          <label htmlFor="keyInsights" className="block text-sm font-medium mb-1.5">
-            {t('reflect.keyInsights')}
-          </label>
-          <textarea
-            id="keyInsights"
-            value={comparison.keyInsights || ''}
-            onChange={(e) => {
-              const val = e.target.value.split('\n').filter(i => i.trim())
-              setComparison(prev => ({ ...prev, keyInsights: val }))
-              onUpdate?.({ keyInsights: val })
-            }}
-            placeholder={t('reflect.keyInsightsPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={4}
-          />
-        </div>
+      {/* Key Insights */}
+      <div>
+        <label htmlFor="keyInsights" className="block text-sm font-medium mb-1.5">
+          {t('reflect.keyInsights')}
+        </label>
+        <textarea
+          id="keyInsights"
+          value={comparison.keyInsights?.join('\n') || ''}
+          onChange={(e) => {
+            const val = e.target.value.split('\n').filter(i => i.trim())
+            handleKeyInsightsChange(val)
+          }}
+          placeholder={t('reflect.keyInsightsPlaceholder')}
+          className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
+          rows={4}
+        />
+      </div>
 
-        {/* Transfer Opportunities */}
-        <div>
-          <label htmlFor="transferOpportunities" className="block text-sm font-medium mb-1.5">
-            {t('reflect.transferOpportunities')}
-          </label>
-          <textarea
-            id="transferOpportunities"
-            value={comparison.transferOpportunities || ''}
-            onChange={(e) => {
-              const val = e.target.value.split('\n').filter(t => t.trim())
-              setComparison(prev => ({ ...prev, transferOpportunities: val }))
-              onUpdate?.({ transferOpportunities: val })
-            }}
-            placeholder={t('reflect.transferOpportunitiesPlaceholder')}
-            className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
-            rows={3}
-          />
-        </div>
+      {/* Transfer Opportunities */}
+      <div>
+        <label htmlFor="transferOpportunities" className="block text-sm font-medium mb-1.5">
+          {t('reflect.transferOpportunities')}
+        </label>
+        <textarea
+          id="transferOpportunities"
+          value={comparison.transferOpportunities?.join('\n') || ''}
+          onChange={(e) => {
+            const val = e.target.value.split('\n').filter(t => t.trim())
+            handleTransferChange(val)
+          }}
+          placeholder={t('reflect.transferOpportunitiesPlaceholder')}
+          className="w-full rounded-md bg-subtle border border-border px-3 py-2 text-foreground placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring"
+          rows={3}
+        />
       </div>
 
       <div className="flex justify-end gap-3">

@@ -70,8 +70,10 @@ export default function ConnectorsPage() {
     setNewModelId('')
 
     // Persist to localStorage
+    const allConnectors = [...connectors, newConnector]
     try {
-      localStorage.setItem('avenra:connectors', JSON.stringify([...connectors, newConnector]))
+      localStorage.setItem('avenra:connectors', JSON.stringify(allConnectors))
+      setConnectors(allConnectors)
       setStatus('Connector added successfully')
     } catch (e) {
       console.error('[connectors] Failed to add connector', e)

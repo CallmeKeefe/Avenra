@@ -166,6 +166,23 @@
     "MixedContested": "Mixed / Contested",
     "InsufficientEvidence": "Insufficient Evidence"
   },
+  "arena": {
+    "title": "Opinion Arena",
+    "description": "Explore different positions on a topic. Compare reasoning, challenge assumptions, and develop your own position.",
+    "supporting": "Supporting",
+    "challenging": "Challenging",
+    "addArgument": "Add Argument"
+  },
+  "detective": {
+    "title": "Media Detective",
+    "description": "Examine claims in media content. Identify supported, contradicted, mixed, and insufficient evidence.",
+    "mediaUrl": "Media URL or Content",
+    "mediaUrlPlaceholder": "Paste article URL, image link, or video URL...",
+    "analyzeClaims": "Analyze Claims",
+    "analyzing": "Analyzing...",
+    "claimsIdentified": "Claims Identified",
+    "evidenceAnalysis": "Evidence Analysis"
+  },
   "connectors": {
     "title": "Connectors & Local AI",
     "add_new": "Add Connector / Model",
@@ -175,6 +192,9 @@
     "huggingface": "Hugging Face",
     "custom": "Custom endpoint",
     "mcp": "MCP (Model Context Protocol)",
+    "model": "Model: {model}",
+    "remove": "Remove {name}",
+    "removeButton": "Remove",
     "model_id": "Model ID / Name",
     "model_id_placeholder": "e.g. llama2, mistral, neo-7b",
     "add_connector": "Add Connector",
@@ -185,7 +205,6 @@
     "no_connectors": "No connectors configured yet. Add one above to get started.",
     "loading": "Loading response from {name}...",
     "use": "Use",
-    "remove": "Remove",
     "unknown_type": "Unknown connector type",
     "mcp_placeholder": "MCP integration coming soon. Configure Ollama or Hugging Face for local AI.",
     "remove_confirm": "Are you sure you want to remove this connector?"

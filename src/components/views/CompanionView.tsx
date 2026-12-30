@@ -39,21 +39,18 @@ import { ActivityPanel } from '@/components/companion/ActivityPanel'
 import { AssistantMarkdown } from '@/components/companion/AssistantMarkdown'
 import { ContextPanel } from '@/components/companion/ContextPanel'
 import { MemoryPanel, type CompanionMemoryOption } from '@/components/companion/MemoryPanel'
+import { type CompanionActivityPhase } from '@/lib/companion'
 import {
-  COMPANION_MODELS,
-  COMPANION_PROVIDER_NAME,
-  DEFAULT_COMPANION_MODEL,
-  getCompanionModel,
-  type CompanionActivityPhase,
-  type CompanionModelId,
-} from '@/lib/companion'
+  BROWSER_MODEL_CATALOG,
+  DEFAULT_BROWSER_MODEL_ID,
+  getBrowserModelLabel,
+} from '@/lib/browser-model-catalog'
 import {
   COMPANION_MAX_MESSAGE_CHARS,
   buildCompanionContext,
   trimCompanionHistory,
   type CompanionChatTurn,
   type CompanionErrorCode,
-  type CompanionStreamEvent,
 } from '@/lib/companion-ai'
 import {
   COMPANION_MODES,
@@ -73,7 +70,7 @@ interface CompanionMessage {
   role: 'user' | 'assistant'
   text: string
   status: 'complete' | 'streaming' | 'error'
-  modelId?: CompanionModelId
+  modelId?: string
   errorCode?: CompanionErrorCode
   stopped?: boolean
   /** Which explicit style setting was sent with this reply (saved profile or temporary mode). */
@@ -102,12 +99,6 @@ const ERROR_COPY: Record<CompanionErrorCode, { title: string; body: string }> = 
 
 function newId(): string {
   return crypto.randomUUID()
-}
-
-function errorCodeFromStatus(status: number): CompanionErrorCode {
-  if (status === 429) return 'rate_limited'
-  if (status === 400 || status === 413) return 'invalid_request'
-  return 'provider_unavailable'
 }
 
 function toChatHistory(messages: CompanionMessage[]): CompanionChatTurn[] {
@@ -146,26 +137,10 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
   const [threads, setThreads] = useState<CompanionThread[]>([])
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null)
   const [composer, setComposer] = useState('')
-  const [modelId, setModelId] = useState<CompanionModelId>(DEFAULT_COMPANION_MODEL)
-  const [memoryEnabled, setMemoryEnabled] = useState(memoryOptions.length > 0)
-  const [selectedMemoryIds, setSelectedMemoryIds] = useState<string[]>(() =>
-    memoryOptions.map((memory) => memory.id)
-  )
-
-  const toggleMemory = useCallback((id: string) => {
-    setSelectedMemoryIds((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id]
-    )
-  }, [])
-
-  const includedMemoryIds = useCallback(
-    () =>
-      memoryEnabled
-        ? selectedMemoryIds.filter((id) => memoryOptions.some((memory) => memory.id === id))
-        : [],
-    [memoryEnabled, memoryOptions, selectedMemoryIds]
-  )
-
+  const [modelId, setModelId] = useState<string>(DEFAULT_BROWSER_MODEL_ID)
+  const [localModelStatus, setLocalModelStatus] = useState('Choose and load a downloaded model')
+  const [localModelLoaded, setLocalModelLoaded] = useState(false)
+  const [workerReady, setWorkerReady] = useState(false)
   const [sessionStatus, setSessionStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [session, setSession] = useState<LearningSession | undefined>(undefined)
   const [attached, setAttached] = useState(false)
@@ -173,7 +148,8 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
   const [threadsOpen, setThreadsOpen] = useState(false)
   const [modelOpen, setModelOpen] = useState(false)
 
-  const controllersRef = useRef<Map<string, AbortController>>(new Map())
+  const workerRef = useRef<Worker | null>(null)
+  const activeWorkerRequestRef = useRef<{ threadId: string; assistantId: string } | null>(null)
   const followRef = useRef(true)
   const logRef = useRef<HTMLDivElement>(null)
   const composerRef = useRef<HTMLTextAreaElement>(null)
@@ -198,8 +174,8 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
           ? 'complete'
           : 'idle'
 
-  const selectedModel = getCompanionModel(modelId)
-  const activityModel = getCompanionModel(streamingMessage?.modelId ?? lastAssistant?.modelId ?? modelId)
+  const selectedModel = { label: getBrowserModelLabel(modelId) }
+  const activityModel = { label: getBrowserModelLabel(streamingMessage?.modelId ?? lastAssistant?.modelId ?? modelId) }
 
   useEffect(() => {
     let cancelled = false
@@ -220,10 +196,61 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
   }, [])
 
   useEffect(() => {
-    const controllers = controllersRef.current
+    const storedModel = window.localStorage.getItem('avenra:local-model:selected')
+    if (storedModel && BROWSER_MODEL_CATALOG.some((model) => model.id === storedModel)) {
+      setModelId(storedModel)
+    }
+    const worker = new Worker('/workers/local-model.worker.js', { type: 'module' })
+    workerRef.current = worker
+    worker.onmessage = (event: MessageEvent<{ type: string; message?: string; text?: string; modelId?: string; device?: string }>) => {
+      const data = event.data
+      if (data.type === 'status') {
+        if (data.message === 'Browser model worker ready.') setWorkerReady(true)
+        else setLocalModelStatus(data.message || 'Preparing local model…')
+        return
+      }
+      if (data.type === 'loaded') {
+        setLocalModelLoaded(true)
+        setLocalModelStatus(`Ready on ${data.device || 'this device'}`)
+        return
+      }
+      const active = activeWorkerRequestRef.current
+      if (!active) {
+        if (data.type === 'error') {
+          setLocalModelLoaded(false)
+          setLocalModelStatus(data.message || 'Model could not be loaded')
+        }
+        return
+      }
+      const patch = (updater: (message: CompanionMessage) => CompanionMessage) => {
+        setThreads((current) => current.map((thread) =>
+          thread.id === active.threadId
+            ? { ...thread, messages: thread.messages.map((message) =>
+                message.id === active.assistantId ? updater(message) : message
+              ) }
+            : thread
+        ))
+      }
+      if (data.type === 'token' && data.text) {
+        patch((message) => ({ ...message, text: message.text + data.text }))
+      } else if (data.type === 'result') {
+        patch((message) => ({ ...message, status: 'complete' }))
+        activeWorkerRequestRef.current = null
+      } else if (data.type === 'error') {
+        patch((message) => ({ ...message, status: 'error', errorCode: 'provider_unavailable' }))
+        setLocalModelStatus(data.message || 'Local inference failed')
+        activeWorkerRequestRef.current = null
+      }
+    }
+    worker.onerror = () => {
+      setWorkerReady(false)
+      setLocalModelLoaded(false)
+      setLocalModelStatus('Browser model worker failed to start')
+    }
     return () => {
-      controllers.forEach((controller) => controller.abort())
-      controllers.clear()
+      activeWorkerRequestRef.current = null
+      worker.terminate()
+      workerRef.current = null
     }
   }, [])
 
@@ -240,120 +267,51 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
   }
 
   const streamReply = useCallback(
-    async (params: {
+    (params: {
       threadId: string
       assistantId: string
       history: CompanionChatTurn[]
-      replyModelId: CompanionModelId
+      replyModelId: string
       context: ReturnType<typeof buildCompanionContext> | undefined
       preferences: CompanionProfile
       mode: CompanionMode | null
-      memoryIds: string[]
     }) => {
-      const { threadId, assistantId, history, replyModelId, context, preferences, mode, memoryIds } = params
-      const controller = new AbortController()
-      controllersRef.current.set(assistantId, controller)
-
-      const patch = (updater: (message: CompanionMessage) => CompanionMessage) => {
-        setThreads((current) =>
-          current.map((thread) =>
-            thread.id === threadId
-              ? {
-                  ...thread,
-                  messages: thread.messages.map((message) =>
-                    message.id === assistantId ? updater(message) : message
-                  ),
-                }
-              : thread
-          )
-        )
-      }
-
-      try {
-        const response = await fetch('/api/companion', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            modelId: replyModelId,
-            messages: trimCompanionHistory(history),
-            ...(context ? { context } : {}),
-            preferences,
-            ...(mode ? { mode } : {}),
-            ...(memoryIds.length > 0 ? { memoryIds } : {}),
-          }),
-          signal: controller.signal,
-        })
-
-        if (!response.ok || !response.body) {
-          patch((message) => ({
-            ...message,
-            status: 'error',
-            errorCode: errorCodeFromStatus(response.status),
-          }))
-          return
-        }
-
-        const reader = response.body.getReader()
-        const decoder = new TextDecoder()
-        let buffer = ''
-        let finished = false
-
-        const handleLine = (line: string) => {
-          let event: CompanionStreamEvent
-          try {
-            event = JSON.parse(line) as CompanionStreamEvent
-          } catch {
-            return
-          }
-          if (event.type === 'delta') {
-            if (!event.text) return
-            patch((message) => ({ ...message, text: message.text + event.text }))
-          } else if (event.type === 'done') {
-            finished = true
-            patch((message) => ({ ...message, status: 'complete' }))
-          } else if (event.type === 'error') {
-            finished = true
-            patch((message) => ({ ...message, status: 'error', errorCode: event.error }))
-          }
-        }
-
-        while (true) {
-          const { value, done } = await reader.read()
-          if (done) break
-          buffer += decoder.decode(value, { stream: true })
-          let newlineIndex = buffer.indexOf('\n')
-          while (newlineIndex !== -1) {
-            const line = buffer.slice(0, newlineIndex).trim()
-            buffer = buffer.slice(newlineIndex + 1)
-            if (line) handleLine(line)
-            newlineIndex = buffer.indexOf('\n')
-          }
-        }
-        buffer += decoder.decode()
-        if (buffer.trim()) handleLine(buffer.trim())
-
-        if (!finished && !controller.signal.aborted) {
-          patch((message) =>
-            message.status === 'streaming'
+      const { threadId, assistantId, history, replyModelId, context, preferences, mode } = params
+      const worker = workerRef.current
+      if (!worker || !workerReady || !localModelLoaded) {
+        setThreads((current) => current.map((thread) => thread.id === threadId
+          ? { ...thread, messages: thread.messages.map((message) => message.id === assistantId
               ? { ...message, status: 'error', errorCode: 'provider_unavailable' }
-              : message
-          )
-        }
-      } catch (error) {
-        if (controller.signal.aborted) return
-        console.error('[companion] Companion request failed:', error)
-        patch((message) => ({ ...message, status: 'error', errorCode: 'network' }))
-      } finally {
-        controllersRef.current.delete(assistantId)
+              : message) }
+          : thread))
+        setLocalModelStatus('Load a downloaded browser model before sending a message')
+        return
       }
+
+      const transcript = history.slice(-8).map((turn) =>
+        `${turn.role === 'user' ? 'Learner' : 'Avenra'}: ${turn.text}`
+      ).join('\n')
+      const prompt = [
+        'Continue this learning conversation. Respond in the learner’s language. Coach independent thinking rather than replacing it. Ask at most one useful question. Distinguish evidence from assumptions, never invent sources or claim to have browsed, and suggest one small ethical next step when appropriate.',
+        context ? `Current Avenra seven-stage inquiry context (learner-provided): ${JSON.stringify(context).slice(0, 3500)}` : '',
+        `Learner preferences: ${JSON.stringify(preferences).slice(0, 1200)}`,
+        mode ? `Requested coaching mode: ${mode}` : '',
+        'Conversation:',
+        transcript,
+        'Avenra:',
+      ].filter(Boolean).join('\n\n').slice(-9000)
+
+      activeWorkerRequestRef.current = { threadId, assistantId }
+      worker.postMessage({ type: 'generate', prompt, maxNewTokens: 96 })
     },
-    []
+    [workerReady, localModelLoaded]
   )
 
   const sendMessage = useCallback(
     (raw: string) => {
       const text = raw.trim()
       if (!text || busy) return
+      if (!localModelLoaded) { setModelOpen(true); setLocalModelStatus('Load a downloaded model before starting a conversation'); return }
 
       const history = trimCompanionHistory([
         ...toChatHistory(activeThread?.messages ?? []),
@@ -410,7 +368,6 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
         context,
         preferences: profile,
         mode: modeOverride || null,
-        memoryIds: includedMemoryIds(),
       })
     },
     [
@@ -421,9 +378,9 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
       feature.companionStyle.label,
       feature.companionStyle.savedDefault,
       feature.modes,
-      includedMemoryIds,
       modeOverride,
       modelId,
+      localModelLoaded,
       profile,
       session,
       streamReply,
@@ -435,8 +392,8 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
     if (!activeThread) return
     const streaming = activeThread.messages.find((message) => message.status === 'streaming')
     if (!streaming) return
-    controllersRef.current.get(streaming.id)?.abort()
-    controllersRef.current.delete(streaming.id)
+    workerRef.current?.postMessage({ type: 'cancel' })
+    activeWorkerRequestRef.current = null
     setThreads((current) =>
       current.map((thread) =>
         thread.id === activeThread.id
@@ -465,6 +422,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
       if (history[history.length - 1]?.role !== 'user') return
 
       const replyModelId = failed.modelId ?? modelId
+      if (!localModelLoaded) { setModelOpen(true); return }
       const replacement: CompanionMessage = {
         id: newId(),
         role: 'assistant',
@@ -491,17 +449,16 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
         context,
         preferences: profile,
         mode: modeOverride || null,
-        memoryIds: includedMemoryIds(),
       })
     },
     [
       activeThread,
       attached,
       busy,
+      localModelLoaded,
       feature.companionStyle.label,
       feature.companionStyle.savedDefault,
       feature.modes,
-      includedMemoryIds,
       modeOverride,
       modelId,
       profile,
@@ -535,8 +492,8 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
     const target = threads.find((thread) => thread.id === activeThreadId)
     target?.messages.forEach((message) => {
       if (message.status !== 'streaming') return
-      controllersRef.current.get(message.id)?.abort()
-      controllersRef.current.delete(message.id)
+      workerRef.current?.postMessage({ type: 'cancel' })
+      activeWorkerRequestRef.current = null
     })
     setThreads((current) => current.filter((thread) => thread.id !== activeThreadId))
     setActiveThreadId(null)
@@ -705,7 +662,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
                             {t('companion.companionLabel')}
                             {message.modelId ? (
                               <Badge variant="neutral" size="sm">
-                                {getCompanionModel(message.modelId).label}
+                                {getBrowserModelLabel(message.modelId)}
                               </Badge>
                             ) : null}
                             {message.appliedStyle ? (
@@ -887,7 +844,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
                       {t('companion.stop')}
                     </Button>
                   ) : (
-                    <Button type="submit" size="md" disabled={!composer.trim()}>
+                    <Button type="submit" size="md" disabled={!composer.trim() || !localModelLoaded}>
                       <Send className="h-4 w-4" aria-hidden="true" />
                       {t('companion.send')}
                     </Button>
@@ -900,7 +857,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
           <aside aria-label={t('companion.openContext')} className="space-y-6">
             <ActivityPanel
               phase={activityPhase}
-              modelLabel={activityModel.label}
+              modelLabel={`${activityModel.label} · on this device`}
               attached={attached && Boolean(session)}
             />
             <ContextPanel
@@ -909,14 +866,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
               attached={attached}
               onToggle={() => setAttached((value) => !value)}
             />
-            <MemoryPanel
-              signedIn={signedIn}
-              memories={memoryOptions}
-              enabled={memoryEnabled}
-              onToggleEnabled={setMemoryEnabled}
-              selectedIds={selectedMemoryIds}
-              onToggleMemory={toggleMemory}
-            />
+            <section className="rounded-[20px] border border-border bg-surface p-5 shadow-paper"><h2 className="font-serif text-[1.3rem]">Privacy boundary</h2><p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">This V1 Companion runs the selected model in your browser. Conversation threads stay in this page session; no hosted AI provider, cloud memory, or automatic cloud fallback is used.</p></section>
           </aside>
         </div>
       </div>
@@ -992,89 +942,61 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
         open={modelOpen}
         onClose={() => setModelOpen(false)}
         variant="dialog"
-        title={t('companion.modelSheetTitle')}
-        description={t('companion.modelSheetBody')}
+        title="Choose your on-device learning model"
+        description="Avenra V1 uses browser-local Hugging Face models only. No hosted AI provider or automatic cloud fallback is used."
         closeLabel={t('common.close')}
       >
-        <div className="flex items-start gap-3 rounded-[14px] border border-border bg-surface-muted/50 p-3.5">
-          <span
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-muted-foreground"
-            aria-hidden="true"
-          >
-            <Boxes className="h-[18px] w-[18px]" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              {t('companion.providerLabel')}
-            </p>
-            <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[14px] font-medium text-foreground">
-              {COMPANION_PROVIDER_NAME}
-              <Badge variant="violet" size="sm">
-                {t('companion.providerConnected')}
-              </Badge>
-            </p>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
-              {t('companion.providerNote')}
-            </p>
-          </div>
+        <div className="rounded-[14px] border border-border bg-surface-muted/50 p-3.5">
+          <p className="text-sm font-medium text-foreground">Local model status</p>
+          <p role="status" className="mt-1 text-[12.5px] text-muted-foreground">{localModelStatus}</p>
+          <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">
+            Download a model first in Local Model Hub. This page loads the selected model into a separate browser worker; if browser cache was cleared, the runtime may need to retrieve model files again.
+          </p>
         </div>
-
-        <fieldset className="mt-4">
-          <legend className="sr-only">{t('companion.modelSheetTitle')}</legend>
-          <ul className="space-y-2.5">
-            {COMPANION_MODELS.map((model) => {
-              const selected = model.id === modelId
-              return (
-                <li key={model.id}>
-                  <label
-                    className={cn(
-                      'flex cursor-pointer items-start gap-3 rounded-[14px] border p-3.5 transition-colors',
-                      selected
-                        ? 'border-accent bg-violet-tint'
-                        : 'border-border bg-surface hover:bg-surface-muted'
-                    )}
-                  >
-                    <input
-                      type="radio"
-                      name="companion-model"
-                      value={model.id}
-                      checked={selected}
-                      onChange={() => setModelId(model.id)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--accent-strong))]"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-center gap-2">
-                        <span className="text-[14px] font-medium text-foreground">{model.label}</span>
-                        <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                          {model.vendor}
-                        </span>
-                        {selected ? (
-                          <Badge variant="violet" size="sm">
-                            {t('companion.modelCurrent')}
-                          </Badge>
-                        ) : null}
-                      </span>
-                      <span className="mt-1 block text-[12.5px] leading-relaxed text-muted-foreground">
-                        {t(model.noteKey)}
-                      </span>
-                    </span>
-                  </label>
-                </li>
-              )
-            })}
-          </ul>
-        </fieldset>
-
-        <p className="mt-4 text-[12px] leading-relaxed text-muted-foreground">{t('companion.modelChangeNote')}</p>
-
-        <Link
-          href="/models"
-          onClick={() => setModelOpen(false)}
-          className={buttonStyles({ variant: 'secondary', size: 'md', className: 'mt-5 w-full' })}
+        <label className="mt-4 block text-sm font-medium" htmlFor="companion-local-model">Hugging Face model</label>
+        <select
+          id="companion-local-model"
+          value={modelId}
+          onChange={(event) => {
+            setModelId(event.target.value)
+            window.localStorage.setItem('avenra:local-model:selected', event.target.value)
+            setLocalModelLoaded(false)
+            setLocalModelStatus('Model changed · load it before chatting')
+          }}
+          className="mt-2 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
         >
-          {t('companion.modelOpenLibrary')}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
+          {BROWSER_MODEL_CATALOG.map((model) => (
+            <option key={model.id} value={model.id}>{model.name} · {model.size}</option>
+          ))}
+        </select>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+          {BROWSER_MODEL_CATALOG.find((model) => model.id === modelId)?.note}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            type="button"
+            disabled={!workerReady}
+            onClick={() => {
+              setLocalModelLoaded(false)
+              setLocalModelStatus('Loading selected model on this device…')
+              const device = 'gpu' in navigator ? 'webgpu' : 'wasm'
+              workerRef.current?.postMessage({ type: 'load', modelId, device })
+            }}
+          >
+            Load selected model
+          </Button>
+          <Link
+            href="/models/local"
+            onClick={() => setModelOpen(false)}
+            className={buttonStyles({ variant: 'secondary', size: 'md' })}
+          >
+            Download / manage models
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
+          Local inference is limited by this device’s available memory, browser, GPU support, and model quality. Small models may answer quickly but can make reasoning mistakes; verify important claims independently.
+        </p>
       </Dialog>
     </AppShell>
   )

@@ -20,8 +20,7 @@ A **runtime** is the application that executes a model. A **model** is a separat
 
 Never treat model discovery, a download request, or a runtime connection as proof of successful inference. The UI should report each stage separately and show a successful response only after a real runtime result arrives.
 
-
-**Implementation status (2026-12-29):** The opt-in browser-side runtime adapter and local inference test page have been ported onto a branch created from the latest main baseline. The earlier feature branch passed CI; the current-main integration also passed CI and Portfolio PR Audit on head `10c5bb19fe8ae2a82873bd4ba52f5f0b41806852`. Real runtime execution has not yet been verified against installed runtimes.
+**Implementation status (2026-12-30):** The Local AI page and Local Model Hub contain the documented Ollama, LM Studio, and browser-worker flows. PR #51 adds clearer setup guidance and an explicit worker-ready gate. GitHub CI, build, and responsive browser smoke tests passed for the PR head. These automated checks do not verify real Ollama/LM Studio installations, browser model downloads/inference, or STT/TTS on physical devices; those remain manual verification tasks.
 
 ## What is implemented
 

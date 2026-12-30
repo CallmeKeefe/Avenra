@@ -230,7 +230,10 @@ function NavRow({
             aria-hidden="true"
           />
         )}
-        <span>{t(item.labelKey)}</span>
+        <span className={item.descriptionKey ? 'flex min-w-0 flex-col' : undefined}>
+          <span>{t(item.labelKey)}</span>
+          {item.descriptionKey ? <span className="mt-0.5 line-clamp-2 text-[10.5px] font-normal leading-snug text-muted-foreground">{t(item.descriptionKey)}</span> : null}
+        </span>
       </Link>
     </li>
   )

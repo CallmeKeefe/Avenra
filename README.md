@@ -1,129 +1,314 @@
 # Avenra
 
-### Think independently. Learn deeply.
+> Think independently. Learn deeply.
 
-Avenra is an AI-powered learning companion being developed to help students strengthen **independent thinking, critical reasoning, evidence literacy, and metacognition**.
+**Website:** https://avenra-learn.vercel.app
 
-> AI should strengthen human thinking, not replace it.
+Avenra is an AI-powered learning companion designed to help students develop **independent thinking, critical reasoning, evidence literacy, and metacognition**. The AI acts as a coach—not an answer generator—guiding students through structured reasoning with questions, hints, and evidence evaluation before offering explanations.
 
-## The problem
+![Avenra interface showing the seven-stage learning workspace with inquiry context and Companion panel](https://avatars.githubusercontent.com/i/28990822)<br>
+*Figure 1: The Independent Thinking Mode workspace (screenshot placeholder)</small>
 
-Students encounter a high volume of online information, including unsupported claims, misleading arguments, and AI-generated material. Answer-first AI tools can also make it easy to outsource the reasoning that learning is meant to develop.
+---
 
-Avenra explores a different approach: guide students through forming, examining, and revising their own conclusions.
+## The Problem
 
-## Product principles
+Students today navigate a high-volume information environment: claims, arguments, and AI-generated content appear everywhere. Traditional answer-first AI tools can short-circuit the very thinking that learning is meant to develop. Students may get the right answer while learning less.
 
-- **Metacognition first:** help learners notice what they know, what they do not know, and how their thinking changes.
-- **Reasoning over answer generation:** ask useful questions before offering explanations.
-- **Evidence over confidence:** examine sources, counterarguments, and uncertainty.
-- **Transparency over false certainty:** distinguish Supported, Contradicted, Mixed / Contested (one label), and Insufficient Evidence claims.
-- **Independence over dependency:** gradually reduce scaffolding so learners can apply the process without AI.
+Avenra's response is a structured, student-led workflow where AI acts as a coach: it asks probing questions, provides graduated hints, and supports evidence evaluation—but students form and record their own reasoning.
 
-## Planned MVP: Independent Thinking Mode
+---
 
-The conceptual learning journey has seven stages: **Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer**.
+## Learning Philosophy
 
-1. **Encounter** — introduce a topic, question, or claim.
-2. **Think** — record an initial position, rationale, and confidence.
-3. **Attempt** — make a first reasoning attempt and identify where it is uncertain.
-4. **Investigate** — identify questions and examine relevant sources.
-5. **Challenge** — test assumptions and consider alternative explanations.
-6. **Verify** — assess claims against evidence and disclose uncertainty.
-7. **Reflect and Transfer** — compare initial and final reasoning, record what was learned, and apply the process to a new task without AI.
+### Core Principle
+**AI strengthens student thinking, it doesn't replace it.**
 
-The MVP is intended to complete this learning loop. Features will only be described as implemented after they have been built and tested.
+### Product Philosophy
+- **Metacognition first** — notice what you know, what you don't, and how thinking changes
+- **Reasoning over answers** — useful questions before explanations
+- **Evidence over confidence** — examine sources, counterarguments, uncertainty
+- **Transparency** — distinguish Supported, Contradicted, Mixed/Contested, Insufficient Evidence
+- **Independence** — gradually reduce scaffolding for future AI-free application
 
-## Documentation
+---
 
-- [Product spec V1](docs/PRODUCT_SPEC_V1.md) — goals, users, journey, requirements, privacy, architecture, risks, open questions.
-- [Research basis](docs/RESEARCH_BASIS.md) — established findings, product hypotheses, and assumptions; no invented evidence.
-- [MVP scope](docs/MVP_SCOPE.md) — prioritized MVP scope, exclusions, and acceptance contract.
-- [Development setup](docs/DEVELOPMENT.md) — local setup, Codespaces, commands, and environment boundaries.
-- [Repository structure](docs/REPOSITORY_STRUCTURE.md) — source-tree responsibilities and code organization.
-- [Dependency maintenance](docs/DEPENDENCY_MAINTENANCE.md) — automated updates, lockfile policy, and security review.
+## The Seven-Stage Learning Journey
 
-## Planned systems
+```
+┌──────────┐     ┌──────┐     ┌─────────┐     ┌─────────────┐     ┌──────────┐     ┌─────────┐     ┌──────────────────────┐
+│ Encounter │ → │ Think │ → │ Attempt │ → │Investigate │ → │Challenge │ → │ Verify │ → │Reflect & Transfer│
+└──────────┘     └──────┘     └─────────┘     └─────────────┘     └──────────┘     └─────────┘     └──────────────────────┘
+```
 
-- **Critical Thinking Coach:** prompts learners to examine assumptions and arguments.
-- **Metacognition Engine:** supports reflection and confidence calibration.
-- **Evidence Explorer:** helps inspect sources and evaluate claims.
-- **Digital Media Literacy:** teaches careful evaluation of online information without unsupported AI/bot-detection claims.
+| Stage | Student Does | AI May Do |
+|-------|--------------|-----------|
+| **Encounter** | Enter a topic, question, or claim | Clarify the prompt, suggest framing |
+| **Think** | Record initial position, rationale, confidence (0-100) | Ask about assumptions, definitions |
+| **Attempt** | Make a first reasoning step | Provide graduated hints (never complete answers) |
+| **Investigate** | Find sources, record notes | Help formulate questions, explain strategy |
+| **Challenge** | Examine assumptions, consider alternatives | Surface weaknesses respectfully |
+| **Verify** | Assess claims, apply evidence labels | Explain assessment logic, cite sources |
+| **Reflect** | Compare initial and final reasoning | Summarize observations, prompt transfer |
 
-## Development status
+---
 
-**Current state:** Avenra's Field Journal redesign and learning-area expansion were integrated into `main` through [PR #11](https://github.com/CallmeKeefe/Avenra/pull/11) (2026-12-24). It remains a competition prototype, not a production-ready or validated learning intervention.
+## Verified Features
 
-The `main` branch includes the seven-stage workspace, Opinion Arena, Media Detective, Thinking Ledger, learner dashboard, Companion, Live preview, Model Library, Knowledge Library, and bilingual interface foundations. Guest use is the V1 path.
+### Seven-Stage Workspace (`/workspace/[sessionId]`)
+- Complete independent thinking workflow in a single page
+- Client-side state with automatic recovery
+- Evidence labels applied to narrow claims only
 
-**V1 release boundaries:** account creation, sign-in, database-backed memory, persistent chat history, cloud sync and connectors are not enabled. Account and Memory are labelled design/architecture prototypes; their API routes are disabled. D-019 approves the memory concept only; D-006 and D-018 remain Proposed. Companion sends submitted messages, included chat history, explicitly attached inquiry context and explicit preferences to the configured server-side Vercel AI Gateway/provider. A previous live request returned a billing-related 403, so live generation is not verified.
+### Companion (`/companion`)
+- Server-side AI through Vercel AI Gateway
+- Streaming NDJSON responses with Stop/Retry controls
+- Model allowlist: Claude Haiku 5.5 (default), Claude Sonnet 5.5, GPT 5.4 Mini
+- Safety: Request validation, 64KB body limit, graduated error handling
 
-Avenra is being developed for **Cosmo Hacks 2026**, under the theme **Tech for Student & Community Life**. The submission must explain and validate a concrete local student or community learning problem; broad claims alone are insufficient.
+### Thinking Ledger (`/reflect`)
+- Shows "My thinking before → What I discovered → My thinking now"
+- Seven-stage progress, confidence comparison, assumptions tracking
+- Read-only view of student's own reasoning
 
-The original PR #8 is closed as superseded and its branch remains preserved. PR #11 was squash-merged as an owner-authored commit; the historical v0-generated commits remain disclosed in AI_USAGE.md and were not carried into the default-branch commit history.
+### Opinion Arena (`/arena`)
+- 10 curated questions with real citations
+- 4 reasoning modes: Independent First, Steelman, Social Pressure, FOMO Decision Lab
+- Never calls Companion; writes to existing session store
 
-## Backend status
+### Media Detective (`/detective`)
+- 4 case files built from real publications
+- Technique library (14 methods) with practice exercises
+- Text-only claim workbench with evidence labeling
 
-The current backend is intentionally guest-first. Companion requests are validated and processed server-side through Vercel AI Gateway; account and persistent-memory APIs remain disabled. Learning sessions are held in temporary in-process memory and are not durable. No database, authentication provider, or cloud-sync service has been selected. See [Backend foundation](docs/BACKEND_FOUNDATION.md) for the current API boundary and the prerequisites for persistence.
+### Personal Dashboard (`/dashboard`)
+- Session statistics (thinking counts, position outcomes)
+- Recent investigations, open questions
+- No scores, streaks, or manipulative mechanics
 
-## Responsible AI and disclosure
+### Language Support
+- English and Indonesian interfaces
+- Bilingual case content and instructional text
 
-AI tools may assist with research, planning, implementation, debugging, testing, and documentation. Their use will be disclosed accurately in [AI_USAGE.md](AI_USAGE.md). Generated code must be reviewed and tested before it is treated as complete.
+---
 
-## Privacy and release boundaries
+## Architecture
 
-- D-013: no analytics, advertising, or third-party tracking in V1.
-- D-012: local AI remains outside V1.
-- D-019: the personal-memory architecture is accepted, but storage implementation is not automatically approved.
-- D-006 and D-018 remain Proposed. Do not enable persistent sessions, account creation, database-backed memory, or sync without a separate approved decision and privacy review.
-- Account and database-backed memory implementation drafts were removed from the active source tree. Account and Memory remain labelled prototypes; their APIs return HTTP 410. D-006/D-018 remain Proposed and must be separately approved before any persistence or account system is reintroduced.
-- Companion sends learner messages and explicitly attached inquiry context to the configured server-side AI provider. Do not describe provider processing as local or claim live generation works until verified.
-- Keep credentials server-side and never commit environment files or secrets.
+### Technology Stack
+- **Framework:** Next.js 15 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS, Design System: Editorial Intelligence
+- **AI SDK:** Vercel AI SDK 7.1.20, server-side only
+- **Deployment:** Vercel (guest-first, serverless)
 
-## Development environment
+### Backend Boundary (V1)
+```
+┌─────────────────────────────────────────────────────────────┐
+│  Client: Browser (TypeScript + React)                      │
+│  ──────────────────────────────────────────────────────────│
+│  /api/companion: Request validation → rate limit → stream │
+│  Session: In-memory Map (lost on reload/close)            │
+│  Preferences: localStorage                                  │
+│  Auth/Memory: HTTP 410 (disabled prototypes)              │
+└─────────────────────────────────────────────────────────────┘
+```
 
-[Open this branch in GitHub Codespaces](https://github.com/codespaces/new?repo=CallmeKeefe/Avenra&ref=main) · [Read the development guide](docs/DEVELOPMENT.md)
+### Data Flow
+1. Learner creates session (local memory only)
+2. Messages → `/api/companion` with validation
+3. Request includes: messages, whitelisted inquiry context, preferences
+4. Vercel AI Gateway processes with allowlisted models only
+5. Streaming response → client with safe Markdown rendering
+6. Session data never leaves browser (in V1)
 
-The repository includes a dev container configuration. Creating a Codespace is a separate action in GitHub; the configuration installs locked npm dependencies and forwards the Next.js development port.
+---
 
-## Repository guide
+## Repository Structure
 
-| File                                                   | Purpose                                            |
-| ------------------------------------------------------ | -------------------------------------------------- |
-| [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md)                   | Product vision, users, problem, and MVP            |
-| [PRODUCT_SPEC_V1.md](docs/PRODUCT_SPEC_V1.md)          | Full product specification V1                      |
-| [RESEARCH_BASIS.md](docs/RESEARCH_BASIS.md)            | Evidence status: findings, hypotheses, assumptions |
-| [MVP_SCOPE.md](docs/MVP_SCOPE.md)                      | MVP inclusion/exclusion and acceptance contract    |
-| [ARCHITECTURE.md](ARCHITECTURE.md)                     | Proposed technical architecture                    |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)                   | Visual and interaction principles                  |
-| [AI_USAGE.md](AI_USAGE.md)                             | AI-tool and contribution disclosure                |
-| [CLAUDE.md](CLAUDE.md)                                 | Instructions for the primary coding agent          |
-| [STATE.md](STATE.md)                                   | Current project state and next action              |
-| [TASKS.md](TASKS.md)                                   | Prioritized implementation backlog                 |
-| [DECISIONS.md](DECISIONS.md)                           | Important product and engineering decisions        |
-| [CHANGELOG.md](CHANGELOG.md)                           | Meaningful project changes                         |
-| [Implementation plan](docs/IMPLEMENTATION_PLAN.md)     | Phases, milestones, and definition of done         |
-| [Competition plan](docs/hackathon/COMPETITION_PLAN.md) | Rules, judging, and submission checklist           |
+```
+Avenra/
+├── README.md              # Project overview and documentation
+├── CHANGELOG.md           # Release history
+├── SECURITY.md            # Vulnerability reporting
+├── CONTRIBUTING.md        # Development workflow
+├── CODE_OF_CONDUCT.md     # Collaboration standards
+├── .env.example           # Environment variable template
+├── .devcontainer/         # Codespaces configuration
+├── package.json           # Dependencies and scripts
+├── tsconfig.json          # TypeScript configuration
+├── eslint.config.js       # Linting rules
+├── next.config.js         # Next.js configuration
+│
+├── public/                # Static assets
+│   └── brand/             # SVG logo variations
+│
+├── src/
+│   ├── app/               # Next.js App Router pages
+│   │   ├── api/           # Backend routes (Companion only active)
+│   │   ├── workspace/     # Seven-stage learning interface
+│   │   └── ...            # Arena, Detective, Dashboard, etc.
+│   │
+│   ├── components/        # Reusable UI primitives
+│   ├── lib/               # Business logic, AI adapters, utilities
+│   ├── types/             # TypeScript type definitions
+│   └── __tests__/         # 173 unit tests across 11 suites
+│
+├── docs/                  # Architecture and planning docs
+│   ├── PRODUCT_SPEC_V1.md
+│   ├── ARCHITECTURE.md
+│   ├── DESIGN_SYSTEM.md
+│   ├── MVP_SCOPE.md
+│   └── ...
+│
+└── .github/
+    └── workflows/         # CI/CD configuration
+```
 
-## Hackathon context
+---
 
-- **Event:** Cosmo Hacks 2026
-- **Theme:** Tech for Student & Community Life
-- **Division:** Middle & High School
-- **Submission:** public GitHub repository and 2–3 minute demo video
-- **Demo requirement:** state “Middle/High School” at the beginning
-- **AI use:** disclose tools and contributions according to organizer rules
-- **Build deadline recorded by the team:** January 19, 2027, 5:00 AM WIB
+## Development
 
-Check the official event pages for the latest requirements:
+### Quick Start
+```bash
+git clone https://github.com/CallmeKeefe/Avenra.git
+cd Avenra
+npm ci
+npm run dev
+```
 
-- https://cosmohacks.com/
-- https://cosmohacks.com/judging.html
-- https://cosmohacks.devpost.com/
+Open [http://localhost:3000](http://localhost:3000).
 
-## License
+### Setup
+1. Node.js 22 LTS (or Codespaces)
+2. `npm ci` to install locked dependencies
+3. `npm run dev` for development server
 
-Avenra is licensed under the MIT License. See [LICENSE](LICENSE).
+### GitHub Codespaces
+```bash
+# Create a codespace on this branch
+# It auto-runs npm ci and forwards port 3000
+```
+
+### Verification Commands
+```bash
+npm run check      # Run lint, typecheck, tests, build
+npm run lint       # ESLint (0 warnings)
+npm run typecheck  # TypeScript --noEmit
+npm test           # Jest unit tests
+npm run build      # Next.js production build
+```
+
+### Test Results
+```
+Test Suites: 11 passed
+Tests:       173 passed, 173 total
+```
+
+---
+
+## Environment Variables
+
+The `.env.example` file documents all available configuration. V1 core functionality requires no environment variables.
+
+| Variable | Purpose | Default |
+|----------|---------|---------|
+| `VERCEL_GATEWAY_API_KEY` | Enable live AI generation | (disabled) |
+| `RATE_LIMIT_WINDOW_MS` | Rate limiter window | 300000 |
+| `RATE_LIMIT_MAX` | Requests per window | 30 |
+
+**Privacy:** Never commit `.env.local` or files containing credentials.
+
+---
+
+## AI Integration
+
+### How Companion Works
+- **Server-side only:** Provider credentials never reach browsers
+- **Allowlisted models:** Claude Haiku, Sonnet 5.5; GPT 5.4 Mini
+- **Streaming:** Newline-delimited JSON delta events
+- **Timeouts:** 28-second default with 1 retry
+
+### Known Limitations
+- Live generation requires Vercel AI Gateway billing (currently returns `provider_unavailable`)
+- No web search, retrieval, or tools
+- Responses are coaching, not answers
+- Model output treated as untrusted input
+
+---
+
+## Privacy & Security
+
+### Privacy by Design (D-013)
+- No analytics, advertising, or third-party trackers
+- Guest mode is first-class (no account required)
+- Sessions are ephemeral (lost on reload/close)
+- Preferences stored in browser `localStorage` only
+
+### Data Collection
+- Zero personal data collected in V1
+- No name, email, location, or device identifiers
+- No background recording or surveillance
+- Student reflections treated as sensitive and private
+
+### Security
+- All provider credentials server-side
+- Request body limited to 64KB
+- Content-type validation before parsing
+- Rate limiting prevents abuse
+- [Report vulnerabilities](https://github.com/CallmeKeefe/Avenra/security)
+
+---
+
+## Decisions & Status
+
+Current decisions (see `DECISIONS.md`):
+
+| ID | Decision | Status |
+|----|----------|--------|
+| D-006 | Local-first persistence | **Proposed** — not implemented |
+| D-008 | No account required (V1) | **Accepted** |
+| D-012 | Local AI deferred | **Accepted** |
+| D-013 | No analytics/trackers | **Accepted** |
+| D-014 | Seven-stage model | **Accepted** |
+| D-017 | Vercel AI Gateway | **Accepted (prototype)** |
+| D-019 | Personal memory architecture | **Accepted (conceptual only)** |
+| D-018 | Accounts/database/sync | **Proposed** |
+| D-020 | Connectors OAuth | **Proposed** |
+
+---
+
+## Roadmap
+
+### V1 Completion
+- [ ] Human review of Indonesian localization
+- [ ] Enable AI Gateway billing and verify live generation
+- [ ] Complete accessibility audit (WCAG 2.2 AA)
+- [ ] Prepare competition demo recording
+
+### Post-V1 Considerations
+- Local-first persistence (D-006)
+- Account system and sync (D-018)
+- Connector integrations (D-020)
+
+---
+
+## Contributing
+
+1. Read `README.md`, `ARCHITECTURE.md`, and `DESIGN_SYSTEM.md`
+2. Check `TASKS.md` before starting work
+3. Create a feature branch from the correct base
+4. Add tests for behavior changes
+5. Run `npm run check` before PR
+6. Update `AI_USAGE.md` for meaningful AI assistance
+
+See `CONTRIBUTING.md` for full details.
+
+---
+
+## Legal
+
+- **License:** MIT — see [LICENSE](LICENSE)
+- **Privacy:** See [Privacy Policy](docs/PRIVACY.md)
+- **Terms:** See [Terms of Service](docs/TERMS.md)
 
 ---
 

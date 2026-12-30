@@ -65,7 +65,7 @@ self.onmessage = async (event) => {
       }, 180000);
       self.postMessage({ type: 'status', message: 'Generating on this device…' });
       const startedAt = performance.now();
-      let firstTokenMs = null;
+      let firstTextMs = null;
       let generatedText = '';
       try {
         const streamer = new TextStreamer(generator.tokenizer, {
@@ -73,7 +73,7 @@ self.onmessage = async (event) => {
           skip_special_tokens: true,
           callback_function: (text) => {
             if (!text) return;
-            if (firstTokenMs === null) firstTokenMs = Math.round(performance.now() - startedAt);
+            if (firstTextMs === null) firstTextMs = Math.round(performance.now() - startedAt);
             generatedText += text;
             self.postMessage({ type: 'token', text });
           },
@@ -99,7 +99,7 @@ self.onmessage = async (event) => {
           type: 'result',
           text: generatedText,
           durationMs: Math.round(performance.now() - startedAt),
-          firstTokenMs,
+          firstTextMs,
         });
       } catch (error) {
         if (controller.signal.aborted) {

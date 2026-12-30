@@ -78,9 +78,9 @@ self.onmessage = async (event) => {
             self.postMessage({ type: 'token', text });
           },
         });
-        const maxNewTokens = [64, 96, 160, 256].includes(message.maxNewTokens) ? message.maxNewTokens : 96;
+        const maxNewTokens = [48, 64, 96, 160].includes(message.maxNewTokens) ? message.maxNewTokens : 64;
         const result = await generator([
-          { role: 'system', content: 'You are Avenra, a learning companion. Help the learner reason independently. Be concise, distinguish evidence from assumptions, and do not invent sources.' },
+          { role: 'system', content: 'You are Avenra, a learning companion. Reply in the learner's language. Coach rather than simply give answers: help them think, test assumptions, evaluate evidence, and reflect. Keep replies concise, distinguish facts from assumptions, never invent sources, and suggest a small real-world next step when useful.' },
           { role: 'user', content: message.prompt },
         ], {
           max_new_tokens: maxNewTokens,

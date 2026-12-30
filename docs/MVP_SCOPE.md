@@ -76,7 +76,7 @@ The task's priority list is used as the delivery order. Each item is expected to
 - Evidence: optional retrieval adapter (Firecrawl is a candidate tool, not an adopted dependency) with provenance fields; manual path is a complete fallback.
 - Persistence: local-first storage is proposed for V1; confirm technology, retention, export, and deletion requirements before implementation.
 - Testing: unit tests, adapter failure tests, Playwright critical path, responsive checks at documented widths, accessibility checks.
-- Deployment: Vercel target per accepted decision D-005. Deployed to https://avenra-teal.vercel.app
+- Deployment: Vercel target per accepted decision D-005. Deployed to https://avenra-learn.vercel.app
 
 ### 4.3 Explicitly out of scope for V1
 

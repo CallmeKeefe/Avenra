@@ -17,7 +17,7 @@
 ### Option A: Vercel (Recommended)
 - **Status**: ✅ Deployed and verified
 - **Project**: `stevenkeefe/avenra`
-- **Production URL**: `https://avenra-teal.vercel.app` (Deployment ID: `dpl_AaLMJ2bskyo4b5hbkfG3fuWodMZ2`)
+- **Production URL**: `https://avenra-learn.vercel.app` (Deployment ID: `dpl_AaLMJ2bskyo4b5hbkfG3fuWodMZ2`)
 - **Verification**: HTTP 200, SSR working, security headers confirmed
 - **Build**: ESLint ✓, Jest 23/23 ✓, TypeScript ✓, Build ✓
 

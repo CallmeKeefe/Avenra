@@ -57,11 +57,11 @@ All notable project changes are recorded here.
 - Advanced analytics (none in V1 per D-013).
 - Account system and sync (guest mode is first-class).
 - Playwright e2e tests (critical path verification).
-- Custom domain (avenra.vercel.app already in use; using avenra-teal.vercel.app).
+- Custom domain (avenra.vercel.app already in use; using avenra-learn.vercel.app).
 
 ### Deployment
 
-- Vercel production deployment at `https://avenra-teal.vercel.app` (Deployment ID: `dpl_AaLMJ2bskyo4b5hbkfG3fuWodMZ2`)
+- Vercel production deployment at `https://avenra-learn.vercel.app` (Deployment ID: `dpl_AaLMJ2bskyo4b5hbkfG3fuWodMZ2`)
 - Build output configured as standalone for SSR compatibility
 - Security headers verified: HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
 | 2026-12-27 | Verified build passes: ESLint ✓, Jest 17/17 ✓, Next.js build ✓ (7 pages). Production deployment verified: HTTP 200, proper metadata, SSR working. |

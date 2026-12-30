@@ -43,6 +43,6 @@ This file records AI tools used in the development of Avenra and the nature of t
 - Main tasks and decisions performed by the student: Product vision and requirements; explicit product decisions and prioritization; deployment verification; authorization and review of AI-assisted implementation. The in-memory session adapter is intentional V1 behavior per D-006.
 - External APIs, libraries, datasets, and assets: lucide-react (icons), Tailwind CSS, Next.js 15 (App Router), React 19, TypeScript. No AI providers integrated.
 - Any reused code or prior work: Keefe Agent Toolkit (MIT License, https://github.com/CallmeKeefe/Keefe-Agent-Toolkit).
-- How generated code was reviewed and tested: Code reviewed through PR diff and source inspection. CI verification: ESLint ✓, Jest 17/17 ✓, TypeScript ✓, Build ✓. Production deployment verified at https://avenra-teal.vercel.app. No automated WCAG 2.2 AA audit or Playwright end-to-end tests completed.
+- How generated code was reviewed and tested: Code reviewed through PR diff and source inspection. CI verification: ESLint ✓, Jest 17/17 ✓, TypeScript ✓, Build ✓. Production deployment verified at https://avenra-learn.vercel.app. No automated WCAG 2.2 AA audit or Playwright end-to-end tests completed.
 
 Do not estimate percentages unless the organizers specifically request them and a defensible method is available.

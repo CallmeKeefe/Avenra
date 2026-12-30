@@ -23,7 +23,7 @@
 ### Vercel Environment
 - Project linked and deployable
 - Existing `.env.local` contains Vercel OIDC token
-- Production URL: `https://avenra-teal.vercel.app` (targeting `https://avenra-learn.vercel.app`)
+- Production URL: `https://avenra-learn.vercel.app` (targeting `https://avenra-learn.vercel.app`)
 
 ### Completed Actions (Phase B: Firebase Integration)
 1. ✅ Installed Firebase SDK (`firebase` npm package v10.12.2)

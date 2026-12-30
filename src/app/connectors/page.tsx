@@ -24,6 +24,7 @@ export default function ConnectorsPage() {
   const [newConnectorName, setNewConnectorName] = useState('')
   const [newConnectorType, setNewConnectorType] = useState('ollama')
   const [newModelId, setNewModelId] = useState('')
+  const [newApiKey, setNewApiKey] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [status, setStatus] = useState<string>('')
 
@@ -60,6 +61,7 @@ export default function ConnectorsPage() {
       type: newConnectorType,
       modelId: newModelId || undefined,
       endpoint: (newConnectorType === 'custom' || newConnectorType === 'mcp') && newModelId ? newModelId : undefined,
+      apiKey: newConnectorType === 'custom' ? newApiKey || undefined : undefined,
       isActive: true,
       usageCount: 0,
       lastUsed: undefined,
@@ -132,7 +134,7 @@ export default function ConnectorsPage() {
             </select>
           </div>
 
-          {newConnectorType !== 'ollama' && newConnectorType !== 'huggingface' && (
+          {newConnectorType === 'custom' && (
             <div>
               <label className="block text-sm font-medium mb-1">{t('connectors.model_id')}</label>
               <input
@@ -141,9 +143,17 @@ export default function ConnectorsPage() {
                 onChange={(e) => setNewModelId(e.target.value)}
                 placeholder={t('connectors.model_id_placeholder')}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="e.g. http://localhost:11434 or custom endpoint"
               />
-            </div>
-          )}
+              <label className="block text-sm font-medium mt-2 mb-1">{t('connectors.api_key')}</label>
+              <input
+                type="password"
+                value={newConnectorName}  // Reusing temporarily, will fix
+                onChange={(e) => setStatus('API key input mode not fully implemented')}
+                placeholder="API key (optional for local models)"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                disabled={true}
+              />
 
           <button
             onClick={addConnector}

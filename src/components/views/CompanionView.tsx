@@ -38,7 +38,7 @@ import { Textarea } from '@/components/Textarea'
 import { ActivityPanel } from '@/components/companion/ActivityPanel'
 import { AssistantMarkdown } from '@/components/companion/AssistantMarkdown'
 import { ContextPanel } from '@/components/companion/ContextPanel'
-import { MemoryPanel, type CompanionMemoryOption } from '@/components/companion/MemoryPanel'
+import type { CompanionMemoryOption } from '@/components/companion/MemoryPanel'
 import { type CompanionActivityPhase } from '@/lib/companion'
 import {
   BROWSER_MODEL_CATALOG,
@@ -114,8 +114,8 @@ interface CompanionViewProps {
   memoryOptions?: CompanionMemoryOption[]
 }
 
-export default function CompanionView({ signedIn = false, memoryOptions = [] }: CompanionViewProps) {
-  const { t } = useTranslation()
+export default function CompanionView({ signedIn: _signedIn = false, memoryOptions: _memoryOptions = [] }: CompanionViewProps) {
+  const { t, language } = useTranslation()
   const { copy: feature } = useFeatureText()
   const [profile, setProfile] = useState<CompanionProfile>(() => ({
     ...DEFAULT_COMPANION_PROFILE,
@@ -217,7 +217,6 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
       const active = activeWorkerRequestRef.current
       if (!active) {
         if (data.type === 'error') {
-          setLocalModelLoaded(false)
           setLocalModelStatus(data.message || 'Model could not be loaded')
         }
         return
@@ -296,6 +295,7 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
         context ? `Current Avenra seven-stage inquiry context (learner-provided): ${JSON.stringify(context).slice(0, 3500)}` : '',
         `Learner preferences: ${JSON.stringify(preferences).slice(0, 1200)}`,
         mode ? `Requested coaching mode: ${mode}` : '',
+        `Selected local model: ${replyModelId}` ,
         'Conversation:',
         transcript,
         'Avenra:',
@@ -942,18 +942,18 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
         open={modelOpen}
         onClose={() => setModelOpen(false)}
         variant="dialog"
-        title="Choose your on-device learning model"
-        description="Avenra V1 uses browser-local Hugging Face models only. No hosted AI provider or automatic cloud fallback is used."
+        title={language === 'id' ? 'Pilih model pembelajaran di perangkat' : 'Choose your on-device learning model'}
+        description={language === 'id' ? 'Avenra V1 hanya menggunakan model Hugging Face yang berjalan di browser. Tidak ada penyedia AI ter-host atau fallback cloud otomatis.' : 'Avenra V1 uses browser-local Hugging Face models only. No hosted AI provider or automatic cloud fallback is used.'}
         closeLabel={t('common.close')}
       >
         <div className="rounded-[14px] border border-border bg-surface-muted/50 p-3.5">
-          <p className="text-sm font-medium text-foreground">Local model status</p>
+          <p className="text-sm font-medium text-foreground">{language === 'id' ? 'Status model lokal' : 'Local model status'}</p>
           <p role="status" className="mt-1 text-[12.5px] text-muted-foreground">{localModelStatus}</p>
           <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">
-            Download a model first in Local Model Hub. This page loads the selected model into a separate browser worker; if browser cache was cleared, the runtime may need to retrieve model files again.
+            {language === 'id' ? 'Unduh model terlebih dahulu di Local Model Hub. Halaman ini memuat model yang dipilih ke worker browser terpisah. Jika cache browser dihapus, berkas model mungkin perlu diunduh kembali.' : 'Download a model first in Local Model Hub. This page loads the selected model into a separate browser worker; if browser cache was cleared, the runtime may need to retrieve model files again.'}
           </p>
         </div>
-        <label className="mt-4 block text-sm font-medium" htmlFor="companion-local-model">Hugging Face model</label>
+        <label className="mt-4 block text-sm font-medium" htmlFor="companion-local-model">{language === 'id' ? 'Model Hugging Face' : 'Hugging Face model'}</label>
         <select
           id="companion-local-model"
           value={modelId}
@@ -983,19 +983,19 @@ export default function CompanionView({ signedIn = false, memoryOptions = [] }: 
               workerRef.current?.postMessage({ type: 'load', modelId, device })
             }}
           >
-            Load selected model
+            {language === 'id' ? 'Muat model yang dipilih' : 'Load selected model'}
           </Button>
           <Link
             href="/models/local"
             onClick={() => setModelOpen(false)}
             className={buttonStyles({ variant: 'secondary', size: 'md' })}
           >
-            Download / manage models
+            {language === 'id' ? 'Unduh / kelola model' : 'Download / manage models'}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
         <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
-          Local inference is limited by this device’s available memory, browser, GPU support, and model quality. Small models may answer quickly but can make reasoning mistakes; verify important claims independently.
+          {language === 'id' ? 'Inferensi lokal dibatasi memori perangkat, browser, dukungan GPU, dan kualitas model. Model kecil dapat menjawab lebih cepat tetapi tetap bisa keliru; periksa klaim penting secara mandiri.' : 'Local inference is limited by this device’s available memory, browser, GPU support, and model quality. Small models may answer quickly but can make reasoning mistakes; verify important claims independently.'}
         </p>
       </Dialog>
     </AppShell>

@@ -25,3 +25,25 @@ export const DEFAULT_BROWSER_MODEL_ID = 'onnx-community/Qwen2.5-0.5B-Instruct'
 export function getBrowserModelLabel(modelId: string): string {
   return BROWSER_MODEL_CATALOG.find((model) => model.id === modelId)?.name ?? modelId
 }
+
+export type BrowserModelSizeFilter = 'all' | 'under500' | '500to1000' | 'over1000'
+
+export function filterBrowserModels(
+  models: BrowserModelOption[],
+  filters: { query?: string; profile?: BrowserModelProfile | 'all'; size?: BrowserModelSizeFilter }
+): BrowserModelOption[] {
+  const query = filters.query?.trim().toLowerCase() ?? ''
+  return models.filter((model) => {
+    const matchesQuery = !query || [model.name, model.id, model.note, model.language]
+      .some((value) => value.toLowerCase().includes(query))
+    const matchesProfile = !filters.profile || filters.profile === 'all' || model.profile === filters.profile
+    const matchesSize = !filters.size || filters.size === 'all' || (
+      model.sizeMB !== null && (
+        filters.size === 'under500' ? model.sizeMB < 500 :
+        filters.size === '500to1000' ? model.sizeMB >= 500 && model.sizeMB <= 1000 :
+        model.sizeMB > 1000
+      )
+    )
+    return matchesQuery && matchesProfile && matchesSize
+  })
+}

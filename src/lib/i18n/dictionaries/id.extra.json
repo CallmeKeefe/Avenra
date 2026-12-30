@@ -336,7 +336,8 @@
     "tableSize": "Ukuran",
     "tableContext": "Konteks",
     "tableLicense": "Lisensi",
-    "catalogNote": "Tag cloud di kartu model adalah inferensi jarak jauh — bukan privasi lokal."
+    "catalogNote": "Tag cloud di kartu model adalah inferensi jarak jauh — bukan privasi lokal.",
+    "openLocalHub": "Buka Local Model Hub"
   },
   "libraryPage": {
     "eyebrow": "Pengetahuan Anda",

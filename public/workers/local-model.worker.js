@@ -1,8 +1,5 @@
-import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
-
-env.allowLocalModels = false;
-env.allowRemoteModels = true;
-env.useBrowserCache = true;
+const TRANSFORMERS_MODULE = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+let pipeline = null;
 
 let generator = null;
 let activeModel = null;
@@ -16,6 +13,14 @@ self.onmessage = async (event) => {
       if (activeModel === message.modelId && generator) {
         self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
         return;
+      }
+      self.postMessage({ type: 'status', message: 'Loading browser inference library…' });
+      if (!pipeline) {
+        const transformers = await import(TRANSFORMERS_MODULE);
+        transformers.env.allowLocalModels = false;
+        transformers.env.allowRemoteModels = true;
+        transformers.env.useBrowserCache = true;
+        pipeline = transformers.pipeline;
       }
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
       const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';

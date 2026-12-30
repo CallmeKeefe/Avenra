@@ -107,7 +107,7 @@ export default function LocalModelHub() {
           const record: SavedBrowserModel = {
             modelId: data.modelId,
             device: data.device === 'webgpu' ? 'webgpu' : 'wasm',
-            savedAt: savedModels.find((item) => item.modelId === data.modelId)?.savedAt ?? Date.now(),
+            savedAt: Date.now(),
             lastLoadedAt: Date.now(),
           }
           saveBrowserModel(record)
@@ -119,8 +119,8 @@ export default function LocalModelHub() {
       if (data.type === 'result') { setHfAnswer(data.text || ''); setBusy(false) }
       if (data.type === 'error') { setError(data.message || 'Browser model operation failed.'); setBusy(false); setHfProgress(''); setHfStatus('Not ready') }
       if (data.type === 'status') {
-        setHfStatus(data.message || 'Preparing…')
         if (data.message === 'Browser model worker ready.') setHfWorkerReady(true)
+        else setHfStatus(data.message || 'Preparing…')
       }
     }
     worker.onerror = (event: ErrorEvent) => {

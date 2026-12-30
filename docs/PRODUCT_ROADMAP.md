@@ -29,7 +29,7 @@ Earlier status snapshots were removed from this current section because they ref
 - `docs/PRODUCT_AUDIT.md`, `docs/PRODUCT_RESEARCH.md`, `docs/PRODUCT_ROADMAP.md`, `docs/CONNECTOR_CAPABILITIES.md`, `docs/MEMORY_ARCHITECTURE.md`, `docs/PRIVACY_DATA_FLOW.md`, `docs/PHASE_1_QA.md`.
 - Approval-required decisions recorded in `DECISIONS.md`: D-018 (account/database/sync) and D-020 (connectors/OAuth) remain **Proposed**; **D-019 memory/knowledge graph was approved by the owner on 2026-12-24** (architecture only — not implemented, no storage provider selected).
 
-### Phase 1 — The next coherent product release — **IMPLEMENTED IN THIS PASS (uncommitted)**
+### Phase 1 — The next coherent product release — **INTEGRATED IN MAIN; current verification in docs/CURRENT_STATUS.md**
 1. **Opinion Arena** (`/arena`) — working independent-opinion and social-pressure experience built on the existing in-memory `LearningSession` model and the Thinking Ledger.
 2. **Media Detective** (`/detective`) — working investigation lab using four curated case files from real, checkable publications, a claim workbench for text, a technique library, synthetic-media guidance and discrimination practice.
 3. **Teach Avenra How You Think** (`/personalise`) — real explicit preference configuration stored in the browser and applied to Companion's server prompt, with temporary per-conversation modes.

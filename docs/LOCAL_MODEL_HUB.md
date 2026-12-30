@@ -25,7 +25,7 @@ Initial catalogue:
 - `onnx-community/SmolLM2-135M-Instruct-ONNX-GQA` — fastest/lightest test option; weaker reasoning.
 - `onnx-community/Qwen2.5-1.5B-Instruct` — stronger compact option; higher memory and download cost.
 
-The approximate catalogue sizes are based on the upstream Q4 ONNX artifacts and can vary by selected backend and tokenizer/config files. Re-check upstream file sizes before release. Before public release, verify each repository's current model card, supported task, exact revision, license, file sizes, and hashes. The runtime attempts WebGPU with fp16 and falls back to WASM CPU with q4. WebGPU support varies by browser, operating system, GPU, and driver. The UI does not guarantee that the device has enough free memory.
+The approximate catalogue sizes are based on the upstream Q4 ONNX artifacts and can vary by selected backend and tokenizer/config files. Re-check upstream file sizes before release. Before public release, verify each repository's current model card, supported task, exact revision, license, file sizes, and hashes. The runtime attempts WebGPU with q4f16 and falls back to WASM CPU with q4. WebGPU support varies by browser, operating system, GPU, and driver. The UI does not guarantee that the device has enough free memory.
 
 ## Generation responsiveness
 
@@ -40,7 +40,7 @@ The approximate catalogue sizes are based on the upstream Q4 ONNX artifacts and 
 - Inference requests are sent to the selected local runtime, not to an Avenra model proxy.
 - Browser cache may be evicted by browser storage policies. Clearing site data removes cached browser models.
 - Ollama manages its own model storage and removal; this UI currently lists and downloads models but does not yet expose an uninstall action.
-- The browser runtime currently does not provide a complete model-size preflight, robust download resume, checksum verification, or persistent per-model installation inventory. The curated list is deliberately limited to model repositories with a Transformers.js text-generation path; arbitrary Hugging Face repositories, Safetensors, GGUF, vision-language, embedding, and speech models are not automatically interchangeable.
+- The browser runtime currently does not provide a complete model-size preflight, robust download resume, checksum verification, or a verified inventory of cached weight files. IndexedDB records successful loads, but a record cannot prove that the browser cache still contains every model file. The curated list is deliberately limited to model repositories with a Transformers.js text-generation path; arbitrary Hugging Face repositories, Safetensors, GGUF, vision-language, embedding, and speech models are not automatically interchangeable.
 - Do not enter sensitive content on shared devices. Other software on the user's device may have access to local model files or prompts.
 
 ## Important compatibility boundary

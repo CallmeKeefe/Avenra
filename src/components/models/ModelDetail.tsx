@@ -1,19 +1,8 @@
 'use client'
 
-import {
-  ArrowDownToLine,
-  CircleAlert,
-  CircleCheck,
-  Download,
-  ExternalLink,
-  HardDrive,
-  Hourglass,
-  Info,
-  Pause,
-  ShieldCheck,
-} from 'lucide-react'
+import { ExternalLink, Info } from 'lucide-react'
+import Link from 'next/link'
 import { Badge } from '@/components/Badge'
-import { Button } from '@/components/Button'
 import { Notice } from '@/components/Notice'
 import {
   CAPABILITY_LABEL_KEYS,
@@ -24,16 +13,6 @@ import {
 } from '@/lib/models/catalog'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
-
-const PLANNED_STATES = [
-  { key: 'models.plannedAvailable', icon: CircleCheck },
-  { key: 'models.plannedQueued', icon: Hourglass },
-  { key: 'models.plannedDownloading', icon: ArrowDownToLine },
-  { key: 'models.plannedPaused', icon: Pause },
-  { key: 'models.plannedVerifying', icon: ShieldCheck },
-  { key: 'models.plannedInstalled', icon: HardDrive },
-  { key: 'models.plannedFailed', icon: CircleAlert },
-] as const
 
 const COMPAT_KEYS = {
   unknown: 'models.compatUnknown',
@@ -88,7 +67,7 @@ export function ModelDetail({ model, memoryGb }: ModelDetailProps) {
         </div>
       </div>
 
-      <Notice tone="warning" title={t('models.downloadDisabled')}>
+      <Notice tone="info" title={t('models.downloadDisabled')}>
         {t('models.downloadDisabledReason')}
       </Notice>
 
@@ -153,31 +132,14 @@ export function ModelDetail({ model, memoryGb }: ModelDetailProps) {
         </ul>
       </div>
 
-      <div className="rounded-[16px] border border-dashed border-border-strong bg-surface-muted/40 p-4">
+      <div className="rounded-[16px] border border-border bg-surface-muted/40 p-4">
         <h3 className="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
           {t('models.downloadTitle')}
         </h3>
-        <Button variant="primary" size="md" disabled className="mt-3 w-full">
-          <Download className="h-4 w-4" aria-hidden="true" />
-          {t('models.downloadDisabled')}
-        </Button>
-        <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{t('models.downloadDisabledReason')}</p>
-
-        <div className="mt-4 border-t border-border pt-3.5">
-          <p className="text-[12.5px] font-semibold text-foreground">{t('models.plannedTitle')}</p>
-          <p className="mt-0.5 text-[12px] text-muted-foreground">{t('models.plannedBody')}</p>
-          <ul className="mt-2.5 flex flex-wrap gap-1.5">
-            {PLANNED_STATES.map(({ key, icon: Icon }) => (
-              <li
-                key={key}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-[11.5px] text-muted-foreground"
-              >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                {t(key)}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p className="mt-2 text-[12px] leading-relaxed text-muted-foreground">{t('models.plannedBody')}</p>
+        <Link href="/models/local" className="mt-3 inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-ink-foreground hover:opacity-90">
+          {t('models.openLocalHub')}
+        </Link>
       </div>
 
       <div className="flex flex-col gap-3 border-t border-border pt-4">

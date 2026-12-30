@@ -10,7 +10,8 @@ self.onmessage = async (event) => {
   const message = event.data;
   try {
     if (message.type === 'load') {
-      if (activeModel === message.modelId && generator) {
+      const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
+      if (activeModel === message.modelId && activeDevice === requestedDevice && generator) {
         self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
         return;
       }
@@ -23,7 +24,8 @@ self.onmessage = async (event) => {
         pipeline = transformers.pipeline;
       }
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
-      const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
+      generator = null;
+      activeModel = null;
       let actualDevice = requestedDevice;
       const options = {
         device: requestedDevice,
@@ -52,16 +54,31 @@ self.onmessage = async (event) => {
     }
     if (message.type === 'generate') {
       if (!generator) throw new Error('Download and install a browser model first.');
-      abortController = new AbortController();
-      self.postMessage({ type: 'status', message: 'Running inference on this device…' });
-      const result = await generator(message.prompt, {
-        max_new_tokens: 256,
-        do_sample: false,
-        abort_signal: abortController.signal,
-      });
-      const first = Array.isArray(result) ? result[0] : result;
-      self.postMessage({ type: 'result', text: first?.generated_text || '' });
-      abortController = null;
+      const controller = new AbortController();
+      abortController = controller;
+      let timedOut = false;
+      const timeoutId = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 180000);
+      self.postMessage({ type: 'status', message: 'Generating on this device…' });
+      try {
+        const result = await generator(message.prompt, {
+          max_new_tokens: 64,
+          do_sample: false,
+          abort_signal: controller.signal,
+        });
+        const first = Array.isArray(result) ? result[0] : result;
+        self.postMessage({ type: 'result', text: first?.generated_text || '' });
+      } catch (error) {
+        if (controller.signal.aborted) {
+          throw new Error(timedOut ? 'Inference timed out after 3 minutes. Try a smaller model or CPU/WASM.' : 'Inference was cancelled.');
+        }
+        throw error;
+      } finally {
+        clearTimeout(timeoutId);
+        if (abortController === controller) abortController = null;
+      }
       return;
     }
     if (message.type === 'cancel') {

@@ -15,6 +15,8 @@
 
 > AI should strengthen human thinking, not replace it.
 
+> **Current verified status (2026-12-30):** PR #51 is merged and the matching production deployment is READY. See [the current status and remaining release gates](docs/CURRENT_STATUS.md); visible screens are not proof that every integration is operational.
+
 ## The problem
 
 Students face a constant stream of claims, arguments, and digital media. They need practical ways to examine evidence, identify assumptions, recognise uncertainty, and make reasoned decisions. Answer-first AI tools can make it tempting to outsource the thinking that learning is meant to develop.

@@ -216,5 +216,11 @@
   },
   "focus": {
     "skipToContent": "Skip to main content"
+  },
+  "live": {
+    "title": "Live",
+    "description": "Avenra Live is a preview feature for real-time learning sessions with voice and video.",
+    "status_preview": "Preview Mode",
+    "preview_note": "This feature is in preview. Multimodal AI capabilities are coming soon. For now, use the Thinking Workspace for the complete Independent Thinking workflow."
   }
 }

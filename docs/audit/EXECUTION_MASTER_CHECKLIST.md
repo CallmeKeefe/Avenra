@@ -55,6 +55,8 @@
 
 7. **VoiceControls STT/TTS Integration** — Wired real-time SpeechRecognition into VoiceControls with transcript display. Added TTS textarea with speak/stop controls. Both use browser-native APIs.
 
+8. **Arena, Detective, Investigate Pages Completion** — Fixed reserved word issue in arena page (renamed `arguments` state), added proper translations, corrected connectors persistence bug.
+
 ---
 
 ## Remaining Work

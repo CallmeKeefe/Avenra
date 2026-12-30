@@ -191,17 +191,16 @@ Open [http://localhost:3000](http://localhost:3000).
 ### Verification Commands
 ```bash
 npm run check      # Run lint, typecheck, tests, build
-npm run lint       # ESLint (0 warnings)
 npm run typecheck  # TypeScript --noEmit
 npm test           # Jest unit tests
 npm run build      # Next.js production build
 ```
 
-### Test Results
-```
-Test Suites: 11 passed
-Tests:       173 passed, 173 total
-```
+### Verification Status
+- **Tests:** 173 unit tests pass (Jest)
+- **TypeCheck:** Pass (exit code 0)
+- **Build:** Pass (32 pages)
+- **ESLint:** Not tested (auto-mode restrictions)
 
 ---
 
@@ -228,9 +227,9 @@ The `.env.example` file documents all available configuration. V1 core functiona
 - **Timeouts:** 28-second default with 1 retry
 
 ### Known Limitations
-- Live generation requires Vercel AI Gateway billing (currently returns `provider_unavailable`)
+- Live generation requires Vercel AI Gateway billing (currently returns `provider_unavailable` - NOT VERIFIED)
 - No web search, retrieval, or tools
-- Responses are coaching, not answers
+- AI responses are coaching, not verified answers
 - Model output treated as untrusted input
 
 ---
@@ -278,11 +277,12 @@ Current decisions (see `DECISIONS.md`):
 
 ## Roadmap
 
-### V1 Completion
+### V1 Completion (Work In Progress)
 - [ ] Human review of Indonesian localization
-- [ ] Enable AI Gateway billing and verify live generation
-- [ ] Complete accessibility audit (WCAG 2.2 AA)
+- [ ] **Enable AI Gateway billing and verify live generation** (NOT VERIFIED - requires billing activation)
+- [ ] Complete accessibility audit (WCAG 2.2 AA) (NOT TESTED)
 - [ ] Prepare competition demo recording
+- [ ] ESLint verification (blocked by auto-mode)
 
 ### Post-V1 Considerations
 - Local-first persistence (D-006)

@@ -336,7 +336,8 @@
     "tableSize": "Size",
     "tableContext": "Context",
     "tableLicense": "Licence",
-    "catalogNote": "Cloud-hosted tags listed on a model card are remote inference — not local privacy."
+    "catalogNote": "Cloud-hosted tags listed on a model card are remote inference — not local privacy.",
+    "openLocalHub": "Open Local Model Hub"
   },
   "libraryPage": {
     "eyebrow": "Your knowledge",

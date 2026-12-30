@@ -17,7 +17,7 @@ import {
 
 type OllamaModel = { name: string; size?: number; details?: { parameter_size?: string; quantization_level?: string } }
 type Runtime = 'wasm' | 'webgpu'
-type WorkerMessage = { type: string; message?: string; progress?: number; status?: string; text?: string; modelId?: string; device?: string; durationMs?: number; firstTokenMs?: number }
+type WorkerMessage = { type: string; message?: string; progress?: number; status?: string; text?: string; modelId?: string; device?: string; durationMs?: number; firstTextMs?: number }
 
 const HF_CATALOG = [
   { id: 'onnx-community/Qwen2.5-0.5B-Instruct', name: 'Qwen 2.5 · 0.5B Instruct · Recommended', size: 'Approx. 800 MB (Q4 estimate; verify upstream files)', note: 'Balanced compact multilingual instruction model for everyday Avenra coaching. Start here on modest devices.', license: 'Apache-2.0 · confirm current upstream model card.' },
@@ -125,7 +125,7 @@ export default function LocalModelHub() {
         setBusy(false)
         setHfStatus('Ready · generation complete')
         const total = typeof data.durationMs === 'number' ? `${(data.durationMs / 1000).toFixed(1)}s total` : 'Complete'
-        const first = typeof data.firstTokenMs === 'number' ? ` · first token ${(data.firstTokenMs / 1000).toFixed(1)}s` : ''
+        const first = typeof data.firstTextMs === 'number' ? ` · first visible text ${(data.firstTextMs / 1000).toFixed(1)}s` : ''
         setHfGenerationStats(`${total}${first}`)
       }
       if (data.type === 'error') { setError(data.message || 'Browser model operation failed.'); setBusy(false); setHfProgress(''); setHfStatus('Not ready') }

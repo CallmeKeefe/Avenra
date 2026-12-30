@@ -116,7 +116,51 @@ async function main() {
         }
       }
     }
-  // Verify that a guest inquiry survives a full page reload in browser IndexedDB.
+  // Verify that the Hugging Face browser model controls fail closed until the worker is ready.
+  const localModelPage = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  try {
+    await localModelPage.route('**/workers/local-model.worker.js', (route) => route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: '// Intentionally omit the ready handshake to verify fail-closed controls.',
+    }))
+    const response = await localModelPage.goto(new URL('/models/local', baseUrl).toString(), {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    })
+    assert.equal(response?.status(), 200, 'local model hub: page should load')
+    await localModelPage.getByRole('heading', { name: 'Local Model Hub' }).waitFor({ state: 'visible' })
+    assert.equal(await localModelPage.getByRole('button', { name: 'Download & load model' }).isDisabled(), true,
+      'local model hub: download must remain disabled before the worker-ready handshake')
+    assert.equal(await localModelPage.getByRole('button', { name: 'Run locally' }).isDisabled(), true,
+      'local model hub: inference must remain disabled before the worker-ready handshake')
+    process.stdout.write('PASS local model controls stay disabled before worker-ready handshake\\n')
+  } catch (error) {
+    failures.push(`local model worker readiness: ${String(error)}`)
+    process.stderr.write(`FAIL local model worker readiness: ${String(error)}\\n`)
+  } finally {
+    await localModelPage.close()
+  }
+
+  // Verify that the Local AI page exposes a clear setup sequence and honest status explanation.
+  const localAiGuidePage = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  try {
+    const response = await localAiGuidePage.goto(new URL('/models/local/runtime', baseUrl).toString(), {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    })
+    assert.equal(response?.status(), 200, 'local AI guide: page should load')
+    await localAiGuidePage.getByRole('heading', { name: 'Start here · 4 steps' }).waitFor({ state: 'visible' })
+    await localAiGuidePage.getByText(/Connected only means Avenra can read the runtime model list/).waitFor({ state: 'visible' })
+    process.stdout.write('PASS local AI guide explains setup and connection status\\n')
+  } catch (error) {
+    failures.push(`local AI setup guide: ${String(error)}`)
+    process.stderr.write(`FAIL local AI setup guide: ${String(error)}\\n`)
+  } finally {
+    await localAiGuidePage.close()
+  }
+
+// Verify that a guest inquiry survives a full page reload in browser IndexedDB.
   const persistencePage = await browser.newPage({ viewport: { width: 390, height: 844 } })
   try {
     const response = await persistencePage.goto(new URL('/workspace/new', baseUrl).toString(), {

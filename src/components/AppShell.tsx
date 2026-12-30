@@ -45,6 +45,7 @@ interface NavItem {
   labelKey: string
   icon: LucideIcon
   index?: string
+  descriptionKey?: string
 }
 
 const LEARN_NAV: NavItem[] = [
@@ -62,7 +63,7 @@ const ASSIST_NAV: NavItem[] = [
 ]
 
 const EXPLORE_NAV: NavItem[] = [
-  { href: '/models', labelKey: 'navigation.models', icon: Boxes },
+  { href: '/models', labelKey: 'navigation.models', icon: Boxes, descriptionKey: 'models.lead' },
   { href: '/library', labelKey: 'navigation.library', icon: Library },
 ]
 
@@ -196,6 +197,7 @@ function NavRow({
         href={item.href}
         onClick={onNavigate}
         aria-current={active ? 'page' : undefined}
+        title={item.descriptionKey ? t(item.descriptionKey) : undefined}
         className={cn(
           'group relative flex items-center gap-3 rounded-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           isDrawer ? 'px-3 py-2.5 text-[14.5px]' : 'px-2.5 py-2 text-[14px]',

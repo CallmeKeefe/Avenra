@@ -7,7 +7,7 @@ import { Button } from '@/components/Button'
 import { Notice } from '@/components/Notice'
 import { LOCAL_RUNTIME_FETCH_OPTIONS, normalizeOllamaBaseUrl } from '@/lib/local-model-hub'
 import { consumeOllamaJsonStream } from '@/lib/ollama-stream'
-import { BROWSER_MODEL_CATALOG as HF_CATALOG, type BrowserModelProfile as HfModelProfile } from '@/lib/browser-model-catalog'
+import { BROWSER_MODEL_CATALOG as HF_CATALOG, filterBrowserModels, type BrowserModelProfile as HfModelProfile } from '@/lib/browser-model-catalog'
 import {
   getBrowserStorageUsage,
   getSavedBrowserModels,
@@ -247,16 +247,10 @@ export default function LocalModelHub() {
   }
 
   const selected = HF_CATALOG.find((model) => model.id === hfModel) || HF_CATALOG[0]
-  const filteredModels = HF_CATALOG.filter((model) => {
-    const query = modelSearch.trim().toLowerCase()
-    const matchesSearch = !query || [model.name, model.id, model.note, model.language].some((value) => value.toLowerCase().includes(query))
-    const matchesProfile = modelProfileFilter === 'all' || model.profile === modelProfileFilter
-    const matchesSize = modelSizeFilter === 'all' || (model.sizeMB !== null && (
-      modelSizeFilter === 'under500' ? model.sizeMB < 500 :
-      modelSizeFilter === '500to1000' ? model.sizeMB >= 500 && model.sizeMB <= 1000 :
-      model.sizeMB > 1000
-    ))
-    return matchesSearch && matchesProfile && matchesSize
+  const filteredModels = filterBrowserModels(HF_CATALOG, {
+    query: modelSearch,
+    profile: modelProfileFilter,
+    size: modelSizeFilter,
   })
   const selectedIsSaved = savedModels.some((model) => model.modelId === hfModel)
 

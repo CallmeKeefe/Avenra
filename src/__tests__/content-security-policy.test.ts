@@ -4,7 +4,8 @@ describe('Content Security Policy for browser-local model runtimes', () => {
     const rules = await config.headers()
     const csp = rules[0].headers.find((header: { key: string }) => header.key === 'Content-Security-Policy')?.value as string
 
-    expect(csp).toContain("script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net")
+    expect(csp).toContain("script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net")
+    expect(csp).toContain("'wasm-unsafe-eval'")
     expect(csp).toContain('https://huggingface.co')
     expect(csp).toContain('https://*.huggingface.co')
     expect(csp).toContain('https://hf.co')

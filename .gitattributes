@@ -1,11 +1,8 @@
 # Normalize line endings for cross-platform compatibility
 # https://git-scm.com/docs/git-attributes
 
-# Always normalize to LF for text files
-* text=lf
-
-# Specify merge strategies for certain files
-*.lock merge=union
+# Normalize text files to LF on checkout
+* text=auto eol=lf
 
 # Binary files should not be modified
 *.png binary

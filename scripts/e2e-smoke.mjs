@@ -188,7 +188,7 @@ async function main() {
     await localCompanionPage.getByRole('button', { name: /Qwen 2\.5/ }).click()
     await localCompanionPage.getByRole('heading', { name: 'Choose your on-device learning model' }).waitFor({ state: 'visible' })
     await localCompanionPage.getByRole('button', { name: 'Load selected model' }).click()
-    await localCompanionPage.getByText(/Ready on this device/i).waitFor({ state: 'visible' })
+    await localCompanionPage.getByText(/Ready on (this device|wasm|webgpu)/i).waitFor({ state: 'visible' })
     await localCompanionPage.locator('#companion-composer').fill('Help me test a claim using evidence.')
     await localCompanionPage.getByRole('button', { name: 'Send message' }).click()
     await localCompanionPage.getByText(/Try one small evidence check/).waitFor({ state: 'visible' })

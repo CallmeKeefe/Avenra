@@ -130,11 +130,14 @@ async function main() {
     })
     assert.equal(response?.status(), 200, 'local model hub: page should load')
     await localModelPage.getByRole('heading', { name: 'Local Model Hub' }).waitFor({ state: 'visible' })
-    assert.equal(await localModelPage.getByRole('button', { name: 'Download & load model' }).isDisabled(), true,
-      'local model hub: download must remain disabled before the worker-ready handshake')
+    const downloadButton = localModelPage.getByRole('button', { name: 'Download & load model' })
+    assert.equal(await downloadButton.isDisabled(), false,
+      'local model hub: download action should remain clickable while the worker starts')
     assert.equal(await localModelPage.getByRole('button', { name: 'Run locally' }).isDisabled(), true,
       'local model hub: inference must remain disabled before the worker-ready handshake')
-    process.stdout.write('PASS local model controls stay disabled before worker-ready handshake\\n')
+    await downloadButton.click()
+    await localModelPage.getByRole('alert').getByText(/worker is still starting/i).waitFor({ state: 'visible' })
+    process.stdout.write('PASS download action is clickable and reports worker-not-ready state\\n')
   } catch (error) {
     failures.push(`local model worker readiness: ${String(error)}`)
     process.stderr.write(`FAIL local model worker readiness: ${String(error)}\\n`)

@@ -10,7 +10,8 @@ self.onmessage = async (event) => {
   const message = event.data;
   try {
     if (message.type === 'load') {
-      if (activeModel === message.modelId && generator) {
+      const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
+      if (activeModel === message.modelId && activeDevice === requestedDevice && generator) {
         self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
         return;
       }
@@ -25,7 +26,6 @@ self.onmessage = async (event) => {
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
       generator = null;
       activeModel = null;
-      const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
       let actualDevice = requestedDevice;
       const options = {
         device: requestedDevice,

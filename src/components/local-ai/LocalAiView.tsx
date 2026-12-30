@@ -137,6 +137,19 @@ export default function LocalAiView() {
         docs: 'Dokumentasi resmi',
         back: 'Kembali ke Model Library',
         capability: 'Yang diimplementasikan di halaman ini: daftar model, unduhan melalui runtime dengan persetujuan, dan inferensi teks streaming. Pencarian MCP Hugging Face terbatas tersedia melalui LM Studio. Kemampuan vision, audio, dan tool calling lainnya tidak diasumsikan.',
+        quickStartTitle: 'Mulai di sini · 4 langkah',
+        quickStartLead: 'Runtime adalah aplikasi yang menjalankan model di perangkatmu. Model adalah file bobot AI yang perlu diunduh secara terpisah. Avenra menghubungkan keduanya, tetapi tidak memasang aplikasi desktop untukmu.',
+        stepOneTitle: '1. Pasang satu runtime',
+        stepOneBody: 'Pilih Ollama atau LM Studio, lalu pasang dari situs resminya. Kamu tidak perlu memasang keduanya.',
+        stepTwoTitle: '2. Jalankan dan hubungkan',
+        stepTwoBody: 'Buka aplikasi runtime dan mulai server lokalnya. Pilih runtime yang sama di bawah, gunakan alamat localhost bawaan, lalu tekan Periksa koneksi.',
+        stepThreeTitle: '3. Unduh model',
+        stepThreeBody: 'Setelah runtime terhubung, buka bagian Pasang model. Periksa ukuran, lisensi, format, dan kebutuhan perangkat sebelum menyetujui unduhan.',
+        stepFourTitle: '4. Jalankan uji singkat',
+        stepFourBody: 'Pilih model yang sudah terpasang, tulis pertanyaan sederhana, lalu jalankan. Respons nyata adalah bukti bahwa inferensi teks berhasil pada perangkat ini.',
+        statusMeaning: 'Penting: status Terhubung hanya membuktikan Avenra dapat membaca daftar model dari runtime. Itu bukan bukti model sudah terpasang atau inferensi berhasil. Tidak ada fallback cloud otomatis.',
+        guideRuntimeLink: 'Panduan resmi Ollama',
+        guideLmLink: 'Panduan resmi LM Studio',
         failed: 'Koneksi gagal. Pastikan runtime berjalan dan pengaturan CORS mengizinkan origin Avenra.',
       }
     : {
@@ -201,6 +214,19 @@ export default function LocalAiView() {
         docs: 'Official documentation',
         back: 'Back to Model Library',
         capability: 'Implemented here: model listing, user-approved runtime downloads, streaming text inference, and a restricted Hugging Face MCP model search through LM Studio. Other vision, audio, and tool-calling capabilities are not assumed.',
+        quickStartTitle: 'Start here · 4 steps',
+        quickStartLead: 'A runtime is the desktop app that runs a model on your device. A model is the AI weight files it needs. They are separate: Avenra connects to a runtime but does not install the desktop app for you.',
+        stepOneTitle: '1. Install one runtime',
+        stepOneBody: 'Choose Ollama or LM Studio and install it from its official website. You do not need both.',
+        stepTwoTitle: '2. Start it and connect',
+        stepTwoBody: 'Open the runtime and start its local server. Select the same runtime below, keep its default localhost address, then choose Check connection.',
+        stepThreeTitle: '3. Download a model',
+        stepThreeBody: 'After the runtime connects, open Install a model. Check the model size, licence, format, and device requirements before approving the download.',
+        stepFourTitle: '4. Run a small test',
+        stepFourBody: 'Choose an installed model, enter a simple question, and run it. An actual response is evidence that text inference worked on this device.',
+        statusMeaning: 'Important: Connected only means Avenra can read the runtime model list. It does not prove a model is installed or inference works. There is no automatic cloud fallback.',
+        guideRuntimeLink: 'Official Ollama guide',
+        guideLmLink: 'Official LM Studio guide',
         failed: 'Connection failed. Make sure the runtime is running and its CORS settings allow Avenra’s origin.',
       }
 
@@ -433,6 +459,32 @@ export default function LocalAiView() {
           <Notice tone="privacy" icon={<ShieldCheckIcon />}>{copy.privacy}</Notice>
           <Notice tone="warning" icon={<CircleAlert className="h-4 w-4" aria-hidden="true" />}>{copy.caveat}</Notice>
         </div>
+
+        <section className="mt-7 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-quick-start-heading">
+          <h2 id="local-quick-start-heading" className="font-serif text-[1.45rem] leading-tight text-foreground">{copy.quickStartTitle}</h2>
+          <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-muted-foreground">{copy.quickStartLead}</p>
+          <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+            {[
+              [copy.stepOneTitle, copy.stepOneBody],
+              [copy.stepTwoTitle, copy.stepTwoBody],
+              [copy.stepThreeTitle, copy.stepThreeBody],
+              [copy.stepFourTitle, copy.stepFourBody],
+            ].map(([title, body]) => (
+              <li key={title} className="rounded-[12px] border border-border bg-background p-4">
+                <h3 className="text-[13px] font-semibold text-foreground">{title}</h3>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">{body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 rounded-[10px] border border-amber-300/60 bg-amber-50/60 p-3 text-[12px] leading-relaxed text-amber-950">{copy.statusMeaning}</p>
+          <div className="mt-4 flex flex-wrap gap-4 text-[12px] font-semibold">
+            <a href="https://docs.ollama.com/quickstart" target="_blank" rel="noreferrer noopener" className="text-accent-strong underline underline-offset-4">{copy.guideRuntimeLink}</a>
+            <a href="https://lmstudio.ai/docs/developer/core/server" target="_blank" rel="noreferrer noopener" className="text-accent-strong underline underline-offset-4">{copy.guideLmLink}</a>
+            <a href="#local-runtime-heading" className="text-accent-strong underline underline-offset-4">{id ? 'Pilih runtime' : 'Choose runtime'}</a>
+            <a href="#local-download-heading" className="text-accent-strong underline underline-offset-4">{id ? 'Pasang model' : 'Install a model'}</a>
+            <a href="#local-test-heading" className="text-accent-strong underline underline-offset-4">{id ? 'Uji model' : 'Test a model'}</a>
+          </div>
+        </section>
 
         <section className="mt-8 rounded-[20px] border border-border bg-surface p-5 shadow-paper sm:p-7" aria-labelledby="local-runtime-heading">
           <div className="flex items-start gap-3">

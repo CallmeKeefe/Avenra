@@ -1,6 +1,6 @@
 # Avenra — Product Roadmap
 
-**Updated:** 2026-12-30 WIB · **Current branch:** `main` (latest verified snapshot `e5b2e3b779438cbb240dc493c5148f04b8701572`)
+**Updated:** 2026-12-30 WIB · **Current branch:** `main` (verified snapshot `806fa81b6fc555b4b0ae8d1b54865769d682fb30`)
 **Success framework:** D-016 — independent reasoning, evidence literacy, retention & transfer. Engagement volume is never a success metric.
 
 Avenra is organised around five pillars, not one tab per feature:
@@ -17,20 +17,11 @@ Avenra is organised around five pillars, not one tab per feature:
 
 ## Current implementation snapshot — 2026-12-30 WIB
 
-- D-006 is Accepted for browser IndexedDB learning-session persistence on the current device only. Export and clear/delete controls are implemented; there is no cloud backup or cross-device sync.
-- PR #40 corrected Companion availability copy; PR #41 merged local session persistence; PR #42 merged browser-origin checks and provider-error log redaction; PR #43 corrected privacy and release disclosures.
-- PR #44 is open to reject same-site cross-origin Fetch Metadata when Origin is absent; its exact-head CI and automated risk audit must pass before merge.
-- Current production Companion generation remains blocked/unverified after Vercel AI Gateway HTTP 403. No provider replacement or billing change is authorised.
-- Vercel rejected a new deployment of the current main commit with HTTP 402 due to the free-plan daily deployment API quota (more than 100 requests; retry after 24 hours). The production alias still points to an older commit.
-- Device-local persistence does not solve distributed sessions. Global rate limiting, true Live multimodal AI, local-runtime device validation, accessibility/student evaluation, and production load/soak testing remain open release gates.
+The authoritative implementation, deployment, privacy, and release-gate status is maintained in [docs/CURRENT_STATUS.md](CURRENT_STATUS.md). PR #51 is merged into `main`; its exact-head CI and automated PR risk audit passed, post-merge main CI passed, and Vercel deployed that exact main SHA with status READY.
 
-## Current release status — 2026-12-30 WIB
+Key boundaries: guest sessions remain device-local in IndexedDB; Companion production generation is unavailable/unverified after HTTP 403; local runtime and browser-model code still require real-device verification; Live capture is not Gemini Live; account, cloud-memory, OAuth, and sync capabilities are not active. No scale or learning-outcome certification exists.
 
-- PR #46 merged device-local session export/clear end-to-end tests and a unit-tested export payload (ea9ab42ca3334efb02a47208c6b5036bed4ec33b).
-- PR #48 merged baseline CSP headers and enforcement checks (a09e73cf3e6f17d6196174ae269d031ea56b9db0). The policy retains unsafe-inline for static Next.js rendering and is not a strict nonce policy.
-- Latest production deployment remains on ea9ab42ca3334efb02a47208c6b5036bed4ec33b; production pages return HTTP 200, but CSP is absent from the live headers. The current main commit has not yet been deployed.
-- Vercel rejected a direct deployment API request due to the free-plan daily quota (HTTP 402, retry after 24 hours). No billing or plan changes were made.
-- Companion HTTP 403, global rate limiting, genuine Live multimodal AI, real-device local AI verification, manual accessibility/student evaluation, and load/soak tests remain release gates.
+Earlier status snapshots were removed from this current section because they referred to superseded commits and deployment states. Historical decisions and phase notes remain below.
 
 ## 1. Release sequence
 

@@ -132,7 +132,9 @@ async function main() {
     await localModelPage.getByRole('heading', { name: 'Local Model Hub' }).waitFor({ state: 'visible' })
     // The first-run guide intentionally blocks the page until the visitor dismisses it.
     const firstRunButton = localModelPage.getByRole('button', { name: 'Start learning' })
+    await firstRunButton.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => undefined)
     if (await firstRunButton.isVisible().catch(() => false)) await firstRunButton.click()
+    await firstRunButton.waitFor({ state: 'detached', timeout: 5_000 }).catch(() => undefined)
     const downloadButton = localModelPage.getByRole('button', { name: 'Download & load model' })
     assert.equal(await downloadButton.isDisabled(), false,
       'local model hub: download action should remain clickable while the worker starts')

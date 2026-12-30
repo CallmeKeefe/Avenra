@@ -16,7 +16,9 @@ Model tags are entered by the user and resolved by Ollama. Model sizes, memory r
 
 ## Hugging Face browser runtime
 
-The browser worker uses Transformers.js 3.8.1 and ONNX model repositories. It downloads model files from Hugging Face when the user selects Install, caches them using the runtime's browser cache, and performs text generation in a Web Worker.
+The browser worker uses Transformers.js 3.8.1, loaded as an ES module from jsDelivr, and ONNX model repositories. It downloads model files from Hugging Face when the user selects Install, caches them using the runtime's browser cache, and performs text generation in a Web Worker.
+
+The production Content Security Policy must allow the Transformers.js module origin (`cdn.jsdelivr.net`) in `script-src`, and Hugging Face model/config/tokenizer delivery hosts in `connect-src`. The current allowlist includes `huggingface.co`, its subdomains, `hf.co`, its subdomains, and the Xet model-file delivery subdomains. This is a network permission only: it does not proxy model files through Avenra or guarantee that every upstream repository is CORS-compatible.
 
 Initial catalogue:
 - `onnx-community/Qwen2.5-0.5B-Instruct`
@@ -48,7 +50,6 @@ The code compiling is not proof of real inference. Before describing this featur
 5. Keyboard and screen-reader accessibility and clear user-facing model storage controls.
 
 Do not call a model installed until model loading has completed. Do not describe browser cache as native or system-wide installation.
-
 
 ## Stream completion integrity
 

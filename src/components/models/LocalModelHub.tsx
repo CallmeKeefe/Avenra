@@ -36,7 +36,7 @@ export default function LocalModelHub() {
   const [error, setError] = useState('')
   const [hfModel, setHfModel] = useState(HF_CATALOG[0].id)
   const [runtime, setRuntime] = useState<Runtime>('wasm')
-  const [hfStatus, setHfStatus] = useState('Not installed')
+  const [hfStatus, setHfStatus] = useState('Starting browser runtime…')
   const [hfWorkerReady, setHfWorkerReady] = useState(false)
   const [hfProgress, setHfProgress] = useState('')
   const [hfAnswer, setHfAnswer] = useState('')
@@ -65,7 +65,18 @@ export default function LocalModelHub() {
         if (data.message === 'Browser model worker ready.') setHfWorkerReady(true)
       }
     }
-    worker.onerror = () => { setHfWorkerReady(false); setError('The browser model worker failed to start. Check browser support and network access.'); setBusy(false) }
+    worker.onerror = (event: ErrorEvent) => {
+      setHfWorkerReady(false)
+      setHfStatus('Runtime failed to start')
+      setError(`Browser worker error: ${event.message || 'The worker could not start.'} Check the browser console for the blocked resource or policy.`,)
+      setBusy(false)
+    }
+    worker.onmessageerror = () => {
+      setHfWorkerReady(false)
+      setHfStatus('Runtime communication failed')
+      setError('The browser worker sent a message the page could not read. Reload and check browser compatibility.')
+      setBusy(false)
+    }
     return () => { worker.terminate(); workerRef.current = null; abortRef.current?.abort() }
   }, [])
 
@@ -132,7 +143,8 @@ export default function LocalModelHub() {
   }
 
   const installHf = () => {
-    if (!workerRef.current || !hfWorkerReady) { setError('The browser model runtime is not ready yet. Reload this page and check browser/network support.'); return }
+    if (!workerRef.current) { setError('The browser worker is unavailable. Reload this page and check browser support.'); return }
+    if (!hfWorkerReady) { setError('The browser worker is still starting. Wait until its status says “Browser model worker ready”, then try again.'); return }
     setError(''); setBusy(true); setHfStatus('Downloading and loading model…'); setHfProgress('Starting…')
     workerRef.current.postMessage({ type: 'load', modelId: hfModel, device: runtime })
   }
@@ -167,7 +179,7 @@ export default function LocalModelHub() {
           <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-serif text-xl">2. Hugging Face · Browser runtime</h2><p className="mt-1 text-sm text-muted-foreground">Different from Ollama: Avenra downloads compatible ONNX weights from the selected public model repository and loads them in a browser worker. It does not install a desktop runtime.</p></div><span className="text-xs text-muted-foreground">{hfStatus}</span></div>
           <label className="mt-4 block text-sm">Model catalogue<select value={hfModel} onChange={(event) => { setHfModel(event.target.value); setHfStatus('Not installed') }} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2">{HF_CATALOG.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</select></label>
           <p className="mt-2 text-sm text-muted-foreground">{selected.note} Estimated download: {selected.size}. Model files and license are governed by the upstream repository: {selected.license}</p>
-          <div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => setRuntime('wasm')} aria-pressed={runtime === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button><button type="button" onClick={() => setRuntime('webgpu')} aria-pressed={runtime === 'webgpu'} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button><Button onClick={installHf} disabled={busy || !hfWorkerReady}>Download & load model</Button><Button variant="secondary" onClick={runHf} disabled={busy || !hfWorkerReady || hfStatus.indexOf('Ready') !== 0}>Run locally</Button></div>
+          <div className="mt-4 flex flex-wrap gap-2"><button type="button" onClick={() => setRuntime('wasm')} aria-pressed={runtime === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button><button type="button" onClick={() => setRuntime('webgpu')} aria-pressed={runtime === 'webgpu'} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button><Button onClick={installHf} disabled={busy}>Download & load model</Button><Button variant="secondary" onClick={runHf} disabled={busy || !hfWorkerReady || hfStatus.indexOf('Ready') !== 0}>Run locally</Button></div>
           {hfProgress ? <p className="mt-3 text-xs text-muted-foreground">{hfProgress}</p> : null}
           {hfAnswer ? <pre className="mt-4 max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border border-border bg-background p-3 text-sm">{hfAnswer}</pre> : null}
           <p className="mt-3 text-xs text-muted-foreground">Browser model cache is controlled by the browser and may be evicted. Clear this site's stored data to remove cached weights. WebGPU is experimental; CPU/WASM is the compatibility fallback.</p>

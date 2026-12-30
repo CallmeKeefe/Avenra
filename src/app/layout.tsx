@@ -1,21 +1,9 @@
 import '@/app/globals.css'
 import type { Metadata, Viewport } from 'next'
-import { DM_Serif_Display, Inter } from 'next/font/google'
 import { PreferencesProvider, PREFERENCES_BOOT_SCRIPT } from '@/lib/preferences'
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const dmSerifDisplay = DM_Serif_Display({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-dm-serif',
-  display: 'swap',
-})
+// Fonts use CSS stacks in globals.css to keep builds reproducible offline.
+// No next/font/google request is issued at build time.
 
 export const metadata: Metadata = {
   title: {
@@ -51,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${dmSerifDisplay.variable} bg-background`}
+      className="bg-background"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFERENCES_BOOT_SCRIPT }} />

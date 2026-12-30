@@ -19,10 +19,15 @@ type OllamaModel = { name: string; size?: number; details?: { parameter_size?: s
 type Runtime = 'wasm' | 'webgpu'
 type WorkerMessage = { type: string; message?: string; progress?: number; status?: string; text?: string; modelId?: string; device?: string; durationMs?: number; firstTextMs?: number }
 
-const HF_CATALOG = [
-  { id: 'onnx-community/Qwen2.5-0.5B-Instruct', name: 'Qwen 2.5 · 0.5B Instruct · Recommended', size: 'Approx. 800 MB (Q4 estimate; verify upstream files)', note: 'Balanced compact multilingual instruction model for everyday Avenra coaching. Start here on modest devices.', license: 'Apache-2.0 · confirm current upstream model card.' },
-  { id: 'onnx-community/SmolLM2-135M-Instruct-ONNX-GQA', name: 'SmolLM2 · 135M Instruct · Fastest', size: 'Size varies by quantized ONNX file; inspect upstream repository', note: 'Very small instruction model for quick lightweight tests. Expect weaker reasoning and language coverage than Qwen.', license: 'Apache-2.0 base model · confirm converted repository terms.' },
-  { id: 'onnx-community/Qwen2.5-1.5B-Instruct', name: 'Qwen 2.5 · 1.5B Instruct · Stronger', size: 'Approx. 1.2–1.8 GB for quantized ONNX weights; verify selected backend', note: 'Stronger general-purpose option for longer explanations and reasoning. Requires substantially more memory; not recommended for low-RAM devices.', license: 'Apache-2.0 · confirm current upstream model card.' },
+type HfModelProfile = 'fast' | 'balanced' | 'reasoning' | 'coding'
+type HfModel = { id: string; name: string; size: string; sizeMB: number | null; profile: HfModelProfile; note: string; language: string; license: string }
+
+const HF_CATALOG: HfModel[] = [
+  { id: 'onnx-community/SmolLM2-135M-Instruct-ONNX-GQA', name: 'SmolLM2 · 135M · Ultra-light', size: 'Repository quantization size varies', sizeMB: null, profile: 'fast', note: 'Smallest option for quick, simple prompts. Limited reasoning and multilingual coverage; do not rely on it for complex study guidance.', language: 'English-first', license: 'Check the converted repository card and base-model license.' },
+  { id: 'HuggingFaceTB/SmolLM2-360M-Instruct', name: 'SmolLM2 · 360M · Fast', size: 'Approx. 388 MB CPU Q4 / 273 MB WebGPU Q4F16', sizeMB: 388, profile: 'fast', note: 'A stronger lightweight option for short explanations and summaries. The model card describes it as primarily English; use Qwen for Indonesian-first work.', language: 'Primarily English', license: 'Apache-2.0 · official Hugging Face model card.' },
+  { id: 'onnx-community/Qwen2.5-0.5B-Instruct', name: 'Qwen 2.5 · 0.5B · Recommended', size: 'Approx. 800 MB CPU Q4; varies by backend', sizeMB: 800, profile: 'balanced', note: 'Best starting balance for Avenra: compact, multilingual, and suitable for everyday reasoning practice. Start here on most modest devices.', language: 'Multilingual', license: 'Apache-2.0 · confirm current upstream model card.' },
+  { id: 'onnx-community/Qwen2.5-Coder-0.5B-Instruct', name: 'Qwen 2.5 Coder · 0.5B · Coding', size: 'Approx. 862 MB CPU Q4 / 555 MB WebGPU Q4F16', sizeMB: 862, profile: 'coding', note: 'Specialized for programming explanations and code practice. Choose it for coding lessons, not as the default general learning coach.', language: 'Code-focused; multilingual support varies', license: 'Apache-2.0 · official ONNX model card.' },
+  { id: 'onnx-community/Qwen2.5-1.5B-Instruct', name: 'Qwen 2.5 · 1.5B · Stronger', size: 'Approx. 1.2–1.8 GB quantized ONNX; backend varies', sizeMB: 1500, profile: 'reasoning', note: 'Higher-capacity general option for more demanding explanations. Much heavier; use only when the device has sufficient free memory.', language: 'Multilingual', license: 'Apache-2.0 · confirm current upstream model card.' },
 ]
 
 function formatBytes(value?: number) {
@@ -48,7 +53,10 @@ export default function LocalModelHub() {
   const [hfWorkerReady, setHfWorkerReady] = useState(false)
   const [hfProgress, setHfProgress] = useState('')
   const [hfAnswer, setHfAnswer] = useState('')
-  const [maxNewTokens, setMaxNewTokens] = useState(96)
+  const [maxNewTokens, setMaxNewTokens] = useState(64)
+  const [modelSearch, setModelSearch] = useState('')
+  const [modelProfileFilter, setModelProfileFilter] = useState<'all' | HfModelProfile>('all')
+  const [modelSizeFilter, setModelSizeFilter] = useState<'all' | 'under500' | '500to1000' | 'over1000'>('all')
   const [hfGenerationStats, setHfGenerationStats] = useState('')
   const [savedModels, setSavedModels] = useState<SavedBrowserModel[]>([])
   const [storageNote, setStorageNote] = useState('Checking browser storage…')
@@ -247,6 +255,17 @@ export default function LocalModelHub() {
   }
 
   const selected = HF_CATALOG.find((model) => model.id === hfModel) || HF_CATALOG[0]
+  const filteredModels = HF_CATALOG.filter((model) => {
+    const query = modelSearch.trim().toLowerCase()
+    const matchesSearch = !query || [model.name, model.id, model.note, model.language].some((value) => value.toLowerCase().includes(query))
+    const matchesProfile = modelProfileFilter === 'all' || model.profile === modelProfileFilter
+    const matchesSize = modelSizeFilter === 'all' || (model.sizeMB !== null && (
+      modelSizeFilter === 'under500' ? model.sizeMB < 500 :
+      modelSizeFilter === '500to1000' ? model.sizeMB >= 500 && model.sizeMB <= 1000 :
+      model.sizeMB > 1000
+    ))
+    return matchesSearch && matchesProfile && matchesSize
+  })
   const selectedIsSaved = savedModels.some((model) => model.modelId === hfModel)
 
   return (
@@ -269,9 +288,15 @@ export default function LocalModelHub() {
         </section>
         <section className="mt-6 rounded-2xl border border-border bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-serif text-xl">2. Hugging Face · Browser runtime</h2><p className="mt-1 text-sm text-muted-foreground">Different from Ollama: Avenra downloads compatible ONNX weights from the selected public model repository and loads them in a browser worker. It does not install a desktop runtime.</p></div><span className="text-xs text-muted-foreground">{hfStatus}</span></div>
-          <label className="mt-4 block text-sm">Model catalogue<select value={hfModel} onChange={(event) => { const next = event.target.value; setHfModel(next); window.localStorage.setItem('avenra:local-model:selected', next); setHfStatus(savedModels.some((model) => model.modelId === next) ? 'Saved on this device · load to use' : 'Not downloaded on this device') }} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2">{HF_CATALOG.map((model) => <option key={model.id} value={model.id}>{model.name}</option>)}</select></label>
-          <p className="mt-2 text-sm text-muted-foreground">{selected.note} Estimated download: {selected.size}. Model files and license are governed by the upstream repository: {selected.license}</p>
-          <div className="mt-4 flex flex-wrap items-end gap-2"><button type="button" onClick={() => setRuntime('wasm')} aria-pressed={runtime === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button><button type="button" onClick={() => setRuntime('webgpu')} aria-pressed={runtime === 'webgpu'} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button><label className="text-xs text-muted-foreground">Answer length<select value={maxNewTokens} onChange={(event) => setMaxNewTokens(Number(event.target.value))} className="mt-1 block rounded-xl border border-border bg-background px-3 py-2 text-sm"><option value={64}>Quick · 64 tokens</option><option value={96}>Balanced · 96 tokens</option><option value={160}>Detailed · 160 tokens</option><option value={256}>Long · 256 tokens</option></select></label><Button onClick={installHf} disabled={busy}>{selectedIsSaved ? 'Load saved model' : 'Download & load model'}</Button><Button variant="secondary" onClick={runHf} disabled={busy || !hfWorkerReady || hfStatus.indexOf('Ready') !== 0}>Run locally</Button>{hfStatus.startsWith('Generating') || hfStatus.startsWith('Running') ? <Button variant="secondary" onClick={cancelHf}>Cancel inference</Button> : null}</div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <label className="text-sm">Find a model<input value={modelSearch} onChange={(event) => setModelSearch(event.target.value)} placeholder="Search name, language, use…" className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2" /></label>
+            <label className="text-sm">Best for<select value={modelProfileFilter} onChange={(event) => setModelProfileFilter(event.target.value as 'all' | HfModelProfile)} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2"><option value="all">All use cases</option><option value="fast">Fast / lightweight</option><option value="balanced">Balanced learning</option><option value="reasoning">More capable reasoning</option><option value="coding">Coding practice</option></select></label>
+            <label className="text-sm">Approx. download size<select value={modelSizeFilter} onChange={(event) => setModelSizeFilter(event.target.value as typeof modelSizeFilter)} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2"><option value="all">All sizes</option><option value="under500">Under 500 MB</option><option value="500to1000">500 MB–1 GB</option><option value="over1000">Over 1 GB</option></select></label>
+          </div>
+          <label className="mt-3 block text-sm">Model catalogue<select value={hfModel} onChange={(event) => { const next = event.target.value; setHfModel(next); window.localStorage.setItem('avenra:local-model:selected', next); setHfStatus(savedModels.some((model) => model.modelId === next) ? 'Saved on this device · load to use' : 'Not downloaded on this device') }} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2">{filteredModels.map((model) => <option key={model.id} value={model.id}>{model.name} · {model.size}</option>)}</select></label>
+          <p className="mt-2 text-sm text-muted-foreground">{selected.note} Estimated download: {selected.size}. Language: {selected.language}. {selected.license}</p>
+          <p className="mt-2 text-xs text-muted-foreground">Showing {filteredModels.length} of {HF_CATALOG.length} curated browser-compatible models. Sizes are approximate weight-file sizes, not guaranteed total downloads; tokenizer and runtime files add overhead. The model must be downloaded once before offline inference.</p>
+          <div className="mt-4 flex flex-wrap items-end gap-2"><button type="button" onClick={() => setRuntime('wasm')} aria-pressed={runtime === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button><button type="button" onClick={() => setRuntime('webgpu')} aria-pressed={runtime === 'webgpu'} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button><label className="text-xs text-muted-foreground">Answer length<select value={maxNewTokens} onChange={(event) => setMaxNewTokens(Number(event.target.value))} className="mt-1 block rounded-xl border border-border bg-background px-3 py-2 text-sm"><option value={48}>Quick · 48 tokens</option><option value={64}>Balanced · 64 tokens</option><option value={96}>Detailed · 96 tokens</option><option value={160}>Long · 160 tokens</option></select></label><Button onClick={installHf} disabled={busy}>{selectedIsSaved ? 'Load saved model' : 'Download & load model'}</Button><Button variant="secondary" onClick={runHf} disabled={busy || !hfWorkerReady || hfStatus.indexOf('Ready') !== 0}>Run locally</Button>{hfStatus.startsWith('Generating') || hfStatus.startsWith('Running') ? <Button variant="secondary" onClick={cancelHf}>Cancel inference</Button> : null}</div>
           {hfProgress ? <p className="mt-3 text-xs text-muted-foreground">{hfProgress}</p> : null}
           <div className="mt-3 rounded-xl border border-border bg-background p-3 text-xs text-muted-foreground">
             <p>{storageNote}</p>

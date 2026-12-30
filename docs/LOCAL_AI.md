@@ -1,5 +1,26 @@
 # Avenra Local AI
 
+## Beginner quick start
+
+A **runtime** is the application that executes a model. A **model** is a separate set of downloaded weights. Installing a runtime does not install a model, and a model download does not prove it can run on every computer.
+
+1. Choose one route:
+   - **Ollama**: install the desktop application from the [official quickstart](https://docs.ollama.com/quickstart), open it, and keep its API bound to loopback.
+   - **LM Studio**: install it from the [official site](https://lmstudio.ai/), download a compatible model, open Developer, and start its local server.
+2. In Avenra's Local AI page, choose the same runtime. Keep the default localhost address and select **Check connection**.
+3. A successful connection only confirms that Avenra can read the runtime's model list. If the list is empty, use the explicit model download section. Review the model card, file size, licence, quantization, and device requirements first.
+4. Select an installed model and run a short, non-sensitive test prompt. A returned response—not a connected badge—is the evidence that inference worked.
+5. If a connection fails, confirm that the runtime is running, the port matches the selected runtime, and CORS permits only the Avenra origin. Do not disable browser protections, expose the runtime to the LAN, or bind it to `0.0.0.0`.
+
+### Which local model path should I choose?
+
+- **Ollama / LM Studio**: the desktop runtime manages model files and runs inference. Avenra sends requests directly to the local loopback API.
+- **Hugging Face browser models on /models/local**: compatible ONNX model files are fetched from their public repository and loaded by Transformers.js in a browser worker. This is not a native desktop installation and may use substantial browser memory/storage.
+- **Local Speech Studio**: separate browser-worker STT/TTS pipelines. Speech model download, load, transcription, and synthesis are distinct operations; a page loading successfully does not prove any of those model operations succeeded.
+
+Never treat model discovery, a download request, or a runtime connection as proof of successful inference. The UI should report each stage separately and show a successful response only after a real runtime result arrives.
+
+
 **Implementation status (2026-12-29):** The opt-in browser-side runtime adapter and local inference test page have been ported onto a branch created from the latest main baseline. The earlier feature branch passed CI; the current-main integration also passed CI and Portfolio PR Audit on head `10c5bb19fe8ae2a82873bd4ba52f5f0b41806852`. Real runtime execution has not yet been verified against installed runtimes.
 
 ## What is implemented

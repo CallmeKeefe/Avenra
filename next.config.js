@@ -1,17 +1,11 @@
 // Next.js configuration for Avenra
-// ESLint is disabled during builds since @next/eslint-plugin-nextjs is not installed.
-// TypeScript provides sufficient type checking via tsc --noEmit.
-// See: https://nextjs.org/docs/15/api-reference/config/next-config-js
+// Lint and type checking run as explicit CI steps.
+// See: https://nextjs.org/docs/app/api-reference/config/next-config-js
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
   devIndicators: false,
-  eslint: {
-    // Disable ESLint during production builds
-    // TypeScript type checking (tsc --noEmit) provides type safety
-    ignoreDuringBuilds: true,
-  },
   // Baseline response headers. The v0 preview strips framing/CSP headers so the
   // app can render in an iframe; these apply to deployments.
   async headers() {

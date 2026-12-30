@@ -150,6 +150,7 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
   const [modelOpen, setModelOpen] = useState(false)
 
   const workerRef = useRef<Worker | null>(null)
+  const selectedModelIdRef = useRef(modelId)
   const activeWorkerRequestRef = useRef<{ threadId: string; assistantId: string } | null>(null)
   const followRef = useRef(true)
   const logRef = useRef<HTMLDivElement>(null)
@@ -197,6 +198,10 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
   }, [])
 
   useEffect(() => {
+    selectedModelIdRef.current = modelId
+  }, [modelId])
+
+  useEffect(() => {
     const storedModel = window.localStorage.getItem('avenra:local-model:selected')
     if (storedModel && BROWSER_MODEL_CATALOG.some((model) => model.id === storedModel)) {
       setModelId(storedModel)
@@ -211,6 +216,11 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
         return
       }
       if (data.type === 'loaded') {
+        if (data.modelId !== selectedModelIdRef.current) {
+          setLocalModelLoaded(false)
+          setLocalModelStatus('A different model finished loading. Load the currently selected model again.')
+          return
+        }
         setLocalModelLoaded(true)
         setLocalModelStatus(`Ready on ${data.device || 'this device'}`)
         return

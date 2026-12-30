@@ -150,6 +150,15 @@ The release gate is passed only when the critical user journey and exact deploye
 - No universal model compatibility, generic MCP host, OAuth connector suite, private GitHub access, persistent storage, or production-scale capacity is claimed.
 - Post-merge CI passed on `40ed282bf3a91553f30e55b083e7e4449858302a`: zero npm audit findings, ESLint, TypeScript, 20 Jest suites / 254 tests, Next.js production build, and 28 Playwright route/viewport checks. Real-device, browser permission, accessibility, and deployment verification remain outstanding before any production-ready claim.
 
+## Latest implementation and live-deployment update — 2026-12-30 WIB
+
+- PR #44 merged same-site Fetch Metadata rejection (bd8fa2feae893fd9df395236366f6d59c10033b1).
+- PR #45 synchronized the release audit, roadmap and state snapshot (3e0190a7ab5eb5218bfcceff265baa244b2445fa).
+- PR #46 merged the actual-browser export and clear-all checks plus a unit test for the local session export payload (ea9ab42ca3334efb02a47208c6b5036bed4ec33b). Post-merge CI passed.
+- PR #48 merged a baseline CSP and corresponding browser/unit checks (a09e73cf3e6f17d6196174ae269d031ea56b9db0). Exact-head CI and the automated PR risk audit passed; post-merge CI is running.
+- Production currently serves commit ea9ab42ca3334efb02a47208c6b5036bed4ec33b from deployment dpl_7y6tHU2i3aJE1LLxRqqZZL7Y5xbk. The homepage and Preferences route return HTTP 200, but the live response does not yet include the CSP merged in PR #48.
+- A deployment request for the newer main commit was rejected with HTTP 402 api-deployments-free-per-day (daily limit exceeded; 24-hour retry). No billing change was made. The new CSP is therefore not yet verified on production.
+
 ## One-million-DAU target — additional gate
 
 Avenra is not currently provisioned or tested for one million DAU. Device-local IndexedDB is not a distributed session service; the per-instance Companion limiter, unverified live provider, and absence of production load/soak testing remain hard blockers for that claim. See [Scale Readiness: One Million DAU](SCALE_READINESS_1M_DAU.md). No paid infrastructure or new data processor is approved by that plan.

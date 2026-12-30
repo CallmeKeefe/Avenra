@@ -24,6 +24,14 @@ Avenra is organised around five pillars, not one tab per feature:
 - Vercel rejected a new deployment of the current main commit with HTTP 402 due to the free-plan daily deployment API quota (more than 100 requests; retry after 24 hours). The production alias still points to an older commit.
 - Device-local persistence does not solve distributed sessions. Global rate limiting, true Live multimodal AI, local-runtime device validation, accessibility/student evaluation, and production load/soak testing remain open release gates.
 
+## Current release status — 2026-12-30 WIB
+
+- PR #46 merged device-local session export/clear end-to-end tests and a unit-tested export payload (ea9ab42ca3334efb02a47208c6b5036bed4ec33b).
+- PR #48 merged baseline CSP headers and enforcement checks (a09e73cf3e6f17d6196174ae269d031ea56b9db0). The policy retains unsafe-inline for static Next.js rendering and is not a strict nonce policy.
+- Latest production deployment remains on ea9ab42ca3334efb02a47208c6b5036bed4ec33b; production pages return HTTP 200, but CSP is absent from the live headers. The current main commit has not yet been deployed.
+- Vercel rejected a direct deployment API request due to the free-plan daily quota (HTTP 402, retry after 24 hours). No billing or plan changes were made.
+- Companion HTTP 403, global rate limiting, genuine Live multimodal AI, real-device local AI verification, manual accessibility/student evaluation, and load/soak tests remain release gates.
+
 ## 1. Release sequence
 
 ### Phase 0 — Audit and product architecture — **DONE (docs only)**

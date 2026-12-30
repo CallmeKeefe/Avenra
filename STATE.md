@@ -31,6 +31,17 @@ The Field Journal redesign and learning-area expansion are now integrated into `
 
 **Historical note:** entries below this current-status section record decisions and implementation states at the dates shown. Where they conflict with the current snapshot above, the later dated update takes precedence.
 
+## Current verified status — 2026-12-30 WIB (latest main snapshot)
+
+- Current main: a09e73cf3e6f17d6196174ae269d031ea56b9db0. PR #48 has merged the baseline CSP policy; its exact-head CI and automated risk audit passed. Post-merge main CI is running.
+- PR #46 merged as ea9ab42ca3334efb02a47208c6b5036bed4ec33b: browser E2E now verifies IndexedDB persistence across reload, JSON export containing the saved inquiry, and clear-all deletion; a unit test covers the export payload.
+- PR #48 merged as a09e73cf3e6f17d6196174ae269d031ea56b9db0: baseline CSP is configured in next.config.js; it restricts script sources to same-origin, blocks inline event-handler attributes and plugin objects, limits connections to the GitHub API and loopback local-model endpoints, and restricts framing. It retains unsafe-inline for Next.js static rendering and is not a strict nonce CSP.
+- Latest verified production deployment is dpl_7y6tHU2i3aJE1LLxRqqZZL7Y5xbk, commit ea9ab42ca3334efb02a47208c6b5036bed4ec33b. The homepage and Preferences route returned HTTP 200. Their response headers did not contain CSP, so PR #48's CSP is not live yet.
+- A direct deployment request for the newer main commit was rejected by Vercel with HTTP 402 api-deployments-free-per-day (more than 100 requests; retry after 24 hours). No billing or plan change was made. No production deployment for a09e73cf has been found in the latest deployment history.
+- Companion generation remains blocked/unverified after the AI Gateway HTTP 403. Global rate limiting, genuine AI-powered Live, real-device local runtime verification, manual accessibility and student evaluation, and production load/soak testing remain outstanding. No one-million-DAU or measured learning-outcome claim is supported.
+
+**Historical note:** entries below this current-status section record decisions and implementation states at the dates shown. Where they conflict with the current snapshot above, the later dated update takes precedence.
+
 ## V1 runtime boundary — 2026-12-25
 
 - **Guest-first:** account creation, sign-in and account sessions are disabled. `/account` is a labelled design prototype; `/sign-in` and `/sign-up` redirect to it. The auth API returns HTTP 410 and active routes do not initialise Better Auth or a database connection.

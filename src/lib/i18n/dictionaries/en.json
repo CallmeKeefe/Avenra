@@ -137,7 +137,7 @@
     "startSubtitle": "Begin with anything worth thinking about.",
     "howTitle": "How the journey works",
     "howSubtitle": "Each stage has one job. You can revisit any of them at any time.",
-    "aiNote": "Companion is optional and separate from the seven-stage inquiry. If you use it, your messages, thread history, and any inquiry context you attach are sent to the configured AI provider. Replies can be wrong or unavailable; verify important claims.",
+    "aiNote": "Companion is optional and separate from the seven-stage inquiry. If you use it, your message and any inquiry context you attach are processed by the selected browser-local model on this device. The model does not browse the web or provide evidence; verify important claims.",
     "progressLabel": "{filled} of {total} stages started"
   },
   "investigatePage": {

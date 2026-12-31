@@ -116,6 +116,97 @@ async function main() {
         }
       }
     }
+  // Verify the real production worker scripts and their CDN runtime import.
+  // This preflight imports Transformers.js only; it deliberately does not download model weights.
+  for (const config of [
+    {
+      route: '/models/local',
+      workerPath: '/workers/local-model.worker.js',
+      label: 'Hugging Face model worker',
+      initialMessage: 'model',
+    },
+    {
+      route: '/models/local/speech',
+      workerPath: '/workers/local-speech.worker.js',
+      label: 'local speech worker',
+      initialMessage: 'speech',
+    },
+  ]) {
+    const workerPage = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+    try {
+      const response = await workerPage.goto(new URL(config.route, baseUrl).toString(), {
+        waitUntil: 'domcontentloaded',
+        timeout: 30_000,
+      })
+      assert.equal(response?.status(), 200, `${config.label}: page should load`)
+      const result = await workerPage.evaluate(async ({ workerPath, initialMessage }) => {
+        return await new Promise((resolve) => {
+          let finished = false
+          let requestedRuntime = false
+          let worker
+          const finish = (value) => {
+            if (finished) return
+            finished = true
+            clearTimeout(timer)
+            worker?.terminate()
+            resolve(value)
+          }
+          const timer = setTimeout(() => finish({
+            ok: false,
+            stage: 'runtime-import',
+            message: 'Timed out waiting for the worker runtime-ready handshake.',
+          }), 45_000)
+          try {
+            worker = new Worker(workerPath, { type: 'module' })
+          } catch (error) {
+            finish({ ok: false, stage: 'constructor', message: error instanceof Error ? error.message : String(error) })
+            return
+          }
+          worker.addEventListener('message', (event) => {
+            const message = event.data || {}
+            const isReady = initialMessage === 'model'
+              ? message.type === 'status' && message.message === 'Browser model worker ready.'
+              : message.type === 'ready'
+            if (isReady && !requestedRuntime) {
+              requestedRuntime = true
+              worker.postMessage({ type: 'runtime-check' })
+              return
+            }
+            if (message.type === 'runtime-ready') {
+              finish({ ok: true })
+              return
+            }
+            if (message.type === 'error') {
+              finish({ ok: false, stage: 'runtime-import', message: message.message || 'Worker reported an unknown error.' })
+            }
+          })
+          worker.addEventListener('error', (event) => finish({
+            ok: false,
+            stage: 'worker-script',
+            message: event.message || 'The browser blocked the worker script.',
+            filename: event.filename,
+            line: event.lineno,
+          }))
+          worker.addEventListener('messageerror', () => finish({
+            ok: false,
+            stage: 'worker-message',
+            message: 'The worker emitted an unreadable message.',
+          }))
+        })
+      }, { workerPath: config.workerPath, initialMessage: config.initialMessage })
+      assert.equal(result.ok, true, `${config.label}: ${result.stage || 'startup'} failed: ${result.message || 'unknown error'}`)
+      const bodyText = await workerPage.locator('body').innerText()
+      assert.doesNotMatch(bodyText, /worker could not start|Runtime failed to start/i,
+        `${config.label}: the page must not show a worker startup failure`)
+      process.stdout.write(`PASS ${config.label} starts and imports Transformers.js without downloading model weights\\n`)
+    } catch (error) {
+      failures.push(`${config.label}: ${String(error)}`)
+      process.stderr.write(`FAIL ${config.label}: ${String(error)}\\n`)
+    } finally {
+      await workerPage.close()
+    }
+  }
+
   // Verify that the Hugging Face browser model controls fail closed until the worker is ready.
   const localModelPage = await browser.newPage({ viewport: { width: 390, height: 844 } })
   try {

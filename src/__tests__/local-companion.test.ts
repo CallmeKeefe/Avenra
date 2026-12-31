@@ -61,7 +61,8 @@ describe('local Companion prompt', () => {
       modelId: 'onnx-community/Qwen2.5-0.5B-Instruct',
       workspaceContext: workspace,
     })
-    expect(workspace).toContain('"totalSavedSessions":3')
+    expect(workspace).toContain('"totalSessions":3')
+    expect(workspace).toContain('"recentInvestigations"')
     expect(prompt).toContain('Dashboard & saved-work context')
     expect(prompt).toContain('Inquiry record')
     expect(prompt).toContain('Arena record')

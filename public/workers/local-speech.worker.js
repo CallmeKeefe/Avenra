@@ -16,7 +16,7 @@ async function hasHardwareWebGpuAdapter() {
 }
 function isTransientLoadError(error) {
   const message = error instanceof Error ? error.message : String(error);
-  return /fetch|network|429|502|503|504|timeout|temporar|connection|socket|interrupted/i.test(message);
+  return /fetch|download|network|429|502|503|504|timeout|temporar|connection|socket|interrupted/i.test(message);
 }
 async function loadWithRetry(runPipeline, task, modelId, options) {
   let lastError;

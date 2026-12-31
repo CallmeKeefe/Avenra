@@ -57,7 +57,7 @@ self.onmessage = async (event) => {
     }
     if (message.type === 'load') {
       const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
-      const actualDevice = requestedDevice === 'webgpu' && !(await hasHardwareWebGpuAdapter())
+      let actualDevice = requestedDevice === 'webgpu' && !(await hasHardwareWebGpuAdapter())
         ? resolveDevice(requestedDevice, false)
         : resolveDevice(requestedDevice, requestedDevice === 'webgpu');
       if (requestedDevice === 'webgpu' && actualDevice === 'wasm') {

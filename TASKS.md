@@ -1,16 +1,19 @@
 ## Current competition release gates — 2026-12-31
 
-Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). PRs #65, #66, and #67 are merged; no open PRs remain. PR CI #1005, #1006, and #1008 passed the full suite. Vercel production deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` is READY for the merged main snapshot and [avenra-learn.vercel.app](https://avenra-learn.vercel.app) has the updated disclosure copy. Issue #37 remains open for model-runtime acceptance.
+Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). PRs #65–#70 are merged; no open pull requests remain. Latest main is `3c358f7540892c1b9aa892d998136aa19db7e6fe`. Post-merge CI [run #52967306836](https://github.com/CallmeKeefe/Avenra/actions/runs/52967306836) passed the complete security, lint, typecheck, Jest, build, and Chromium smoke pipeline. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for broader local-model and speech acceptance.
+
+**Production caveat:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app) still serves last confirmed READY deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` on SHA `237fdada`; Vercel rejected the redeploy with HTTP 402 `api-deployments-free-per-day` and a 24-hour retry window. The worker fix is in GitHub main and CI-tested, but is not yet confirmed live on the production alias.
 
 - [x] V1 guest-first IndexedDB persistence, JSON export, and clear/delete controls.
 - [x] Merge PR #65: curated 2024–2026 hackathon benchmark, reusable research skill, bilingual privacy/disclosure copy, and regression test.
 - [x] Merge PR #66 and #67: accurate, durable post-merge project/production status documentation.
 - [x] PR CI passed full npm audit, lint, typecheck, Jest, production build, and responsive Chromium smoke tests.
-- [x] Deploy merged main to production; deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` reached READY and live routes/copy were checked.
+- [x] Earlier merged main snapshot deployed to production as `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G`; live routes/copy were checked.
+- [ ] Deploy latest main SHA `3c358f7` after Vercel's daily deployment quota resets; do not claim the worker fix is live before verifying the production alias.
 - [x] Close V2 Firebase/Auth PRs #59 and #60 unmerged after source/CI review; preserve their branches.
-- [ ] Reproduce Local Model Hub and Speech Studio worker-startup symptom on a normal browser; issue #37 tracks the unknown cause.
-- [ ] Verify model download, load, inference, cache reload, cancellation, and recovery on a normal desktop and low-memory CPU-only device.
-- [ ] Verify STT/TTS with real microphone/speaker hardware and English/Indonesian samples.
+- [x] Reproduce and fix both worker-startup defects: text-worker prompt syntax error and speech-worker static CDN import failure; PR #70 adds Jest contracts and Chromium preflight.
+- [ ] After the latest main deployment reaches production, verify model download, load, inference, cache reload, cancellation, and recovery on a normal desktop and low-memory CPU-only device.
+- [ ] Verify STT/TTS model download/load, real microphone/speaker capture and playback, and English/Indonesian samples.
 - [x] Research and document published Bandung/West Java student information-literacy context, including counterevidence and source limitations in `docs/hackathon/LOCAL_PROBLEM_EVIDENCE.md`.
 - [ ] Add one genuine founder observation from the intended school/community if available; do not invent an endorsement or survey.
 - [ ] Conduct any student usability check only through an adult/school-approved route with informed consent and minimal non-identifying data; do not claim learning gains from a small formative test.

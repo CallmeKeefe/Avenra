@@ -63,7 +63,7 @@ describe('local Companion prompt', () => {
     })
     expect(workspace).toContain('"totalSessions":3')
     expect(workspace).toContain('"recentInvestigations"')
-    expect(prompt).toContain('Dashboard & saved-work context')
+    expect(prompt).toContain('Explicitly attached Avenra dashboard and saved-work context')
     expect(prompt).toContain('Inquiry record')
     expect(prompt).toContain('Arena record')
     expect(prompt).toContain('Detective record')

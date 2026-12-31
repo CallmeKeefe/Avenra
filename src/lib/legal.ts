@@ -23,8 +23,8 @@ const PRIVACY_EN: LegalDocument = {
       ],
       bullets: [
         'Avenra does not require an account.',
-        'There are no analytics, advertising, or third-party trackers.',
-        'If you use Companion, your message and the context you explicitly attach are sent to Avenra’s server and then to the configured AI provider. Learning sessions are stored locally in this browser on this device; their content is not sent to Avenra’s servers unless you explicitly attach it to a Companion message.',
+        'The current app does not add analytics or advertising. Loading a browser model contacts jsDelivr and Hugging Face to retrieve the runtime and model files.',
+        'The active V1 Companion runs a selected compatible model in a browser Web Worker on this device. Your prompt and any inquiry context you explicitly attach are passed to that worker locally; V1 does not send them to Avenra’s hosted Companion route or an external AI inference provider. The browser downloads the Transformers.js runtime from jsDelivr and selected model files from Hugging Face. Those hosts receive ordinary download-request metadata, not your prompt through this app.',
       ],
     },
     {
@@ -41,8 +41,8 @@ const PRIVACY_EN: LegalDocument = {
       heading: 'What Avenra does not do',
       bullets: [
         'No accounts, profiles, or sign-in.',
-        'No cookies, analytics, crash reporting, or third-party scripts.',
-        'Companion uses a server-side AI integration when available. Submitted chat turns, explicitly attached inquiry context, and selected Companion preferences are sent to the configured Vercel AI Gateway and model provider. Avenra does not control provider-side retention or training settings; review the provider’s current terms. Do not submit sensitive or identifying information.',
+        'The current V1 source does not add analytics, advertising, crash-reporting, or session-replay code. It does load the browser inference runtime from jsDelivr and model files from Hugging Face when you choose to load a model.',
+        'The main V1 Companion runs inference in a browser Web Worker using a compatible ONNX model that you choose to load. Your message and explicitly attached inquiry context are passed to that worker on this device. The hosted /api/companion route currently returns HTTP 410 and is not used by V1. The optional Ollama connection in Model Hub is separate and connects to a service you install and run locally.',
         'No background capture: the microphone, camera and screen only run after you press a start button, and they stop when you press stop, leave the page, or close the tab.',
         'No bot or AI-content detection: Avenra never labels people or accounts as bots.',
       ],
@@ -51,7 +51,7 @@ const PRIVACY_EN: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privacy for students and minors',
       paragraphs: [
-        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not sent to Avenra’s servers, synced, or backed up. Clearing browser site data or using private browsing may remove them. Companion requests leave the browser and are processed by the configured external AI provider. Do not enter personal or identifying information about yourself or others. Guardians and teachers can raise questions through the project repository.',
+        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not uploaded to Avenra, synced, or backed up. The main V1 Companion sends prompts to a browser Web Worker and runs the selected ONNX model on this device. The browser downloads the inference runtime from jsDelivr and model files from Hugging Face; those hosts receive ordinary network and asset-request metadata. Do not enter personal or identifying information about yourself or others. The optional Ollama path connects to a service you install locally.',
       ],
     },
     {
@@ -76,7 +76,7 @@ const PRIVACY_EN: LegalDocument = {
       id: 'changes',
       heading: 'Changes to this policy',
       paragraphs: [
-        'This policy must be reviewed whenever data-handling behavior changes. D-006 approves browser-local IndexedDB for learning sessions only. Accounts, server-side storage, and sync remain unapproved under D-018. The Companion route is implemented, but successful live production generation and the deployed provider’s current retention, training, region, subprocessor, and age-eligibility settings have not been verified. Check the current provider disclosure before using Companion.',
+        'This policy must be reviewed whenever data-handling behavior changes. D-006 approves browser-local IndexedDB for learning sessions only. Accounts, server-side storage, and sync remain unapproved under D-018. The active V1 Companion uses browser-local inference; the hosted /api/companion route returns HTTP 410. Loading a browser model requires downloads from jsDelivr and Hugging Face, so those services receive ordinary network request metadata. Update this disclosure before enabling any hosted model provider.',
       ],
     },
   ],
@@ -92,8 +92,8 @@ const PRIVACY_ID: LegalDocument = {
       ],
       bullets: [
         'Avenra tidak memerlukan akun.',
-        'Tidak ada analitik, iklan, atau pelacak pihak ketiga.',
-        'Jika Anda menggunakan Companion, pesan dan konteks yang secara eksplisit Anda lampirkan dikirim ke server Avenra lalu ke penyedia AI yang dikonfigurasi. Sesi belajar disimpan secara lokal di peramban ini pada perangkat ini; isinya tidak dikirim ke server Avenra kecuali Anda melampirkannya secara eksplisit ke pesan Companion.',
+        'Aplikasi saat ini tidak menambahkan analitik atau iklan. Saat Anda memuat model peramban, browser menghubungi jsDelivr dan Hugging Face untuk mengambil runtime dan berkas model.',
+        'Companion V1 menjalankan model kompatibel yang Anda pilih di Web Worker peramban pada perangkat ini. Prompt dan konteks penelusuran yang Anda lampirkan secara eksplisit diteruskan ke worker tersebut secara lokal; V1 tidak mengirimkannya ke rute Companion ter-host milik Avenra atau penyedia inferensi AI eksternal. Peramban mengunduh runtime Transformers.js dari jsDelivr dan berkas model terpilih dari Hugging Face. Host tersebut menerima metadata permintaan unduhan biasa, bukan prompt Anda melalui aplikasi ini.',
       ],
     },
     {
@@ -110,8 +110,8 @@ const PRIVACY_ID: LegalDocument = {
       heading: 'Yang tidak dilakukan Avenra',
       bullets: [
         'Tanpa akun, profil, atau masuk.',
-        'Tanpa kuki, analitik, pelaporan kerusakan, atau skrip pihak ketiga.',
-        'Companion menggunakan integrasi AI di sisi server saat tersedia. Pesan percakapan yang dikirim, konteks penelusuran yang Anda lampirkan secara eksplisit, dan preferensi Companion yang dipilih akan dikirim ke Vercel AI Gateway dan penyedia model yang dikonfigurasi. Avenra tidak mengendalikan retensi atau pengaturan pelatihan di pihak penyedia; periksa ketentuan penyedia yang berlaku. Jangan kirim informasi sensitif atau yang dapat mengidentifikasi Anda.',
+        'Kode sumber V1 saat ini tidak menambahkan analitik, iklan, pelaporan kerusakan, atau kode session replay. Runtime inferensi peramban diambil dari jsDelivr dan berkas model dari Hugging Face saat Anda memilih untuk memuat model.',
+        'Companion V1 utama menjalankan inferensi di Web Worker peramban menggunakan model ONNX kompatibel yang Anda pilih untuk dimuat. Pesan dan konteks penelusuran yang Anda lampirkan secara eksplisit diteruskan ke worker pada perangkat ini. Rute /api/companion yang ter-host saat ini mengembalikan HTTP 410 dan tidak digunakan oleh V1. Koneksi Ollama opsional di Model Hub terpisah dan terhubung ke layanan yang Anda pasang serta jalankan secara lokal.',
         'Tanpa perekaman latar: mikrofon, kamera, dan layar hanya berjalan setelah Anda menekan tombol mulai, dan berhenti saat Anda menekan stop, meninggalkan halaman, atau menutup tab.',
         'Tanpa deteksi bot atau konten AI: Avenra tidak pernah melabeli orang atau akun sebagai bot.',
       ],
@@ -120,7 +120,7 @@ const PRIVACY_ID: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privasi untuk pelajar dan anak-anak',
       paragraphs: [
-        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun. Sesi belajar disimpan di IndexedDB pada profil peramban ini di perangkat ini; data tidak dikirim ke server Avenra, tidak disinkronkan, dan tidak dicadangkan. Menghapus data situs peramban atau menggunakan penjelajahan privat dapat membuat sesi tidak tersedia. Namun, permintaan Companion keluar dari peramban dan diproses oleh penyedia AI eksternal yang dikonfigurasi. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Wali dan guru dapat mengajukan pertanyaan melalui repositori proyek.',
+        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun. Sesi belajar disimpan di IndexedDB pada profil peramban ini di perangkat ini; data tidak diunggah ke Avenra, tidak disinkronkan, dan tidak dicadangkan. Companion V1 utama mengirim prompt ke Web Worker peramban dan menjalankan model ONNX terpilih pada perangkat ini. Peramban mengunduh runtime inferensi dari jsDelivr dan berkas model dari Hugging Face; host tersebut menerima metadata jaringan dan permintaan aset biasa. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Jalur Ollama opsional terhubung ke layanan yang Anda pasang secara lokal.',
       ],
     },
     {
@@ -145,7 +145,7 @@ const PRIVACY_ID: LegalDocument = {
       id: 'changes',
       heading: 'Perubahan kebijakan ini',
       paragraphs: [
-        'Kebijakan ini harus ditinjau setiap kali perilaku pengelolaan data berubah. D-006 menyetujui IndexedDB lokal di peramban hanya untuk sesi belajar. Akun, penyimpanan sisi server, dan sinkronisasi masih belum disetujui berdasarkan D-018. Rute Companion sudah diimplementasikan, tetapi keberhasilan generasi langsung di produksi serta pengaturan retensi, pelatihan, wilayah pemrosesan, subprosesor, dan kelayakan usia dari penyedia yang digunakan belum diverifikasi. Periksa pemberitahuan penyedia yang berlaku sebelum menggunakan Companion.',
+        'Kebijakan ini harus ditinjau setiap kali perilaku pengelolaan data berubah. D-006 menyetujui IndexedDB lokal di peramban hanya untuk sesi belajar. Akun, penyimpanan sisi server, dan sinkronisasi masih belum disetujui berdasarkan D-018. Companion V1 aktif menggunakan inferensi lokal di peramban; rute /api/companion yang ter-host mengembalikan HTTP 410. Pemuatan model peramban memerlukan unduhan dari jsDelivr dan Hugging Face, sehingga layanan tersebut menerima metadata permintaan jaringan biasa. Perbarui pemberitahuan ini sebelum mengaktifkan penyedia model ter-host.',
       ],
     },
   ],
@@ -168,7 +168,7 @@ const TERMS_EN: LegalDocument = {
       ],
       bullets: [
         'Evidence labels are provisional judgments about narrow claims, not verdicts about people or whole topics.',
-        'Companion uses a server-side AI integration when available. Submitted messages and explicitly attached inquiry context may be processed by the configured external AI provider; review the Privacy Policy before using Companion.',
+        'The main V1 Companion runs a compatible model in a browser Web Worker on this device. Prompts and explicitly attached inquiry context are passed to that worker locally, not to a hosted AI provider. The browser downloads the runtime from jsDelivr and selected model files from Hugging Face; see the Privacy Policy.',
         'Sources are entered manually; nothing is fetched or verified automatically.',
         'Confidence is not correctness, and popularity is not proof.',
       ],
@@ -201,14 +201,14 @@ const TERMS_EN: LegalDocument = {
       id: 'intellectual-property',
       heading: 'Licences and third-party names',
       paragraphs: [
-        'Avenra’s source code is released under the MIT License in the project repository. Model names, licences and reference metadata shown in the Model Library belong to their respective providers and are included for reference only; no model is downloaded or run by this app.',
+        'Avenra’s source code is released under the MIT License in the project repository. The curated browser-model catalogue can download compatible ONNX model files from their upstream hosts and run them locally in the browser. Model names, weights, and licences belong to their respective providers; review each model card and licence before use. Avenra does not install the separate Ollama desktop runtime.',
       ],
     },
     {
       id: 'privacy',
       heading: 'Privacy',
       paragraphs: [
-        'The Privacy Policy explains the current data flow. Learning sessions stay in browser IndexedDB on this device and preferences stay in browser storage. When you use Companion, submitted messages and explicitly attached context are sent to Avenra’s server and the configured external AI provider.',
+        'The Privacy Policy explains the current data flow. Learning sessions stay in browser IndexedDB on this device and preferences stay in browser storage. The main V1 Companion sends prompts to a browser Web Worker and runs the selected model locally; it does not send prompts to Avenra’s hosted Companion route or an external AI inference provider.',
       ],
     },
     {
@@ -245,7 +245,7 @@ const TERMS_ID: LegalDocument = {
       ],
       bullets: [
         'Label bukti adalah penilaian sementara atas klaim yang sempit, bukan putusan tentang orang atau topik secara keseluruhan.',
-        'Companion menggunakan integrasi AI di sisi server saat tersedia. Pesan yang dikirim dan konteks penelusuran yang Anda lampirkan secara eksplisit dapat diproses oleh penyedia AI eksternal yang dikonfigurasi; baca Kebijakan Privasi sebelum menggunakan Companion.',
+        'Companion V1 utama menjalankan model kompatibel di Web Worker peramban pada perangkat ini. Prompt dan konteks penelusuran yang Anda lampirkan secara eksplisit diteruskan ke worker secara lokal, bukan ke penyedia AI ter-host. Peramban mengunduh runtime dari jsDelivr dan berkas model terpilih dari Hugging Face; baca Kebijakan Privasi.',
         'Sumber dimasukkan secara manual; tidak ada yang diambil atau diverifikasi otomatis.',
         'Keyakinan bukan kebenaran, dan popularitas bukan bukti.',
       ],
@@ -278,14 +278,14 @@ const TERMS_ID: LegalDocument = {
       id: 'intellectual-property',
       heading: 'Lisensi dan nama pihak ketiga',
       paragraphs: [
-        'Kode sumber Avenra dirilis di bawah Lisensi MIT di repositori proyek. Nama model, lisensi, dan metadata referensi yang ditampilkan di Pustaka Model milik masing-masing penyedianya dan hanya untuk referensi; aplikasi ini tidak mengunduh atau menjalankan model apa pun.',
+        'Kode sumber Avenra dirilis di bawah Lisensi MIT di repositori proyek. Katalog model peramban terkurasi dapat mengunduh berkas model ONNX yang kompatibel dari host asalnya dan menjalankannya secara lokal di peramban. Nama model, bobot, dan lisensi milik penyedia masing-masing; periksa model card dan lisensi sebelum menggunakan. Avenra tidak memasang runtime desktop Ollama yang terpisah.',
       ],
     },
     {
       id: 'privacy',
       heading: 'Privasi',
       paragraphs: [
-        'Kebijakan Privasi menjelaskan alur data saat ini. Sesi belajar disimpan di IndexedDB pada perangkat ini dan preferensi tersimpan di peramban. Saat Anda menggunakan Companion, pesan yang dikirim dan konteks yang dilampirkan secara eksplisit dikirim ke server Avenra dan penyedia AI eksternal yang dikonfigurasi.',
+        'Kebijakan Privasi menjelaskan alur data saat ini. Sesi belajar disimpan di IndexedDB pada perangkat ini dan preferensi tersimpan di peramban. Companion V1 utama mengirim prompt ke Web Worker peramban dan menjalankan model terpilih secara lokal; prompt tidak dikirim ke rute Companion ter-host milik Avenra atau penyedia inferensi AI eksternal.',
       ],
     },
     {

@@ -87,39 +87,9 @@ self.onmessage = async (event) => {
       activeModel = message.modelId;
       activeDevice = actualDevice;
       self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
-        return;
-      }
-      self.postMessage({ type: 'status', message: 'Loading browser inference library…' });
-      await loadTransformersRuntime()
-      self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
-      generator = null;
-      activeModel = null;
-      let actualDevice = requestedDevice;
-      const options = {
-        device: requestedDevice,
-        dtype: requestedDevice === 'webgpu' ? 'q4f16' : 'q4',
-        progress_callback: (progress) => {
-          const percent = typeof progress.progress === 'number' ? progress.progress : undefined;
-          self.postMessage({ type: 'progress', progress: percent, message: progress.file ? `${progress.file}${percent === undefined ? '' : ` · ${Math.round(percent)}%`}` : progress.status || 'Downloading model files…' });
-        },
-      };
-      try {
-        generator = await pipeline('text-generation', message.modelId, options);
-      } catch (error) {
-        if (requestedDevice !== 'webgpu') throw error;
-        self.postMessage({ type: 'status', message: 'WebGPU load failed; retrying with CPU/WASM…' });
-        actualDevice = 'wasm';
-        generator = await pipeline('text-generation', message.modelId, {
-          device: 'wasm',
-          dtype: 'q4',
-          progress_callback: options.progress_callback,
-        });
-      }
-      activeModel = message.modelId;
-      activeDevice = actualDevice;
-      self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
       return;
     }
+
     if (message.type === 'generate') {
       if (!generator) throw new Error('Download and install a browser model first.');
       const controller = new AbortController();

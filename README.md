@@ -224,7 +224,7 @@ Start at the [documentation index](docs/README.md).
 | Architecture and data flow | [Architecture](ARCHITECTURE.md) · [Backend boundaries](docs/BACKEND_FOUNDATION.md) · [Privacy data flow](docs/PRIVACY_DATA_FLOW.md) |
 | Local models and speech | [Local Model Hub](docs/LOCAL_MODEL_HUB.md) · [Local AI](docs/LOCAL_AI.md) · [Platform support](docs/PLATFORM_SUPPORT.md) |
 | Quality and release checks | [Device acceptance checklist](docs/V1_DEVICE_ACCEPTANCE.md) · [Release-readiness audit](docs/RELEASE_READINESS_AUDIT.md) |
-| Competition | [Competition plan](docs/hackathon/COMPETITION_PLAN.md) · [Judging execution plan](docs/hackathon/JUDGING_EXECUTION_PLAN.md) |
+| Competition | [Competition plan](docs/hackathon/COMPETITION_PLAN.md) · [Judging execution plan](docs/hackathon/JUDGING_EXECUTION_PLAN.md) · [2024–2026 winner benchmark](docs/hackathon/HACKATHON_WINNER_BENCHMARK_2024_2026.md) · [Reusable research skill](.claude/skills/hackathon-winner-research/SKILL.md) |
 | Governance | [AI usage disclosure](AI_USAGE.md) · [Decisions](DECISIONS.md) · [Licensing](docs/LICENSING.md) |
 
 ## Competition context

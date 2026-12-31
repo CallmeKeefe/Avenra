@@ -4,6 +4,23 @@
 
 This file records AI tools used in the development of Avenra and the nature of their contributions. It supports accurate disclosure for Cosmo Hacks 2026 and future project transparency.
 
+## AI within the shipped V1 product
+
+Avenra does use AI at runtime. The main V1 Companion can run a learner-selected, supported ONNX text-generation model in a browser Web Worker through Transformers.js 3.8.1. The current curated catalogue includes Qwen2.5 and SmolLM2 variants. The browser downloads the runtime from jsDelivr and model files from Hugging Face. The model generates coaching text; it is not a source of evidence, a fact-checking authority, or proof of learning improvement.
+
+The Local Model Hub also offers separate, user-initiated paths:
+- A curated Hugging Face browser-model catalogue for supported text-generation models.
+- An optional Ollama connection to a runtime the learner installs and runs locally.
+- A separate optional LM Studio local-runtime view.
+
+These are different execution paths. Avenra does not install Ollama or LM Studio. The current main V1 Companion does not use a hosted AI provider or Vercel AI Gateway fallback. The earlier server-side AI Gateway prototype is historical and its hosted `/api/companion` route now returns HTTP 410 (`disabled_for_v1`). The current browser-model catalogue is text-generation only; do not claim universal vision, audio, STT/TTS, embeddings, or tool-calling support through that catalogue.
+
+## AI used during development
+
+The tools used to help develop Avenra include ChatGPT (GPT-6), Claude Code, the Keefe Agent Toolkit, and v0 (Vercel AI agent). Their contributions include drafting and reconciling product/architecture documentation; generating and editing application code and UI; implementing learning-flow components, local-model adapters, and tests; debugging and reviewing code; and producing README, competition, privacy, and AI-disclosure documentation. The dated activity log below records specific tasks, PRs, limitations, and available verification evidence.
+
+The project owner supplied the product vision, requirements, priorities, and constraints, and remains responsible for reviewing, accepting, and explaining the final implementation. The presence of passing automated tests does not mean an AI tool independently validated educational impact, accessibility conformance, every device, or the quality of learner outcomes.
+
 ## Disclosure principles
 
 - Disclose AI tools and meaningful AI-generated contributions accurately.

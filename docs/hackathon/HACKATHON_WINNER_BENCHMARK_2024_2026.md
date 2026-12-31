@@ -3,7 +3,7 @@
 **Research snapshot:** 31 December 2026  
 **Purpose:** compare award-recognised student, education, accessibility, civic, and community projects across several years, then extract reusable product, engineering, demo, disclosure, and repository practices for Avenra and future hackathons.
 
-> **Scope and interpretation.** This is a curated sample of **61 project/award records** across 18 event programmes (57 prize/winner records and 4 selected honourable mentions). It is not a census of all hackathons, not 100,000 winners, and not proof that any listed trait caused a win. The sample deliberately includes different award levels—overall, global, division, track, sponsor, and honourable mention—so awards must not be compared as if they were the same contest.
+> **Scope and interpretation.** This is a curated sample of **61 project/award records** across 18 event programmes (54 prize/winner records and 7 selected honourable mentions). It is not a census of all hackathons, not 100,000 winners, and not proof that any listed trait caused a win. The sample deliberately includes different award levels—overall, global, division, track, sponsor, and honourable mention—so awards must not be compared as if they were the same contest.
 
 ## How this benchmark was assembled
 

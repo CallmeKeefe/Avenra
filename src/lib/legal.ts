@@ -42,7 +42,7 @@ const PRIVACY_EN: LegalDocument = {
       bullets: [
         'No accounts, profiles, or sign-in.',
         'The current V1 source does not add analytics, advertising, crash-reporting, or session-replay code. It does load the browser inference runtime from jsDelivr and model files from Hugging Face when you choose to load a model.',
-        'The main V1 Companion runs inference in a browser Web Worker using a compatible ONNX model that you choose to load. Your message and explicitly attached inquiry context are passed to that worker on this device. The hosted /api/companion route currently returns HTTP 410 and is not used by V1. The optional Ollama connection in Model Hub is separate and connects to a service you install and run locally.',
+        'The main V1 Companion runs inference in a browser Web Worker using a compatible ONNX model that you choose to load. Your message and explicitly attached inquiry context are passed to that worker on this device. The hosted /api/companion route currently returns HTTP 410 and is not used by V1. Optional Ollama and LM Studio connections are separate and connect to services you install and run locally; those runtimes may maintain their own logs and model caches.',
         'No background capture: the microphone, camera and screen only run after you press a start button, and they stop when you press stop, leave the page, or close the tab.',
         'No bot or AI-content detection: Avenra never labels people or accounts as bots.',
       ],
@@ -51,7 +51,7 @@ const PRIVACY_EN: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privacy for students and minors',
       paragraphs: [
-        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not uploaded to Avenra, synced, or backed up. The main V1 Companion sends prompts to a browser Web Worker and runs the selected ONNX model on this device. The browser downloads the inference runtime from jsDelivr and model files from Hugging Face; those hosts receive ordinary network and asset-request metadata. Do not enter personal or identifying information about yourself or others. The optional Ollama path connects to a service you install locally.',
+        'Avenra is designed for middle- and high-school learners. It does not require an account. Learning sessions are stored in IndexedDB in the current browser profile on this device; they are not uploaded to Avenra, synced, or backed up. The main V1 Companion sends prompts to a browser Web Worker and runs the selected ONNX model on this device. The browser downloads the inference runtime from jsDelivr and model files from Hugging Face; those hosts receive ordinary network and asset-request metadata. Do not enter personal or identifying information about yourself or others. Optional Ollama and LM Studio paths connect to services you install and run locally; those runtimes may maintain their own logs and model caches.',
       ],
     },
     {
@@ -111,7 +111,7 @@ const PRIVACY_ID: LegalDocument = {
       bullets: [
         'Tanpa akun, profil, atau masuk.',
         'Kode sumber V1 saat ini tidak menambahkan analitik, iklan, pelaporan kerusakan, atau kode session replay. Runtime inferensi peramban diambil dari jsDelivr dan berkas model dari Hugging Face saat Anda memilih untuk memuat model.',
-        'Companion V1 utama menjalankan inferensi di Web Worker peramban menggunakan model ONNX kompatibel yang Anda pilih untuk dimuat. Pesan dan konteks penelusuran yang Anda lampirkan secara eksplisit diteruskan ke worker pada perangkat ini. Rute /api/companion yang ter-host saat ini mengembalikan HTTP 410 dan tidak digunakan oleh V1. Koneksi Ollama opsional di Model Hub terpisah dan terhubung ke layanan yang Anda pasang serta jalankan secara lokal.',
+        'Companion V1 utama menjalankan inferensi di Web Worker peramban menggunakan model ONNX kompatibel yang Anda pilih untuk dimuat. Pesan dan konteks penelusuran yang Anda lampirkan secara eksplisit diteruskan ke worker pada perangkat ini. Rute /api/companion yang ter-host saat ini mengembalikan HTTP 410 dan tidak digunakan oleh V1. Koneksi opsional ke Ollama dan LM Studio terpisah dan terhubung ke layanan yang Anda pasang serta jalankan secara lokal; runtime tersebut dapat mengelola log dan cache modelnya sendiri.',
         'Tanpa perekaman latar: mikrofon, kamera, dan layar hanya berjalan setelah Anda menekan tombol mulai, dan berhenti saat Anda menekan stop, meninggalkan halaman, atau menutup tab.',
         'Tanpa deteksi bot atau konten AI: Avenra tidak pernah melabeli orang atau akun sebagai bot.',
       ],
@@ -120,7 +120,7 @@ const PRIVACY_ID: LegalDocument = {
       id: 'childrens-privacy',
       heading: 'Privasi untuk pelajar dan anak-anak',
       paragraphs: [
-        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun. Sesi belajar disimpan di IndexedDB pada profil peramban ini di perangkat ini; data tidak diunggah ke Avenra, tidak disinkronkan, dan tidak dicadangkan. Companion V1 utama mengirim prompt ke Web Worker peramban dan menjalankan model ONNX terpilih pada perangkat ini. Peramban mengunduh runtime inferensi dari jsDelivr dan berkas model dari Hugging Face; host tersebut menerima metadata jaringan dan permintaan aset biasa. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Jalur Ollama opsional terhubung ke layanan yang Anda pasang secara lokal.',
+        'Avenra dirancang untuk pelajar sekolah menengah pertama dan atas. Aplikasi ini tidak mewajibkan akun. Sesi belajar disimpan di IndexedDB pada profil peramban ini di perangkat ini; data tidak diunggah ke Avenra, tidak disinkronkan, dan tidak dicadangkan. Companion V1 utama mengirim prompt ke Web Worker peramban dan menjalankan model ONNX terpilih pada perangkat ini. Peramban mengunduh runtime inferensi dari jsDelivr dan berkas model dari Hugging Face; host tersebut menerima metadata jaringan dan permintaan aset biasa. Jangan masukkan informasi pribadi atau informasi yang dapat mengidentifikasi diri Anda maupun orang lain. Jalur opsional Ollama dan LM Studio terhubung ke layanan yang Anda pasang dan jalankan secara lokal; runtime tersebut dapat mengelola log dan cache modelnya sendiri.',
       ],
     },
     {
@@ -201,7 +201,7 @@ const TERMS_EN: LegalDocument = {
       id: 'intellectual-property',
       heading: 'Licences and third-party names',
       paragraphs: [
-        'Avenra’s source code is released under the MIT License in the project repository. The curated browser-model catalogue can download compatible ONNX model files from their upstream hosts and run them locally in the browser. Model names, weights, and licences belong to their respective providers; review each model card and licence before use. Avenra does not install the separate Ollama desktop runtime.',
+        'Avenra’s source code is released under the MIT License in the project repository. The curated browser-model catalogue can download compatible ONNX model files from their upstream hosts and run them locally in the browser. Model names, weights, and licences belong to their respective providers; review each model card and licence before use. Avenra does not install the separate Ollama or LM Studio desktop runtimes.',
       ],
     },
     {
@@ -278,7 +278,7 @@ const TERMS_ID: LegalDocument = {
       id: 'intellectual-property',
       heading: 'Lisensi dan nama pihak ketiga',
       paragraphs: [
-        'Kode sumber Avenra dirilis di bawah Lisensi MIT di repositori proyek. Katalog model peramban terkurasi dapat mengunduh berkas model ONNX yang kompatibel dari host asalnya dan menjalankannya secara lokal di peramban. Nama model, bobot, dan lisensi milik penyedia masing-masing; periksa model card dan lisensi sebelum menggunakan. Avenra tidak memasang runtime desktop Ollama yang terpisah.',
+        'Kode sumber Avenra dirilis di bawah Lisensi MIT di repositori proyek. Katalog model peramban terkurasi dapat mengunduh berkas model ONNX yang kompatibel dari host asalnya dan menjalankannya secara lokal di peramban. Nama model, bobot, dan lisensi milik penyedia masing-masing; periksa model card dan lisensi sebelum menggunakan. Avenra tidak memasang runtime desktop Ollama atau LM Studio yang terpisah.',
       ],
     },
     {

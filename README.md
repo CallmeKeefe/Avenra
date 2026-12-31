@@ -34,7 +34,7 @@
 
 | Area | Verified state | Boundary |
 |---|---|---|
-| GitHub main | `64693c0fbb472e081ecd5079650563b94087a60f` | PR #73 is merged. PR #72 remains open and is not part of production. |
+| Production app-code source | `64693c0fbb472e081ecd5079650563b94087a60f` | The READY production deployment contains this app-code commit and the merged PR #73 footer. PR #72 remains open and is not part of production. |
 | Production | [avenra-learn.vercel.app](https://avenra-learn.vercel.app) — deployment [`dpl_2BMJHb2xR8i7tgkh98NyKh7RiMQ7`](https://vercel.com/stevenkeefe/avenra/2BMJHb2xR8i7tgkh98NyKh7RiMQ7) | Vercel reports READY for the exact main commit above. |
 | Copyright | Site-wide AppShell footer: `© 2027 Steven Keefe.` | Added by [PR #73](https://github.com/CallmeKeefe/Avenra/pull/73). |
 | Learning workflow | Seven-stage guest-first inquiry; sessions persist in IndexedDB on this browser/device, with export and clear controls. | No server database, cloud backup, or cross-device sync. |

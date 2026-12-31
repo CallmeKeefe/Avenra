@@ -11,7 +11,7 @@
 | Main Companion messages and selected inquiry context | Browser tab memory and a browser Web Worker | In-memory for the current tab; conversation is lost on reload/close | The selected message and any explicitly attached inquiry context are passed to the local worker with `postMessage`. The active V1 Companion does not POST prompts to Avenra's hosted Companion route or an external AI inference provider. |
 | Browser inference library | jsDelivr | Loaded by the browser when the worker starts; may be cached by the browser | The worker imports Transformers.js 3.8.1 from jsDelivr. |
 | Selected ONNX model files | Hugging Face model hosting and its configured file-delivery hosts | Downloaded into browser-managed cache when the learner loads a model | Model downloads require an internet connection. These hosts receive ordinary network request metadata and requests for model assets; the application does not attach the learner's prompt to these model-download requests. Actual browser cache retention is controlled by the browser. |
-| Optional Ollama model actions | Ollama service on the user's own device, restricted to loopback addresses by the app | Managed by the user's Ollama installation | This is a separate, explicit Local Model Hub connection. Avenra does not install or host Ollama. Do not expose the Ollama API to the public internet. |
+| Optional Ollama / LM Studio model actions | User-installed Ollama or LM Studio service on the same device, restricted to loopback addresses by the app | Managed by the user's local runtime installation | These are separate, explicit local-runtime connections, not the main browser ONNX Companion path. Avenra does not install or host either runtime. Do not expose their local APIs to the public internet; prompts sent through these adapters are handled by the selected runtime. |
 | Live camera, microphone, and screen preview | Browser and device | Not recorded by Avenra | Permission is requested only after the learner starts capture. The V1 Live surface is a preview, not a connected AI media session. |
 | Account and memory prototype examples | Static illustrative content | No learner records are created | Account and Memory screens are previews; their server routes are disabled. |
 
@@ -31,7 +31,7 @@ The current source does not add analytics or advertising code. Avenra is hosted 
 
 **External download disclosure:** model code and weight files are fetched from jsDelivr and Hugging Face. Those services can receive ordinary network metadata and the requested asset paths. The current browser-local inference code does not send the learner's prompt as part of those asset-download requests. A local model's answer may still be incorrect or shallow; it is coaching output, not evidence.
 
-**Optional Ollama path:** the Local Model Hub can connect to an Ollama service that the learner separately installs and runs on the same device. When the learner explicitly uses that path, the prompt is sent to the configured loopback service. Avenra does not install Ollama, host that service, or make its local API public.
+**Optional local-runtime paths:** Local Model Hub and the separate local-runtime view can connect to an Ollama or LM Studio service that the learner separately installs and runs on the same device. When the learner explicitly uses one of these paths, the prompt is sent to the configured loopback service. Avenra does not install or host these runtimes, and their own logging, caching, and retention behaviour is controlled by the runtime installation. Do not expose either local API to the public internet.
 
 ## 3. Account and memory boundaries
 
@@ -69,7 +69,7 @@ D-006 accepts browser-local IndexedDB session persistence only. It does not appr
 2. Review the current terms and licences for the Transformers.js runtime and each model selected for use; do not assume all Hugging Face repositories have the same licence or browser compatibility.
 3. Verify model-file hosting, CORS, CSP, cache behavior, cancellation, memory pressure, and worker recovery on representative browsers and lower-resource devices.
 4. Test the complete learning workflow, local export/delete controls, and browser-storage recovery on the exact deployed build.
-5. Test the optional Ollama connection separately, on a device where the learner has installed Ollama; verify that it remains loopback-only.
+5. Test optional Ollama and LM Studio connections separately, on devices where the learner has installed the respective runtime; verify that each remains loopback-only and that each runtime's own data handling is disclosed.
 6. Complete keyboard, screen-reader, mobile, and permission-denial reviews.
 7. Obtain appropriate adult/school approval and any required guardian consent before collecting feedback or involving other students. Minimise data and do not collect identifying or sensitive learner reflections.
 8. Do not enable accounts, persistent memory, databases, cloud sync, connectors, or hosted model inference until the relevant product decision, privacy review, and technical verification are complete.

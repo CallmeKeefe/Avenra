@@ -1,74 +1,54 @@
-# Avenra — Current Verified Status
+# Avenra V1 — capability and verification boundaries
 
-**Snapshot date:** 30 December 2026 (WIB)  
-**Repository:** [CallmeKeefe/Avenra](https://github.com/CallmeKeefe/Avenra)  
-**Main commit:** `806fa81b6fc555b4b0ae8d1b54865769d682fb30`  
-**Latest production deployment:** `dpl_HUKqPSU58WaMBk66TZdQ5WrMtyDA` — **READY**  
-**Deployment URL:** https://avenra-lodesjxoj-stevenkeefe.vercel.app  
-**PR #51:** [merged](https://github.com/CallmeKeefe/Avenra/pull/51)
+This document describes what the competition V1 is designed to do, where its runtime boundaries are, and which checks still need real-device or supervised evaluation. A visible page or a successful build is not proof that every integration is operational.
 
-This file is the authoritative current status snapshot. Older dated entries in `STATE.md`, `docs/PRODUCT_ROADMAP.md`, and `docs/RELEASE_READINESS_AUDIT.md` are historical records and must not override this file.
+## Implemented V1 capabilities
 
-## Verified delivery
-
-- PR #51 merged as squash commit `806fa81b6fc555b4b0ae8d1b54865769d682fb30`.
-- PR #51 exact-head CI passed: npm security audit, lint, TypeScript, unit tests, production build, Chromium installation, responsive browser smoke tests, and the dependency-remediation candidate validation.
-- PR #51 automated PR risk audit passed.
-- Post-merge CI on `main` passed.
-- Vercel produced a production deployment for the exact `main` SHA and reported it as **READY**.
-- PR #51 clarifies the distinction between desktop runtimes and model weights, adds a bilingual setup guide, gates Hugging Face browser-model actions on the worker-ready handshake, and adds browser smoke coverage for the fail-closed state.
-
-## Product capability status
-
-| Area | Current status | What must not be claimed |
+| Area | Implementation | Boundary |
 |---|---|---|
-| Guest-first learning workspace | Implemented; no account required | No cross-device sync or cloud backup |
-| Learning sessions | Browser IndexedDB on this device; export and clear/delete controls | Not a server database |
-| Seven-stage learning journey | Implemented in the application | Learning impact is not yet validated by a supervised study |
-| Thinking Ledger, Opinion Arena, Media Detective, Dashboard | Implemented; their data is grounded in learner sessions and curated learning content | Media Detective is not an AI-content detector |
-| Teach Avenra | Explicit browser-local preferences | Not a durable psychological profile or account memory |
-| AI Companion | Server route and streaming client exist; production generation remains unavailable/unverified after a provider HTTP 403 | Do not claim reliable live AI replies until a successful production response is verified |
-| Live microphone, camera, screen | Browser capture/preview surfaces | Not Gemini Live, not real-time AI understanding |
-| Gemini Live / multimodal AI | Not implemented | Do not list as a working feature |
-| Ollama / LM Studio | Local runtime discovery, user-approved downloads, and text-inference paths exist in code; PR #51 improves setup and honest state reporting | Real installations, downloads, and inference are not verified on physical devices |
-| Hugging Face browser model path | Browser-worker ONNX path exists; actions wait for the worker-ready handshake | Not a native desktop installer; real-device inference remains unverified |
-| STT / TTS | Separate browser-worker paths exist | Real microphone/speaker transcription and synthesis are not verified |
-| MCP | Restricted Hugging Face model-search bridge via LM Studio is documented | Not a generic MCP host or arbitrary connector marketplace |
-| Accounts, cloud memory, sync, OAuth | Prototypes or disabled routes; not active product capabilities | Do not claim sign-in, long-term memory, OAuth import, or cloud sync |
-| Analytics | Deliberately absent from V1 | Do not add tracking without an explicit product/privacy decision |
+| Guest-first learning workspace | No account required; seven-stage inquiry flow. | Learning impact has not been established by a supervised study. |
+| Session persistence | Browser IndexedDB on the current device, plus local export and clear/delete controls. | No server database, cloud backup, or cross-device sync. |
+| Thinking Ledger | Learner-authored initial position, evidence, counterarguments, final reasoning, confidence, and uncertainty. | It reflects recorded work; it is not an objective score of a learner. |
+| Opinion Arena | Curated practice with positions and counterarguments. | Practice material is not a measure of real-world belief or ability. |
+| Media Detective | Text-first claim and media-literacy exercises. | Not an AI-content, bot, or deepfake detector. |
+| Main Companion | Browser-local model worker using the curated Hugging Face ONNX text-generation catalogue. | Small models can be wrong or shallow; no hosted fallback, durable chat memory, or web search. |
+| Local Model Hub | User-approved browser model downloads and optional Ollama connection. | Not an unrestricted Hugging Face installer; Ollama desktop runtime must be installed separately. |
+| Live | Browser microphone, camera, and screen capture permission/preview. | Not Gemini Live or real-time AI understanding. |
+| Speech Studio | Separate local speech model paths. | Real microphone/speaker capture, transcription, and playback require device acceptance. |
 
-## Security and infrastructure findings
+## Deliberately outside V1
 
-- The deployed CSP is a baseline policy, not a strict nonce-based CSP. It retains `unsafe-inline` for the current static Next.js setup.
-- The obsolete `eslint` key in `next.config.js` is being removed in the follow-up maintenance PR; lint remains an explicit CI step.
-- Vercel build output previously reported an unknown npm `cache-dir` setting. No matching tracked repository configuration or project environment-variable name was found in this audit. Treat this warning as unresolved until the build environment source is identified.
-- npm also reported an install-script review warning for a transitive watcher package. Review the dependency and its install script before changing the install allowlist.
-- `better-auth`, `drizzle-orm`, `pg`, and `@types/pg` are declared in package metadata, but code search did not find active source imports. Do not remove them without a dedicated package-lock regeneration and full CI run.
-- Vercel project metadata contains database and object-storage integration environment variables across deployment environments. Their values were **not read or decrypted** in this audit. Code search did not find matching application references. Their presence does not prove the application uses those services. Review ownership, scope, and revocation with the project owner before changing them; this audit did not modify credentials or environment settings.
-- No analytics, database, object-storage, billing, or provider configuration was changed by PR #51 or this maintenance branch.
+- Firebase Authentication, email/phone/OAuth sign-in, and account deletion.
+- Firestore/PostgreSQL session storage, guest-to-account migration, and cloud sync.
+- Durable cloud memory or cross-session AI profile.
+- Hosted AI provider fallback for Companion.
+- Gemini Live, real-time media understanding, or sending Live capture to an AI model.
+- Automatic source retrieval in the main inquiry workflow.
+- Universal Hugging Face model compatibility, native model installation, or guaranteed background downloads.
+- Native iOS, Android, macOS, or Windows applications.
+- Claims of measured learning gains, universal model accuracy, guaranteed speed, or one-million-daily-user capacity.
 
-## Remaining release gates
+Account, Memory, and some Connector screens are prototypes or previews. Do not present those screens as active services.
 
-### P0 — Verify real user paths
-1. Obtain a successful production Companion response or keep the unavailable state explicit.
-2. Test Ollama and LM Studio installation, model discovery, approved download, inference, cancellation, and recovery on supported physical devices.
-3. Test Hugging Face browser-worker model loading and inference on supported browsers and constrained hardware.
-4. Verify STT/TTS end-to-end with real microphone and speaker hardware.
-5. Run the complete learning journey on production, including reload recovery, export, and deletion.
+## Automated verification
 
-### P1 — Product quality and security
-6. Complete manual accessibility and mobile usability reviews.
-7. Conduct supervised student usability evaluation; do not claim measured learning gains without evidence.
-8. Review the Vercel environment-variable inventory and remove or narrow unused integrations only with owner approval.
-9. Trace the npm `cache-dir` warning to its source and resolve the transitive install-script warning through a documented dependency decision.
-10. Regenerate the dependency lockfile before removing any apparently unused packages.
+The GitHub Actions workflow includes dependency security checks, ESLint, TypeScript, Jest, a Next.js production build, Chromium installation, and responsive browser smoke tests. The smoke suite checks selected UI and architecture boundaries at mobile and desktop viewport sizes.
 
-### P2 — Scale and operations
-11. Run load, concurrency, soak, and failure-recovery tests against a defined workload.
-12. Measure latency for the intended Indonesian user base.
-13. Define operational limits, incident response, and rollback procedures.
-14. Do not claim one-million-daily-active-user capacity until measured tests support it.
+Automated checks do not prove:
+- model download, cache restoration, inference latency, or output quality on every physical device;
+- successful Ollama installation and inference on a user's computer;
+- real microphone capture, speech recognition accuracy, or speaker playback;
+- full screen-reader and accessibility acceptance;
+- student usability or learning outcomes;
+- concurrency, soak behaviour, incident response, or production scale.
 
-## Release decision
+## Remaining acceptance work
 
-Avenra has a successful current production deployment and passing automated CI, but it is **not yet fully production-verified or scale-certified**. The remaining gaps are real provider/device validation, accessibility and student evaluation, and operational load testing. A green build is not proof that every integration works.
+1. Test the browser Hugging Face path on representative low-memory, CPU-only, and WebGPU devices. Record model revision, runtime, cold/warm load, latency, and output quality.
+2. Test Ollama connection, origin configuration, model pull, generation, cancellation, and recovery on a separate device with Ollama installed.
+3. Test speech capture and playback with real microphone/speaker hardware, including denied permissions.
+4. Complete keyboard, screen-reader, zoom, reduced-motion, and small-screen reviews.
+5. Conduct any student usability work only with appropriate adult/school approval, informed consent, and minimal non-identifying data. Do not claim learning gains from a small formative test.
+6. Run workload-specific load and recovery tests before making capacity or availability claims.
+
+The strongest competition demonstration is one complete, genuine learner journey. Show the working flow and label optional or unverified tools honestly.

@@ -52,3 +52,14 @@ Automated checks do not prove:
 6. Run workload-specific load and recovery tests before making capacity or availability claims.
 
 The strongest competition demonstration is one complete, genuine learner journey. Show the working flow and label optional or unverified tools honestly.
+
+
+## Release snapshot — 31 December 2026
+
+- **Main commit:** `2556afb19386fb42af59fe85eed96216cba817af` (PR #62, V1 privacy/dependency correction).
+- **CI evidence:** [PR #62 workflow](https://github.com/CallmeKeefe/Avenra/actions/runs/52952040512) passed locked install, npm security audit, ESLint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests. The new bilingual privacy-disclosure regression test is included in the Jest run.
+- **Dependency state:** scoped Jest/Glob override uses `glob@15.0.20`; the npm-generated lockfile excludes unused `better-auth`, `drizzle-orm`, `pg`, and `@types/pg` packages. The CI npm audit gate passed for this commit.
+- **Vercel production:** deployment `dpl_3Jz5u4DD6dbPYAGuK6AQLFqNXieK` for commit `2556afb` reached READY. The intended production domain is `https://avenra-learn.vercel.app`.
+- **Still unverified:** learner outcome/impact, representative low-resource device inference, speech-device acceptance, real student usability, and production scale. A deployment being READY is not evidence of these product claims.
+
+This snapshot records platform evidence for the named commit only. Recheck the current production deployment and rerun CI before using the wording as a later status statement.

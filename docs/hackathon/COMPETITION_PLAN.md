@@ -47,22 +47,27 @@ Set an internal feature freeze before the official deadline. Reserve the final h
 
 Workshop bonus points are separate from the base score. The current official event pages describe 3 bonus points per team per qualifying workshop, verified through the attendance form. The current event page lists 7 confirmed workshops; do not claim a fixed 24-point maximum. The organiser's live rules take precedence if the workshop list changes.
 
-## Workshop schedule recorded
+## Official workshop schedule and bonus tracker — checked 31 December 2026
 
-Times are WIB. These are converted from the schedule shared during preparation and should be checked against the official meeting calendar.
+The organiser website currently lists **7 confirmed workshops**. The following times are converted from CST (UTC−6) to WIB (UTC+7). Use the organiser attendance form/Discord records as the source of truth if a session changes.
 
-| Workshop | Recorded time |
-|---|---|
-| Formaloo | Dec 20, 3:00 AM |
-| ProtoFlow | Dec 20, 7:00 AM |
-| Momen | Dec 20, 10:00–10:30 AM |
-| Defold | Dec 20, 11:30 PM |
-| GradBuddy | Dec 21, 1:30 AM |
-| Building with AI | Dec 21, 5:00 AM |
-| Doriax Engine | Dec 21, 7:00 AM |
-| Thunderstrike | Jan 18, 11:30 PM |
+| Official workshop | Official CST time | WIB time | Attendance/bonus evidence |
+|---|---|---|---|
+| Formaloo | Dec 19, 2:00 PM (after Bear Force introduction) | Dec 20, 3:00 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Momen | Dec 19, 9:00–9:30 PM | Dec 20, 10:00–10:30 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Defold | Dec 20, 10:30 AM | Dec 20, 11:30 PM | Not recorded in this repository; verify the organiser attendance form. |
+| GradBuddy | Dec 20, 12:30 PM | Dec 21, 1:30 AM | Not recorded in this repository; verify the organiser attendance form. |
+| IMC FRC 4191 — AI Applications in FRC | Dec 20, 2:30–3:00 PM | Dec 21, 3:30–4:00 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Building with AI — Satyam Sharma | Dec 20, 4:00 PM | Dec 21, 5:00 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Thunderstrike FTC 33535 — mechanical design | Jan 18, 10:30 AM | Jan 18, 11:30 PM | Not recorded in this repository; verify the organiser attendance form. |
 
-Do not sacrifice sleep or core development to attend a workshop. If the event permits an alternative, follow its recording and takeaway-submission instructions.
+**Bonus calculation:** 3 points per team per verified qualifying workshop; the official page currently lists seven, so the maximum presently available is **21 bonus points**. Attendance/recording-takeaway submissions are due at the same deadline as the project: January 18, 2027, 4:00 PM CST (January 19, 2027, 5:00 AM WIB). The time-zone-conflict route must follow the organiser's exact form instructions, explanation, recording, and takeaway requirements.
+
+**Correction to the earlier preparation list:** ProtoFlow and Doriax Engine are not listed as workshops in the current official event schedule. Doriax Engine appears as an in-kind sponsor/resource, not a workshop. The earlier table also omitted the IMC FRC 4191 workshop. Do not claim bonus credit for a session unless the organiser confirms it qualifies and its attendance/takeaway is recorded.
+
+Official schedule and workshop count: https://www.cosmohacks.com/index.html  
+Official judging/bonus rules: https://www.cosmohacks.com/judging.html
+
 
 ## Avenra judging strategy
 

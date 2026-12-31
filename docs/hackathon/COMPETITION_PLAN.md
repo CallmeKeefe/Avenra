@@ -47,22 +47,27 @@ Set an internal feature freeze before the official deadline. Reserve the final h
 
 Workshop bonus points are separate from the base score. The current official event pages describe 3 bonus points per team per qualifying workshop, verified through the attendance form. The current event page lists 7 confirmed workshops; do not claim a fixed 24-point maximum. The organiser's live rules take precedence if the workshop list changes.
 
-## Workshop schedule recorded
+## Official workshop schedule and bonus tracker — checked 31 December 2026
 
-Times are WIB. These are converted from the schedule shared during preparation and should be checked against the official meeting calendar.
+The organiser website currently lists **7 confirmed workshops**. The following times are converted from CST (UTC−6) to WIB (UTC+7). Use the organiser attendance form/Discord records as the source of truth if a session changes.
 
-| Workshop | Recorded time |
-|---|---|
-| Formaloo | Dec 20, 3:00 AM |
-| ProtoFlow | Dec 20, 7:00 AM |
-| Momen | Dec 20, 10:00–10:30 AM |
-| Defold | Dec 20, 11:30 PM |
-| GradBuddy | Dec 21, 1:30 AM |
-| Building with AI | Dec 21, 5:00 AM |
-| Doriax Engine | Dec 21, 7:00 AM |
-| Thunderstrike | Jan 18, 11:30 PM |
+| Official workshop | Official CST time | WIB time | Attendance/bonus evidence |
+|---|---|---|---|
+| Formaloo | Dec 19, 2:00 PM (after Bear Force introduction) | Dec 20, 3:00 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Momen | Dec 19, 9:00–9:30 PM | Dec 20, 10:00–10:30 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Defold | Dec 20, 10:30 AM | Dec 20, 11:30 PM | Not recorded in this repository; verify the organiser attendance form. |
+| GradBuddy | Dec 20, 12:30 PM | Dec 21, 1:30 AM | Not recorded in this repository; verify the organiser attendance form. |
+| IMC FRC 4191 — AI Applications in FRC | Dec 20, 2:30–3:00 PM | Dec 21, 3:30–4:00 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Building with AI — Satyam Sharma | Dec 20, 4:00 PM | Dec 21, 5:00 AM | Not recorded in this repository; verify the organiser attendance form. |
+| Thunderstrike FTC 33535 — mechanical design | Jan 18, 10:30 AM | Jan 18, 11:30 PM | Not recorded in this repository; verify the organiser attendance form. |
 
-Do not sacrifice sleep or core development to attend a workshop. If the event permits an alternative, follow its recording and takeaway-submission instructions.
+**Bonus calculation:** 3 points per team per verified qualifying workshop; the official page currently lists seven, so the maximum presently available is **21 bonus points**. Attendance/recording-takeaway submissions are due at the same deadline as the project: January 18, 2027, 4:00 PM CST (January 19, 2027, 5:00 AM WIB). The time-zone-conflict route must follow the organiser's exact form instructions, explanation, recording, and takeaway requirements.
+
+**Correction to the earlier preparation list:** ProtoFlow and Doriax Engine are not listed as workshops in the current official event schedule. Doriax Engine appears as an in-kind sponsor/resource, not a workshop. The earlier table also omitted the IMC FRC 4191 workshop. Do not claim bonus credit for a session unless the organiser confirms it qualifies and its attendance/takeaway is recorded.
+
+Official schedule and workshop count: https://www.cosmohacks.com/index.html  
+Official judging/bonus rules: https://www.cosmohacks.com/judging.html
+
 
 ## Avenra judging strategy
 
@@ -134,19 +139,31 @@ Before submitting, the project owner must review any related pre-event work or p
 - [ ] Workshop attendance/takeaway requirements are checked against the current organiser instructions.
 
 
-## Local problem and impact evidence — owner completion gate
+## Local problem and impact evidence — sourced regional context plus owner completion gate
 
-The README describes a broad Indonesia-first need: learners encounter claims, arguments, and media, while answer-first AI can encourage premature acceptance. That is a plausible product rationale, but it is not yet evidence that a specific school or community has identified this as a local problem.
+Published sources now support the regional relevance of student information literacy in Bandung and West Java. See [Local Problem Evidence: Bandung and West Java](LOCAL_PROBLEM_EVIDENCE.md) for the source-by-source review and limitations.
 
-Before the Devpost submission, the project owner should state the actual local context in plain language:
-- Which school, student group, or community is affected (without exposing minors' identities).
-- What recurring situation was observed (for example, difficulty distinguishing evidence from opinion, checking a claim's source, or responding to misleading content).
-- How this problem was identified (direct observation, teacher discussion, a public curriculum/community source, or a consent-aware anonymous feedback exercise).
-- Why the current alternatives do not adequately address that situation.
-- How Avenra's seven-stage workflow helps, and what has not yet been validated.
+| Source | What it reports | How to use it honestly |
+|---|---|---|
+| SMA Mekar Arum, Bandung (2026) | A school-based digital-literacy/social-media-ethics programme; the article reports average pre/post assessment scores of 48.6 and 78.4. | Evidence that the issue is addressed in a Bandung school context. The available abstract does not describe a control group or long-term follow-up. |
+| SMA IT Al-Multazam, Kuningan, West Java (Nov 2026) | A quasi-experimental study with 72 Grade XI students; the article abstract reports post-test means of 82.6 for fact-checking instruction and 61.3 for conventional instruction. | Regional evidence that structured practice is worth investigating. It is one school and does not test Avenra. |
+| Bandung Raya high-school study (Telkom University) | Reports a 77.25% aggregate score and categorises sampled students' hoax-identification ability as good. | Important counterevidence. Do not claim that Bandung students generally lack the ability to identify hoaxes. |
+| Gali Fakta, Indonesia (peer-reviewed, 2024) | A randomized trial with 1,006 participants found effects on false-headline belief/sharing intention, but no improvement in self-reported media-literacy scores. | Demonstrates why task performance and transfer matter more than self-reported confidence alone. |
 
-Do not fabricate a local survey, participant count, teacher endorsement, school partnership, testimonial, or learning-gain result. If no evidence has yet been collected, describe the problem as the founder's observation/hypothesis and state that local validation is still pending. This distinction matters for the **Impact and theme fit** criterion; a broad global education problem alone does not establish the required local fit.
+### Avenra's defensible problem/solution fit
 
+Avenra is not a hoax detector, an automated fact-checking authority, or a replacement for existing school programmes and fact-checking organisations. Its specific hypothesis is that learners benefit from practising a reusable sequence: initial view → independent attempt → evidence inspection → counterargument → narrow claim verification → reflection and transfer.
+
+This is a credible student/community-life direction because published school activities and regional studies demonstrate an active educational context. It does **not** prove a problem at the project owner's particular school, a school partnership, or any impact from Avenra itself.
+
+Before submitting, the project owner must add one genuine local observation if available:
+- Which student group or community context the observation concerns, without identifying individual minors.
+- What recurring situation was observed (for example, evaluating a forwarded claim, separating evidence from opinion, or deciding when a source is insufficient).
+- How it was noticed and when (personal observation, teacher discussion, public school activity, or an approved feedback exercise).
+- Why the existing activities/tools do not fully meet that specific need.
+- What the Avenra workflow adds and which outcome remains unverified.
+
+If no first-hand observation exists, say that honestly and frame the sources above as the public evidence informing the project hypothesis. Do not invent a survey, participant count, teacher endorsement, school partnership, testimonial, or measured Avenra learning gain.
 
 ## Official rules cross-check — public Devpost page reviewed 31 December 2026
 

@@ -15,10 +15,31 @@ The strongest submission is not the longest feature list. It demonstrates a clea
 | Creativity | 20 | Distinct approach from answer-first chatbots | Short comparison showing the learner remains the decision-maker |
 | Functionality | 20 | Complete, reliable user journey | One real session from topic entry to reflection/transfer; show errors honestly |
 | Technical implementation | 20 | Deliberate engineering | Architecture/data-flow diagram, browser Worker + Transformers.js/ONNX path, IndexedDB persistence, disabled hosted route, tests/CI, privacy/security trade-offs, and known limits |
-| Impact and theme fit | 20 | Real student/community need and plausible benefit | Local problem evidence, supervised student feedback, specific school/community use case, narrow impact claims |
+| Impact and theme fit | 20 | A real student/community context and a plausible, differentiated benefit | Bandung/West Java published evidence (with counterevidence and study limits); one truthful founder observation if available; supervised, consent-aware formative feedback; no unverified impact claim |
 | Presentation | 20 | Clear, concise, credible communication | 2–3 minute demo, captions, stable deployed build, narration, matching Devpost copy |
 
-## 2. Formative student usability protocol
+
+## 2. Local problem narrative and product differentiation
+
+Use [Local Problem Evidence: Bandung and West Java](LOCAL_PROBLEM_EVIDENCE.md) and the competition plan's evidence table. A defensible claim is that schools and researchers in Bandung/West Java are actively addressing student digital/media literacy; it is not defensible to say that all local students lack fact-checking ability or that Avenra has already improved outcomes.
+
+The demonstration should make the distinction visible:
+- Existing media-literacy/fact-checking programmes teach useful information-verification skills.
+- Avenra does not declare whether a post is true. It gives the learner a repeatable, learner-owned reasoning sequence and preserves the difference between a source, a claim, evidence, interpretation, and uncertainty.
+- The intended benefit is practice and reflection across topics; durable transfer remains to be evaluated.
+
+**Suggested demonstration inquiry:** “Does structured fact-checking practice help students evaluate online claims?” Use the Bandung and West Java publications as actual source material. Show the learner's first view, the source details and study limitations, a counterargument (for example, a good Bandung Raya aggregate result), one narrow verification judgment, and a reflection about what would be needed to test transfer at the learner's own school. The inquiry topic is a demo scenario, not evidence of a school partnership.
+
+Keep the two-minute-thirty structure:
+1. **0:00–0:08:** say “Middle/High School” first.
+2. **0:08–0:25:** explain the Bandung/West Java context and qualify it with study limits.
+3. **0:25–1:40:** demonstrate a real guest session through the seven-stage flow; do not use prefilled/simulated actions as though a learner just performed them.
+4. **1:40–2:05:** show the final Ledger comparison and how Avenra retains uncertainty rather than scoring a person.
+5. **2:05–2:22:** explain the guest-first architecture, IndexedDB and optional browser-local model boundary; do not describe the Companion as a source or claim model/speech capabilities that have not been device-verified.
+6. **2:22–2:30:** state the limitation and the next local validation step.
+
+
+## 3. Formative student usability protocol
 
 Avenra is intended for students, including minors. Do not recruit, record, or collect identifiable information from minors without appropriate adult/school approval and informed consent.
 
@@ -34,7 +55,7 @@ Avenra is intended for students, including minors. Do not recruit, record, or co
 
 Record only aggregated/anonymised observations: number who voluntarily participated, started/completed, could explain evidence versus opinion, identified a counterargument/unresolved question, and described a transfer step; plus the three most common confusions and requested improvements. State facilitator influence and study limitations.
 
-## 3. Suggested 2:30 demo
+## 4. Suggested 2:30 demo
 
 The project rules recorded in the repository require saying **"Middle/High School" at the beginning**. Omission may make the entry ineligible.
 
@@ -47,7 +68,7 @@ The project rules recorded in the repository require saying **"Middle/High Schoo
 
 Record the actual deployed build. Do not splice simulated interactions and present them as one live workflow. If a provider is unavailable, show the verified non-AI path and disclose the limitation.
 
-## 4. Submission package
+## 5. Submission package
 
 - Public repository with current README and truthful feature-status table.
 - Live URL tested against the exact deployment commit.
@@ -59,11 +80,14 @@ Record the actual deployed build. Do not splice simulated interactions and prese
 - Confirm division, country, team size, eligibility, links, and submission status.
 - Re-check official rules and workshop bonus requirements on submission day.
 
-## 5. Workshop bonus
+## 6. Workshop bonus
 
-The competition plan records 3 bonus points per team per qualifying workshop, subject to organiser attendance or recording/takeaway verification. Keep evidence of workshop, attendance/recording route, date, takeaway, and confirmation. Do not assume a fixed maximum; re-check the live organiser list and deadline.
+The live organiser page currently lists seven confirmed workshops. The base score is 100 points; each qualifying workshop can add 3 points per team when verified through the organiser's attendance form, for a current maximum of **21 bonus points**. This affects the main division ranking; sponsor/track prizes may apply different rules.
 
-## 6. Credibility risks
+Use the exact seven-session schedule and WIB conversions in [the competition plan](COMPETITION_PLAN.md). The repository does not currently contain proof of the participant's attendance or accepted takeaways. Check the actual organiser attendance form/Discord records—do not infer eligibility from a session being listed or from a calendar reminder. For a time-zone conflict, follow the published alternative route: explain the conflict on the form, watch the recording, and submit the required short takeaway by the project deadline.
+
+
+## 7. Credibility risks
 
 - Claiming one million users supported without load tests.
 - Claiming learning improvement without evaluation.
@@ -76,7 +100,7 @@ The competition plan records 3 bonus points per team per qualifying workshop, su
 **Final principle:** make every important claim verifiable. A smaller, complete, honest experience is more competitive than a larger collection of unproven features.
 
 
-## 7. Public winner examples reviewed
+## 8. Public winner examples reviewed
 
 These examples were inspected for presentation and repository practices. Their awards are at different events and award levels; they are not evidence that Avenra will win Cosmo Hacks.
 
@@ -99,7 +123,7 @@ These examples were inspected for presentation and repository practices. Their a
 
 The current Avenra README and documentation branch is already more substantial than a simple weekend prototype. The remaining competitive risk is not a shortage of folders; it is proving a real local student need, a reliable end-to-end journey, and honest device/runtime behaviour in the final demo. The exact school/community need and local evidence for Avenra have not yet been supplied in the project materials inspected here; do not invent a survey, statistic, teacher endorsement, or student outcome. The owner must name the actual community problem and add authentic, consent-aware evidence before submission.
 
-## 8. Multi-year winner research and reusable method
+## 9. Multi-year winner research and reusable method
 
 See [Hackathon Winner Benchmark 2024–2026](HACKATHON_WINNER_BENCHMARK_2024_2026.md) for a curated, source-linked set of 61 project/award records across 2024–2026. It separates global, overall, division, track, sponsor, and honourable-mention results; distinguishes event dates from announcement dates; and identifies which repositories were inspected versus merely linked.
 

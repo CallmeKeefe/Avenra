@@ -1,3 +1,11 @@
+## 2026-12-31 — Bandung/West Java problem evidence and workshop audit
+
+- Added a source-linked memo on student digital/media-literacy evidence in Bandung and West Java, including methodological limits and counterevidence.
+- Refined the Cosmo impact narrative to distinguish published regional context from school-specific observation and from any Avenra learning-impact claim.
+- Added an evidence-aware demo inquiry and task-based, consent-aware formative validation plan.
+- Corrected the workshop table to match the seven sessions on the official event schedule: added IMC FRC 4191, removed ProtoFlow and Doriax Engine as unconfirmed workshop entries, and calculated the current 21-point maximum bonus.
+- Attendance/recording-takeaway evidence is not present in the repository and must be checked against organiser records before claiming any bonus.
+
 ## 2026-12-31 — Production deployment and live disclosure verification
 
 - Vercel production deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` reached READY for main commit `237fdada9bb36ebb241bd3d8e4a6d33d316372c7`.

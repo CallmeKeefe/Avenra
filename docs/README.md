@@ -47,6 +47,7 @@ Use this page as the documentation entry point. The root [README](../README.md) 
 
 - [Competition plan](hackathon/COMPETITION_PLAN.md)
 - [Judging execution plan](hackathon/JUDGING_EXECUTION_PLAN.md)
+- [Local Problem Evidence: Bandung and West Java](hackathon/LOCAL_PROBLEM_EVIDENCE.md)
 - [Hackathon winner benchmark, 2024–2026](hackathon/HACKATHON_WINNER_BENCHMARK_2024_2026.md)
 - [Reusable hackathon winner research skill](../.claude/skills/hackathon-winner-research/SKILL.md)
 

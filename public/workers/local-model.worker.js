@@ -7,9 +7,24 @@ let activeModel = null;
 let activeDevice = 'wasm';
 let abortController = null;
 
+async function loadTransformersRuntime() {
+  if (pipeline && TextStreamer) return;
+  const transformers = await import(TRANSFORMERS_MODULE);
+  transformers.env.allowLocalModels = false;
+  transformers.env.allowRemoteModels = true;
+  transformers.env.useBrowserCache = true;
+  pipeline = transformers.pipeline;
+  TextStreamer = transformers.TextStreamer;
+}
+
 self.onmessage = async (event) => {
   const message = event.data;
   try {
+    if (message.type === 'runtime-check') {
+      await loadTransformersRuntime();
+      self.postMessage({ type: 'runtime-ready' });
+      return;
+    }
     if (message.type === 'load') {
       const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
       if (activeModel === message.modelId && activeDevice === requestedDevice && generator) {
@@ -17,14 +32,7 @@ self.onmessage = async (event) => {
         return;
       }
       self.postMessage({ type: 'status', message: 'Loading browser inference library…' });
-      if (!pipeline) {
-        const transformers = await import(TRANSFORMERS_MODULE);
-        transformers.env.allowLocalModels = false;
-        transformers.env.allowRemoteModels = true;
-        transformers.env.useBrowserCache = true;
-        pipeline = transformers.pipeline;
-        TextStreamer = transformers.TextStreamer;
-      }
+      await loadTransformersRuntime()
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
       generator = null;
       activeModel = null;
@@ -80,7 +88,7 @@ self.onmessage = async (event) => {
         });
         const maxNewTokens = [48, 64, 96, 160].includes(message.maxNewTokens) ? message.maxNewTokens : 64;
         const result = await generator([
-          { role: 'system', content: 'You are Avenra, a learning companion. Reply in the learner's language. Coach rather than simply give answers: help them think, test assumptions, evaluate evidence, and reflect. Keep replies concise, distinguish facts from assumptions, never invent sources, and suggest a small real-world next step when useful.' },
+          { role: 'system', content: `You are Avenra, a learning companion. Reply in the learner's language. Coach rather than simply give answers: help them think, test assumptions, evaluate evidence, and reflect. Keep replies concise, distinguish facts from assumptions, never invent sources, and suggest a small real-world next step when useful.` },
           { role: 'user', content: message.prompt },
         ], {
           max_new_tokens: maxNewTokens,

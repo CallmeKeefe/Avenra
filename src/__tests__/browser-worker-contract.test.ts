@@ -20,6 +20,20 @@ describe('browser-local model worker contracts', () => {
     expect(modelWorker).toContain('await import(TRANSFORMERS_MODULE)')
   })
 
+  it('checks for a hardware adapter and avoids software-only WebGPU', () => {
+    expect(modelWorker).toContain('hasHardwareWebGpuAdapter')
+    expect(modelWorker).toContain('No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.')
+    expect(speechWorker).toContain('hasHardwareWebGpuAdapter')
+    expect(speechWorker).toContain('No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.')
+  })
+
+  it('retries transient model download/load failures', () => {
+    expect(modelWorker).toContain('createPipelineWithRetry')
+    expect(modelWorker).toContain('attempt < 3')
+    expect(speechWorker).toContain('loadWithRetry')
+    expect(speechWorker).toContain('attempt < 3')
+  })
+
   it('lazy-loads Transformers.js in the speech worker instead of statically importing the CDN module', () => {
     expect(speechWorker).not.toMatch(/^import\s+\{\s*pipeline\s*,\s*env\s*\}\s+from\s+['"]https:\/\/cdn\.jsdelivr\.net/m)
     expect(speechWorker).toContain("message.type === 'runtime-check'")

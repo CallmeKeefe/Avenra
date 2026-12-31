@@ -4,6 +4,33 @@
 const TRANSFORMERS_MODULE = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 let pipeline = null;
 
+async function hasHardwareWebGpuAdapter() {
+  if (typeof navigator === 'undefined' || !navigator.gpu) return false;
+  try {
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!adapter || adapter.isFallbackAdapter === true) return false;
+    const info = adapter.info || {};
+    const description = [info.vendor, info.architecture, info.device, info.description].filter(Boolean).join(' ');
+    return !/swiftshader|llvmpipe|lavapipe|software raster|software renderer|warp device|basic render|microsoft basic|cpu renderer|swrast/i.test(description);
+  } catch { return false; }
+}
+function isTransientLoadError(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  return /fetch|network|429|502|503|504|timeout|temporar|connection|socket|interrupted/i.test(message);
+}
+async function loadWithRetry(runPipeline, task, modelId, options) {
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try { return await runPipeline(task, modelId, options); }
+    catch (error) {
+      lastError = error;
+      if (attempt === 2 || !isTransientLoadError(error)) throw error;
+      self.postMessage({ type: 'status', task, status: 'loading', message: 'Temporary download/load error. Retrying (' + (attempt + 1) + '/2)…' });
+      await new Promise((resolve) => setTimeout(resolve, 700 * (2 ** attempt)));
+    }
+  }
+  throw lastError;
+}
 async function loadTransformersRuntime() {
   if (pipeline) return pipeline;
   const transformers = await import(TRANSFORMERS_MODULE);
@@ -22,20 +49,21 @@ async function loadPipeline(task, modelId, requestedDevice) {
   const pipelineTask = task === 'stt' ? 'automatic-speech-recognition' : 'text-to-speech';
   const progress_callback = (progress) => self.postMessage({ type: 'progress', task, progress });
   const runPipeline = await loadTransformersRuntime();
+  let actualDevice = requestedDevice;
+  if (requestedDevice === 'webgpu' && !(await hasHardwareWebGpuAdapter())) {
+    actualDevice = 'wasm';
+    self.postMessage({ type: 'fallback', task, message: 'No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.' });
+  }
   try {
-    const instance = await runPipeline(pipelineTask, modelId, {
-      device: requestedDevice,
-      dtype: requestedDevice === 'webgpu' ? 'fp32' : 'q8',
-      progress_callback,
+    const instance = await loadWithRetry(runPipeline, pipelineTask, modelId, {
+      device: actualDevice, dtype: actualDevice === 'webgpu' ? 'fp32' : 'q8', progress_callback,
     });
-    return { instance, device: requestedDevice };
+    return { instance, device: actualDevice };
   } catch (firstError) {
-    if (requestedDevice !== 'webgpu') throw firstError;
+    if (actualDevice !== 'webgpu') throw firstError;
     self.postMessage({ type: 'fallback', task, message: 'WebGPU could not load this model. Retrying with CPU/WASM.' });
-    const instance = await runPipeline(pipelineTask, modelId, {
-      device: 'wasm',
-      dtype: 'q8',
-      progress_callback,
+    const instance = await loadWithRetry(runPipeline, pipelineTask, modelId, {
+      device: 'wasm', dtype: 'q8', progress_callback,
     });
     return { instance, device: 'wasm' };
   }

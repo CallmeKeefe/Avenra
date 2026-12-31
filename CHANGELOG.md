@@ -1,3 +1,12 @@
+## 2026-12-31 — Browser model and speech worker reliability
+
+- Confirmed the Local Model Hub worker parse failure: the system prompt contained an apostrophe inside a single-quoted string.
+- Confirmed the Speech Studio worker's static jsDelivr module import was blocked by the production browser's CSP/module-worker path.
+- Fixed the prompt using a template literal and changed both workers to lazy dynamic import under the existing CSP; no CSP weakening or new runtime dependency was introduced.
+- Added a no-model-weight-download runtime preflight for both workers, a Jest worker-source contract test, and Chromium E2E checks that start the real worker files and import Transformers.js.
+- Merged PR #70 as `3c358f7540892c1b9aa892d998136aa19db7e6fe`. Post-merge GitHub CI run #52967306836 passed.
+- **Production not yet updated:** Vercel rejected the latest main deployment with HTTP 402 `api-deployments-free-per-day` (retry after 24 hours). The last confirmed production READY source remains `237fdada`. Model-weight download/inference and actual speech/audio quality remain unverified.
+
 ## 2026-12-31 — Bandung/West Java problem evidence and workshop audit
 
 - Added a source-linked memo on student digital/media-literacy evidence in Bandung and West Java, including methodological limits and counterevidence.

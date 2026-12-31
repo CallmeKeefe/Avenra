@@ -2,7 +2,7 @@
 
 **Status:** Living V1 specification. The application is implemented in part; release acceptance remains subject to the current readiness audit.
 **Owner:** Avenra project team
-**Last updated:** 2026-12-29
+**Last updated:** 2026-12-31
 **Companion documents:** `PRODUCT_BRIEF.md`, `ARCHITECTURE.md`, `MVP_SCOPE.md`, `RESEARCH_BASIS.md`, `DESIGN_SYSTEM.md`, `DECISIONS.md`, `STATE.md`, `TASKS.md`, `AI_USAGE.md`
 
 ---
@@ -47,7 +47,8 @@ Avenra's response is a structured, student-led workflow in which the AI acts as 
 
 - Native mobile or desktop applications.
 - Social networks, leaderboards, teacher dashboards, or competition mechanics.
-- Model marketplace, model download, or offline inference in V1.
+- An unrestricted model marketplace or arbitrary Hugging Face model installer; only a curated browser-compatible model path is supported.
+- Guaranteed offline availability or native background model installation; model files must first be downloaded and browser cache may be evicted.
 - Always-on background agents, recording, or surveillance.
 - Psychological diagnosis, personality typing, or permanent learner labels.
 - Definitive AI-generated/bot detection of people or accounts.
@@ -210,16 +211,16 @@ One responsive web application (Next.js App Router, React, TypeScript) with modu
 - Timeouts, retries, and explicit failure states; preserve student input on failure.
 - Provider-independent model interface (request/response abstraction) so the provider can change without rewriting the workflow.
 - Evidence retrieval is optional in V1; a transparent manual-source path is acceptable and may be the primary path.
-- No background services, no multi-agent orchestration, no model downloads in V1.
+- No background services or multi-agent orchestration. Curated browser-compatible local text-model downloads are implemented in Local Model Hub; arbitrary model formats and guaranteed offline retention are not supported.
 
 ### Unresolved choices
 
 | ID    | Choice                      | Options                                                           | Status                                                                                                                                   |
 | ----- | --------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| OQ-1  | AI provider                 | Commercial API vs. self-hosted vs. local model                    | Resolved for the prototype (D-017, 2026-12-24): Vercel AI Gateway via AI SDK 7, server-side only, with allowlisted models and optional attached-inquiry context. Long-term provider comparison remains open; live generation awaits Gateway billing on the Vercel team. |
+| OQ-1  | AI provider                 | Commercial API vs. self-hosted vs. local model                    | Historical server-side AI Gateway prototype is not active in V1; POST /api/companion returns HTTP 410. Current V1 Companion uses a curated browser-local ONNX text-generation path with no hosted fallback. Device-level verification remains open; future hosted-provider selection requires a separate privacy/product decision. |
 | OQ-2  | Evidence retrieval          | Manual source entry only for MVP                                  | Accepted. Automated retrieval is out of scope for V1; manual source entry satisfies MVP provenance requirements.                         |
 | OQ-3  | Stage model                 | Seven-stage conceptual model                                      | Accepted. The seven-stage conceptual model is the standard; previous six-stage terminology is historical context.                        |
-| OQ-4  | Persistence                 | Local-first session storage (proposed)                            | Open. Evaluate IndexedDB/Dexie.js and alternatives; decide retention, export, deletion, and recovery behavior before implementation. |
+| OQ-4  | Persistence                 | Local-first session storage (proposed)                            | Accepted for V1: browser IndexedDB on the current device with local export and clear/delete controls. No server database, cloud backup, account sync, or cross-device migration. |
 | OQ-5  | Accounts/sync               | None in V1                                                        | Accepted. No accounts or cloud sync in V1. Guest migration path deferred to post-MVP.                                                    |
 | OQ-6  | Localization approach       | Human-translated core strings vs. machine translation with review | Unresolved. Human review is required for release.                                                                                        |
 | OQ-7  | Local AI phase              | When and for which devices                                        | Deferred. Hardware-aware recommendations only; no downloads or claims that all devices can run all models.                               |

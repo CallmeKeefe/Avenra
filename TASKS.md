@@ -1,3 +1,19 @@
+## Current competition release gates — 2026-12-31
+
+Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). Main CI and production deployment are verified for SHA 69d688b7088b0734288c760654bf15f8d60c7fff. No open PRs remain; issue #37 is intentionally open for model-runtime acceptance.
+
+- [x] V1 guest-first IndexedDB persistence, JSON export, and clear/delete controls.
+- [x] Exact main SHA has a successful GitHub CI run and matching Vercel production READY deployment.
+- [x] Close V2 Firebase/Auth PRs #59 and #60 unmerged after source/CI review; preserve their branches.
+- [ ] Reproduce Local Model Hub and Speech Studio worker-startup symptom on a normal browser; issue #37 tracks the unknown cause.
+- [ ] Verify model download, load, inference, cache reload, cancellation, and recovery on a normal desktop and low-memory CPU-only device.
+- [ ] Verify STT/TTS with real microphone/speaker hardware and English/Indonesian samples.
+- [ ] Collect truthful local school/community problem evidence and consent-aware formative usability feedback with appropriate adult/school approval.
+- [ ] Resolve the prior-work / StudyProof-Groundwork eligibility question with the organiser before submission.
+- [ ] Re-run public rules and final demo/submission checklist near the deadline.
+
+Historical backlog entries below are retained. Items that conflict with the current release snapshot should be read as historical work notes, not live blockers.
+
 ## Dare to Start — action and transfer
 
 - [x] P0 — Add action-first coaching rules to the server-side Companion prompt and regression tests.
@@ -47,7 +63,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Add counterargument and alternative-explanation step; do not manufacture false balance.
 - [x] P0 — Capture final position, rationale, and confidence in Reflect; compare with the initial position. (Reflect fields plus the Thinking Ledger comparison, 2026-12-24.)
 - [x] P0 — Build and test reflection comparison (changes, continuities, reasons — no change/unchanged score). (Thinking Ledger: before → discovered → now, confidence, assumptions, position shift, reasons, remaining uncertainty and optional transfer; unit tests added 2026-12-24.)
-- [ ] P0 — Approve a persistence design under D-006/OQ-4, then implement persistence, privacy messaging, and verified delete/export behavior.
+- [x] P0 — Accept D-006 for device-local IndexedDB persistence, privacy messaging, JSON export, and clear/delete controls. Verified in V1 code and browser smoke coverage; cloud backup and cross-device sync remain out of scope.
 - [ ] P1 — Add age-appropriate content safeguards and a pause/leave path for minors.
 - [ ] P1 — Human-review Indonesian localization of core strings; basic dictionaries and an i18n hook exist, but language selection and review are incomplete.
 
@@ -85,7 +101,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P1 — Add reference analysis, design-system v3 and a future iOS design specification.
 - [ ] P1 — Owner review of the redesign, brand mark and legal starter copy (legal review by a qualified adult before public release).
 - [x] P1 — Connect an approved AI provider (OQ-1) behind the transparent Companion states (2026-12-24: Vercel AI Gateway via AI SDK 7 with allowlisted models; no tools or fake states).
-- [ ] P0 — Enable AI Gateway billing on the Vercel team (or provide a funded Gateway credential) and confirm one live streamed reply end-to-end; calls currently return HTTP 403 "add a credit card".
+- [x] P0 — Keep hosted Companion inference disabled for competition V1; the hosted route returns HTTP 410 and there is no cloud fallback. Live hosted-provider generation is not a V1 acceptance dependency.
 - [ ] P1 — Owner review of the Companion provider copy, model allowlist and Indonesian strings.
 - [ ] P1 — Re-check the current Apple HIG against `docs/iOS_DESIGN_SPEC.md` before any native work begins.
 - [ ] P2 — Decide storage (D-006); then persistent collections and session continuity.
@@ -98,7 +114,7 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Refine Companion's coaching prompt and allowlisted ledger context (progressive hints, at most one question, assumption naming, counterarguments, evidence vs interpretation, source reliability, reconsideration, never rewriting notes).
 - [x] P0 — Add focused ledger and Companion tests; run tsc, ESLint, Jest (78 tests) and production build locally; verify light/dark, 1366/749/390 layouts and keyboard controls in the sandbox browser.
 - [ ] P1 — Human review of the new English and Indonesian Thinking Ledger copy (Indonesian is AI-drafted; D-010).
-- [ ] P0 — Confirm Companion's new coaching prompt and ledger context against a live Gateway reply once AI Gateway billing is enabled; generation still fails closed with 502 `provider_unavailable`.
+- [ ] P0 — Reproduce and verify the browser-local Companion model on a normal desktop browser and CPU-only/low-memory device; record model revision, cold/warm load, first-token/total latency, output quality, cancellation, and failure recovery.
 - [ ] P1 — Owner acceptance of this pass; no persistence or new decision was introduced (D-006 remains unresolved).
 
 ## Phase 1 product evolution (2026-12-24, `feature/warm-editorial-redesign`, uncommitted)
@@ -113,10 +129,10 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [x] P0 — Add 68 new tests (146 total); run `tsc --noEmit`, `npm run lint`, `npx jest --ci`, `npm run build`; perform browser QA (desktop/tablet-dark/mobile, light/dark, Indonesian locale, keyboard), record a QA video and screenshots.
 - [ ] P1 — Owner review and acceptance of the Phase 1 experience, copy, curated sources and design prototypes.
 - [ ] P1 — Human review of AI-drafted Indonesian copy for the new screens (D-010).
-- [ ] P0 — Enable AI Gateway billing and verify a live Companion reply that follows saved preferences and a temporary mode (currently fails closed with 502 `provider_unavailable`).
+- [x] P0 — Hosted AI Gateway path is disabled for guest-first V1; no external-provider fallback is active.
 - [x] P0 — D-019 memory architecture approved by the owner (2026-12-24); recorded as Accepted in `DECISIONS.md`.
-- [ ] P0 — Choose the storage/persistence direction for the approved memory architecture (D-018 server/database, D-006 browser-local, or another documented option) and obtain the matching decision approval before implementing memory storage.
-- [ ] P0 — Decide D-018 and D-020 before any account, connector or sync implementation.
+- [x] P0 — Choose D-006 device-local IndexedDB for V1 session persistence. D-018 cloud accounts/database/sync and durable memory remain Proposed and must not be implemented without separate approval.
+- [x] P0 — Keep D-018 account/cloud persistence and D-020 external connectors outside V1; obtain separate approvals before such implementation.
 - [ ] P2 — Consider Indonesian translations of the curated cases (currently English-only with a notice) and full accessibility/screen-reader testing of the new surfaces.
 
 ## Deferred
@@ -210,5 +226,5 @@ Priorities: P0 = required for MVP, P1 = important if time permits, P2 = defer.
 - [ ] Verify LM Studio 0.4+ Hugging Face MCP execution and per-request consent on a real installation.
 - [ ] Verify browser local-network/CORS permission behavior and the supported browser matrix.
 - [ ] Complete keyboard, screen-reader, responsive, mobile-memory and accessibility review for the Preview routes.
-- [ ] Recheck Vercel deployment when the account's daily deployment quota is available; verify the exact deployed main SHA before calling it public or production-ready.
+- [x] Recheck Vercel production and exact main SHA. On 2026-12-31 deployment dpl_4bKHn46sytpkHn7RQDHPyY5eUZcS reached READY for main SHA 69d688b7088b0734288c760654bf15f8d60c7fff.
 - [ ] Keep all unverified external integrations labelled Preview until the corresponding tests pass.

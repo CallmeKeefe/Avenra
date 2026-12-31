@@ -68,9 +68,9 @@ If reliable automated retrieval is not implemented, a transparent manual-source 
 
 ## D-012 — Local AI is deferred out of V1
 
-**Status:** Accepted for V1 scope
+**Status:** Historical V1 scope decision; the curated local text-model path was later approved by D-026 (2026-12-31).
 
-Offline inference and model downloads are not part of V1. Any future local-AI phase must be hardware-aware, explicitly optional, and must not claim that all devices can run all models or that local models cannot hallucinate.
+At the time this decision was recorded, offline inference and model downloads were excluded from V1. D-026 supersedes that exclusion only for a narrow, optional browser-local ONNX text-generation path and separately labelled local-runtime adapters. The broader constraints in this decision remain: the feature is optional, hardware-aware, and must not claim that all devices can run all models or that local models cannot hallucinate.
 
 ## D-013 — No analytics or tracking in V1
 
@@ -109,9 +109,9 @@ Define future evaluation around demonstrated learning outcomes, not usage volume
 
 ## D-017 — Vercel AI Gateway for Companion (remote AI provider)
 
-**Status:** Accepted for the prototype (owner requested connecting an AI provider on 2026-12-24; owner review pending)
+**Status:** Historical prototype decision; superseded as the active V1 Companion runtime by D-026 (2026-12-31).
 
-Companion generates replies through Vercel AI Gateway using the Vercel AI SDK, server-side only, with an allowlisted set of models (Claude Haiku 5.5 default, Claude Sonnet 5.5, GPT 5.4 Mini). The deployed app authenticates with the Vercel deployment's OIDC token; no provider secret is exposed to the browser. Local AI remains deferred (D-012) and conversation storage remains unresolved (D-006), so threads stay in tab memory. Gateway billing must be enabled on the Vercel team before live replies can be generated; until then the API fails closed with a safe provider-unavailable error. This resolves OQ-1 for the prototype, not the longer-term provider comparison.
+Companion generates replies through Vercel AI Gateway using the Vercel AI SDK, server-side only, with an allowlisted set of models (Claude Haiku 5.5 default, Claude Sonnet 5.5, GPT 5.4 Mini). The deployed app authenticates with the Vercel deployment's OIDC token; no provider secret is exposed to the browser. Local AI remains deferred (D-012) and conversation storage remains unresolved (D-006), so threads stay in tab memory. Gateway billing must be enabled on the Vercel team before live replies can be generated; until then the API fails closed with a safe provider-unavailable error. This resolves OQ-1 for the prototype, not the longer-term provider comparison. This server-side path is no longer active in competition V1: `POST /api/companion` returns HTTP 410 (`disabled_for_v1`), and the current Companion does not fall back to a hosted provider. Retain this decision as implementation history only.
 
 ## D-019 — Personal memory and knowledge graph
 
@@ -182,10 +182,30 @@ Avenra may delegate one public Hugging Face model-search MCP request to LM Studi
 
 D-024 remains Proposed for a future generic Avenra MCP host/client, with separate SDK compatibility and security review.
 
+
+## D-026 — Browser-local Companion and curated model runtimes
+
+**Status:** Accepted for competition V1 (owner-directed implementation scope, 2026-12-31).
+
+V1's active Companion path is browser-local: a selected, supported ONNX text-generation model runs inside a browser Web Worker through Transformers.js. The model catalogue is curated for that execution format; it is not a universal Hugging Face installer. The browser fetches the inference runtime from jsDelivr and model assets from Hugging Face after an explicit load action. Prompts are passed to the local worker and are not sent to Avenra's server or a hosted model provider by this path.
+
+The Local Model Hub also exposes separate optional adapters for a learner-installed Ollama or LM Studio service on loopback. Those runtimes are not installed by Avenra and are not the same path as the browser ONNX worker. When a learner explicitly selects one of those adapters, the prompt is sent to that user's configured local service.
+
+**Scope and exclusions:**
+- No hosted AI Gateway/provider fallback; `POST /api/companion` remains disabled with HTTP 410 (`disabled_for_v1`).
+- No arbitrary Hugging Face repository installation or automatic format conversion. GGUF, arbitrary Safetensors, and non-ONNX formats require a compatible separate runtime.
+- No claim that the curated browser Companion catalogue provides vision, general audio understanding, STT/TTS, embeddings, or tool-calling.
+- Speech Studio is a separate local STT/TTS workflow and must be evaluated independently.
+- No account, cloud memory, session upload, remote inference proxy, BYOK credential storage, or automatic cloud fallback.
+
+**Verification boundary:** automated CI and mocked browser-worker tests do not prove real-device inference. Before claiming a device/runtime as supported, record browser/OS/device, model revision, download/load/inference result, WebGPU or CPU/WASM backend, cold/warm latency, memory/storage pressure, cache restoration, cancellation, and error recovery. Speech requires real microphone/speaker acceptance and English/Indonesian sample testing. Issue #37 tracks model discovery and runtime acceptance; unresolved worker-startup symptoms must remain visible until reproduced and fixed.
+
+**Rationale:** maintain a guest-first, privacy-preserving core and use AI as optional coaching rather than an answer authority. Keep hardware limits explicit and focus the V1 demo on the seven-stage learner-owned reasoning flow.
+
 ## Implementation notes (not new product decisions)
 
 - **Fourth position outcome ("suspended judgement"):** `PositionShift` gained `suspended` (alongside changed/refined/retained) so Opinion Arena can record "the evidence is not enough yet" honestly. Reflect form, Ledger, Companion labels and en/id copy were updated. This extends D-014's existing reflection step; it does not replace the seven-stage model.
 - **Session provenance fields:** optional `origin`, `caseId`, `ResearchNote.label` and `ReflectStage.revisits` were added to the existing `LearningSession` model so Opinion Arena / Media Detective can feed the existing Thinking Ledger without a parallel store. Older sessions without these fields behave unchanged.
 - **Explicit Companion settings:** the `localStorage` profile (`avenra-companion-profile`) is an explicit learner preference, re-validated on the server, not an account or psychological profile; D-006/D-008/D-013 are unchanged.
-- **Ledger/AI separation:** Opinion Arena and Media Detective never call an AI model; Companion's preference block is appended after escaped inquiry context and cannot override accuracy rules. Live generation still awaits Gateway billing (D-017).
+- **Ledger/AI separation:** Opinion Arena and Media Detective never call an AI model; Companion's preference block is appended after escaped inquiry context and cannot override accuracy rules. The active V1 Companion uses the browser-local path in D-026. The hosted route is disabled with HTTP 410 and no Gateway billing/fallback is part of V1; D-017 is retained as historical prototype context.
 - **Disabled account/memory implementation drafts (2026-12-25):** Better Auth, Drizzle/Postgres and database-backed memory code appeared in the PR #8 branch before D-018 and D-006 were approved. The unapproved auth, database and repository modules have been removed from the branch; account and memory API stubs return HTTP 410, Account and Memory are labelled prototypes, sign-in/sign-up redirect to the Account preview, and Companion has no authenticated identity or memory loader. This is an implementation safeguard, not acceptance of D-018 or D-006. D-019 remains approval of the conceptual memory architecture only; no storage provider is selected and no personal memory is stored.

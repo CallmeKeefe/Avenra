@@ -30,24 +30,30 @@
 
 ---
 
-## Verified release snapshot — 31 December 2026
+## Current release snapshot — 1 January 2027
 
-| Check | Current evidence | Boundary |
+| Area | Verified state | Boundary |
 |---|---|---|
-| Repository state | PRs #65–#70 merged; no open PRs | Winner benchmark, reusable research skill, local problem evidence, bilingual AI disclosure, worker reliability fixes, and tests are in GitHub main. |
-| GitHub CI | [Post-merge run #52967306836 passed](https://github.com/CallmeKeefe/Avenra/actions/runs/52967306836) | Locked install, full npm audit gate, lint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests including the real model/speech worker runtime preflight. |
-| Production | [Production app](https://avenra-learn.vercel.app) — last confirmed READY deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` on SHA `237fdada` | Main is now `3c358f7`; Vercel blocked the latest deployment with HTTP 402 `api-deployments-free-per-day`. Worker fixes are merged and CI-tested but are not yet confirmed on the production alias. |
-| Learning workflow | Seven-stage guest-first inquiry; IndexedDB session persistence and local export/delete controls | No account, server database, cloud backup, or cross-device sync in V1. |
-| Main Companion | Optional browser-local ONNX text-generation model in a Web Worker | Curated text models only; no hosted fallback, web search, or durable chat memory. |
-| Local Model Hub | Curated Hugging Face browser models plus optional user-run Ollama/LM Studio paths | Not a universal model installer; real hardware install/inference acceptance remains pending. |
-| Speech Studio | Separate browser-local STT/TTS paths | Real microphone/speaker quality acceptance remains pending. |
-| Live | Browser camera/microphone/screen permission and preview | No connected real-time multimodal model in V1. |
+| GitHub main | `64693c0fbb472e081ecd5079650563b94087a60f` | PR #73 is merged. PR #72 remains open and is not part of production. |
+| Production | [avenra-learn.vercel.app](https://avenra-learn.vercel.app) — deployment [`dpl_2BMJHb2xR8i7tgkh98NyKh7RiMQ7`](https://vercel.com/stevenkeefe/avenra/2BMJHb2xR8i7tgkh98NyKh7RiMQ7) | Vercel reports READY for the exact main commit above. |
+| Copyright | Site-wide AppShell footer: `© 2027 Steven Keefe.` | Added by [PR #73](https://github.com/CallmeKeefe/Avenra/pull/73). |
+| Learning workflow | Seven-stage guest-first inquiry; sessions persist in IndexedDB on this browser/device, with export and clear controls. | No server database, cloud backup, or cross-device sync. |
+| Main Companion | Curated browser-local ONNX text-generation worker. | It is a separate browser worker; no hosted fallback, web search, or durable chat memory. It is not a shared runtime embedded in every feature. |
+| Local Model Hub | Curated browser-compatible Hugging Face path; separate optional Ollama/LM Studio paths. | Ollama and LM Studio must be installed separately. Model weight download/load/inference and physical-device compatibility remain unverified. |
+| Connectors | Connector directory is a capability/status prototype. | Gmail, Drive, private GitHub OAuth, Discord and external account integrations are not active. See `src/lib/connectors.ts`; do not present prototype cards as connected services. |
+| Live and Speech | Browser capture/preview plus separate local speech model paths. | Live is not a real-time multimodal AI session. Real STT/TTS and recorder lifecycle still need device verification. |
 
-**Deployment note:** PRs #65–#70 are merged into main. The latest source SHA is `3c358f7540892c1b9aa892d998136aa19db7e6fe`; Vercel production remains on last confirmed READY SHA `237fdada` because the redeploy returned HTTP 402 `api-deployments-free-per-day` (retry after 24 hours). The worker fixes are in main and CI-tested but are not confirmed live on the public alias yet.
+### Open engineering work
 
-**Worker reliability correction:** production browser inspection confirmed a text-worker syntax error caused by an apostrophe inside a single-quoted prompt and a separate CSP-blocked static CDN import in the speech worker. PR #70 fixes both and adds real-worker Chromium preflight. The preflight proves worker startup and runtime import only; model-weight downloads, text generation, STT/TTS model inference, and physical-device performance remain unverified under [issue #37](https://github.com/CallmeKeefe/Avenra/issues/37).
+- [PR #72](https://github.com/CallmeKeefe/Avenra/pull/72) is open at `52a2fdc741e3a4690f5d716d3fa06f72c871dfb5`. Its preview is READY; GitHub CI run [#53012467630](https://github.com/CallmeKeefe/Avenra/actions/runs/53012467630) and Portfolio PR audit run [#53012468062](https://github.com/CallmeKeefe/Avenra/actions/runs/53012468062) succeeded. CI covers lint, typecheck, npm audit, unit tests, production build, and 30 responsive route/viewport smoke checks.
+- PR #72 adds tests for CPU/WASM ↔ WebGPU backend switching, plus opt-in read-only context from saved local learning sessions and local recording/download functionality. These changes are **preview-only** until the PR is accepted and merged.
+- These automated checks do **not** download real model weights or verify actual text generation, speech inference, MediaRecorder behaviour, or performance on the target computer. [Issue #37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open and requires physical-device verification before local-runtime merge.
+- Companion's optional saved-work context is bounded and read-only. It does not see unsaved drafts, operate feature pages, or update the learner's records. Arena, Media Detective, Investigate, Reflect, and Live do not all share one universal AI runtime.
+- Connector pages are not proof of active integrations. Test each integration and its permissions/data boundary independently before making a submission claim.
 
-Firebase/Auth PRs #59 and #60 were closed unmerged after source/CI audits; their branches remain preserved for future V2 work and are not part of V1.
+A READY deployment and passing CI are release-health evidence, not proof that every model, connector, recording path, learning outcome, or device is fully verified. Do not claim guaranteed compatibility, measured learning gains, one-million-user capacity, or a hackathon win probability without evidence.
+
+---
 ## Why Avenra exists
 
 Students regularly encounter claims, arguments, and media that ask them to decide what is credible. At the same time, answer-first AI can make it easy to accept a polished response before forming an independent view.

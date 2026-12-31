@@ -79,9 +79,9 @@ The following section is retained as historical evidence for that earlier commit
 This snapshot records the last confirmed production deployment before PR #65 merged. The merged main commit `057e2ff5910cb127e15ef8bcc0427339969516af` passed post-merge CI run [52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148), but Vercel rejected deployment because the free-plan daily deployment cap was exceeded (more than 100 requests; retry after 24 hours). Production therefore still serves the last confirmed READY commit `69d688b` until a later deployment succeeds.
 
 
-## Current main snapshot after PR #65 — 31 December 2026
+## Current repository and production status after PRs #65–#66 — 31 December 2026
 
-- **Main:** `057e2ff5910cb127e15ef8bcc0427339969516af` (PR #65 merged; no open pull requests).
+- **Repository:** PR #65 and PR #66 are merged; no open pull requests remain. PR #65 contains the benchmark, skill, disclosure/UI copy and regression test; PR #66 fixes post-merge project-state documentation.
 - **GitHub CI:** [run #52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148) passed locked install, full npm audit, lint, TypeScript, Jest, production build, Chromium installation, and responsive browser smoke tests.
 - **Vercel:** deployment for the merge SHA was rate-limited by `api-deployments-free-per-day` (more than 100 deployment requests; retry after 24 hours). The public production alias remains on the last confirmed READY deployment `dpl_4bKHn46sytpkHn7RQDHPyY5eUZcS` for SHA `69d688b`. Branch previews for intermediate commits are not production deployments.
 - **Latest repository work:** the curated 2024–2026 benchmark, reusable research skill, corrected AI/product/privacy disclosures, bilingual UI copy, and regression tests are merged to GitHub main. The updated copy is not yet served by the production alias until Vercel deploys the merged SHA.

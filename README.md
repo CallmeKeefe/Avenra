@@ -34,18 +34,18 @@
 
 | Check | Current evidence | Boundary |
 |---|---|---|
-| Repository state | PR #65 and PR #66 merged; no open PRs | Winner benchmark, reusable research skill, bilingual disclosure corrections, and post-merge status documentation are in GitHub main. |
-| GitHub CI | [Post-merge run #52960388148 passed](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148) | Locked install, full npm audit gate, lint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests. |
-| Production | [Production app](https://avenra-learn.vercel.app) — READY deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` on main SHA `237fdada` | Latest merged documentation and bilingual disclosure changes are deployed; model/speech device validation remains open. |
+| Repository state | PRs #65–#70 merged; no open PRs | Winner benchmark, reusable research skill, local problem evidence, bilingual AI disclosure, worker reliability fixes, and tests are in GitHub main. |
+| GitHub CI | [Post-merge run #52967306836 passed](https://github.com/CallmeKeefe/Avenra/actions/runs/52967306836) | Locked install, full npm audit gate, lint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests including the real model/speech worker runtime preflight. |
+| Production | [Production app](https://avenra-learn.vercel.app) — last confirmed READY deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` on SHA `237fdada` | Main is now `3c358f7`; Vercel blocked the latest deployment with HTTP 402 `api-deployments-free-per-day`. Worker fixes are merged and CI-tested but are not yet confirmed on the production alias. |
 | Learning workflow | Seven-stage guest-first inquiry; IndexedDB session persistence and local export/delete controls | No account, server database, cloud backup, or cross-device sync in V1. |
 | Main Companion | Optional browser-local ONNX text-generation model in a Web Worker | Curated text models only; no hosted fallback, web search, or durable chat memory. |
 | Local Model Hub | Curated Hugging Face browser models plus optional user-run Ollama/LM Studio paths | Not a universal model installer; real hardware install/inference acceptance remains pending. |
 | Speech Studio | Separate browser-local STT/TTS paths | Real microphone/speaker quality acceptance remains pending. |
 | Live | Browser camera/microphone/screen permission and preview | No connected real-time multimodal model in V1. |
 
-**Deployment note:** PRs #65, #66, and #67 are merged into main. Vercel deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` reached READY for main SHA `237fdada`, and the updated bilingual copy is visible on the production alias. The READY deployment confirms release/build status, not full real-device model or speech inference.
+**Deployment note:** PRs #65–#70 are merged into main. The latest source SHA is `3c358f7540892c1b9aa892d998136aa19db7e6fe`; Vercel production remains on last confirmed READY SHA `237fdada` because the redeploy returned HTTP 402 `api-deployments-free-per-day` (retry after 24 hours). The worker fixes are in main and CI-tested but are not confirmed live on the public alias yet.
 
-**Open verification risk:** an isolated production browser audit displayed worker-startup errors on Local Model Hub and Speech Studio. The deployed worker file and Transformers.js CDN returned HTTP 200; Vercel showed no runtime-error cluster in the most recent hour. An interactive console trace timed out, so the cause is unknown and the symptom has not been reproduced on a normal end-user device. Track it in [issue #37](https://github.com/CallmeKeefe/Avenra/issues/37); do not call model or speech inference fully device-verified.
+**Worker reliability correction:** production browser inspection confirmed a text-worker syntax error caused by an apostrophe inside a single-quoted prompt and a separate CSP-blocked static CDN import in the speech worker. PR #70 fixes both and adds real-worker Chromium preflight. The preflight proves worker startup and runtime import only; model-weight downloads, text generation, STT/TTS model inference, and physical-device performance remain unverified under [issue #37](https://github.com/CallmeKeefe/Avenra/issues/37).
 
 Firebase/Auth PRs #59 and #60 were closed unmerged after source/CI audits; their branches remain preserved for future V2 work and are not part of V1.
 ## Why Avenra exists

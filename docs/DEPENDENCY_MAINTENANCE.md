@@ -1,3 +1,9 @@
+## Latest main verification — 31 December 2026
+
+GitHub CI run [52953495243](https://github.com/CallmeKeefe/Avenra/actions/runs/52953495243) completed successfully on main SHA `69d688b7088b0734288c760654bf15f8d60c7fff`. It passed `npm ci`, the full `npm audit` gate (including development dependencies), ESLint, TypeScript, Jest, the Next.js production build, and responsive Chromium smoke tests. Do not weaken the full audit gate to production-only as proposed in the closed V2 PR #60.
+
+The Vercel production deployment for the same SHA reached READY. This verifies the deploy/build snapshot, not every external runtime or local model/device path.
+
 # Dependency Maintenance
 
 ## Automated update schedule

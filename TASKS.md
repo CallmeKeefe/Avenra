@@ -1,13 +1,13 @@
 ## Current competition release gates — 2026-12-31
 
-Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). PRs #65 and #66 are merged; no open pull requests remain. Their GitHub CI runs #1005 and #1006 passed the full suite, including responsive Chromium smoke tests. Vercel has not deployed the newer main snapshot because the free-plan daily deployment limit was reached; the last confirmed production SHA is `69d688b`. Issue #37 remains open for model-runtime acceptance.
+Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). PRs #65, #66, and #67 are merged; no open PRs remain. PR CI #1005, #1006, and #1008 passed the full suite. Vercel production deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` is READY for the merged main snapshot and [avenra-learn.vercel.app](https://avenra-learn.vercel.app) has the updated disclosure copy. Issue #37 remains open for model-runtime acceptance.
 
 - [x] V1 guest-first IndexedDB persistence, JSON export, and clear/delete controls.
 - [x] Merge PR #65: curated 2024–2026 hackathon benchmark, reusable research skill, bilingual privacy/disclosure copy, and regression test.
-- [x] Merge PR #66: post-merge status correction distinguishing GitHub main from deployed production.
-- [x] GitHub CI for both documentation PRs passed full npm audit, lint, typecheck, Jest, production build, and responsive browser smoke tests.
+- [x] Merge PR #66 and #67: accurate, durable post-merge project/production status documentation.
+- [x] PR CI passed full npm audit, lint, typecheck, Jest, production build, and responsive Chromium smoke tests.
+- [x] Deploy merged main to production; deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` reached READY and live routes/copy were checked.
 - [x] Close V2 Firebase/Auth PRs #59 and #60 unmerged after source/CI review; preserve their branches.
-- [ ] Deploy the newer main snapshot to production when Vercel's daily deployment rate limit clears; verify the production alias points to that snapshot.
 - [ ] Reproduce Local Model Hub and Speech Studio worker-startup symptom on a normal browser; issue #37 tracks the unknown cause.
 - [ ] Verify model download, load, inference, cache reload, cancellation, and recovery on a normal desktop and low-memory CPU-only device.
 - [ ] Verify STT/TTS with real microphone/speaker hardware and English/Indonesian samples.

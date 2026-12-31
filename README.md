@@ -36,14 +36,14 @@
 |---|---|---|
 | Repository state | PR #65 and PR #66 merged; no open PRs | Winner benchmark, reusable research skill, bilingual disclosure corrections, and post-merge status documentation are in GitHub main. |
 | GitHub CI | [Post-merge run #52960388148 passed](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148) | Locked install, full npm audit gate, lint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests. |
-| Last confirmed production build | [Production app](https://avenra-learn.vercel.app) — READY deployment `dpl_4bKHn46sytpkHn7RQDHPyY5eUZcS` on SHA `69d688b` | Vercel rate-limited the deployment for the latest main SHA; do not assume new copy changes are live yet. |
+| Production | [Production app](https://avenra-learn.vercel.app) — READY deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` on main SHA `237fdada` | Latest merged documentation and bilingual disclosure changes are deployed; model/speech device validation remains open. |
 | Learning workflow | Seven-stage guest-first inquiry; IndexedDB session persistence and local export/delete controls | No account, server database, cloud backup, or cross-device sync in V1. |
 | Main Companion | Optional browser-local ONNX text-generation model in a Web Worker | Curated text models only; no hosted fallback, web search, or durable chat memory. |
 | Local Model Hub | Curated Hugging Face browser models plus optional user-run Ollama/LM Studio paths | Not a universal model installer; real hardware install/inference acceptance remains pending. |
 | Speech Studio | Separate browser-local STT/TTS paths | Real microphone/speaker quality acceptance remains pending. |
 | Live | Browser camera/microphone/screen permission and preview | No connected real-time multimodal model in V1. |
 
-**Deployment note:** PRs #65 and #66 are merged into main. GitHub CI passed for both, but Vercel rejected the newer main deployment because the free-plan daily deployment cap (more than 100 requests) was exceeded. Production still serves the last confirmed READY build at SHA `69d688b`; updated bilingual copy and research/docs changes require a later successful deployment before users see the copy changes.
+**Deployment note:** PRs #65, #66, and #67 are merged into main. Vercel deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` reached READY for main SHA `237fdada`, and the updated bilingual copy is visible on the production alias. The READY deployment confirms release/build status, not full real-device model or speech inference.
 
 **Open verification risk:** an isolated production browser audit displayed worker-startup errors on Local Model Hub and Speech Studio. The deployed worker file and Transformers.js CDN returned HTTP 200; Vercel showed no runtime-error cluster in the most recent hour. An interactive console trace timed out, so the cause is unknown and the symptom has not been reproduced on a normal end-user device. Track it in [issue #37](https://github.com/CallmeKeefe/Avenra/issues/37); do not call model or speech inference fully device-verified.
 

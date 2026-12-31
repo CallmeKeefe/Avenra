@@ -1,3 +1,9 @@
+## 2026-12-31 — Production deployment and live disclosure verification
+
+- Vercel production deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G` reached READY for main commit `237fdada9bb36ebb241bd3d8e4a6d33d316372c7`.
+- Live production routes `/`, `/preferences`, `/about`, and `/privacy` returned HTTP 200; the updated browser-local Companion and user-installed Ollama/LM Studio data disclosures are visible, without the old Gateway/HTTP 403 wording.
+- Model/speech real-device acceptance remains open under issue #37.
+
 ## 2026-12-31 — Post-merge status record
 
 - PR #66 corrects the project-state, README, task backlog, and current-status pages to distinguish merged GitHub main from the last confirmed Vercel production deployment.

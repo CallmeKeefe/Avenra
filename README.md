@@ -40,7 +40,7 @@
 | Learning workflow | Seven-stage guest-first inquiry; sessions persist in IndexedDB on this browser/device, with export and clear controls. | No server database, cloud backup, or cross-device sync. |
 | Main Companion | Curated browser-local ONNX text-generation worker. | It is a separate browser worker; no hosted fallback, web search, or durable chat memory. It is not a shared runtime embedded in every feature. |
 | Local Model Hub | Curated browser-compatible Hugging Face path; separate optional Ollama/LM Studio paths. | Ollama and LM Studio must be installed separately. Model weight download/load/inference and physical-device compatibility remain unverified. |
-| Connectors | Connector directory is a capability/status prototype. | Gmail, Drive, private GitHub OAuth, Discord and external account integrations are not active. See `src/lib/connectors.ts`; do not present prototype cards as connected services. |
+| Connectors | Directory is a capability/status prototype; one read-only public GitHub repository lookup returned metadata and a README preview in production. | Gmail, Drive, private GitHub OAuth, Discord and other account integrations are not active. A single public-repository test does not verify all connector integrations. See `src/lib/connectors.ts`. |
 | Live and Speech | Browser capture/preview plus separate local speech model paths. | Live is not a real-time multimodal AI session. Real STT/TTS and recorder lifecycle still need device verification. |
 
 ### Open engineering work

@@ -1,9 +1,18 @@
 // Avenra local speech worker. All inference runs in this browser worker.
-import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+// Load Transformers.js lazily so module-worker startup is independent of the
+// remote CDN's static-import handling. No model weights are loaded by preflight.
+const TRANSFORMERS_MODULE = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+let pipeline = null;
 
-env.allowLocalModels = false;
-env.allowRemoteModels = true;
-env.useBrowserCache = true;
+async function loadTransformersRuntime() {
+  if (pipeline) return pipeline;
+  const transformers = await import(TRANSFORMERS_MODULE);
+  transformers.env.allowLocalModels = false;
+  transformers.env.allowRemoteModels = true;
+  transformers.env.useBrowserCache = true;
+  pipeline = transformers.pipeline;
+  return pipeline;
+}
 
 let active = { stt: null, tts: null };
 let loaded = { stt: null, tts: null };
@@ -12,8 +21,9 @@ let loadedDevices = { stt: 'wasm', tts: 'wasm' };
 async function loadPipeline(task, modelId, requestedDevice) {
   const pipelineTask = task === 'stt' ? 'automatic-speech-recognition' : 'text-to-speech';
   const progress_callback = (progress) => self.postMessage({ type: 'progress', task, progress });
+  const runPipeline = await loadTransformersRuntime();
   try {
-    const instance = await pipeline(pipelineTask, modelId, {
+    const instance = await runPipeline(pipelineTask, modelId, {
       device: requestedDevice,
       dtype: requestedDevice === 'webgpu' ? 'fp32' : 'q8',
       progress_callback,
@@ -22,7 +32,7 @@ async function loadPipeline(task, modelId, requestedDevice) {
   } catch (firstError) {
     if (requestedDevice !== 'webgpu') throw firstError;
     self.postMessage({ type: 'fallback', task, message: 'WebGPU could not load this model. Retrying with CPU/WASM.' });
-    const instance = await pipeline(pipelineTask, modelId, {
+    const instance = await runPipeline(pipelineTask, modelId, {
       device: 'wasm',
       dtype: 'q8',
       progress_callback,
@@ -34,6 +44,11 @@ async function loadPipeline(task, modelId, requestedDevice) {
 self.onmessage = async (event) => {
   const message = event.data;
   try {
+    if (message.type === 'runtime-check') {
+      await loadTransformersRuntime();
+      self.postMessage({ type: 'runtime-ready' });
+      return;
+    }
     if (message.type === 'load') {
       const { task, modelId, device = 'wasm' } = message;
       if (loaded[task] === modelId && active[task]) {

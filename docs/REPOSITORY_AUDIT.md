@@ -1,4 +1,6 @@
-# PR #7 Repository Audit
+# PR #7 Repository Audit (Historical)
+
+> This document records the PR #7 audit from 23 December 2026. It is not the current repository state. For current main, CI, deployment, PR, and issue status, read [docs/CURRENT_STATUS.md](CURRENT_STATUS.md) and [docs/RELEASE_READINESS_AUDIT.md](RELEASE_READINESS_AUDIT.md).
 
 **Audit date:** 2026-12-23  
 **Repository:** `CallmeKeefe/Avenra`  

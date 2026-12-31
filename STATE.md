@@ -1,6 +1,17 @@
 # Project State
 
-> **Authoritative current snapshot:** [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) — main `806fa81b6fc555b4b0ae8d1b54865769d682fb30`, PR #51 merged, matching Vercel production deployment READY. The dated entries below are historical progress records; consult the current snapshot before relying on a status claim.
+> **Authoritative current snapshot (31 December 2026):** [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) — main `69d688b7088b0734288c760654bf15f8d60c7fff`; GitHub CI run [52953495243](https://github.com/CallmeKeefe/Avenra/actions/runs/52953495243) passed; matching Vercel production deployment is READY at [avenra-learn.vercel.app](https://avenra-learn.vercel.app). This records the main-release baseline before the current documentation PR. PR [#65](https://github.com/CallmeKeefe/Avenra/pull/65) is now open against this SHA for the 2024–2026 winner benchmark, reusable skill, and localized V1 disclosure corrections; it is not included in the deployed main commit. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model discovery and real-device model/speech verification. Entries below are historical progress records; consult CURRENT_STATUS.md before relying on older status claims.
+
+## Current release summary — 2026-12-31
+
+- V1 remains guest-first. Learning sessions persist in browser IndexedDB on the current device, with export and clear/delete controls. No account, server database, cloud backup, or cross-device sync is enabled.
+- The main Companion uses a supported browser-local ONNX text-generation model in a Web Worker. The hosted `/api/companion` endpoint returns HTTP 410 and is not a fallback.
+- Local Model Hub contains a curated set of browser-compatible text models and optional connections to runtimes the learner installs separately. It is not a universal Hugging Face installer.
+- Speech Studio has separate browser-local STT/TTS paths; real microphone/speaker quality remains subject to device acceptance.
+- Live camera, microphone, and screen surfaces are browser capture/preview only; no connected real-time multimodal AI model is shipped in V1.
+- PRs #59 and #60 (Firebase/Auth V2) were closed unmerged and their branches preserved; they are not included in V1.
+- An isolated browser audit displayed Local Model Hub and Speech Studio worker-startup errors. Deployed assets returned HTTP 200, the interactive console trace timed out, and the cause remains unknown. Do not claim fully verified model/speech inference until issue #37 is reproduced and closed with real-device evidence.
+- Competition risks still requiring owner work: specific local school/community evidence, prior-work eligibility confirmation, consent-aware usability, model/speech device results, and final demo/submission review.
 
 
 ## Historical project baseline — 2026-12-24

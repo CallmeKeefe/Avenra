@@ -30,6 +30,22 @@
 
 ---
 
+## Verified release snapshot — 31 December 2026
+
+| Check | Current evidence | Boundary |
+|---|---|---|
+| Main branch | 69d688b7088b0734288c760654bf15f8d60c7fff | Release snapshot for this commit. |
+| GitHub CI | [Run #52953495243 passed](https://github.com/CallmeKeefe/Avenra/actions/runs/52953495243) | Locked install, full npm audit gate, lint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests. |
+| Vercel production | [Production app](https://avenra-learn.vercel.app) — deployment READY for the same SHA | Deployment status does not prove every device integration works. |
+| Learning workflow | Seven-stage guest-first inquiry; IndexedDB session persistence and local export/delete controls | No account, server database, cloud backup, or cross-device sync in V1. |
+| Main Companion | Optional browser-local ONNX text-generation model in a Web Worker | Curated text models only; no hosted fallback, web search, or durable chat memory. |
+| Local Model Hub | Curated Hugging Face browser models plus optional user-run Ollama/LM Studio paths | Not a universal model installer; real hardware install/inference acceptance remains pending. |
+| Speech Studio | Separate browser-local STT/TTS paths | Real microphone/speaker quality acceptance remains pending. |
+| Live | Browser camera/microphone/screen permission and preview | No connected real-time multimodal model in V1. |
+
+**Open verification risk:** an isolated production browser audit displayed worker-startup errors on Local Model Hub and Speech Studio. The deployed worker file and Transformers.js CDN returned HTTP 200; Vercel showed no runtime-error cluster in the most recent hour. An interactive console trace timed out, so the cause is unknown and the symptom has not been reproduced on a normal end-user device. Track it in [issue #37](https://github.com/CallmeKeefe/Avenra/issues/37); do not call model or speech inference fully device-verified.
+
+Firebase/Auth PRs #59 and #60 were closed unmerged after source/CI audits; their branches remain preserved for future V2 work and are not part of V1.
 ## Why Avenra exists
 
 Students regularly encounter claims, arguments, and media that ask them to decide what is credible. At the same time, answer-first AI can make it easy to accept a polished response before forming an independent view.
@@ -208,7 +224,7 @@ Start at the [documentation index](docs/README.md).
 | Architecture and data flow | [Architecture](ARCHITECTURE.md) · [Backend boundaries](docs/BACKEND_FOUNDATION.md) · [Privacy data flow](docs/PRIVACY_DATA_FLOW.md) |
 | Local models and speech | [Local Model Hub](docs/LOCAL_MODEL_HUB.md) · [Local AI](docs/LOCAL_AI.md) · [Platform support](docs/PLATFORM_SUPPORT.md) |
 | Quality and release checks | [Device acceptance checklist](docs/V1_DEVICE_ACCEPTANCE.md) · [Release-readiness audit](docs/RELEASE_READINESS_AUDIT.md) |
-| Competition | [Competition plan](docs/hackathon/COMPETITION_PLAN.md) · [Judging execution plan](docs/hackathon/JUDGING_EXECUTION_PLAN.md) |
+| Competition | [Competition plan](docs/hackathon/COMPETITION_PLAN.md) · [Judging execution plan](docs/hackathon/JUDGING_EXECUTION_PLAN.md) · [2024–2026 winner benchmark](docs/hackathon/HACKATHON_WINNER_BENCHMARK_2024_2026.md) · [Reusable research skill](.claude/skills/hackathon-winner-research/SKILL.md) |
 | Governance | [AI usage disclosure](AI_USAGE.md) · [Decisions](DECISIONS.md) · [Licensing](docs/LICENSING.md) |
 
 ## Competition context

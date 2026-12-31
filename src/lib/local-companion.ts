@@ -85,10 +85,17 @@ export function buildLocalWorkspaceContext(sessions: LearningSession[]): string 
     detailCoverage: 'Full structured details for up to the 8 most recently updated saved sessions; aggregate counts cover every saved session on this device.',
     storageBoundary: 'These are saved IndexedDB records from this browser only. Unsaved edits, other devices, cloud accounts, and external app activity are not included.',
   }
-  return JSON.stringify({ dashboardSummary: summary, recentSavedWork: records })
-    .replace(/</g, '\\u003c')
-    .replace(/>/g, '\\u003e')
-    .slice(0, 8500)
+  for (let count = records.length; count >= 0; count -= 1) {
+    const detailCoverage = count === records.length
+      ? 'Full structured details for the 8 most recently updated saved sessions; aggregate counts cover every saved session on this device.'
+      : 'Full structured details for the ' + count + ' most recent saved sessions that fit the context limit; aggregate counts cover every saved session on this device.'
+    const encoded = JSON.stringify({
+      dashboardSummary: { ...summary, detailCoverage },
+      recentSavedWork: records.slice(0, count),
+    }).replace(/</g, '\\u003c').replace(/>/g, '\\u003e')
+    if (encoded.length <= 8500) return encoded
+  }
+  return JSON.stringify({ dashboardSummary: summary, recentSavedWork: [] })
 }
 
 export function buildLocalCompanionPrompt(input: LocalCompanionPromptInput): string {

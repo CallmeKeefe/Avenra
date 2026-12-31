@@ -259,6 +259,7 @@ export default function LiveView() {
   ].filter((value): value is string => Boolean(value))
 
   const endSession = useCallback(() => {
+    window.dispatchEvent(new Event('avenra:stop-recording'))
     voice.stop()
     camera.stop()
     screen.stop()
@@ -407,7 +408,7 @@ export default function LiveView() {
           )}
         </section>
 
-        <LocalRecorder voiceStream={voice.stream} cameraStream={camera.stream} screenStream={screen.stream} />
+        <LocalRecorder voiceStream={voice.stream} cameraStream={camera.stream} screenStream={screen.stream} voiceMuted={voice.muted} />
 
         {/* Channel cards */}
         <section className="mt-8" aria-labelledby="capture-heading">

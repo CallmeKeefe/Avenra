@@ -13,9 +13,10 @@ interface LocalRecorderProps {
   voiceStream: MediaStream | null
   cameraStream: MediaStream | null
   screenStream: MediaStream | null
+  voiceMuted: boolean
 }
 
-export function LocalRecorder({ voiceStream, cameraStream, screenStream }: LocalRecorderProps) {
+export function LocalRecorder({ voiceStream, cameraStream, screenStream, voiceMuted }: LocalRecorderProps) {
   const { t, language } = useTranslation()
   const [source, setSource] = useState<SourceId>('voice')
   const [recording, setRecording] = useState(false)
@@ -26,6 +27,7 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream }: Local
   const recorderRef = useRef<MediaRecorder | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const chunksRef = useRef<BlobPart[]>([])
+  const microphoneTracksRef = useRef<MediaStreamTrack[]>([])
 
   const sources = useMemo(() => ({
     voice: voiceStream,
@@ -39,6 +41,7 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream }: Local
   const cleanupTracks = useCallback(() => {
     streamRef.current?.getTracks().forEach((track) => track.stop())
     streamRef.current = null
+    microphoneTracksRef.current = []
   }, [])
 
   const stopRecording = useCallback(() => {
@@ -54,6 +57,10 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream }: Local
 
   const startRecording = useCallback(() => {
     setError('')
+    if (source === 'voice' && voiceMuted) {
+      setError(language === 'id' ? 'Buka bisu mikrofon sebelum merekam audio.' : 'Unmute the microphone before recording audio.')
+      return
+    }
     if (!stream || !sourceActive) {
       setError(language === 'id' ? 'Mulai saluran suara, kamera, atau layar terlebih dahulu.' : 'Start the selected voice, camera, or screen channel first.')
       return
@@ -65,12 +72,15 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream }: Local
 
     const kind: RecordingKind = source === 'voice' ? 'audio' : 'video'
     const tracks = stream.getTracks().filter((track) => track.readyState === 'live').map((track) => track.clone())
-    if (source !== 'voice' && voiceStream) {
+    if (source !== 'voice' && voiceStream && !voiceMuted) {
       const microphoneTracks = voiceStream.getAudioTracks()
         .filter((track) => track.readyState === 'live')
         .map((track) => track.clone())
       tracks.push(...microphoneTracks)
     }
+    microphoneTracksRef.current = source === 'voice'
+      ? tracks.filter((track) => track.kind === 'audio')
+      : tracks.filter((track) => track.kind === 'audio' && source !== 'voice')
     if (tracks.length === 0) {
       setError(language === 'id' ? 'Tidak ada trek media aktif untuk direkam.' : 'There are no active media tracks to record.')
       return
@@ -89,6 +99,7 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream }: Local
       }
       recorder.onerror = () => {
         setError(language === 'id' ? 'Perekaman terhenti karena kesalahan peramban.' : 'Recording stopped because of a browser error.')
+        if (recorder.state !== 'inactive') recorder.stop()
       }
       recorder.onstop = () => {
         const type = recorder.mimeType || mimeType || (kind === 'audio' ? 'audio/webm' : 'video/webm')
@@ -117,11 +128,21 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream }: Local
       setRecording(false)
       setError(caught instanceof Error ? caught.message : (language === 'id' ? 'Tidak dapat memulai perekaman.' : 'Could not start recording.'))
     }
-  }, [cleanupTracks, language, source, sourceActive, stream, voiceStream])
+  }, [cleanupTracks, language, source, sourceActive, stream, voiceMuted, voiceStream])
+
+  useEffect(() => {
+    microphoneTracksRef.current.forEach((track) => { track.enabled = !voiceMuted })
+  }, [voiceMuted])
 
   useEffect(() => {
     if (recording && !sourceActive) stopRecording()
   }, [recording, sourceActive, stopRecording])
+
+  useEffect(() => {
+    const stopFromLiveSession = () => stopRecording()
+    window.addEventListener('avenra:stop-recording', stopFromLiveSession)
+    return () => window.removeEventListener('avenra:stop-recording', stopFromLiveSession)
+  }, [stopRecording])
 
   useEffect(() => () => {
     const recorder = recorderRef.current

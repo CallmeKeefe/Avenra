@@ -1,17 +1,21 @@
 # Project State
 
-> **Authoritative current snapshot (31 December 2026):** [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) — main `69d688b7088b0734288c760654bf15f8d60c7fff`; GitHub CI run [52953495243](https://github.com/CallmeKeefe/Avenra/actions/runs/52953495243) passed; matching Vercel production deployment is READY at [avenra-learn.vercel.app](https://avenra-learn.vercel.app). This records the main-release baseline before the current documentation PR. PR [#65](https://github.com/CallmeKeefe/Avenra/pull/65) is now open against this SHA for the 2024–2026 winner benchmark, reusable skill, and localized V1 disclosure corrections; it is not included in the deployed main commit. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model discovery and real-device model/speech verification. Entries below are historical progress records; consult CURRENT_STATUS.md before relying on older status claims.
+> **Authoritative current snapshot (31 December 2026):** [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) — main is `057e2ff5910cb127e15ef8bcc0427339969516af`; post-merge GitHub CI run [52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148) passed the full pipeline. PR #65 (winner benchmark, reusable skill, and bilingual disclosure polish) is merged; there are no open pull requests. Vercel rate-limited deployment of the merge SHA; the last confirmed production deployment remains READY at `69d688b7088b0734288c760654bf15f8d60c7fff`. The new UI copy is in GitHub main but is not yet on the production alias. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model discovery and real-device model/speech verification. Entries below are historical progress records; consult CURRENT_STATUS.md before relying on older status claims.
 
 ## Current release summary — 2026-12-31
 
+- **Main:** `057e2ff5910cb127e15ef8bcc0427339969516af` (PR #65 merged).
+- **Post-merge verification:** GitHub Actions CI [run #52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148) passed locked install, full npm audit, lint, typecheck, Jest, production build, and responsive Chromium smoke tests.
+- **Production:** Vercel rejected deployment of the merged main SHA with `api-deployments-free-per-day` (more than 100 deployment requests; retry after 24 hours). The last confirmed production alias remains on READY deployment `dpl_4bKHn46sytpkHn7RQDHPyY5eUZcS`, commit `69d688b`.
 - V1 remains guest-first. Learning sessions persist in browser IndexedDB on the current device, with export and clear/delete controls. No account, server database, cloud backup, or cross-device sync is enabled.
 - The main Companion uses a supported browser-local ONNX text-generation model in a Web Worker. The hosted `/api/companion` endpoint returns HTTP 410 and is not a fallback.
-- Local Model Hub contains a curated set of browser-compatible text models and optional connections to runtimes the learner installs separately. It is not a universal Hugging Face installer.
+- Local Model Hub contains curated browser-compatible text models and optional connections to runtimes the learner installs separately. It is not a universal Hugging Face installer.
 - Speech Studio has separate browser-local STT/TTS paths; real microphone/speaker quality remains subject to device acceptance.
 - Live camera, microphone, and screen surfaces are browser capture/preview only; no connected real-time multimodal AI model is shipped in V1.
 - PRs #59 and #60 (Firebase/Auth V2) were closed unmerged and their branches preserved; they are not included in V1.
 - An isolated browser audit displayed Local Model Hub and Speech Studio worker-startup errors. Deployed assets returned HTTP 200, the interactive console trace timed out, and the cause remains unknown. Do not claim fully verified model/speech inference until issue #37 is reproduced and closed with real-device evidence.
 - Competition risks still requiring owner work: specific local school/community evidence, prior-work eligibility confirmation, consent-aware usability, model/speech device results, and final demo/submission review.
+
 
 
 ## Historical project baseline — 2026-12-24

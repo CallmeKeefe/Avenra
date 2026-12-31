@@ -14,7 +14,7 @@ The strongest submission is not the longest feature list. It demonstrates a clea
 |---|---:|---|---|
 | Creativity | 20 | Distinct approach from answer-first chatbots | Short comparison showing the learner remains the decision-maker |
 | Functionality | 20 | Complete, reliable user journey | One real session from topic entry to reflection/transfer; show errors honestly |
-| Technical implementation | 20 | Deliberate engineering | Architecture/data-flow diagram, bounded server-side AI route, tests, CI, privacy/security trade-offs, known limits |
+| Technical implementation | 20 | Deliberate engineering | Architecture/data-flow diagram, browser Worker + Transformers.js/ONNX path, IndexedDB persistence, disabled hosted route, tests/CI, privacy/security trade-offs, and known limits |
 | Impact and theme fit | 20 | Real student/community need and plausible benefit | Local problem evidence, supervised student feedback, specific school/community use case, narrow impact claims |
 | Presentation | 20 | Clear, concise, credible communication | 2–3 minute demo, captions, stable deployed build, narration, matching Devpost copy |
 
@@ -42,7 +42,7 @@ The project rules recorded in the repository require saying **"Middle/High Schoo
 - **0:08–0:25 — Differentiation:** "AI should strengthen human thinking, not replace it." Contrast answer-first output with Avenra's learner-first method.
 - **0:25–1:35 — Product:** fresh guest session; enter a non-sensitive claim; record initial reasoning; show independent attempt; examine a source; challenge an assumption; verify one narrow claim; reflect.
 - **1:35–1:55 — Outcome:** show Thinking Ledger comparison and one transfer prompt; explain that changing one's opinion is not required.
-- **1:55–2:15 — Technical credibility:** bounded server-side AI route, provider boundary, automated tests, and privacy trade-offs.
+- **1:55–2:15 — Technical credibility:** browser-local model worker, model download/inference boundary, IndexedDB session storage, disabled hosted /api/companion route, automated tests, and privacy trade-offs.
 - **2:15–2:30 — Impact and honesty:** cite only real user-test findings, disclose limitations and AI use, and end with student/community value.
 
 Record the actual deployed build. Do not splice simulated interactions and present them as one live workflow. If a provider is unavailable, show the verified non-AI path and disclose the limitation.
@@ -52,7 +52,7 @@ Record the actual deployed build. Do not splice simulated interactions and prese
 - Public repository with current README and truthful feature-status table.
 - Live URL tested against the exact deployment commit.
 - 2–3 minute demo opening with "Middle/High School".
-- Captions/subtitles where useful; clear narration.
+- Accurate English captions if the narration is not English; clear narration that actively explains the product while it is being demonstrated.
 - Devpost description: problem, target user, solution, workflow, technology, challenges, learning, future work.
 - Accurate AI-use disclosure and external asset/API/library credits.
 - Prior-work disclosure: distinguish pre-event work from work produced during the official build window.
@@ -74,3 +74,26 @@ The competition plan records 3 bonus points per team per qualifying workshop, su
 - Overloading the demo with jargon without connecting engineering to student value.
 
 **Final principle:** make every important claim verifiable. A smaller, complete, honest experience is more competitive than a larger collection of unproven features.
+
+
+## 7. Public winner examples reviewed
+
+These examples were inspected for presentation and repository practices. Their awards are at different events and award levels; they are not evidence that Avenra will win Cosmo Hacks.
+
+| Year | Project and award context | What is worth learning | What is not established |
+|---|---|---|---|
+| 2026 | [Proofline](https://devpost.com/software/proofline-pudvg8) — Ryze Hacks 2026 Junior Winner. | A crisp problem statement, one visible working workflow, a narrow AI role (handwriting recognition), deterministic checks after inference, clear offline/online boundaries, measured recognition results, and explicit limitations. | The public Devpost page does not provide a GitHub repository link, so do not infer its source-tree structure from the submission. |
+| 2026 | [MistakeMap](https://devpost.com/software/mistakemap-tmwdjv) — Ryze Hacks 2026 High School winner (per organiser winner listing). | A clear loop from student mistake → diagnosis → one actionable correction → scheduled review; strict validation of AI output; a transparent rules fallback; tests for time-based behaviour; a no-sign-up explanation. | Its Devpost page does not provide a public GitHub repository link, so this review is of the submission narrative and disclosed architecture, not its source tree. |
+| 2025 | [EcoAI](https://github.com/aaditisinghal/ecoai-hackmit) — HackMIT 2025 first prize in the Infosys Diamond Sponsor track, not an overall event title. | The repository uses a legible root layout with `.github/workflows`, application package, migrations, SDK, tests, README, REPORT, CONTRIBUTING, SECURITY, licence, and `.env.example`. The README explains setup, API/SDK usage, evidence, limitations, and the difference between the hackathon prototype and later development. | It is a post-hackathon repository that evolved after the event; its current structure should not be represented as a frozen 24-hour submission. It has no dedicated AI_USAGE.md visible in the inspected root. |
+| 2024 | [Open Context](https://devpost.com/software/open-context) — HackHarvard 2024 Best AI Application built with Cloudflare (track award). | Its project narrative follows problem → solution → how it was built → challenges → accomplishments/learning → next steps, with the sponsor technology tied to the use case. | The public Devpost page did not expose a GitHub repo link in the inspected submission, so use it as a presentation example, not a repository template. |
+
+### Transferable rules for Avenra
+
+1. Open with one concrete student/community problem and explain why it matters in the intended school/community. The local problem and its relevance to the theme must be explicit; product mission statements alone are not impact evidence.
+2. Demonstrate one complete learner journey rather than a feature tour: initial reasoning → independent attempt → source examination → counterargument → narrow claim evaluation → reflection.
+3. State exactly where AI is used and where it is not. A model response is not evidence; human reasoning and source checking remain the learner's responsibility.
+4. Use measured evidence only where it exists: real tests, device results, or consent-aware usability observations. Do not invent student outcomes, testimonials, accuracy, speed, or scale.
+5. Keep the README navigable and the codebase understandable. Do not delete working code or documentation merely to imitate another project's file count. The 2026 winner submissions did not provide public GitHub trees for structural comparison.
+6. Label future work separately from working V1 functionality, and preserve a visible AI disclosure and third-party credits.
+
+The current Avenra README and documentation branch is already more substantial than a simple weekend prototype. The remaining competitive risk is not a shortage of folders; it is proving a real local student need, a reliable end-to-end journey, and honest device/runtime behaviour in the final demo.

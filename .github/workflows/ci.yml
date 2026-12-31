@@ -114,6 +114,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -169,7 +171,7 @@ jobs:
           retention-days: 7
 
       - name: Commit validated dependency lockfile
-        if: github.event_name == 'push' && github.ref == 'refs/heads/feat/live-model-explorer-20261229'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/feat/live-model-explorer-20261229') || (github.event_name == 'pull_request' && github.head_ref == 'docs/readme-and-repository-polish-2026-12-31')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -179,4 +181,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(deps): patch audited Jest toolchain dependencies"
-          git push origin HEAD:feat/live-model-explorer-20261229
+          TARGET_BRANCH="${GITHUB_HEAD_REF:-feat/live-model-explorer-20261229}"
+          git push origin "HEAD:${TARGET_BRANCH}"

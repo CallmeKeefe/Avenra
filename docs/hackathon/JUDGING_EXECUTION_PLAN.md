@@ -98,3 +98,19 @@ These examples were inspected for presentation and repository practices. Their a
 6. Label future work separately from working V1 functionality, and preserve a visible AI disclosure and third-party credits.
 
 The current Avenra README and documentation branch is already more substantial than a simple weekend prototype. The remaining competitive risk is not a shortage of folders; it is proving a real local student need, a reliable end-to-end journey, and honest device/runtime behaviour in the final demo. The exact school/community need and local evidence for Avenra have not yet been supplied in the project materials inspected here; do not invent a survey, statistic, teacher endorsement, or student outcome. The owner must name the actual community problem and add authentic, consent-aware evidence before submission.
+
+## 8. Multi-year winner research and reusable method
+
+See [Hackathon Winner Benchmark 2024–2026](HACKATHON_WINNER_BENCHMARK_2024_2026.md) for a curated, source-linked set of 61 project/award records across 2024–2026. It separates global, overall, division, track, sponsor, and honourable-mention results; distinguishes event dates from announcement dates; and identifies which repositories were inspected versus merely linked.
+
+The reusable workflow is [Hackathon Winner Research Skill](../../.claude/skills/hackathon-winner-research/SKILL.md). Apply it to future projects by checking the event's exact rubric, collecting a representative sample, inspecting project pages/repositories, auditing the target product and demo, and writing a source-backed gap list.
+
+Patterns worth testing—not treating as winning formulas:
+- Explain a specific problem for a specific local user before discussing the model.
+- Demonstrate one full workflow rather than a menu of unfinished features.
+- Give AI a bounded task and show the human/deterministic checks around its output.
+- Make accessibility and privacy part of the user journey.
+- Show what actually runs, what is a prototype, and what was tested on a real device.
+- Separate product AI from AI used in development and identify human review accurately.
+
+The sample is not exhaustive and does not prove causation. Do not claim that a characteristic guarantees a prize or assign Avenra a fabricated win probability.

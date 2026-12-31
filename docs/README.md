@@ -43,10 +43,12 @@ Use this page as the documentation entry point. The root [README](../README.md) 
 - [Dependency maintenance](DEPENDENCY_MAINTENANCE.md)
 - [Scale-readiness plan](SCALE_READINESS_1M_DAU.md)
 
-## Competition submission
+## Competition submission and reusable research
 
 - [Competition plan](hackathon/COMPETITION_PLAN.md)
 - [Judging execution plan](hackathon/JUDGING_EXECUTION_PLAN.md)
+- [Hackathon winner benchmark, 2024–2026](hackathon/HACKATHON_WINNER_BENCHMARK_2024_2026.md)
+- [Reusable hackathon winner research skill](../.claude/skills/hackathon-winner-research/SKILL.md)
 
 ## Decisions and licensing
 

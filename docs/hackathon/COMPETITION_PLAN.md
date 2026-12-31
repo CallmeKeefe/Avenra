@@ -178,3 +178,9 @@ The owner must decide and document whether StudyProof/Groundwork was only a conc
 1. Treat the current public Devpost rules as the authoritative published baseline and recheck them at submission time.
 2. Treat the dated Discord messages supplied by the project owner as supplementary organiser guidance, not as a substitute for the full rules.
 3. Keep copies/links of organiser clarifications for any unresolved prior-work or AI-description eligibility question.
+
+## Multi-year winner benchmark
+
+A source-linked comparison of 61 selected project/award records from 2024–2026 is maintained in [Hackathon Winner Benchmark](HACKATHON_WINNER_BENCHMARK_2024_2026.md). The reusable research process is described in [the hackathon winner research skill](../../.claude/skills/hackathon-winner-research/SKILL.md).
+
+Use these references as pattern libraries, not proof of winning formulas. Every submission must still be evaluated against current Cosmo Hacks rules and actual school/community evidence for the problem being addressed.

@@ -54,7 +54,21 @@ Automated checks do not prove:
 The strongest competition demonstration is one complete, genuine learner journey. Show the working flow and label optional or unverified tools honestly.
 
 
-## Release snapshot — 31 December 2026
+## Verified main and production snapshot — 31 December 2026
+
+- **Main SHA:** 69d688b7088b0734288c760654bf15f8d60c7fff.
+- **GitHub CI:** [run #52953495243](https://github.com/CallmeKeefe/Avenra/actions/runs/52953495243) completed with success, including npm ci, full npm audit, ESLint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests.
+- **Vercel production:** deployment dpl_4bKHn46sytpkHn7RQDHPyY5eUZcS reached READY for the same commit; alias [avenra-learn.vercel.app](https://avenra-learn.vercel.app).
+- **Open repository work:** issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model discovery, compatibility, and real model/speech acceptance. PRs #59 and #60 were closed unmerged; their branches remain preserved for V2.
+- **Browser audit caveat:** one isolated production browser session displayed Local Model Hub and Speech Studio worker-startup errors. The worker file and Transformers.js CDN returned HTTP 200; Vercel had no runtime-error cluster for the most recent hour; the interactive console trace timed out. Root cause remains unknown and normal-device reproduction is pending. Treat model and speech as not fully device-verified.
+- **Still unverified:** representative low-memory CPU/WebGPU inference, Ollama/LM Studio installation on other machines, speech accuracy and real microphone/speaker behaviour, assistive-technology accessibility, student usability/learning outcomes, local community impact, and production-scale load/recovery.
+
+A READY deployment and passing automated checks are evidence of release health for this SHA, not proof of every runtime path or learning outcome.
+
+## Historical release snapshot — PR #62 / commit 2556afb
+
+The following section is retained as historical evidence for that earlier commit and is not the current production status.
+### Release snapshot — 31 December 2026 (historical)
 
 - **Main commit:** `2556afb19386fb42af59fe85eed96216cba817af` (PR #62, V1 privacy/dependency correction).
 - **CI evidence:** [PR #62 workflow](https://github.com/CallmeKeefe/Avenra/actions/runs/52952040512) passed locked install, npm security audit, ESLint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests. The new bilingual privacy-disclosure regression test is included in the Jest run.

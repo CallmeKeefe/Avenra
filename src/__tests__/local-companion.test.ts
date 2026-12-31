@@ -1,5 +1,6 @@
 import { DEFAULT_COMPANION_PROFILE } from '../lib/companion-preferences'
-import { buildLocalCompanionPrompt } from '../lib/local-companion'
+import { buildLocalCompanionPrompt, buildLocalWorkspaceContext } from '../lib/local-companion'
+import type { LearningSession } from '@/types/session'
 
 describe('local Companion prompt', () => {
   it('includes the Avenra learning mission, inquiry context, and learner language context', () => {
@@ -31,8 +32,43 @@ describe('local Companion prompt', () => {
       modelId: 'onnx-community/Qwen2.5-0.5B-Instruct',
     })
 
-    expect(prompt.length).toBeLessThanOrEqual(9000)
+    expect(prompt.length).toBeLessThanOrEqual(18000)
     expect(prompt).toContain('Turn 19')
+  })
+
+  it('includes a bounded read-only snapshot of dashboard, inquiry, Arena, Detective and seven-stage records', () => {
+    const makeSession = (id: string, origin: LearningSession['origin']): LearningSession => ({
+      id, title: id, createdAt: '2026-12-01T00:00:00.000Z', updatedAt: '2026-12-02T00:00:00.000Z',
+      language: 'en', completed: false, currentStage: 'reflect',
+      encounter: { stage: 'encounter', topic: 'A topic', question: 'A question' },
+      think: { stage: 'think', confidence: 60, initialPosition: 'Initial view' },
+      attempt: { stage: 'attempt', attempt: 'My attempt' },
+      investigate: { stage: 'investigate', sources: [{ title: 'Source title', publisher: 'Publisher' }], notes: [{ content: 'Research note' }] },
+      challenge: { stage: 'challenge', counterarguments: ['Counterargument'] },
+      verify: { stage: 'verify', claimLabel: 'Mixed/Contested', justification: 'Reason' },
+      reflect: { stage: 'reflect', finalConfidence: 70, finalPosition: 'Refined view', keyInsights: ['Insight'] },
+      origin,
+    })
+    const workspace = buildLocalWorkspaceContext([
+      makeSession('Inquiry record', 'inquiry'),
+      makeSession('Arena record', 'opinion-arena'),
+      makeSession('Detective record', 'media-detective'),
+    ])
+    const prompt = buildLocalCompanionPrompt({
+      history: [{ role: 'user', text: 'Review my progress.' }],
+      preferences: DEFAULT_COMPANION_PROFILE,
+      mode: null,
+      modelId: 'onnx-community/Qwen2.5-0.5B-Instruct',
+      workspaceContext: workspace,
+    })
+    expect(workspace).toContain('"totalSavedSessions":3')
+    expect(prompt).toContain('Dashboard & saved-work context')
+    expect(prompt).toContain('Inquiry record')
+    expect(prompt).toContain('Arena record')
+    expect(prompt).toContain('Detective record')
+    expect(prompt).toContain('Source title')
+    expect(prompt).toContain('Mixed/Contested')
+    expect(prompt).toContain('never claim to edit records')
   })
 
   it('does not instruct the model to fabricate citations or claim web access', () => {

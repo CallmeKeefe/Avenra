@@ -102,6 +102,24 @@
     "@grpc/grpc-js": "1.13.7",
     "undici": "6.29.1"
   },
+  "dependencies": {
+    "ai": "^7.1.20",
+    "better-auth": "^1.7.32",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "drizzle-orm": "^0.45.4",
+    "firebase": "^10.12.2",
+    "glob": "15.0.14",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "playwright": "^1.66.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "tailwind-merge": "^3.7.3"
+  },
   "allowScripts": {
     "@parcel/watcher": false
   }

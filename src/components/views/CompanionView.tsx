@@ -1033,8 +1033,11 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
             onClick={() => {
               setLocalModelLoaded(false)
               setLocalModelStatus('Loading selected model on this device…')
-              const device = 'gpu' in navigator ? 'webgpu' : 'wasm'
-              workerRef.current?.postMessage({ type: 'load', modelId, device })
+              void detectWebGpuCapability().then((capability) => {
+                const device = capability.hardwareAccelerated ? 'webgpu' : 'wasm'
+                setLocalModelStatus(capability.hardwareAccelerated ? 'Loading with hardware WebGPU…' : 'Hardware WebGPU unavailable; loading with CPU/WASM…')
+                workerRef.current?.postMessage({ type: 'load', modelId, device })
+              })
             }}
           >
             {language === 'id' ? 'Muat model yang dipilih' : 'Load selected model'}

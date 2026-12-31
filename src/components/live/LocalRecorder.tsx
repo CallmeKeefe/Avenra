@@ -135,6 +135,23 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream, voiceMu
   }, [voiceMuted])
 
   useEffect(() => {
+    const stopClonedMicrophone = () => {
+      microphoneTracksRef.current.forEach((track) => {
+        track.enabled = false
+        track.stop()
+      })
+      microphoneTracksRef.current = []
+    }
+    if (!voiceStream || !voiceStream.getAudioTracks().some((track) => track.readyState === 'live')) {
+      stopClonedMicrophone()
+      return
+    }
+    const sourceTracks = voiceStream.getAudioTracks()
+    sourceTracks.forEach((track) => track.addEventListener('ended', stopClonedMicrophone))
+    return () => sourceTracks.forEach((track) => track.removeEventListener('ended', stopClonedMicrophone))
+  }, [voiceStream])
+
+  useEffect(() => {
     if (recording && !sourceActive) stopRecording()
   }, [recording, sourceActive, stopRecording])
 

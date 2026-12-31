@@ -587,7 +587,7 @@
     "companion": {
       "eyebrow": "AI coaching",
       "title": "Test this with Companion",
-      "body": "Companion is AI coaching. It only sees the inquiry fields you attach, and it cannot edit or replace your ledger. If the configured AI provider is unavailable, Companion says so instead of guessing.",
+      "body": "Companion is local AI coaching. It only sees the inquiry fields you attach, and it cannot edit or replace your ledger. If no supported browser model is loaded or local inference fails, Companion reports that instead of guessing.",
       "action": "Open Companion",
       "learner": "Your ledger is learner-authored",
       "ai": "Companion replies are AI-generated"

@@ -82,7 +82,10 @@ Record the actual deployed build. Do not splice simulated interactions and prese
 
 ## 6. Workshop bonus
 
-The competition plan records 3 bonus points per team per qualifying workshop, subject to organiser attendance or recording/takeaway verification. Keep evidence of workshop, attendance/recording route, date, takeaway, and confirmation. Do not assume a fixed maximum; re-check the live organiser list and deadline.
+The live organiser page currently lists seven confirmed workshops. The base score is 100 points; each qualifying workshop can add 3 points per team when verified through the organiser's attendance form, for a current maximum of **21 bonus points**. This affects the main division ranking; sponsor/track prizes may apply different rules.
+
+Use the exact seven-session schedule and WIB conversions in [the competition plan](COMPETITION_PLAN.md). The repository does not currently contain proof of the participant's attendance or accepted takeaways. Check the actual organiser attendance form/Discord records—do not infer eligibility from a session being listed or from a calendar reminder. For a time-zone conflict, follow the published alternative route: explain the conflict on the form, watch the recording, and submit the required short takeaway by the project deadline.
+
 
 ## 7. Credibility risks
 

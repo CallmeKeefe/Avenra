@@ -1,15 +1,18 @@
 # Avenra V1 — capability and verification boundaries
 
-This document describes what the competition V1 is designed to do, where its runtime boundaries are, and which checks still need real-device or supervised evaluation. A visible page or a successful build is not proof that every integration is operational.
+This is the authoritative release snapshot. It separates deployed `main`, preview-only pull requests, automated test evidence, and physical-device acceptance. A visible page, successful build, or READY deployment is not proof that every integration is operational.
 
-## Current repository and production status — 31 December 2026
+## Current repository and production status — 1 January 2027
 
-- **GitHub main:** `3c358f7540892c1b9aa892d998136aa19db7e6fe`. PRs #65–#70 are merged; there are no open pull requests. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains intentionally open for broader model discovery and real-device model/speech acceptance.
-- **Post-merge CI:** [run #52967306836](https://github.com/CallmeKeefe/Avenra/actions/runs/52967306836) passed the full pipeline: locked install, full npm audit, lint, TypeScript, Jest, production build, Chromium installation, and responsive/browser smoke tests.
-- **Worker defects fixed in main:** PR [#70](https://github.com/CallmeKeefe/Avenra/pull/70) fixes the malformed text-worker prompt string and replaces the speech worker's static CDN module import with lazy dynamic import. A Jest contract test and Chromium worker preflight verify both real worker files start and import Transformers.js under the existing CSP without downloading model weights.
-- **Production deployment:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app) is still on the last confirmed READY production deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G`, source SHA `237fdada9bb36ebb241bd3d8e4a6d33d316372c7`. The latest main SHA is not yet deployed. Vercel rejected the production redeploy with HTTP 402 `api-deployments-free-per-day` (more than 100 deployments; retry after 24 hours). No billing or plan changes were made.
-- **What the worker test proves:** script parsing, worker startup, and Transformers.js runtime import. It does **not** prove model-weight download, model loading, text generation, speech model loading, real audio transcription/playback, or performance on physical devices.
-- **Next deployment step:** after the Vercel deployment quota resets or the owner resolves the plan limit, deploy main SHA `3c358f7` and recheck the production alias. Do not describe the worker fix as live on the public domain until that deployment is READY and the routes are checked.
+- **GitHub main:** `64693c0fbb472e081ecd5079650563b94087a60f`.
+- **Open pull request:** [PR #72](https://github.com/CallmeKeefe/Avenra/pull/72), branch `fix/local-runtime-workspace-and-recording`, head `52a2fdc741e3a4690f5d716d3fa06f72c871dfb5`. This branch is not merged or included in production.
+- **Merged footer change:** [PR #73](https://github.com/CallmeKeefe/Avenra/pull/73) adds the shared footer `© 2027 Steven Keefe.`; merge commit is the current main SHA.
+- **Production deployment:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app), Vercel deployment `dpl_2BMJHb2xR8i7tgkh98NyKh7RiMQ7`, state READY, source SHA `64693c0fbb472e081ecd5079650563b94087a60f`.
+- **PR #72 automated evidence:** CI [run #53012467630](https://github.com/CallmeKeefe/Avenra/actions/runs/53012467630) passed locked dependency install, npm audit gate, lint, TypeScript, unit tests, production build, Chromium installation, and 30 responsive route/viewport smoke checks. Portfolio PR audit [run #53012468062](https://github.com/CallmeKeefe/Avenra/actions/runs/53012468062) completed successfully and recommended REVIEW with no automated blockers. Its Vercel preview deployment `dpl_4xCgZdiJjEmvAWtFF2pz2yLrbb2r` is READY.
+- **What CI proves:** the new runtime-selection helper tests cover requested/resolved backend matching for text and speech worker caching, including CPU/WASM ↔ WebGPU transitions. The browser smoke suite verifies selected routes, worker startup/runtime import, persistence/export/clear UI behaviour. It does **not** fetch model weights or prove text generation, speech inference, real recording, or physical-device performance.
+- **Merge gate:** [issue #37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open and requires physical-device verification before local-runtime changes are merged. Do not treat headless Chromium smoke tests as that evidence.
+
+## Implemented V1 capabilities
 
 ## Implemented V1 capabilities
 

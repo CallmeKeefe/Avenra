@@ -12,7 +12,17 @@ This is the authoritative release snapshot. It separates deployed `main`, previe
 - **What CI proves:** the new runtime-selection helper tests cover requested/resolved backend matching for text and speech worker caching, including CPU/WASM ↔ WebGPU transitions. The browser smoke suite verifies selected routes, worker startup/runtime import, persistence/export/clear UI behaviour. It does **not** fetch model weights or prove text generation, speech inference, real recording, or physical-device performance.
 - **Merge gate:** [issue #37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open and requires physical-device verification before local-runtime changes are merged. Do not treat headless Chromium smoke tests as that evidence.
 
-## Implemented V1 capabilities
+## Production browser acceptance — 1 January 2027
+
+An isolated, unauthenticated browser session was used against the live production alias `https://avenra-learn.vercel.app`. No personal data or user credentials were used.
+
+- **Homepage:** returned successfully; the page title and primary heading rendered; the site-wide `© 2027 Steven Keefe.` footer was present in the rendered DOM.
+- **Route smoke pass:** 19 routes returned HTTP 200: `/think`, `/arena`, `/detective`, `/investigate`, `/reflect`, `/companion`, `/live`, `/connectors`, `/connectors/github`, `/models`, `/models/local`, `/models/local/runtime`, `/models/local/speech`, `/models/explore`, `/dashboard`, `/library`, `/preferences`, `/privacy`, and `/about`. No uncaught page errors were observed. One in-flight Hugging Face catalogue request was aborted when the test rapidly navigated away; it was not a failed route response.
+- **Seven-stage guest workflow:** created a synthetic QA inquiry, advanced through Encounter, Think, Attempt, Investigate, Challenge, Verify, and Reflect, then completed the inquiry. The test used a clearly labelled synthetic placeholder rather than claiming to check a real source; the Verify outcome was Insufficient Evidence / suspended judgment.
+- **Persistence:** after completion and page reload, the inquiry still showed 7/7 and Completed. The Knowledge Library showed one session, one reflection, and one source entry for the QA record.
+- **Cleanup:** the QA record was removed through Preferences → Privacy & data → Clear all sessions. The isolated browser profile then reported `0 stored locally`.
+
+**What this test does not prove:** local model weights were not downloaded; no text-generation request was made; Ollama/LM Studio, STT/TTS, camera/microphone/screen recording, private OAuth connectors, or external MCP execution were not exercised. This browser session is not the project owner's physical computer, so issue #37's physical-device acceptance gate remains open.
 
 ## Implemented V1 capabilities
 

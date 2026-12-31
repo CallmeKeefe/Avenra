@@ -21,6 +21,7 @@ An isolated, unauthenticated browser session was used against the live productio
 - **Seven-stage guest workflow:** created a synthetic QA inquiry, advanced through Encounter, Think, Attempt, Investigate, Challenge, Verify, and Reflect, then completed the inquiry. The test used a clearly labelled synthetic placeholder rather than claiming to check a real source; the Verify outcome was Insufficient Evidence / suspended judgment.
 - **Persistence:** after completion and page reload, the inquiry still showed 7/7 and Completed. The Knowledge Library showed one session, one reflection, and one source entry for the QA record.
 - **Cleanup:** the QA record was removed through Preferences → Privacy & data → Clear all sessions. The isolated browser profile then reported `0 stored locally`.
+- **Public GitHub connector:** a separate read-only request for `CallmeKeefe/Avenra` returned its public repository metadata (TypeScript, `main`) and README preview through the official public API without OAuth. The route still labels itself `Preview · live API unverified`; this single successful public-repository lookup does not validate private repositories or any other connector.
 
 **What this test does not prove:** local model weights were not downloaded; no text-generation request was made; Ollama/LM Studio, STT/TTS, camera/microphone/screen recording, private OAuth connectors, or external MCP execution were not exercised. This browser session is not the project owner's physical computer, so issue #37's physical-device acceptance gate remains open.
 

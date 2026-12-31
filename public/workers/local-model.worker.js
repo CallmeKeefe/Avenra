@@ -1,3 +1,6 @@
+import './runtime-selection.js';
+
+const { resolveDevice, canReuseTextModel } = self.AvenraRuntimeSelection;
 const TRANSFORMERS_MODULE = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 let pipeline = null;
 let TextStreamer = null;
@@ -54,17 +57,24 @@ self.onmessage = async (event) => {
     }
     if (message.type === 'load') {
       const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
-      if (activeModel === message.modelId && generator && (requestedDevice === 'wasm' || activeDevice === 'webgpu')) {
+      const actualDevice = requestedDevice === 'webgpu' && !(await hasHardwareWebGpuAdapter())
+        ? resolveDevice(requestedDevice, false)
+        : resolveDevice(requestedDevice, requestedDevice === 'webgpu');
+      if (requestedDevice === 'webgpu' && actualDevice === 'wasm') {
+        self.postMessage({ type: 'status', message: 'No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.' });
+      }
+      if (canReuseTextModel({
+        activeModel,
+        requestedModelId: message.modelId,
+        generator,
+        activeDevice,
+        requestedDevice: actualDevice,
+      })) {
         self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
         return;
       }
       self.postMessage({ type: 'status', message: 'Loading browser inference library…' });
       await loadTransformersRuntime();
-      let actualDevice = requestedDevice;
-      if (requestedDevice === 'webgpu' && !(await hasHardwareWebGpuAdapter())) {
-        actualDevice = 'wasm';
-        self.postMessage({ type: 'status', message: 'No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.' });
-      }
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
       const progress_callback = (progress) => {
         const percent = typeof progress.progress === 'number' ? progress.progress : undefined;

@@ -1,3 +1,11 @@
+## 2026-12-31 — Multi-year hackathon research and repository polish
+
+- Added a source-linked benchmark containing 61 curated project/award records from 2024–2026, with award levels, event/publication dates, repository-inspection status, and caveats.
+- Added a reusable hackathon-winner research skill for future projects, covering rules verification, representative sampling, repository inspection, AI disclosure, PR audit, and demo preparation.
+- Refreshed README, current status, project state, task backlog, product specification, judging/competition plans, documentation index, release audit, dependency notes, and AI disclosure.
+- Recorded the exact main CI run and matching Vercel READY deployment; kept local model and speech device verification explicitly open.
+- Closed Firebase/Auth PRs #59 and #60 unmerged after audit; preserved branches. Issue #37 remains open for model/runtime acceptance.
+
 ## 2026-12-29 — Live model discovery and Ollama stream integrity (PR #38)
 
 - Added live Hugging Face Hub model metadata discovery with upstream cursor pagination.

@@ -1,7 +1,5 @@
 # Development setup
 
-This guide describes the guest-first Avenra V1 prototype and its supported local workflow.
-
 ## Requirements
 
 - Node.js 22 LTS
@@ -10,56 +8,67 @@ This guide describes the guest-first Avenra V1 prototype and its supported local
 
 ## Local setup
 
-```bash
-git clone https://github.com/CallmeKeefe/Avenra.git
+<pre><code>git clone https://github.com/CallmeKeefe/Avenra.git
 cd Avenra
 npm ci
-npm run dev
-```
+npm run dev</code></pre>
 
-Open http://localhost:3000.
+Open <a href="http://localhost:3000">http://localhost:3000</a>.
 
-Run the verification sequence before opening a pull request:
+The guest-first core workflow requires no <code>.env.local</code> file, database URL, authentication secret, or hosted AI API key.
 
-```bash
-npm run check
-```
+## Verification commands
 
-This runs ESLint, TypeScript, Jest and the Next.js production build.
+<pre><code>npm run lint
+npm run typecheck
+npm test -- --ci
+npm run build
+npm run check</code></pre>
+
+<code>npm run check</code> runs lint, TypeScript, Jest, and the production build.
+
+For browser smoke testing, first build the application, then run:
+
+<pre><code>npm run build
+npm run test:e2e:smoke</code></pre>
+
+The smoke script launches the built Next.js app on port 3100 and checks key routes at mobile and desktop widths, required Content Security Policy headers, horizontal overflow, browser errors, the local-model worker readiness state, and that the main Companion uses the local worker rather than the hosted API route.
+
+## Local model setup
+
+- **Hugging Face browser models:** choose a compatible model from the Local Model Hub. Model files are downloaded to browser-managed storage after explicit user action. WebGPU support and available memory vary.
+- **Ollama:** install and start the Ollama desktop runtime separately. Configure the local Avenra origin in Ollama when its CORS/origin settings require it. Keep the local API bound to the device and do not expose it publicly.
+
+Avenra does not install desktop runtimes or support arbitrary Hugging Face repositories as browser models. See [Local Model Hub](LOCAL_MODEL_HUB.md).
 
 ## GitHub Codespaces
 
-The repository includes the .devcontainer/devcontainer.json configuration.
+The repository includes <code>.devcontainer/devcontainer.json</code>.
 
-1. Open the repository and select **Code → Codespaces → Create codespace on this branch**.
-2. Wait for the dev container setup to finish. It runs npm ci.
-3. Start the application with npm run dev -- --hostname 0.0.0.0.
+1. Open the repository and choose **Code → Codespaces → Create codespace on this branch**.
+2. Let the dev container setup finish; it runs <code>npm ci</code>.
+3. Start the application with <code>npm run dev -- --hostname 0.0.0.0</code>.
 4. Open the forwarded port 3000 preview.
 
-The configuration provides Node.js 22, shared VS Code recommendations, and port forwarding. It does not create a Codespace automatically.
+The configuration provides Node.js 22, editor recommendations, and port forwarding. It does not create a Codespace automatically.
 
 ## V1 runtime and environment boundaries
 
-Avenra is guest-first. No database or account environment variables are required for the core learning flow.
-
-- Account registration, sign-in and session resolution are disabled. /account is a prototype and /sign-in and /sign-up redirect to it.
-- Auth endpoints return HTTP 410. Memory collection, mutation, link and export endpoints also return HTTP 410.
-- /memory is a static architecture preview. No personal memory is stored or loaded by Companion.
-- Unapproved Better Auth, Drizzle/Postgres and database-memory source modules have been removed. Related packages may remain unused in the lockfile pending dependency cleanup; do not add secrets or environment variables to enable these systems.
-- Companion uses a server-side Vercel AI Gateway integration. Messages, included chat history, explicitly attached inquiry context and explicit preferences are sent to the configured remote provider when the learner submits a request. Review current provider terms, retention, training settings, region and age eligibility before public student use.
-- Live Gateway generation previously returned a billing-related 403. A build or stubbed stream does not establish live provider availability.
-- Do not commit .env files, database URLs, auth secrets or provider credentials.
-
-D-019 approves the memory architecture concept only. D-006 (persistence) and D-018 (accounts/database/sync) remain Proposed. Code drafts are not approval to collect learner data.
+- Account registration, sign-in, and account session resolution are not active V1 capabilities.
+- The hosted Companion API route returns HTTP 410 intentionally; the main Companion uses browser-local inference.
+- Learning sessions are stored in local IndexedDB. No server database, cloud memory, or cross-device sync is active.
+- The Live page is a browser capture/preview surface, not Gemini Live.
+- Do not add provider keys, database URLs, service-account credentials, or private environment files to the repository.
+- Do not describe local model compatibility, real-device performance, or learning outcomes more broadly than the tests support.
 
 ## Contribution workflow
 
-- Create a focused branch from the correct base.
-- Keep changes reviewable and add tests for behavior changes.
-- Run npm run check before opening a pull request.
-- Update AI_USAGE.md for meaningful AI-assisted work.
+- Create a focused branch from current <code>main</code>.
+- Keep changes reviewable and add tests for behaviour changes.
+- Run <code>npm run check</code> before opening a pull request.
+- Update <code>AI_USAGE.md</code> for meaningful AI-assisted work.
 - Change product decisions only after explicit owner approval.
-- Preserve truthful authorship and AI-use disclosures; do not add false co-authors or rewrite existing Git history.
-- Never commit secrets, generated build output or local environment files.
+- Preserve truthful authorship and AI-use disclosures; do not add false co-authors or rewrite Git history.
+- Never commit secrets, generated build output, or local environment files.
 
-See CONTRIBUTING.md and SECURITY.md.
+See [CONTRIBUTING.md](../CONTRIBUTING.md), [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), and [SECURITY.md](../SECURITY.md).

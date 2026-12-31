@@ -1,6 +1,9 @@
 // Avenra local speech worker. All inference runs in this browser worker.
 // Load Transformers.js lazily so module-worker startup is independent of the
 // remote CDN's static-import handling. No model weights are loaded by preflight.
+import './runtime-selection.js';
+
+const { resolveDevice, canReuseSpeechModel } = self.AvenraRuntimeSelection;
 const TRANSFORMERS_MODULE = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 let pipeline = null;
 
@@ -49,11 +52,7 @@ async function loadPipeline(task, modelId, requestedDevice) {
   const pipelineTask = task === 'stt' ? 'automatic-speech-recognition' : 'text-to-speech';
   const progress_callback = (progress) => self.postMessage({ type: 'progress', task, progress });
   const runPipeline = await loadTransformersRuntime();
-  let actualDevice = requestedDevice;
-  if (requestedDevice === 'webgpu' && !(await hasHardwareWebGpuAdapter())) {
-    actualDevice = 'wasm';
-    self.postMessage({ type: 'fallback', task, message: 'No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.' });
-  }
+  const actualDevice = requestedDevice;
   try {
     const instance = await loadWithRetry(runPipeline, pipelineTask, modelId, {
       device: actualDevice, dtype: actualDevice === 'webgpu' ? 'fp32' : 'q8', progress_callback,
@@ -79,12 +78,24 @@ self.onmessage = async (event) => {
     }
     if (message.type === 'load') {
       const { task, modelId, device = 'wasm' } = message;
-      if (loaded[task] === modelId && active[task]) {
+      const requestedDevice = device === 'webgpu' ? 'webgpu' : 'wasm';
+      const hasHardwareWebGpu = requestedDevice === 'webgpu' && await hasHardwareWebGpuAdapter();
+      const actualDevice = resolveDevice(requestedDevice, hasHardwareWebGpu);
+      if (requestedDevice === 'webgpu' && actualDevice === 'wasm') {
+        self.postMessage({ type: 'fallback', task, message: 'No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.' });
+      }
+      if (canReuseSpeechModel({
+        loadedModel: loaded[task],
+        requestedModelId: modelId,
+        activePipeline: active[task],
+        loadedDevice: loadedDevices[task],
+        requestedDevice: actualDevice,
+      })) {
         self.postMessage({ type: 'loaded', task, modelId, device: loadedDevices[task] });
         return;
       }
       self.postMessage({ type: 'status', task, status: 'loading', modelId });
-      const result = await loadPipeline(task, modelId, device);
+      const result = await loadPipeline(task, modelId, actualDevice);
       active[task] = result.instance;
       loaded[task] = modelId;
       loadedDevices[task] = result.device;

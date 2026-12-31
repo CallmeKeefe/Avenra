@@ -1,3 +1,10 @@
+## 2026-12-31 — Post-merge status record
+
+- PR #66 corrects the project-state, README, task backlog, and current-status pages to distinguish merged GitHub main from the last confirmed Vercel production deployment.
+- PRs #65 and #66 are merged; no open pull requests remain. Post-merge CI and responsive browser smoke tests passed for both changes.
+- Vercel remains rate-limited by the free-plan daily deployment cap; production has not yet moved beyond the last confirmed READY build at SHA `69d688b`.
+
+
 ## 2026-12-31 — Multi-year hackathon research and repository polish
 
 - Added a source-linked benchmark containing 61 curated project/award records from 2024–2026, with award levels, event/publication dates, repository-inspection status, and caveats.

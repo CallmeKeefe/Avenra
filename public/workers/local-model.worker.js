@@ -1,3 +1,6 @@
+import './runtime-selection.js';
+
+const { resolveDevice, canReuseTextModel } = self.AvenraRuntimeSelection;
 const TRANSFORMERS_MODULE = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 let pipeline = null;
 let TextStreamer = null;
@@ -7,6 +10,33 @@ let activeModel = null;
 let activeDevice = 'wasm';
 let abortController = null;
 
+async function hasHardwareWebGpuAdapter() {
+  if (typeof navigator === 'undefined' || !navigator.gpu) return false;
+  try {
+    const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!adapter || adapter.isFallbackAdapter === true) return false;
+    const info = adapter.info || {};
+    const description = [info.vendor, info.architecture, info.device, info.description].filter(Boolean).join(' ');
+    return !/swiftshader|llvmpipe|lavapipe|software raster|software renderer|warp device|basic render|microsoft basic|cpu renderer|swrast/i.test(description);
+  } catch { return false; }
+}
+function isTransientLoadError(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  return /fetch|download|network|429|502|503|504|timeout|temporar|connection|socket|interrupted/i.test(message);
+}
+async function createPipelineWithRetry(task, modelId, options) {
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try { return await pipeline(task, modelId, options); }
+    catch (error) {
+      lastError = error;
+      if (attempt === 2 || !isTransientLoadError(error)) throw error;
+      self.postMessage({ type: 'status', message: 'Temporary model download/load error. Retrying (' + (attempt + 1) + '/2)…' });
+      await new Promise((resolve) => setTimeout(resolve, 700 * (2 ** attempt)));
+    }
+  }
+  throw lastError;
+}
 async function loadTransformersRuntime() {
   if (pipeline && TextStreamer) return;
   const transformers = await import(TRANSFORMERS_MODULE);
@@ -27,34 +57,41 @@ self.onmessage = async (event) => {
     }
     if (message.type === 'load') {
       const requestedDevice = message.device === 'webgpu' ? 'webgpu' : 'wasm';
-      if (activeModel === message.modelId && activeDevice === requestedDevice && generator) {
+      let actualDevice = requestedDevice === 'webgpu' && !(await hasHardwareWebGpuAdapter())
+        ? resolveDevice(requestedDevice, false)
+        : resolveDevice(requestedDevice, requestedDevice === 'webgpu');
+      if (requestedDevice === 'webgpu' && actualDevice === 'wasm') {
+        self.postMessage({ type: 'status', message: 'No hardware-accelerated WebGPU adapter is available. Using CPU/WASM.' });
+      }
+      if (canReuseTextModel({
+        activeModel,
+        requestedModelId: message.modelId,
+        generator,
+        activeDevice,
+        requestedDevice: actualDevice,
+      })) {
         self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
         return;
       }
       self.postMessage({ type: 'status', message: 'Loading browser inference library…' });
-      await loadTransformersRuntime()
+      await loadTransformersRuntime();
       self.postMessage({ type: 'status', message: 'Preparing model runtime…' });
-      generator = null;
-      activeModel = null;
-      let actualDevice = requestedDevice;
-      const options = {
-        device: requestedDevice,
-        dtype: requestedDevice === 'webgpu' ? 'q4f16' : 'q4',
-        progress_callback: (progress) => {
-          const percent = typeof progress.progress === 'number' ? progress.progress : undefined;
-          self.postMessage({ type: 'progress', progress: percent, message: progress.file ? `${progress.file}${percent === undefined ? '' : ` · ${Math.round(percent)}%`}` : progress.status || 'Downloading model files…' });
-        },
+      const progress_callback = (progress) => {
+        const percent = typeof progress.progress === 'number' ? progress.progress : undefined;
+        const fileLabel = progress.file ? String(progress.file) + (percent === undefined ? '' : ' · ' + Math.round(percent) + '%') : progress.status || 'Downloading model files…';
+        self.postMessage({ type: 'progress', progress: percent, message: fileLabel });
       };
       try {
-        generator = await pipeline('text-generation', message.modelId, options);
+        const nextGenerator = await createPipelineWithRetry('text-generation', message.modelId, {
+          device: actualDevice, dtype: actualDevice === 'webgpu' ? 'q4f16' : 'q4', progress_callback,
+        });
+        generator = nextGenerator;
       } catch (error) {
-        if (requestedDevice !== 'webgpu') throw error;
-        self.postMessage({ type: 'status', message: 'WebGPU load failed; retrying with CPU/WASM…' });
+        if (actualDevice !== 'webgpu') throw error;
+        self.postMessage({ type: 'status', message: 'WebGPU model load failed. Retrying with CPU/WASM…' });
         actualDevice = 'wasm';
-        generator = await pipeline('text-generation', message.modelId, {
-          device: 'wasm',
-          dtype: 'q4',
-          progress_callback: options.progress_callback,
+        generator = await createPipelineWithRetry('text-generation', message.modelId, {
+          device: 'wasm', dtype: 'q4', progress_callback,
         });
       }
       activeModel = message.modelId;
@@ -62,6 +99,7 @@ self.onmessage = async (event) => {
       self.postMessage({ type: 'loaded', modelId: activeModel, device: activeDevice });
       return;
     }
+
     if (message.type === 'generate') {
       if (!generator) throw new Error('Download and install a browser model first.');
       const controller = new AbortController();

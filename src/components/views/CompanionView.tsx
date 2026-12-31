@@ -45,7 +45,8 @@ import {
   DEFAULT_BROWSER_MODEL_ID,
   getBrowserModelLabel,
 } from '@/lib/browser-model-catalog'
-import { buildLocalCompanionPrompt } from '@/lib/local-companion'
+import { buildLocalCompanionPrompt, buildLocalWorkspaceContext } from '@/lib/local-companion'
+import { detectWebGpuCapability } from '@/lib/webgpu-capability'
 import {
   COMPANION_MAX_MESSAGE_CHARS,
   buildCompanionContext,
@@ -60,7 +61,7 @@ import {
   type CompanionMode,
   type CompanionProfile,
 } from '@/lib/companion-preferences'
-import { getMostRecentSession } from '@/lib/db'
+import { getAllSessionsDetailed } from '@/lib/db'
 import { deriveSessionTitle, getSessionDisplayTitle } from '@/lib/session-utils'
 import { useFeatureText, useTranslation } from '@/lib/i18n/use-translation'
 import { cn } from '@/lib/utils'
@@ -144,7 +145,9 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
   const [workerReady, setWorkerReady] = useState(false)
   const [sessionStatus, setSessionStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [session, setSession] = useState<LearningSession | undefined>(undefined)
+  const [workspaceSessions, setWorkspaceSessions] = useState<LearningSession[]>([])
   const [attached, setAttached] = useState(false)
+  const [workspaceAttached, setWorkspaceAttached] = useState(false)
 
   const [threadsOpen, setThreadsOpen] = useState(false)
   const [modelOpen, setModelOpen] = useState(false)
@@ -182,10 +185,11 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
   useEffect(() => {
     let cancelled = false
     setSessionStatus('loading')
-    getMostRecentSession()
-      .then((recent) => {
+    getAllSessionsDetailed()
+      .then((allSessions) => {
         if (cancelled) return
-        setSession(recent)
+        setWorkspaceSessions(allSessions)
+        setSession(allSessions[0])
         setSessionStatus('ready')
       })
       .catch((error) => {
@@ -283,10 +287,11 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
       history: CompanionChatTurn[]
       replyModelId: string
       context: ReturnType<typeof buildCompanionContext> | undefined
+      workspaceContext?: string
       preferences: CompanionProfile
       mode: CompanionMode | null
     }) => {
-      const { threadId, assistantId, history, replyModelId, context, preferences, mode } = params
+      const { threadId, assistantId, history, replyModelId, context, workspaceContext, preferences, mode } = params
       const worker = workerRef.current
       if (!worker || !workerReady || !localModelLoaded) {
         setThreads((current) => current.map((thread) => thread.id === threadId
@@ -301,13 +306,14 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
       const prompt = buildLocalCompanionPrompt({
         history,
         context,
+        workspaceContext,
         preferences,
         mode,
         modelId: replyModelId,
       })
 
       activeWorkerRequestRef.current = { threadId, assistantId }
-      worker.postMessage({ type: 'generate', prompt, maxNewTokens: 96 })
+      worker.postMessage({ type: 'generate', prompt, maxNewTokens: 160 })
     },
     [workerReady, localModelLoaded]
   )
@@ -365,12 +371,14 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
       composerRef.current?.focus()
 
       const context = attached && session ? buildCompanionContext(session) : undefined
+      const workspaceContext = workspaceAttached ? buildLocalWorkspaceContext(workspaceSessions) : undefined
       void streamReply({
         threadId,
         assistantId: assistantMessage.id,
         history,
         replyModelId: modelId,
         context,
+        workspaceContext,
         preferences: profile,
         mode: modeOverride || null,
       })
@@ -388,6 +396,8 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
       localModelLoaded,
       profile,
       session,
+      workspaceSessions,
+      workspaceAttached,
       streamReply,
       t,
     ]
@@ -439,6 +449,7 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
           : feature.companionStyle.savedDefault,
       }
       const context = attached && session ? buildCompanionContext(session) : undefined
+      const workspaceContext = workspaceAttached ? buildLocalWorkspaceContext(workspaceSessions) : undefined
 
       followRef.current = true
       setThreads((current) =>
@@ -452,6 +463,7 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
         history,
         replyModelId,
         context,
+        workspaceContext,
         preferences: profile,
         mode: modeOverride || null,
       })
@@ -468,6 +480,8 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
       modelId,
       profile,
       session,
+      workspaceSessions,
+      workspaceAttached,
       streamReply,
     ]
   )
@@ -871,6 +885,42 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
               attached={attached}
               onToggle={() => setAttached((value) => !value)}
             />
+            <section className="rounded-[20px] border border-border bg-surface p-5 shadow-paper">
+              <h2 className="font-serif text-[1.3rem]">Dashboard & saved Avenra work</h2>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
+                {language === 'id'
+                  ? 'Opsional: lampirkan ringkasan Dashboard dan pekerjaan tersimpan dari New Inquiry, Think, Investigate, Reflect, Opinion Arena, dan Media Detective. Companion hanya membaca data lokal; catatan asli tidak akan diubah.'
+                  : 'Optional: attach the Dashboard summary and saved work from New Inquiry, Think, Investigate, Reflect, Opinion Arena, and Media Detective. Companion reads local records only; original notes are never changed.'}
+              </p>
+              <label className="mt-3 flex items-start gap-2.5 text-sm">
+                <input
+                  type="checkbox"
+                  checked={workspaceAttached}
+                  disabled={sessionStatus !== 'ready' || workspaceSessions.length === 0}
+                  onChange={(event) => {
+                    const enabled = event.target.checked
+                    setWorkspaceAttached(enabled)
+                    if (enabled) void getAllSessionsDetailed().then(setWorkspaceSessions).catch(() => setWorkspaceAttached(false))
+                  }}
+                  className="mt-1"
+                />
+                <span>
+                  {language === 'id' ? 'Lampirkan Dashboard & pekerjaan tersimpan ke pesan Companion' : 'Attach Dashboard & saved Avenra work to Companion messages'}
+                  <span className="mt-1 block text-xs text-muted-foreground">
+                    {language === 'id'
+                      ? String(workspaceSessions.length) + ' sesi tersimpan di perangkat ini; detail hingga 8 sesi terbaru, ringkasan mencakup semua sesi.'
+                      : String(workspaceSessions.length) + ' saved sessions on this device; details for up to 8 recent sessions, aggregates across all sessions.'}
+                  </span>
+                </span>
+              </label>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-muted-foreground">
+                {language === 'id'
+                  ? 'Batas: AI tidak dapat mengklik atau menjalankan fitur, mengubah catatan, melihat media, atau mencari web. Untuk audio, transkripsikan rekaman terlebih dahulu.'
+                  : 'Boundary: the AI cannot click or operate features, edit notes, inspect media, or browse the web. Transcribe recordings before asking it to review their contents.'}
+              </p>
+              {sessionStatus === 'error' ? <p className="mt-2 text-xs text-red-700">{language === 'id' ? 'Data lokal tidak dapat dibaca.' : 'Local workspace data could not be read.'}</p> : null}
+              {workspaceAttached ? <p className="mt-3 text-xs text-foreground">{language === 'id' ? 'Konteks lokal akan dilampirkan ke pesan keluar.' : 'Local workspace context will be attached to outgoing messages.'}</p> : null}
+            </section>
             <section className="rounded-[20px] border border-border bg-surface p-5 shadow-paper"><h2 className="font-serif text-[1.3rem]">Privacy boundary</h2><p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">This V1 Companion runs the selected model in your browser. Conversation threads stay in this page session; no hosted AI provider, cloud memory, or automatic cloud fallback is used.</p></section>
           </aside>
         </div>
@@ -984,8 +1034,11 @@ export default function CompanionView({ signedIn: _signedIn = false, memoryOptio
             onClick={() => {
               setLocalModelLoaded(false)
               setLocalModelStatus('Loading selected model on this device…')
-              const device = 'gpu' in navigator ? 'webgpu' : 'wasm'
-              workerRef.current?.postMessage({ type: 'load', modelId, device })
+              void detectWebGpuCapability().then((capability) => {
+                const device = capability.hardwareAccelerated ? 'webgpu' : 'wasm'
+                setLocalModelStatus(capability.hardwareAccelerated ? 'Loading with hardware WebGPU…' : 'Hardware WebGPU unavailable; loading with CPU/WASM…')
+                workerRef.current?.postMessage({ type: 'load', modelId, device })
+              })
             }}
           >
             {language === 'id' ? 'Muat model yang dipilih' : 'Load selected model'}

@@ -7,6 +7,7 @@ import { Button } from '@/components/Button'
 import { Notice } from '@/components/Notice'
 import { LOCAL_RUNTIME_FETCH_OPTIONS, normalizeOllamaBaseUrl } from '@/lib/local-model-hub'
 import { consumeOllamaJsonStream } from '@/lib/ollama-stream'
+import { detectWebGpuCapability } from '@/lib/webgpu-capability'
 import { BROWSER_MODEL_CATALOG as HF_CATALOG, filterBrowserModels, type BrowserModelProfile as HfModelProfile } from '@/lib/browser-model-catalog'
 import {
   getBrowserStorageUsage,
@@ -40,6 +41,8 @@ export default function LocalModelHub() {
   const [error, setError] = useState('')
   const [hfModel, setHfModel] = useState(HF_CATALOG[0].id)
   const [runtime, setRuntime] = useState<Runtime>('wasm')
+  const [webGpuHardwareAvailable, setWebGpuHardwareAvailable] = useState(false)
+  const [webGpuDetail, setWebGpuDetail] = useState('Checking WebGPU hardware…')
   const [hfStatus, setHfStatus] = useState('Starting browser runtime…')
   const [hfWorkerReady, setHfWorkerReady] = useState(false)
   const [hfProgress, setHfProgress] = useState('')
@@ -57,7 +60,12 @@ export default function LocalModelHub() {
 
   useEffect(() => {
     let mounted = true
-    if ('gpu' in navigator) setRuntime('webgpu')
+    void detectWebGpuCapability().then((capability) => {
+      if (!mounted) return
+      setWebGpuHardwareAvailable(capability.hardwareAccelerated)
+      setWebGpuDetail(capability.detail)
+      if (!capability.hardwareAccelerated) setRuntime('wasm')
+    })
     const storedSelection = window.localStorage.getItem('avenra:local-model:selected')
     if (storedSelection && HF_CATALOG.some((model) => model.id === storedSelection)) setHfModel(storedSelection)
     getSavedBrowserModels()
@@ -282,7 +290,7 @@ export default function LocalModelHub() {
           <label className="mt-3 block text-sm">Model catalogue<select value={hfModel} onChange={(event) => { const next = event.target.value; setHfModel(next); window.localStorage.setItem('avenra:local-model:selected', next); setHfStatus(savedModels.some((model) => model.modelId === next) ? 'Saved on this device · load to use' : 'Not downloaded on this device') }} className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2">{!filteredModels.some((model) => model.id === hfModel) ? <option value={hfModel}>{selected.name} · current selection</option> : null}{filteredModels.map((model) => <option key={model.id} value={model.id}>{model.name} · {model.size}</option>)}</select></label>
           <p className="mt-2 text-sm text-muted-foreground">{selected.note} Estimated download: {selected.size}. Language: {selected.language}. {selected.license}</p>
           <p className="mt-2 text-xs text-muted-foreground">Showing {filteredModels.length} matching choices from {HF_CATALOG.length} curated browser-compatible models. Sizes are approximate weight-file sizes, not guaranteed total downloads; tokenizer and runtime files add overhead. The model must be downloaded once before offline inference.</p>
-          <div className="mt-4 flex flex-wrap items-end gap-2"><button type="button" onClick={() => setRuntime('wasm')} aria-pressed={runtime === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button><button type="button" onClick={() => setRuntime('webgpu')} aria-pressed={runtime === 'webgpu'} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button><label className="text-xs text-muted-foreground">Answer length<select value={maxNewTokens} onChange={(event) => setMaxNewTokens(Number(event.target.value))} className="mt-1 block rounded-xl border border-border bg-background px-3 py-2 text-sm"><option value={48}>Quick · 48 tokens</option><option value={64}>Balanced · 64 tokens</option><option value={96}>Detailed · 96 tokens</option><option value={160}>Long · 160 tokens</option></select></label><Button onClick={installHf} disabled={busy}>{selectedIsSaved ? 'Load saved model' : 'Download & load model'}</Button><Button variant="secondary" onClick={runHf} disabled={busy || !hfWorkerReady || hfStatus.indexOf('Ready') !== 0}>Run locally</Button>{hfStatus.startsWith('Generating') || hfStatus.startsWith('Running') ? <Button variant="secondary" onClick={cancelHf}>Cancel inference</Button> : null}</div>
+          <div className="mt-4 flex flex-wrap items-end gap-2"><button type="button" onClick={() => setRuntime('wasm')} aria-pressed={runtime === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button><button type="button" onClick={() => setRuntime('webgpu')} aria-pressed={runtime === 'webgpu'} disabled={!webGpuHardwareAvailable} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button><p className="w-full text-xs text-muted-foreground">{webGpuDetail} · CPU/WASM remains available as the compatibility path.</p><label className="text-xs text-muted-foreground">Answer length<select value={maxNewTokens} onChange={(event) => setMaxNewTokens(Number(event.target.value))} className="mt-1 block rounded-xl border border-border bg-background px-3 py-2 text-sm"><option value={48}>Quick · 48 tokens</option><option value={64}>Balanced · 64 tokens</option><option value={96}>Detailed · 96 tokens</option><option value={160}>Long · 160 tokens</option></select></label><Button onClick={installHf} disabled={busy}>{selectedIsSaved ? 'Load saved model' : 'Download & load model'}</Button><Button variant="secondary" onClick={runHf} disabled={busy || !hfWorkerReady || hfStatus.indexOf('Ready') !== 0}>Run locally</Button>{hfStatus.startsWith('Generating') || hfStatus.startsWith('Running') ? <Button variant="secondary" onClick={cancelHf}>Cancel inference</Button> : null}</div>
           {hfProgress ? <p className="mt-3 text-xs text-muted-foreground">{hfProgress}</p> : null}
           <div className="mt-3 rounded-xl border border-border bg-background p-3 text-xs text-muted-foreground">
             <p>{storageNote}</p>

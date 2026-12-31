@@ -5,6 +5,7 @@ import AppShell from '@/components/AppShell'
 import { PageHeader } from '@/components/PageHeader'
 import { Button } from '@/components/Button'
 import { Notice } from '@/components/Notice'
+import { detectWebGpuCapability } from '@/lib/webgpu-capability'
 
 type WorkerMessage = {
   type: string
@@ -60,6 +61,8 @@ export default function LocalSpeechStudio() {
   const [ttsReady, setTtsReady] = useState(false)
   const [ttsModelId, setTtsModelId] = useState('')
   const [device, setDevice] = useState<'wasm' | 'webgpu'>('wasm')
+  const [webGpuHardwareAvailable, setWebGpuHardwareAvailable] = useState(false)
+  const [webGpuDetail, setWebGpuDetail] = useState('Checking WebGPU hardware…')
   const [progress, setProgress] = useState('')
   const [status, setStatus] = useState('Loading speech runtime…')
   const [error, setError] = useState('')
@@ -69,6 +72,12 @@ export default function LocalSpeechStudio() {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
+    let mounted = true
+    void detectWebGpuCapability().then((capability) => {
+      if (!mounted) return
+      setWebGpuHardwareAvailable(capability.hardwareAccelerated)
+      setWebGpuDetail(capability.detail)
+    })
     const worker = new Worker('/workers/local-speech.worker.js', { type: 'module' })
     workerRef.current = worker
     worker.onmessage = (event: MessageEvent<WorkerMessage>) => {
@@ -94,7 +103,7 @@ export default function LocalSpeechStudio() {
       if (message.type === 'error') { setError(message.message || 'Local inference failed.'); setBusy(false); setProgress(''); setStatus('Model operation failed.') }
     }
     worker.onerror = () => { setError('The local model worker could not start. Check browser support and content-security settings.'); setBusy(false) }
-    return () => { worker.terminate(); workerRef.current = null; if (audioUrl) URL.revokeObjectURL(audioUrl) }
+    return () => { mounted = false; worker.terminate(); workerRef.current = null; if (audioUrl) URL.revokeObjectURL(audioUrl) }
   // Worker lifetime is the component lifetime.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -150,8 +159,9 @@ export default function LocalSpeechStudio() {
           <p className="mt-1 text-sm text-muted-foreground">Choose CPU for compatibility. WebGPU is experimental and is not guaranteed to be faster.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={() => setDevice('wasm')} aria-pressed={device === 'wasm'} className="rounded-full border px-4 py-2 text-sm">CPU · WASM</button>
-            <button type="button" onClick={() => setDevice('webgpu')} aria-pressed={device === 'webgpu'} disabled={typeof navigator !== 'undefined' && !('gpu' in navigator)} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button>
+            <button type="button" onClick={() => setDevice('webgpu')} aria-pressed={device === 'webgpu'} disabled={!webGpuHardwareAvailable} className="rounded-full border px-4 py-2 text-sm disabled:opacity-40">GPU · WebGPU</button>
           </div>
+          <p className="mt-2 text-xs text-muted-foreground">{webGpuDetail} · CPU/WASM remains available as the compatibility path.</p>
           <p className="mt-3 text-xs text-muted-foreground">Runtime status: {status}</p>
           {progress ? <p className="mt-1 break-all text-xs text-muted-foreground">{progress}</p> : null}
           {!workerReady ? <p className="mt-2 text-xs text-muted-foreground">Initializing runtime…</p> : null}

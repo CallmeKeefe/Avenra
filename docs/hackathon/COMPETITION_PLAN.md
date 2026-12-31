@@ -134,19 +134,31 @@ Before submitting, the project owner must review any related pre-event work or p
 - [ ] Workshop attendance/takeaway requirements are checked against the current organiser instructions.
 
 
-## Local problem and impact evidence — owner completion gate
+## Local problem and impact evidence — sourced regional context plus owner completion gate
 
-The README describes a broad Indonesia-first need: learners encounter claims, arguments, and media, while answer-first AI can encourage premature acceptance. That is a plausible product rationale, but it is not yet evidence that a specific school or community has identified this as a local problem.
+Published sources now support the regional relevance of student information literacy in Bandung and West Java. See [Local Problem Evidence: Bandung and West Java](LOCAL_PROBLEM_EVIDENCE.md) for the source-by-source review and limitations.
 
-Before the Devpost submission, the project owner should state the actual local context in plain language:
-- Which school, student group, or community is affected (without exposing minors' identities).
-- What recurring situation was observed (for example, difficulty distinguishing evidence from opinion, checking a claim's source, or responding to misleading content).
-- How this problem was identified (direct observation, teacher discussion, a public curriculum/community source, or a consent-aware anonymous feedback exercise).
-- Why the current alternatives do not adequately address that situation.
-- How Avenra's seven-stage workflow helps, and what has not yet been validated.
+| Source | What it reports | How to use it honestly |
+|---|---|---|
+| SMA Mekar Arum, Bandung (2026) | A school-based digital-literacy/social-media-ethics programme; the article reports average pre/post assessment scores of 48.6 and 78.4. | Evidence that the issue is addressed in a Bandung school context. The available abstract does not describe a control group or long-term follow-up. |
+| SMA IT Al-Multazam, Kuningan, West Java (Nov 2026) | A quasi-experimental study with 72 Grade XI students; the article abstract reports post-test means of 82.6 for fact-checking instruction and 61.3 for conventional instruction. | Regional evidence that structured practice is worth investigating. It is one school and does not test Avenra. |
+| Bandung Raya high-school study (Telkom University) | Reports a 77.25% aggregate score and categorises sampled students' hoax-identification ability as good. | Important counterevidence. Do not claim that Bandung students generally lack the ability to identify hoaxes. |
+| Gali Fakta, Indonesia (peer-reviewed, 2024) | A randomized trial with 1,006 participants found effects on false-headline belief/sharing intention, but no improvement in self-reported media-literacy scores. | Demonstrates why task performance and transfer matter more than self-reported confidence alone. |
 
-Do not fabricate a local survey, participant count, teacher endorsement, school partnership, testimonial, or learning-gain result. If no evidence has yet been collected, describe the problem as the founder's observation/hypothesis and state that local validation is still pending. This distinction matters for the **Impact and theme fit** criterion; a broad global education problem alone does not establish the required local fit.
+### Avenra's defensible problem/solution fit
 
+Avenra is not a hoax detector, an automated fact-checking authority, or a replacement for existing school programmes and fact-checking organisations. Its specific hypothesis is that learners benefit from practising a reusable sequence: initial view → independent attempt → evidence inspection → counterargument → narrow claim verification → reflection and transfer.
+
+This is a credible student/community-life direction because published school activities and regional studies demonstrate an active educational context. It does **not** prove a problem at the project owner's particular school, a school partnership, or any impact from Avenra itself.
+
+Before submitting, the project owner must add one genuine local observation if available:
+- Which student group or community context the observation concerns, without identifying individual minors.
+- What recurring situation was observed (for example, evaluating a forwarded claim, separating evidence from opinion, or deciding when a source is insufficient).
+- How it was noticed and when (personal observation, teacher discussion, public school activity, or an approved feedback exercise).
+- Why the existing activities/tools do not fully meet that specific need.
+- What the Avenra workflow adds and which outcome remains unverified.
+
+If no first-hand observation exists, say that honestly and frame the sources above as the public evidence informing the project hypothesis. Do not invent a survey, participant count, teacher endorsement, school partnership, testimonial, or measured Avenra learning gain.
 
 ## Official rules cross-check — public Devpost page reviewed 31 December 2026
 

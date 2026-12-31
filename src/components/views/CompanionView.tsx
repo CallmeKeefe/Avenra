@@ -46,6 +46,7 @@ import {
   getBrowserModelLabel,
 } from '@/lib/browser-model-catalog'
 import { buildLocalCompanionPrompt, buildLocalWorkspaceContext } from '@/lib/local-companion'
+import { detectWebGpuCapability } from '@/lib/webgpu-capability'
 import {
   COMPANION_MAX_MESSAGE_CHARS,
   buildCompanionContext,

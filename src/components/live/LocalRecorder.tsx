@@ -80,7 +80,7 @@ export function LocalRecorder({ voiceStream, cameraStream, screenStream, voiceMu
     }
     microphoneTracksRef.current = source === 'voice'
       ? tracks.filter((track) => track.kind === 'audio')
-      : tracks.filter((track) => track.kind === 'audio' && source !== 'voice')
+      : tracks.filter((track) => track.kind === 'audio')
     if (tracks.length === 0) {
       setError(language === 'id' ? 'Tidak ada trek media aktif untuk direkam.' : 'There are no active media tracks to record.')
       return

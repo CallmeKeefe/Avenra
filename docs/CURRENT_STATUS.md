@@ -23,8 +23,20 @@ An isolated, unauthenticated browser session was used against the live productio
 - **Cleanup:** the QA record was removed through Preferences → Privacy & data → Clear all sessions. The isolated browser profile then reported `0 stored locally`.
 - **Public GitHub connector:** a separate read-only request for `CallmeKeefe/Avenra` returned its public repository metadata (TypeScript, `main`) and README preview through the official public API without OAuth. The route still labels itself `Preview · live API unverified`; this single successful public-repository lookup does not validate private repositories or any other connector.
 
-**What this test does not prove:** local model weights were not downloaded; no text-generation request was made; Ollama/LM Studio, STT/TTS, camera/microphone/screen recording, private OAuth connectors, or external MCP execution were not exercised. This browser session is not the project owner's physical computer, so issue #37's physical-device acceptance gate remains open.
+**Scope of this seven-stage workflow test:** it did not call a local model or exercise connectors. A separate local-model smoke test is recorded below. The browser session was not the project owner's physical computer, so issue #37's physical-device acceptance gate remains open.
 
+### Additional production local-model smoke — 1 January 2027
+
+A separate isolated hosted Chromium session on the production alias exercised the Local Model Hub:
+
+- The saved `onnx-community/SmolLM2-135M-Instruct-ONNX-GQA` model ran on **CPU/WASM**. The UI reported `Ready · generation complete`, with 7.6 seconds total and 1.0 second to first visible text.
+- The generated answer ended mid-sentence (“study group or”). Treat this as a successful request/worker execution but a **quality and completeness failure** for a usable coaching answer.
+- WebGPU was disabled in this remote browser. No hardware-accelerated backend was tested.
+- A separate production Companion attempt with SmolLM2 135M failed before inference: `no available backend found. ERR: [webgpu] Error: Failed to get GPU adapter`. No Companion response was produced. Companion is a separate worker from Local Model Hub.
+- PR #72's preview was protected by Vercel login in this isolated browser, so the PR's fallback behaviour was not tested here.
+
+This provides one remote CPU/WASM Model Hub inference result only. It does not establish model success on the project owner's PC, Companion fallback, WebGPU, Ollama, speech, recording, or end-to-end connectors. Issue #37 remains open.
+ 
 ## Implemented V1 capabilities
 
 | Area | Implementation | Boundary |

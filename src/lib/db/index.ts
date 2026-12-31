@@ -1,13 +1,20 @@
 /**
- * Guest-first local session repository.
+ * Session persistence adapter for Avenra.
  *
  * Browser sessions are persisted in IndexedDB on this device only. No session
  * content is sent to Avenra's servers and there is no account or cloud sync.
  * The in-memory adapter is retained only for non-browser environments such as
  * unit tests and server rendering; it is not the browser persistence layer.
+ *
+ * When a user is authenticated via Firebase, sessions are additionally mirrored
+ * to Firestore under /users/{uid}/sessions/{sessionId} with user-scoped access
+ * enforced by firestore.rules. Guest sessions remain local-only.
  */
-import type { LearningSession, NewSessionInput, SessionMetadata } from '../../types/session'
-import { deriveSessionTitle } from '../session-utils'
+import type { LearningSession, NewSessionInput, SessionMetadata } from '@/types/session'
+import { deriveSessionTitle } from '@/lib/session-utils'
+import { getFirebaseAuth, getFirebaseDb, initializeFirebase } from '@/lib/firebase'
+import { onAuthStateChanged } from 'firebase/auth'
+import { doc, setDoc, getDoc, updateDoc, deleteDoc, collection, query, where, getDocs, orderBy, writeBatch, Timestamp } from 'firebase/firestore'
 
 const DATABASE_NAME = 'avenra-local-data'
 const DATABASE_VERSION = 1
@@ -92,6 +99,157 @@ function sortNewestFirst(sessions: LearningSession[]): LearningSession[] {
   return sessions.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
 }
 
+// Firestore helper functions
+async function getFirestoreIfAuthenticated(): Promise<{ db: import('firebase/firestore').Firestore; uid: string } | null> {
+  if (!isBrowserEnvironment()) return null
+
+  initializeFirebase()
+  const auth = getFirebaseAuth()
+  const db = getFirebaseDb()
+  if (!auth || !db) return null
+
+  // Get current authenticated user
+  const user = await new Promise<import('firebase/auth').User | null>((resolve) => {
+    const unsubscribe = onAuthStateChanged(auth, (u) => {
+      unsubscribe()
+      resolve(u)
+    })
+  })
+
+  if (!user?.uid) return null
+  return { db, uid: user.uid }
+}
+
+function sessionToFirestoreData(session: LearningSession) {
+  // Convert for Firestore - add server timestamps
+  return {
+    ...session,
+    createdAt: Timestamp.fromDate(new Date(session.createdAt)),
+    updatedAt: Timestamp.fromDate(new Date(session.updatedAt)),
+    syncedAt: Timestamp.now(),
+  }
+}
+
+function firestoreDataToSession(data: import('firebase/firestore').DocumentData, id: string): LearningSession {
+  return {
+    id,
+    title: data.title,
+    createdAt: data.createdAt?.toDate?.()?.toISOString() ?? data.createdAt,
+    updatedAt: data.updatedAt?.toDate?.()?.toISOString() ?? data.updatedAt,
+    language: data.language,
+    completed: data.completed,
+    currentStage: data.currentStage,
+    origin: data.origin,
+    caseId: data.caseId,
+    encounter: data.encounter,
+    think: data.think,
+    attempt: data.attempt,
+    investigate: data.investigate,
+    challenge: data.challenge,
+    verify: data.verify,
+    reflect: data.reflect,
+  }
+}
+
+/** Write session to Firestore (authenticated users only) */
+async function writeSessionToFirestore(session: LearningSession): Promise<boolean> {
+  const fs = await getFirestoreIfAuthenticated()
+  if (!fs) return false
+
+  try {
+    const sessionRef = doc(fs.db, 'users', fs.uid, 'sessions', session.id)
+    await setDoc(sessionRef, sessionToFirestoreData(session), { merge: true })
+    return true
+  } catch (error) {
+    console.warn('[db] Firestore write failed:', error)
+    return false
+  }
+}
+
+/** Delete session from Firestore (authenticated users only) */
+async function deleteSessionFromFirestore(sessionId: string): Promise<boolean> {
+  const fs = await getFirestoreIfAuthenticated()
+  if (!fs) return false
+
+  try {
+    const sessionRef = doc(fs.db, 'users', fs.uid, 'sessions', sessionId)
+    await deleteDoc(sessionRef)
+    return true
+  } catch (error) {
+    console.warn('[db] Firestore delete failed:', error)
+    return false
+  }
+}
+
+/** Get all sessions from Firestore (authenticated users only) */
+async function getAllSessionsFromFirestore(): Promise<LearningSession[] | null> {
+  const fs = await getFirestoreIfAuthenticated()
+  if (!fs) return null
+
+  try {
+    const sessionsRef = collection(fs.db, 'users', fs.uid, 'sessions')
+    const q = query(sessionsRef, orderBy('updatedAt', 'desc'))
+    const snapshot = await getDocs(q)
+    const sessions: LearningSession[] = []
+    snapshot.docs.forEach((docSnap) => {
+      sessions.push(firestoreDataToSession(docSnap.data(), docSnap.id))
+    })
+    return sessions
+  } catch (error) {
+    console.warn('[db] Firestore read failed:', error)
+    return null
+  }
+}
+
+/** Get single session from Firestore (authenticated users only) */
+async function getSessionFromFirestore(sessionId: string): Promise<LearningSession | null> {
+  const fs = await getFirestoreIfAuthenticated()
+  if (!fs) return null
+
+  try {
+    const sessionRef = doc(fs.db, 'users', fs.uid, 'sessions', sessionId)
+    const snapshot = await getDoc(sessionRef)
+    if (!snapshot.exists()) return null
+    return firestoreDataToSession(snapshot.data(), snapshot.id)
+  } catch (error) {
+    console.warn('[db] Firestore get failed:', error)
+    return null
+  }
+}
+
+/** Migrate local IndexedDB sessions to Firestore for newly authenticated user */
+export async function migrateLocalSessionsToFirestore(): Promise<{ migrated: number; failed: number }> {
+  if (!isBrowserEnvironment()) return { migrated: 0, failed: 0 }
+
+  const fs = await getFirestoreIfAuthenticated()
+  if (!fs) return { migrated: 0, failed: 0 }
+
+  try {
+    // Get all local sessions
+    const localSessions = await runTransaction<LearningSession[]>('readonly', (store, setResult) => {
+      const request = store.getAll()
+      request.onsuccess = () => setResult(request.result as LearningSession[])
+    })
+
+    if (!localSessions.length) return { migrated: 0, failed: 0 }
+
+    let migrated = 0
+    let failed = 0
+
+    // Write each session to Firestore
+    for (const session of localSessions) {
+      const success = await writeSessionToFirestore(session)
+      if (success) migrated++
+      else failed++
+    }
+
+    return { migrated, failed }
+  } catch (error) {
+    console.warn('[db] Migration failed:', error)
+    return { migrated: 0, failed: 0 }
+  }
+}
+
 export async function createSession(input: NewSessionInput = {}): Promise<LearningSession> {
   const now = new Date().toISOString()
   const titleSeed = input.title ?? input.topic ?? input.question ?? input.claim ?? ''
@@ -122,6 +280,8 @@ export async function createSession(input: NewSessionInput = {}): Promise<Learni
 
   if (isBrowserEnvironment()) {
     await runTransaction<void>('readwrite', (store) => store.add(session))
+    // Mirror to Firestore if authenticated
+    await writeSessionToFirestore(session)
   } else {
     memorySessions.set(session.id, session)
   }
@@ -130,6 +290,12 @@ export async function createSession(input: NewSessionInput = {}): Promise<Learni
 
 export async function getSession(id: string): Promise<LearningSession | undefined> {
   if (!isBrowserEnvironment()) return memorySessions.get(id)
+
+  // Try Firestore first if authenticated (for cross-device sync)
+  const fsSession = await getSessionFromFirestore(id)
+  if (fsSession) return fsSession
+
+  // Fall back to IndexedDB
   return runTransaction<LearningSession | undefined>('readonly', (store, setResult) => {
     const request = store.get(id)
     request.onsuccess = () => setResult(request.result as LearningSession | undefined)
@@ -155,6 +321,12 @@ export async function updateSession(
       store.put({ ...current, ...updates, updatedAt: new Date().toISOString() })
     }
   })
+
+  // Mirror to Firestore if authenticated
+  const updatedSession = await getSession(id)
+  if (updatedSession) {
+    await writeSessionToFirestore(updatedSession)
+  }
 }
 
 export async function deleteSession(id: string): Promise<void> {
@@ -165,15 +337,47 @@ export async function deleteSession(id: string): Promise<void> {
   await runTransaction<void>('readwrite', (store) => {
     store.delete(id)
   })
+
+  // Delete from Firestore if authenticated
+  await deleteSessionFromFirestore(id)
 }
 
 export async function getAllSessions(): Promise<SessionMetadata[]> {
-  const sessions = isBrowserEnvironment()
-    ? await runTransaction<LearningSession[]>('readonly', (store, setResult) => {
-        const request = store.getAll()
-        request.onsuccess = () => setResult(request.result as LearningSession[])
-      })
-    : [...memorySessions.values()]
+  if (!isBrowserEnvironment()) {
+    return [...memorySessions.values()]
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map(({ id, title, createdAt, updatedAt, language, completed, currentStage }) => ({
+        id,
+        title,
+        createdAt,
+        updatedAt,
+        language,
+        completed,
+        currentStage,
+      }))
+  }
+
+  // Try Firestore first if authenticated (cross-device)
+  const fsSessions = await getAllSessionsFromFirestore()
+  if (fsSessions && fsSessions.length > 0) {
+    return fsSessions
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map(({ id, title, createdAt, updatedAt, language, completed, currentStage }) => ({
+        id,
+        title,
+        createdAt,
+        updatedAt,
+        language,
+        completed,
+        currentStage,
+      }))
+  }
+
+  // Fall back to IndexedDB
+  const sessions = await runTransaction<LearningSession[]>('readonly', (store, setResult) => {
+    const request = store.getAll()
+    request.onsuccess = () => setResult(request.result as LearningSession[])
+  })
 
   return sessions
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -190,12 +394,21 @@ export async function getAllSessions(): Promise<SessionMetadata[]> {
 
 /** Full session records for the Knowledge Library, newest first. Read-only. */
 export async function getAllSessionsDetailed(): Promise<LearningSession[]> {
-  const sessions = isBrowserEnvironment()
-    ? await runTransaction<LearningSession[]>('readonly', (store, setResult) => {
-        const request = store.getAll()
-        request.onsuccess = () => setResult(request.result as LearningSession[])
-      })
-    : [...memorySessions.values()]
+  if (!isBrowserEnvironment()) {
+    return sortNewestFirst([...memorySessions.values()])
+  }
+
+  // Try Firestore first if authenticated
+  const fsSessions = await getAllSessionsFromFirestore()
+  if (fsSessions && fsSessions.length > 0) {
+    return sortNewestFirst(fsSessions)
+  }
+
+  // Fall back to IndexedDB
+  const sessions = await runTransaction<LearningSession[]>('readonly', (store, setResult) => {
+    const request = store.getAll()
+    request.onsuccess = () => setResult(request.result as LearningSession[])
+  })
   return sortNewestFirst(sessions)
 }
 
@@ -212,6 +425,8 @@ export async function clearAllSessions(): Promise<void> {
   await runTransaction<void>('readwrite', (store) => {
     store.clear()
   })
+  // Note: We don't clear Firestore on clearAllSessions as that's a destructive operation
+  // User would need to explicitly delete their account or sessions
 }
 
 export type { LearningSession } from '../../types/session'

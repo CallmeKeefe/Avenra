@@ -40,7 +40,7 @@ The current source does not add analytics or advertising code. Avenra is hosted 
 - `/memory` is a labelled architecture preview with static illustrative examples only.
 - Memory collection, mutation, link, and export endpoints return HTTP 410 (`persistent_memory_not_enabled`).
 - The Companion memory panel links to the architecture preview; it cannot load or send stored memory.
-- The unapproved Better Auth, Drizzle/Postgres, account-form, and database-memory implementation modules were removed from the active source tree. Related packages may remain in the lockfile until a separate dependency review; their presence does not mean those services are active.
+- The unapproved Better Auth, Drizzle/Postgres, account-form, and database-memory implementation modules were removed from the active source tree. The unused `better-auth`, `drizzle-orm`, `pg`, and `@types/pg` package declarations have also been removed from the V1 manifest; no V1 account or database service is shipped.
 
 D-006 accepts browser-local IndexedDB session persistence only. It does not approve cloud storage, account identity, backup, or cross-device sync. D-018 (accounts/server database/sync) remains Proposed. Any future server-side storage requires a separate product decision, data-flow and threat review, age-appropriate consent, retention/deletion/export design, and verification before real learner data is collected.
 

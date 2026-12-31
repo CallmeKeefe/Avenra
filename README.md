@@ -34,7 +34,7 @@
 
 | Area | Verified state | Boundary |
 |---|---|---|
-| GitHub main | `ae4ec9841b2b00dc3ee76dca7428d461dfbbaec5` | PRs #72–#75 are merged. No open pull requests at this snapshot. |
+| Latest application-code merge | `ae4ec9841b2b00dc3ee76dca7428d461dfbbaec5` (PR #72) | PRs #72–#76 are merged. No open pull requests at this snapshot; later commits are documentation-only. |
 | Production | [avenra-learn.vercel.app](https://avenra-learn.vercel.app) — READY deployment [`dpl_HcxeWQNdRGjLLeLnWAVFDTbJ43Am`](https://vercel.com/stevenkeefe/avenra/HcxeWQNdRGjLLeLnWAVFDTbJ43Am), source `b09da6849df6068ea6794c47c3663e56b57e25d8`. | This is the latest READY production deployment. It contains the footer and docs snapshot, but **does not contain PR #72's merged runtime/recording code**. |
 | Merged local-runtime work | [PR #72](https://github.com/CallmeKeefe/Avenra/pull/72), merge commit `ae4ec9841b2b00dc3ee76dca7428d461dfbbaec5`. | Included in GitHub main; not yet deployed to production because Vercel rejected the new build at the daily deployment limit. |
 | Copyright | Site-wide AppShell footer: `© 2027 Steven Keefe.` | Added by merged [PR #73](https://github.com/CallmeKeefe/Avenra/pull/73) and verified in production. |

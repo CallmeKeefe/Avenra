@@ -34,9 +34,11 @@
 
 Students regularly encounter claims, arguments, and media that ask them to decide what is credible. At the same time, answer-first AI can make it easy to accept a polished response before forming an independent view.
 
+**The school/community problem Avenra is designed to address:** students need repeatable practice in checking claims, examining sources, and explaining why they trust a conclusion—not only receiving a final answer. That need appears in both classroom inquiry and everyday student/community discussions. Avenra turns it into a guided routine: think independently, attempt an answer, investigate evidence, challenge assumptions, verify one specific claim, and reflect.
+
 Avenra is designed around a different sequence: the learner thinks first, makes an attempt, examines sources, challenges assumptions, evaluates a specific claim, and reflects on what remains uncertain. AI is optional coaching—not the authority, evidence, or owner of the learner's conclusion.
 
-The initial audience is middle- and high-school learners, with an Indonesia-first context. Avenra is a learning-practice tool; it is not yet a validated educational intervention, and this repository does not claim measured learning gains.
+The initial audience is middle- and high-school learners, with an Indonesia-first context. This is the project's problem hypothesis, not a claim of completed school/community research: no formal local survey, school partnership, measured learning gain, or student-impact result is reported in this repository. The project owner should name the specific community observation and cite any authentic evidence in the final competition submission.
 
 ## The learning journey
 

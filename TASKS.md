@@ -11,7 +11,10 @@ Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). PRs #65,
 - [ ] Reproduce Local Model Hub and Speech Studio worker-startup symptom on a normal browser; issue #37 tracks the unknown cause.
 - [ ] Verify model download, load, inference, cache reload, cancellation, and recovery on a normal desktop and low-memory CPU-only device.
 - [ ] Verify STT/TTS with real microphone/speaker hardware and English/Indonesian samples.
-- [ ] Collect truthful local school/community problem evidence and consent-aware formative usability feedback with appropriate adult/school approval.
+- [x] Research and document published Bandung/West Java student information-literacy context, including counterevidence and source limitations in `docs/hackathon/LOCAL_PROBLEM_EVIDENCE.md`.
+- [ ] Add one genuine founder observation from the intended school/community if available; do not invent an endorsement or survey.
+- [ ] Conduct any student usability check only through an adult/school-approved route with informed consent and minimal non-identifying data; do not claim learning gains from a small formative test.
+- [ ] Verify which of the seven official workshops have qualifying attendance/accepted takeaways; submit all applicable forms/takeaways by the deadline for up to 21 bonus points.
 - [ ] Resolve the prior-work / StudyProof-Groundwork eligibility question with the organiser before submission.
 - [ ] Re-run public rules and final demo/submission checklist near the deadline.
 

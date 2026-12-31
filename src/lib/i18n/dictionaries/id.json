@@ -137,7 +137,7 @@
     "startSubtitle": "Mulailah dengan apa pun yang layak dipikirkan.",
     "howTitle": "Cara perjalanan ini bekerja",
     "howSubtitle": "Setiap tahap punya satu tugas. Anda dapat kembali ke tahap mana pun kapan saja.",
-    "aiNote": "Pendamping bersifat opsional dan terpisah dari penelusuran tujuh tahap. Jika digunakan, pesan, riwayat utas, dan konteks penelusuran yang Anda lampirkan akan dikirim ke penyedia AI yang dikonfigurasi. Balasan dapat keliru atau tidak tersedia; periksa klaim penting.",
+    "aiNote": "Companion bersifat opsional dan terpisah dari penelusuran tujuh tahap. Jika digunakan, pesan dan konteks penelusuran yang Anda lampirkan diproses oleh model lokal yang dipilih di peramban pada perangkat ini. Model tidak menelusuri web atau menyediakan bukti; periksa klaim penting.",
     "progressLabel": "{filled} dari {total} tahap sudah dimulai"
   },
   "investigatePage": {

@@ -124,10 +124,10 @@ jobs:
       - name: Generate a patched Jest dependency candidate
         run: |
           npm pkg set \
-            'overrides.@jest/reporters.glob=14.0.6' \
-            'overrides.jest-config.glob=14.0.6' \
-            'overrides.jest-runtime.glob=14.0.6' \
-            'overrides.test-exclude.glob=14.0.6' \
+            'overrides.@jest/reporters.glob=15.0.20' \
+            'overrides.jest-config.glob=15.0.20' \
+            'overrides.jest-runtime.glob=15.0.20' \
+            'overrides.test-exclude.glob=15.0.20' \
             'overrides.test-exclude.minimatch=11.0.25' \
             'overrides.glob.minimatch=11.0.25'
           npm install --package-lock-only --ignore-scripts

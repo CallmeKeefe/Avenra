@@ -203,3 +203,12 @@ All notable project changes are recorded here.
 
 - Vercel PR preview deployments are connected through the GitHub integration.
 - Production domain/alias and production deployment status remain unverified; do not treat the preview URL as the production site.
+
+
+## 2026-12-31
+
+### Documentation and repository presentation
+
+- Reworked the README as a project landing page with the Avenra brand mark, clear problem framing, seven-stage method, product boundaries, architecture summary, local setup, verification commands, repository map, documentation links, and AI-use disclosure.
+- Added a documentation index and reconciled the architecture, backend, development, repository-structure, and V1 capability-boundary documents with the browser-local V1 implementation.
+- Added cross-platform Git line-ending rules and a question issue template.

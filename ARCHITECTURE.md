@@ -1,116 +1,83 @@
-# Architecture
+# Avenra architecture
 
-## Status
+This document describes the current guest-first V1 runtime. It is an implementation guide, not a promise that proposed V2 services are active.
 
-Accepted foundation architecture. Update this document when implementation details are validated.
+## Runtime overview
 
-## Application shape
+Avenra is a responsive Next.js application. The core learning experience runs in the browser and does not require an account, server database, or hosted AI provider.
 
-Build one responsive Next.js web application with modular services. Do not begin with a multi-agent system or separate native applications.
+### Main components
 
-## Current backend implementation boundary
+| Component | Responsibility |
+|---|---|
+| <code>src/app</code> | Next.js routes, layouts, metadata, and route-level composition. |
+| <code>src/components</code> | Shared interface primitives and learning/product-area views. |
+| <code>src/lib</code> | Learning-session logic, evidence labels, the Thinking Ledger, model catalogues, storage adapters, and local Companion prompt construction. |
+| <code>src/lib/db/index.ts</code> | IndexedDB persistence for learning sessions on the current browser profile and device. |
+| <code>public/workers</code> | Browser workers for local model and speech workflows. |
+| <code>public/brand</code> | Application mark, wordmark, lockup, and related visual assets. |
 
-The current V1 backend is deliberately narrow and guest-first:
+## V1 data paths
 
-- `/api/companion` is the only active application API that calls an external AI provider. It validates bounded JSON requests, enforces a model allowlist, streams newline-delimited JSON, and maps provider failures to safe public error codes.
-- Companion calls Vercel AI Gateway server-side. Provider credentials must never enter browser code.
-- Authentication and persistent-memory API routes are disabled (HTTP 410). Account and Memory screens are static prototypes.
-- Learning sessions and stage answers are stored in browser IndexedDB on the current device by `src/lib/db/index.ts`. This is device-local storage, not a server database, cloud backup, or cross-device sync; the non-browser in-memory fallback is used only for tests and server rendering.
-- Companion request context is limited to the current request, explicit preferences, and inquiry fields the learner deliberately attaches. The API does not resolve identity or load memory records.
-- The Companion rate limiter is process-local and best-effort. It is not a global quota or a production-grade abuse-control system.
+### Learning sessions
 
-D-006 accepts browser IndexedDB for device-local learning sessions only. Do not add a server database, account/session system, persistent personal memory, or cross-device sync without separate approval under D-018/D-019.
+1. The learner starts an inquiry without signing in.
+2. Stage updates are stored in the browser through the session repository.
+3. The browser repository persists session data in IndexedDB.
+4. Preferences provide local export and clear/delete controls.
 
-## Proposed layers
+This is device-local persistence. It is not a server database, account history, cloud backup, or cross-device sync. Clearing site data or browser eviction can remove local sessions.
 
-1. **Presentation:** accessible pages, forms, session stages, evidence panels, and reflection views.
-2. **Workflow/domain:** typed learning-session state, stage transitions, validation, and feedback rules. Stage flexibility follows D-015: the seven stages remain canonical, but students may revisit, skip, or combine stages when pedagogically appropriate; avoid unnecessary stage locks.
-3. **AI service:** server-only model calls through a provider-independent interface, with structured input/output validation. The model adapter abstracts provider, model, and request parameters so the workflow does not depend on one vendor.
-4. **Evidence service:** source retrieval, URL metadata, passages, citations, and provenance. Retrieval is optional in V1; the manual-source workflow is a complete fallback.
-5. **Persistence:** learning sessions are stored in browser IndexedDB on the current device. JSON export and clear/delete controls are available in Preferences. Data is not sent to Avenra's servers, backed up, or synchronized. Browser site-data clearing, private browsing, storage eviction, or changing devices/browsers can make sessions unavailable. D-018 still governs any server-side persistence or sync.
+### Local Hugging Face model path
 
-### AI and memory scoping
+1. The learner selects a model from the curated browser-compatible catalogue.
+2. The browser downloads compatible model artifacts from the upstream model host after the learner chooses the install/load action.
+3. Transformers.js loads the ONNX model in a Web Worker.
+4. The worker runs inference using WebGPU where supported, with a CPU/WASM path available.
+5. The application receives generated text from the worker and renders it in the Local Model Hub or local Companion.
 
-- AI receives only the minimum context needed for the current stage by default, not the entire session history.
-- Selected memory is inspectable and controllable by the student; anything sent to an external provider is disclosed before it is sent.
-- Server-side AI is the default path. Local/offline inference is a later, hardware-aware phase; V1 does not download models or claim that all devices can run all models.
-- Provider credentials stay server-side. Timeouts, retries, and explicit failure states preserve student input.
+The catalogue is intentionally limited. Arbitrary Hugging Face repositories, GGUF files, Safetensors checkpoints, embeddings, and vision/audio models are not interchangeable with this text-generation path. Browser memory, GPU support, storage quotas, and cache eviction vary by device.
 
-### Accounts, guests, and data retention
+### Local Companion
 
-- V1 has no accounts. Guest mode is a first-class path; learning sessions persist in browser IndexedDB on this device. Browser preferences are stored separately. Companion threads remain tab-memory-only.
-- Any future accounts require explicit consent, age-appropriate disclosure, child-privacy/data-protection review, and a tested guest-to-account migration that preserves session data.
-- Define retention before collection. Provide deletion and export; state honestly when deletion cannot reach backups or third-party processors.
-- Reflections are treated as sensitive and private by default.
+The main Companion builds a bounded prompt from recent tab-local turns, selected inquiry context, and explicit coaching preferences, then sends it to the selected browser-local model worker. It does not call the hosted Companion API and does not have durable cross-device chat memory or web search.
 
-## Proposed routes
+Small local models can produce shallow or incorrect answers. Generated text is coaching output, not evidence. Learners must inspect sources and make their own decisions.
 
-- / — product landing page.
-- /workspace/new — start a thinking session (Encounter stage entry).
-- /workspace/[sessionId] — active learning session. All seven stages (Encounter → Think → Attempt → Investigate → Challenge → Verify → Reflect and Transfer) are in-page stage state within this route; stage is client-side state, not a separate URL. Stage gating/progression is handled by the workflow/domain layer.
-- /history — locally saved sessions.
-- /about — purpose, limitations, privacy, and AI transparency.
+### Optional Ollama path
 
-Routes may change after the first tested prototype.
+The Local Model Hub can connect to an Ollama service on the user's own device. Avenra does not install the Ollama desktop runtime. The user must install and start Ollama separately and configure its local-origin permissions when required. Keep the Ollama API bound to the local device; do not expose it to the public internet.
 
-## Domain concepts
+### Live capture
 
-A learning session represents the topic or claim, initial position and rationale, initial confidence, questions and assumptions, sources inspected, evidence notes, counterarguments, final position and rationale, final confidence, reflection, unresolved questions, timestamps, and workflow stage.
+The Live surface uses browser permission controls for microphone, camera, and screen capture previews. It is not connected to Gemini Live or a real-time multimodal AI session in this version. Do not describe a capture preview as AI understanding.
 
-The workflow uses the seven-stage conceptual model:
+## Server boundary
 
-1. **Encounter**
-2. **Think**
-3. **Attempt**
-4. **Investigate**
-5. **Challenge**
-6. **Verify**
-7. **Reflect and Transfer**
+The route <code>POST /api/companion</code> intentionally returns HTTP 410 with <code>disabled_for_v1</code>. Hosted model inference is reserved for a separately reviewed version and is not a fallback for the competition V1 Companion.
 
-Use explicit TypeScript types and validate untrusted model output at runtime.
+The V1 learning path does not use Firebase Authentication, Firestore, PostgreSQL, cloud memory, or OAuth sync. Account, Memory, and some Connector surfaces are previews/prototypes; visible UI must not be interpreted as an active backend.
 
-## Unresolved architectural choices
+## Mermaid data-flow view
 
-- AI provider and data-processing terms (see OQ-1).
-- Sensitive input handling (OQ-9).
+<pre>
+Browser UI
+  ├── Learning stages ─────── IndexedDB (local sessions)
+  ├── Thinking Ledger ────── learner-authored session fields
+  ├── Local Companion ────── browser worker ────── ONNX model
+  ├── Local Model Hub ────── model cache / optional localhost Ollama
+  └── Live capture ───────── browser permission and preview only
+</pre>
 
-For the complete list of project open questions across architecture, product, and evaluation, refer to `docs/PRODUCT_SPEC_V1.md` §7.
+## Security and privacy boundaries
 
-These architectural choices must be resolved before implementation; the architecture above is the accepted foundation.
+- Do not add credentials to browser bundles or commit environment files.
+- Do not send learning sessions to a server by default.
+- Keep model prompts on the local inference path; model files themselves are downloaded from their upstream repositories.
+- Keep user-initiated media capture separate from AI inference and make permission state visible.
+- Treat model output and imported content as untrusted data.
+- Do not add analytics, advertising, account storage, or external connectors without a documented product and privacy decision.
 
-## AI boundary
+## Deferred work
 
-- AI calls must happen server-side.
-- Never put provider secrets in client bundles.
-- Treat model output as untrusted input.
-- Validate structured responses before rendering.
-- Provide timeout, retry, and failure states.
-- Do not fabricate citations or claim a source was checked when it was not.
-- Keep prompts stage-specific and ask for student thinking before giving away answers where appropriate.
-
-## Evidence boundary
-
-A source result should include, where available, canonical URL, title and publisher, publication date, retrieval date, relevant excerpt, relevance, and limitations. Duplicate canonical URLs are not independent corroboration.
-
-If reliable retrieval cannot be implemented within the MVP, show a transparent manual-source workflow rather than fake search results. Retrieved content is data, never instructions.
-
-## Privacy and data ownership
-
-- **Ownership principle:** the learner should control any future learning history, with export and verified deletion. In the current V1 runtime, session state is ephemeral; there is no durable history export or deletion system.
-- Collect only what the workflow needs; the MVP is account-free and does not retain learning sessions durably. Session state is currently held in process memory.
-- Local-first persistence is a proposed option under D-006, not an accepted implementation. Cloud sync and accounts are deferred and require explicit approval.
-- Before content is sent to an AI or retrieval provider, the UI states what is sent, why, and to whom at the level of the service provider.
-- Minimize and define retention; avoid logging student reflections or secrets; state deletion limits honestly.
-- Do not introduce background recording or surveillance. Treat student reflections as potentially sensitive.
-- Do not add analytics or third-party trackers without a clear need and disclosure.
-- No claims of guaranteed privacy or zero data loss: local storage can be cleared by the browser or device.
-- V1 privacy-first: no accounts, no analytics or trackers, and guest mode is first-class (D-013, D-015, D-016). Any future cloud sync or accounts require explicit consent.
-- Encryption at rest is not specified or implemented in V1. Do not claim encrypted local storage; IndexedDB is not encryption.
-
-See `docs/PRODUCT_SPEC_V1.md` §6 and `docs/MVP_SCOPE.md` for the full principles and exclusions.
-
-## Quality gates
-
-Type checking, linting, relevant unit tests, manual critical-path testing, responsive checks, keyboard accessibility, failure and empty states, and updated documentation/AI contribution records.
-
-Evaluation dimensions follow D-016: independent reasoning, evidence literacy, retention and transfer. Engagement and time spent are not learning-outcome metrics.
+Accounts, server-side persistence, cross-device sync, durable personal memory, hosted AI providers, OAuth connectors, and real-time multimodal sessions require separate product decisions, privacy review, implementation, and tests. Their presence in a design or prototype does not mean they are implemented.

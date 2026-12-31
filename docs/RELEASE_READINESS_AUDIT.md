@@ -1,6 +1,6 @@
 # Avenra — Production and Competition Readiness Audit
 
-> **Current status:** this document preserves an earlier capability audit. The authoritative 2026-12-31 status and remaining release gates are in [docs/CURRENT_STATUS.md](CURRENT_STATUS.md). The historical capability table below must not be treated as the current mainline snapshot. Main is now `69d688b`; GitHub CI passed and the matching Vercel production deployment is READY. PRs #59 and #60 were closed unmerged; issue #37 remains open for model/runtime verification.
+> **Current status:** this document preserves an earlier capability audit. The authoritative 2026-12-31 status and remaining release gates are in [docs/CURRENT_STATUS.md](CURRENT_STATUS.md). Main is now `3c358f7540892c1b9aa892d998136aa19db7e6fe`; GitHub post-merge CI passed. PR #70 fixed confirmed worker-startup defects and added Chromium runtime preflight. The latest main SHA is not yet deployed: Vercel returned HTTP 402 `api-deployments-free-per-day`, and production remains on the older READY SHA `237fdada`. PRs #59 and #60 were closed unmerged; issue #37 remains open for model weight download/inference, Ollama, real speech, and device verification.
 
 **Historical audit date:** 2026-12-30 (WIB)  
 **Repository:** https://github.com/CallmeKeefe/Avenra  

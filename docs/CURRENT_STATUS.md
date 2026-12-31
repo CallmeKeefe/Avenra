@@ -2,6 +2,15 @@
 
 This document describes what the competition V1 is designed to do, where its runtime boundaries are, and which checks still need real-device or supervised evaluation. A visible page or a successful build is not proof that every integration is operational.
 
+## Current repository and production status — 31 December 2026
+
+- **GitHub main:** `3c358f7540892c1b9aa892d998136aa19db7e6fe`. PRs #65–#70 are merged; there are no open pull requests. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains intentionally open for broader model discovery and real-device model/speech acceptance.
+- **Post-merge CI:** [run #52967306836](https://github.com/CallmeKeefe/Avenra/actions/runs/52967306836) passed the full pipeline: locked install, full npm audit, lint, TypeScript, Jest, production build, Chromium installation, and responsive/browser smoke tests.
+- **Worker defects fixed in main:** PR [#70](https://github.com/CallmeKeefe/Avenra/pull/70) fixes the malformed text-worker prompt string and replaces the speech worker's static CDN module import with lazy dynamic import. A Jest contract test and Chromium worker preflight verify both real worker files start and import Transformers.js under the existing CSP without downloading model weights.
+- **Production deployment:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app) is still on the last confirmed READY production deployment `dpl_2Vr1xNRbWpPRfizFUfZuBB28hR7G`, source SHA `237fdada9bb36ebb241bd3d8e4a6d33d316372c7`. The latest main SHA is not yet deployed. Vercel rejected the production redeploy with HTTP 402 `api-deployments-free-per-day` (more than 100 deployments; retry after 24 hours). No billing or plan changes were made.
+- **What the worker test proves:** script parsing, worker startup, and Transformers.js runtime import. It does **not** prove model-weight download, model loading, text generation, speech model loading, real audio transcription/playback, or performance on physical devices.
+- **Next deployment step:** after the Vercel deployment quota resets or the owner resolves the plan limit, deploy main SHA `3c358f7` and recheck the production alias. Do not describe the worker fix as live on the public domain until that deployment is READY and the routes are checked.
+
 ## Implemented V1 capabilities
 
 | Area | Implementation | Boundary |
@@ -12,9 +21,9 @@ This document describes what the competition V1 is designed to do, where its run
 | Opinion Arena | Curated practice with positions and counterarguments. | Practice material is not a measure of real-world belief or ability. |
 | Media Detective | Text-first claim and media-literacy exercises. | Not an AI-content, bot, or deepfake detector. |
 | Main Companion | Browser-local model worker using the curated Hugging Face ONNX text-generation catalogue. | Small models can be wrong or shallow; no hosted fallback, durable chat memory, or web search. |
-| Local Model Hub | User-approved browser model downloads and optional Ollama connection. | Not an unrestricted Hugging Face installer; Ollama desktop runtime must be installed separately. |
+| Local Model Hub | User-approved browser model downloads and optional Ollama connection; worker startup/runtime import fixed and covered by Chromium preflight in main. | Model-weight download/load/inference and Ollama pull/generation remain unverified on physical devices; not an unrestricted Hugging Face installer. |
 | Live | Browser microphone, camera, and screen capture permission/preview. | Not Gemini Live or real-time AI understanding. |
-| Speech Studio | Separate local speech model paths. | Real microphone/speaker capture, transcription, and playback require device acceptance. |
+| Speech Studio | Separate browser-local STT/TTS paths; worker startup/runtime import fixed and covered by Chromium preflight in main. | Speech model downloads, transcription, synthesis, real microphone/speaker capture, and language quality remain unverified. |
 
 ## Deliberately outside V1
 
@@ -54,7 +63,7 @@ Automated checks do not prove:
 The strongest competition demonstration is one complete, genuine learner journey. Show the working flow and label optional or unverified tools honestly.
 
 
-## Last confirmed production snapshot before PR #65 — 31 December 2026
+## Historical production snapshot before PR #65 — 31 December 2026
 
 - **Production source SHA:** 69d688b7088b0734288c760654bf15f8d60c7fff (last confirmed live build before PR #65 merged).
 - **GitHub CI:** [run #52953495243](https://github.com/CallmeKeefe/Avenra/actions/runs/52953495243) completed with success, including npm ci, full npm audit, ESLint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests.
@@ -79,7 +88,7 @@ The following section is retained as historical evidence for that earlier commit
 This snapshot records the last confirmed production deployment before PR #65 merged. The merged main commit `057e2ff5910cb127e15ef8bcc0427339969516af` passed post-merge CI run [52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148), but Vercel rejected deployment because the free-plan daily deployment cap was exceeded (more than 100 requests; retry after 24 hours). Production therefore still serves the last confirmed READY commit `69d688b` until a later deployment succeeds.
 
 
-## Current repository and production status after PRs #65–#67 — 31 December 2026
+## Historical repository and production status after PRs #65–#67 — 31 December 2026
 
 - **Repository:** PR #65 (winner benchmark, reusable research skill, bilingual privacy/AI copy, regression test), PR #66 (post-merge status correction), and PR #67 (durable status wording) are merged. There are no open pull requests. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains the open engineering item for model discovery and real-device model/speech acceptance.
 - **GitHub CI:** PR #65 run #1005, PR #66 run #1006, and PR #67 run #1008 passed locked install, full npm audit, ESLint, TypeScript, Jest, production build, Chromium installation, and responsive browser smoke tests. Their Portfolio PR Audit runs #323, #324, and #325 completed with no automated blockers. A further post-merge CI run for the final status-only commit is in progress.

@@ -25,18 +25,18 @@ An isolated, unauthenticated browser session was used against the live productio
 
 **Scope of this seven-stage workflow test:** it did not call a local model or exercise connectors. A separate local-model smoke test is recorded below. The browser session was not the project owner's physical computer, so issue #37's physical-device acceptance gate remains open.
 
-### Additional production local-model smoke — 1 January 2027
+### Additional production local-model and Companion smoke — 1 January 2027
 
-A separate isolated hosted Chromium session on the production alias exercised the Local Model Hub:
+A fresh isolated hosted Chromium session on the production alias tested the Local Model Hub and Companion separately:
 
-- The saved `onnx-community/SmolLM2-135M-Instruct-ONNX-GQA` model ran on **CPU/WASM**. The UI reported `Ready · generation complete`, with 7.6 seconds total and 1.0 second to first visible text.
-- The generated answer ended mid-sentence (“study group or”). Treat this as a successful request/worker execution but a **quality and completeness failure** for a usable coaching answer.
-- WebGPU was disabled in this remote browser. No hardware-accelerated backend was tested.
-- A separate production Companion attempt with SmolLM2 135M failed before inference: `no available backend found. ERR: [webgpu] Error: Failed to get GPU adapter`. No Companion response was produced. Companion is a separate worker from Local Model Hub.
-- PR #72's preview was protected by Vercel login in this isolated browser, so the PR's fallback behaviour was not tested here.
+- The selected model was `onnx-community/SmolLM2-135M-Instruct-ONNX-GQA` (catalogue estimate approximately 181 MB), with **CPU/WASM** selected and WebGPU disabled.
+- The worker loaded successfully and reported `Ready on wasm`.
+- A short English prompt asking for a source-reliability check generated: “One question I should ask about an online claim is: ‘Is the source credible?’” The page reported **2.7 seconds total** and **1.0 second to first visible text**. This is one relevant, short response, not a broad reasoning-quality evaluation.
+- In Companion, the same model was selected but its separate worker failed to load with `no available backend found. ERR: [webgpu] Error: Failed to get GPU adapter`. The send control remained disabled and no Companion answer was produced.
+- The current production Companion code chooses WebGPU when the browser exposes `navigator.gpu`, rather than first proving that `requestAdapter()` returns a usable hardware adapter. PR #72 adds a hardware-adapter probe and CPU/WASM fallback in the shared workers. The PR preview is READY but access-protected in this browser, so that proposed fix was not verified end-to-end here.
 
-This provides one remote CPU/WASM Model Hub inference result only. It does not establish model success on the project owner's PC, Companion fallback, WebGPU, Ollama, speech, recording, or end-to-end connectors. Issue #37 remains open.
- 
+This is evidence of one working remote CPU/WASM Model Hub load and generation, plus a reproduced production Companion load failure in the same remote environment. It does **not** establish that the owner's PC can load or run the model, that Companion works with PR #72's fallback, or that WebGPU, Ollama, STT/TTS, microphone/speaker, camera/screen recording, and every connector work. Issue #37's physical-device acceptance gate remains open.
+
 ## Implemented V1 capabilities
 
 | Area | Implementation | Boundary |

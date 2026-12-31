@@ -18,13 +18,10 @@
   },
   "dependencies": {
     "ai": "^7.1.20",
-    "better-auth": "^1.7.32",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
-    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",
-    "pg": "^8.23.1",
     "playwright": "^1.66.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -35,7 +32,6 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
-    "@types/pg": "^8.23.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.0",
@@ -83,16 +79,16 @@
   },
   "overrides": {
     "@jest/reporters": {
-      "glob": "14.0.6"
+      "glob": "15.0.20"
     },
     "jest-config": {
-      "glob": "14.0.6"
+      "glob": "15.0.20"
     },
     "jest-runtime": {
-      "glob": "14.0.6"
+      "glob": "15.0.20"
     },
     "test-exclude": {
-      "glob": "14.0.6",
+      "glob": "15.0.20",
       "minimatch": "11.0.25"
     },
     "glob": {

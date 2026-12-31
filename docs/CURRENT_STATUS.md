@@ -54,12 +54,12 @@ Automated checks do not prove:
 The strongest competition demonstration is one complete, genuine learner journey. Show the working flow and label optional or unverified tools honestly.
 
 
-## Verified main and production snapshot — 31 December 2026
+## Last confirmed production snapshot before PR #65 — 31 December 2026
 
-- **Main SHA:** 69d688b7088b0734288c760654bf15f8d60c7fff.
+- **Production source SHA:** 69d688b7088b0734288c760654bf15f8d60c7fff (last confirmed live build before PR #65 merged).
 - **GitHub CI:** [run #52953495243](https://github.com/CallmeKeefe/Avenra/actions/runs/52953495243) completed with success, including npm ci, full npm audit, ESLint, TypeScript, Jest, Next.js production build, and responsive Chromium smoke tests.
 - **Vercel production:** deployment dpl_4bKHn46sytpkHn7RQDHPyY5eUZcS reached READY for the same commit; alias [avenra-learn.vercel.app](https://avenra-learn.vercel.app).
-- **Open repository work:** issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model discovery, compatibility, and real model/speech acceptance. PRs #59 and #60 were closed unmerged; their branches remain preserved for V2. PR [#65](https://github.com/CallmeKeefe/Avenra/pull/65) is open against this main baseline for the benchmark, reusable research skill, and localized disclosure corrections; it is not included in this production commit.
+- **Open repository work:** issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model discovery, compatibility, and real model/speech acceptance. PRs #59 and #60 were closed unmerged; their branches remain preserved for V2. PR [#65](https://github.com/CallmeKeefe/Avenra/pull/65) has since merged as `057e2ff5910cb127e15ef8bcc0427339969516af`; the changes are in GitHub main but not in this production commit.
 - **Browser audit caveat:** one isolated production browser session displayed Local Model Hub and Speech Studio worker-startup errors. The worker file and Transformers.js CDN returned HTTP 200; Vercel had no runtime-error cluster for the most recent hour; the interactive console trace timed out. Root cause remains unknown and normal-device reproduction is pending. Treat model and speech as not fully device-verified.
 - **Still unverified:** representative low-memory CPU/WebGPU inference, Ollama/LM Studio installation on other machines, speech accuracy and real microphone/speaker behaviour, assistive-technology accessibility, student usability/learning outcomes, local community impact, and production-scale load/recovery.
 
@@ -76,4 +76,13 @@ The following section is retained as historical evidence for that earlier commit
 - **Vercel production:** deployment `dpl_3Jz5u4DD6dbPYAGuK6AQLFqNXieK` for commit `2556afb` reached READY. The intended production domain is `https://avenra-learn.vercel.app`.
 - **Still unverified:** learner outcome/impact, representative low-resource device inference, speech-device acceptance, real student usability, and production scale. A deployment being READY is not evidence of these product claims.
 
-This snapshot records platform evidence for the named commit only. Recheck the current production deployment and rerun CI before using the wording as a later status statement.
+This snapshot records the last confirmed production deployment before PR #65 merged. The merged main commit `057e2ff5910cb127e15ef8bcc0427339969516af` passed post-merge CI run [52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148), but Vercel rejected deployment because the free-plan daily deployment cap was exceeded (more than 100 requests; retry after 24 hours). Production therefore still serves the last confirmed READY commit `69d688b` until a later deployment succeeds.
+
+
+## Current main snapshot after PR #65 — 31 December 2026
+
+- **Main:** `057e2ff5910cb127e15ef8bcc0427339969516af` (PR #65 merged; no open pull requests).
+- **GitHub CI:** [run #52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148) passed locked install, full npm audit, lint, TypeScript, Jest, production build, Chromium installation, and responsive browser smoke tests.
+- **Vercel:** deployment for the merge SHA was rate-limited by `api-deployments-free-per-day` (more than 100 deployment requests; retry after 24 hours). The public production alias remains on the last confirmed READY deployment `dpl_4bKHn46sytpkHn7RQDHPyY5eUZcS` for SHA `69d688b`. Branch previews for intermediate commits are not production deployments.
+- **Latest repository work:** the curated 2024–2026 benchmark, reusable research skill, corrected AI/product/privacy disclosures, bilingual UI copy, and regression tests are merged to GitHub main. The updated copy is not yet served by the production alias until Vercel deploys the merged SHA.
+- **Open engineering issue:** [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model discovery and real-device model/speech acceptance.

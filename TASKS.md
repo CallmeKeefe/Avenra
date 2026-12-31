@@ -1,10 +1,12 @@
 ## Current competition release gates — 2026-12-31
 
-Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). Main CI and production deployment are verified for baseline SHA 69d688b7088b0734288c760654bf15f8d60c7fff. PR [#65](https://github.com/CallmeKeefe/Avenra/pull/65) is open for benchmark/reusable-skill work and localized V1 disclosure corrections; it is not merged into main. Its latest GitHub CI and Portfolio PR Audit must pass before merge. Vercel preview is currently blocked by the free-plan deployment-rate limit; production remains on the confirmed READY main baseline. Issue #37 stays open for model-runtime acceptance.
+Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). Main is `057e2ff5910cb127e15ef8bcc0427339969516af`; PR #65 is merged; no open PRs remain. Post-merge CI run [52960388148](https://github.com/CallmeKeefe/Avenra/actions/runs/52960388148) passed the full suite. Vercel has not deployed this merge because the free-plan daily deployment limit was reached; the last confirmed production SHA is `69d688b`. Issue #37 stays open for model-runtime acceptance.
 
 - [x] V1 guest-first IndexedDB persistence, JSON export, and clear/delete controls.
-- [x] Exact main SHA has a successful GitHub CI run and matching Vercel production READY deployment.
+- [x] PR #65 benchmark, reusable research skill, bilingual privacy/disclosure corrections, and regression test merged to main.
+- [x] Post-merge CI passed full npm audit, lint, typecheck, Jest, production build, and responsive browser smoke tests.
 - [x] Close V2 Firebase/Auth PRs #59 and #60 unmerged after source/CI review; preserve their branches.
+- [ ] Deploy the merged main SHA to production when Vercel's daily deployment rate limit clears; verify the production alias points to the merged SHA.
 - [ ] Reproduce Local Model Hub and Speech Studio worker-startup symptom on a normal browser; issue #37 tracks the unknown cause.
 - [ ] Verify model download, load, inference, cache reload, cancellation, and recovery on a normal desktop and low-memory CPU-only device.
 - [ ] Verify STT/TTS with real microphone/speaker hardware and English/Indonesian samples.
@@ -12,7 +14,8 @@ Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). Main CI 
 - [ ] Resolve the prior-work / StudyProof-Groundwork eligibility question with the organiser before submission.
 - [ ] Re-run public rules and final demo/submission checklist near the deadline.
 
-Historical backlog entries below are retained. Items that conflict with the current release snapshot should be read as historical work notes, not live blockers.
+Historical backlog entries below are retained. Items that conflict with this dated release snapshot are historical work notes, not live blockers.
+
 
 ## Dare to Start — action and transfer
 

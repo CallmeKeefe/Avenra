@@ -1,6 +1,6 @@
 ## Current competition release gates — 2026-12-31
 
-Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). Main CI and production deployment are verified for SHA 69d688b7088b0734288c760654bf15f8d60c7fff. No open PRs remain; issue #37 is intentionally open for model-runtime acceptance.
+Authoritative status: [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md). Main CI and production deployment are verified for baseline SHA 69d688b7088b0734288c760654bf15f8d60c7fff. PR [#65](https://github.com/CallmeKeefe/Avenra/pull/65) is open for benchmark/reusable-skill work and localized V1 disclosure corrections; it is not merged into main. Its latest GitHub CI and Portfolio PR Audit must pass before merge. Vercel preview is currently blocked by the free-plan deployment-rate limit; production remains on the confirmed READY main baseline. Issue #37 stays open for model-runtime acceptance.
 
 - [x] V1 guest-first IndexedDB persistence, JSON export, and clear/delete controls.
 - [x] Exact main SHA has a successful GitHub CI run and matching Vercel production READY deployment.

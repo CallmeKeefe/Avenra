@@ -132,3 +132,17 @@ Before submitting, the project owner must review any related pre-event work or p
 - [ ] Video is 2–3 minutes, begins with “Middle/High School”, actively explains the product, and includes English captions if the narration is not English.
 - [ ] The exact live URL, repository, demo video, division, country, and team size are checked before submission.
 - [ ] Workshop attendance/takeaway requirements are checked against the current organiser instructions.
+
+
+## Local problem and impact evidence — owner completion gate
+
+The README describes a broad Indonesia-first need: learners encounter claims, arguments, and media, while answer-first AI can encourage premature acceptance. That is a plausible product rationale, but it is not yet evidence that a specific school or community has identified this as a local problem.
+
+Before the Devpost submission, the project owner should state the actual local context in plain language:
+- Which school, student group, or community is affected (without exposing minors' identities).
+- What recurring situation was observed (for example, difficulty distinguishing evidence from opinion, checking a claim's source, or responding to misleading content).
+- How this problem was identified (direct observation, teacher discussion, a public curriculum/community source, or a consent-aware anonymous feedback exercise).
+- Why the current alternatives do not adequately address that situation.
+- How Avenra's seven-stage workflow helps, and what has not yet been validated.
+
+Do not fabricate a local survey, participant count, teacher endorsement, school partnership, testimonial, or learning-gain result. If no evidence has yet been collected, describe the problem as the founder's observation/hypothesis and state that local validation is still pending. This distinction matters for the **Impact and theme fit** criterion; a broad global education problem alone does not establish the required local fit.

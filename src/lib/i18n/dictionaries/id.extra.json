@@ -587,7 +587,7 @@
     "companion": {
       "eyebrow": "Pendampingan AI",
       "title": "Uji ini bersama Companion",
-      "body": "Companion adalah pendamping AI. Ia hanya melihat bidang penelusuran yang Anda lampirkan, dan tidak dapat mengubah atau mengganti catatan Anda. Jika penyedia AI yang dikonfigurasi tidak tersedia, Companion akan mengatakannya daripada menebak.",
+      "body": "Companion adalah pendamping AI lokal. Ia hanya melihat bidang penelusuran yang Anda lampirkan, dan tidak dapat mengubah atau mengganti catatan Anda. Jika model peramban yang didukung belum dimuat atau inferensi lokal gagal, Companion akan melaporkannya daripada menebak.",
       "action": "Buka Companion",
       "learner": "Catatan Anda ditulis oleh Anda",
       "ai": "Balasan Companion dihasilkan AI"

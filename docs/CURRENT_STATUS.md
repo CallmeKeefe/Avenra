@@ -4,9 +4,9 @@ This is the authoritative release snapshot. It separates deployed `main`, previe
 
 ## Current repository and production status — 1 January 2027
 
-- **GitHub main:** `64693c0fbb472e081ecd5079650563b94087a60f`.
+- **Production app-code source:** `64693c0fbb472e081ecd5079650563b94087a60f` (the exact source commit of the READY production deployment below). Documentation-only commits may advance GitHub main without changing this deployed app-code snapshot.
 - **Open pull request:** [PR #72](https://github.com/CallmeKeefe/Avenra/pull/72), branch `fix/local-runtime-workspace-and-recording`, head `52a2fdc741e3a4690f5d716d3fa06f72c871dfb5`. This branch is not merged or included in production.
-- **Merged footer change:** [PR #73](https://github.com/CallmeKeefe/Avenra/pull/73) adds the shared footer `© 2027 Steven Keefe.`; merge commit is the current main SHA.
+- **Merged footer change:** [PR #73](https://github.com/CallmeKeefe/Avenra/pull/73) adds the shared footer `© 2027 Steven Keefe.`; that footer is included in the deployed app-code source commit above.
 - **Production deployment:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app), Vercel deployment `dpl_2BMJHb2xR8i7tgkh98NyKh7RiMQ7`, state READY, source SHA `64693c0fbb472e081ecd5079650563b94087a60f`.
 - **PR #72 automated evidence:** CI [run #53012467630](https://github.com/CallmeKeefe/Avenra/actions/runs/53012467630) passed locked dependency install, npm audit gate, lint, TypeScript, unit tests, production build, Chromium installation, and 30 responsive route/viewport smoke checks. Portfolio PR audit [run #53012468062](https://github.com/CallmeKeefe/Avenra/actions/runs/53012468062) completed successfully and recommended REVIEW with no automated blockers. Its Vercel preview deployment `dpl_4xCgZdiJjEmvAWtFF2pz2yLrbb2r` is READY.
 - **What CI proves:** the new runtime-selection helper tests cover requested/resolved backend matching for text and speech worker caching, including CPU/WASM ↔ WebGPU transitions. The browser smoke suite verifies selected routes, worker startup/runtime import, persistence/export/clear UI behaviour. It does **not** fetch model weights or prove text generation, speech inference, real recording, or physical-device performance.

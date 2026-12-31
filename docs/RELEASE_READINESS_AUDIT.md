@@ -1,8 +1,8 @@
 # Avenra — Production and Competition Readiness Audit
 
-> **Current status:** this document preserves an earlier capability audit. The authoritative 2026-12-30 status, current production deployment, and remaining release gates are in [docs/CURRENT_STATUS.md](CURRENT_STATUS.md). The historical capability table below must not be treated as the current mainline snapshot.
+> **Current status:** this document preserves an earlier capability audit. The authoritative 2026-12-31 status and remaining release gates are in [docs/CURRENT_STATUS.md](CURRENT_STATUS.md). The historical capability table below must not be treated as the current mainline snapshot. Main is now `69d688b`; GitHub CI passed and the matching Vercel production deployment is READY. PRs #59 and #60 were closed unmerged; issue #37 remains open for model/runtime verification.
 
-**Audit date:** 2026-12-30 (WIB)  
+**Historical audit date:** 2026-12-30 (WIB)  
 **Repository:** https://github.com/CallmeKeefe/Avenra  
 **Production URL:** https://avenra-learn.vercel.app  
 **Historical audited baseline:** `main` at `e5b2e3b779438cbb240dc493c5148f04b8701572` (superseded)  

@@ -210,7 +210,9 @@ async function getSessionFromFirestore(sessionId: string): Promise<LearningSessi
     const sessionRef = doc(fs.db, 'users', fs.uid, 'sessions', sessionId)
     const snapshot = await getDoc(sessionRef)
     if (!snapshot.exists()) return null
-    return firestoreDataToSession(snapshot.data(), snapshot.id)
+    const data = snapshot.data()
+    if (!data) return null
+    return firestoreDataToSession(data, snapshot.id)
   } catch (error) {
     console.warn('[db] Firestore get failed:', error)
     return null

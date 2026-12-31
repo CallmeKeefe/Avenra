@@ -194,13 +194,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Check if reCAPTCHA is already rendered
       if (recaptchaVerifier) return
 
-      const verifier = new RecaptchaVerifier(auth, recaptchaContainerId, {
+      const verifier = new RecaptchaVerifier(recaptchaContainerId, {
         size: 'invisible',
         callback: () => {},
         'expired-callback': () => {
           setRecaptchaVerifier(null)
         },
-      })
+      }, auth)
       setRecaptchaVerifier(verifier)
       await verifier.render()
     } catch (err) {

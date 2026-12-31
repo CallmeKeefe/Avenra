@@ -1,21 +1,24 @@
 'use client'
 
-import { type ComponentPropsWithRef } from 'react'
+import { type InputHTMLAttributes, forwardRef } from 'react'
 import { cn } from '@/lib/utils'
 
-type InputProps = ComponentPropsWithRef<'input'>
+interface InputProps extends InputHTMLAttributes<HTMLInputElement> {}
 
-export function Input({ className, ...props }: InputProps) {
-  return (
-    <input
-      className={cn(
-        'flex h-11 w-full rounded-[10px] border border-border bg-surface px-3.5 py-2 text-[15px] text-foreground shadow-[0_1px_0_0_hsl(var(--border)/0.55)] transition-colors',
-        'placeholder:text-muted-foreground/65',
-        'hover:border-border-strong focus-visible:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        'disabled:cursor-not-allowed disabled:opacity-55 aria-[invalid=true]:border-[hsl(var(--evidence-contradicted-border))]',
-        className
-      )}
-      {...props}
-    />
-  )
-}
+export const Input = forwardRef<HTMLInputElement, InputProps>(
+  ({ className, ...props }, ref) => {
+    return (
+      <input
+        ref={ref}
+        className={cn(
+          'flex h-10 w-full rounded-md border border-border bg-subtle px-3 py-2 text-sm',
+          'placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+          'disabled:cursor-not-allowed disabled:opacity-50',
+          className
+        )}
+        {...props}
+      />
+    )
+  }
+)
+Input.displayName = 'Input'

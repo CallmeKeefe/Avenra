@@ -45,6 +45,7 @@ export function buildLocalWorkspaceContext(sessions: LearningSession[]): string 
     },
     attempt: { attempt: clean(session.attempt.attempt), uncertainty: clean(session.attempt.uncertainty) },
     investigate: {
+      noRelevantSourcesFound: session.investigate.noRelevantSourcesFound === true,
       questions: list(session.investigate.investigableQuestions),
       notes: (session.investigate.notes ?? []).slice(0, 5).map((note) => ({ label: clean(note.label, 100), content: clean(note.content, 350) })),
       sources: (session.investigate.sources ?? []).slice(0, 4).map((source) => ({
@@ -58,6 +59,7 @@ export function buildLocalWorkspaceContext(sessions: LearningSession[]): string 
       alternativeExplanations: list(session.challenge.alternativeExplanations),
     },
     verify: {
+      noSourcesVerified: session.verify.noSourcesVerified === true,
       claim: clean(session.verify.claim), label: session.verify.claimLabel,
       justification: clean(session.verify.justification), sourcesVerified: list(session.verify.sourcesVerified),
     },

@@ -6,7 +6,7 @@ This is the authoritative release snapshot. It separates repository state, produ
 
 - **Current main HEAD:** [189006cb61204406ea618d47dc1982902038ba90](https://github.com/CallmeKeefe/Avenra/commit/189006cb61204406ea618d47dc1982902038ba90). PR #80 is merged. No open PRs were returned by the repository search at this check.
 - **Production:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app) is READY at deployment [dpl_CKUYxceenhsQufY1EVMWtmUDGkdg](https://vercel.com/stevenkeefe/avenra/CKUYxceenhsQufY1EVMWtmUDGkdg), source commit 189006cb61204406ea618d47dc1982902038ba90. Deployment metadata and current main SHA match.
-- **PR #80 CI:** [run #53114448839](https://github.com/CallmeKeefe/Avenra/actions/runs/53114448839) completed successfully on the exact feature commit before merge. It records **32/32 Jest suites, 307/307 tests**, and **30/30 responsive route/viewport smoke checks** (15 mobile and 15 desktop). It includes the real UI no-source flow and Companion context-propagation regression test.
+- **Main CI:** [run #53114669963](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669963) completed successfully on current main. It records **32/32 Jest suites, 307/307 tests**, and **30/30 responsive route/viewport smoke checks** (15 mobile and 15 desktop). It includes the no-source flow and Companion context-propagation regression test.
 - **Dependency audit:** PR #80 CI reports npm audit **0 info, 0 low, 0 moderate, 0 high, 0 critical, 0 total vulnerabilities** at scan time. This is an advisory-database snapshot.
 - **Main-commit security checks:** [CodeQL #53114669982](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669982) completed successfully and [Gitleaks #53114669940](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669940) completed successfully on current main. The [PR #80 risk audit](https://github.com/CallmeKeefe/Avenra/actions/runs/53114449388) recommended REVIEW, with no automated blockers.
 - **Production headers:** live responses include CSP, HSTS max-age=63072000, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, and Referrer-Policy: strict-origin-when-cross-origin. CSP still permits unsafe-inline and wasm-unsafe-eval; this is not a strict nonce-based CSP or certification.
@@ -56,13 +56,13 @@ Do not close issue #37 until the remaining criteria have evidence attached. CI a
 
 | Area | Implementation | Boundary |
 |---|---|---|
-| Guest-first learning workspace | No account required; seven-stage inquiry flow. | Learning impact has not been established by a supervised study. |
-| Session persistence | Browser IndexedDB on the current device, plus local export and clear/delete controls. | No server database, cloud backup, or cross-device sync. |
+| Guest-first learning workspace | No account required; seven-stage inquiry flow, including an explicit no-source Investigate path and an Insufficient Evidence conclusion without fabricated citations. | Learning impact has not been established by a supervised study. |
+| Session persistence | Browser IndexedDB on the current device, plus local export, clear/delete controls, and persisted no-source acknowledgements. | No server database, cloud backup, or cross-device sync. |
 | Thinking Ledger | Learner-authored initial position, evidence, counterarguments, final reasoning, confidence, and uncertainty. | It reflects recorded work; it is not an objective score of a learner. |
 | Opinion Arena | Curated practice with positions and counterarguments. | Practice material is not a measure of real-world belief or ability. |
 | Media Detective | Text-first claim and media-literacy exercises. | Not an AI-content, bot, or deepfake detector. |
-| Main Companion | Browser-local model worker using the curated Hugging Face ONNX text-generation catalogue. | Small models can be wrong or shallow; no hosted fallback, durable chat memory, or web search. |
-| Local Model Hub | User-approved browser model downloads and optional Ollama connection; worker startup/runtime import fixed and covered by Chromium preflight in main. | Model-weight download/load/inference and Ollama pull/generation remain unverified on physical devices; not an unrestricted Hugging Face installer. |
+| Main Companion | Browser-local model worker using the curated Hugging Face ONNX text-generation catalogue; saved Avenra work can be attached as bounded, read-only context after explicit user opt-in. | Small models can be wrong or shallow; real-model notebook-review quality is unverified; no hosted fallback, durable chat memory, or web search. |
+| Local Model Hub | User-approved browser model downloads; Ollama installed-model listing, pull progress, and chat-stream paths; worker startup/runtime import covered by Chromium preflight. | Real model-weight download/load/inference and Ollama lifecycle remain unverified on physical devices; not an unrestricted Hugging Face installer. |
 | Live | Browser microphone, camera, and screen capture permission/preview. | Not Gemini Live or real-time AI understanding. |
 | Speech Studio | Separate browser-local STT/TTS paths; worker startup/runtime import fixed and covered by Chromium preflight in main. | Speech model downloads, transcription, synthesis, real microphone/speaker capture, and language quality remain unverified. |
 
@@ -82,9 +82,10 @@ Account, Memory, and some Connector screens are prototypes or previews. Do not p
 
 ## Automated verification
 
-The GitHub Actions workflow includes dependency security checks, ESLint, TypeScript, Jest, a Next.js production build, Chromium installation, and responsive browser smoke tests. The smoke suite checks selected UI and architecture boundaries at mobile and desktop viewport sizes.
+The GitHub Actions workflow includes dependency security checks, ESLint, TypeScript, Jest, a Next.js production build, Chromium installation, and responsive browser smoke tests. Current main run #53114669963 passed 32 Jest suites / 307 tests and 30 mobile/desktop route checks. The Playwright suite verifies no-source Investigate/Insufficient Evidence persistence, explicit Companion context opt-in and propagation to a deterministic local worker, and export/clear of its synthetic test session.
 
 Automated checks do not prove:
+- real-model reasoning quality over an attached saved notebook; CI verifies only that the opted-in context reaches a deterministic stub worker;
 - model download, cache restoration, inference latency, or output quality on every physical device;
 - successful Ollama installation and inference on a user's computer;
 - real microphone capture, speech recognition accuracy, or speaker playback;

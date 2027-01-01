@@ -36,7 +36,7 @@
 |---|---|---|
 | Main branch | [189006cb61204406ea618d47dc1982902038ba90](https://github.com/CallmeKeefe/Avenra/commit/189006cb61204406ea618d47dc1982902038ba90); PR #72–#80 are merged and no open pull requests were returned at this check. | Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for wider model/runtime and device acceptance. |
 | Production | [avenra-learn.vercel.app](https://avenra-learn.vercel.app) — READY deployment [dpl_CKUYxceenhsQufY1EVMWtmUDGkdg](https://vercel.com/stevenkeefe/avenra/CKUYxceenhsQufY1EVMWtmUDGkdg), source SHA exactly matches current main. | Includes PR #80's no-source Investigate/Verify path and Companion saved-work context fields. READY does not prove every feature. |
-| CI and dependencies | [PR #80 CI run #53114448839](https://github.com/CallmeKeefe/Avenra/actions/runs/53114448839): 32/32 Jest suites, 307/307 tests, 30/30 responsive mobile/desktop smoke checks, and npm audit 0 advisories at scan time. | The merged change passed CI before merge; main push CI was still completing at the time of this snapshot. |
+| CI and dependencies | [Main CI run #53114669963](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669963): 32/32 Jest suites, 307/307 tests, 30/30 responsive mobile/desktop smoke checks, and npm audit 0 advisories at scan time. | Automated CI evidence for the merged main commit; not a guarantee of zero defects. |
 | Security analysis | [CodeQL #53114669982](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669982) and [Gitleaks #53114669940](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669940) passed on current main. The PR-risk audit for PR #80 also passed with no automated blockers. | Automated coverage is not a penetration test or a certification. |
 | Production routes and headers | 20/20 checked production page routes returned HTTP 200. Production responses included CSP, HSTS, nosniff, frame protection, and Referrer-Policy: strict-origin-when-cross-origin. | CSP allows unsafe-inline and wasm-unsafe-eval; it is not a strict nonce-based policy. |
 | Seven-stage learning flow | Playwright completed the seven-stage persistence journey and the explicit no-source path: Investigate question + working note → Insufficient Evidence justification → reload both stages and confirm both flags persist. | Tests use synthetic data; they do not establish learning gains or supervised student outcomes. |
@@ -55,7 +55,8 @@
 
 Avenra's V1 should be presented as a guest-first learning prototype with a working seven-stage workflow, an honest Insufficient Evidence path, and a limited browser-local model path—not as a fully integrated AI platform. See [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) for detailed evidence and limitations.
 
-
+---
+## Why Avenra exists
 
 Students regularly encounter claims, arguments, and media that ask them to decide what is credible. At the same time, answer-first AI can make it easy to accept a polished response before forming an independent view.
 
@@ -90,7 +91,7 @@ Verification uses four provisional labels:
 - **Mixed / Contested**
 - **Insufficient Evidence**
 
-Labels apply to a specific claim, not to a person or an entire topic. They are not scores of absolute truth.
+Labels apply to a specific claim, not to a person or an entire topic. They are not scores of absolute truth. When a learner cannot find a relevant source, Avenra now lets them record the investigation question and working note, acknowledge that no source was found, and continue with Insufficient Evidence—without fabricating a citation.
 
 ## What is included
 
@@ -102,7 +103,7 @@ Labels apply to a specific claim, not to a person or an entire topic. They are n
 | **Media Detective** | Text-based media-literacy exercises. It is not an AI-content or deepfake detector. |
 | **Dashboard and Library** | Views based on locally saved learning sessions and curated material; no invented scores or streaks. |
 | **Local Model Hub** | A curated Hugging Face browser-model catalogue and an optional connection to an Ollama runtime installed by the user. |
-| **Companion** | Optional coaching through the selected browser-local model. It is designed to ask useful questions and preserve learner agency. |
+| **Companion** | Optional coaching through the selected browser-local model, with a separate explicit opt-in to attach locally saved Avenra work as read-only context. |
 | **Live** | Permission-controlled browser capture and preview. It is not a real-time multimodal AI session. |
 
 ## How the local AI path works
@@ -148,6 +149,7 @@ The browser is the primary runtime for the V1 learning experience. Learning sess
 Avenra is guest-first. The core learning workflow does not require an account.
 
 - Learning sessions are stored in browser IndexedDB on the current device and browser profile. They are not backed up or synchronised across devices.
+- Companion does not attach saved work by default. The learner must explicitly opt in before a bounded, read-only local snapshot is included in a message; it remains in the browser-local model path.
 - The learner can export or clear locally saved sessions through Preferences.
 - Browser-local model inference runs on the device after model files have been downloaded. Downloading model files requires an internet connection and browser storage may be cleared or evicted.
 - The optional Ollama path sends inference requests to the local Ollama service configured by the user. Do not expose its local API to the public internet.

@@ -1,67 +1,68 @@
 # Avenra V1 — capability and verification boundaries
 
-This is the authoritative release snapshot. It distinguishes repository state, production deployment, automated test evidence, hosted-browser checks, and physical-device acceptance. A visible page or READY deployment is not proof that every integration works.
+This is the authoritative release snapshot. It separates repository state, production deployment, automated tests, hosted-browser checks, and physical-device acceptance. A READY deployment or visible page is not proof that every integration works.
 
 ## Current repository and production status — 1 January 2027
 
-- **Current main HEAD:** [86f3b33b9bca56daf467e822f41f00f8ee095620](https://github.com/CallmeKeefe/Avenra/commit/86f3b33b9bca56daf467e822f41f00f8ee095620). This commit adds CodeQL and Gitleaks workflows and updates the security policy; the latest application-runtime implementation remains PR #72.
-- **Pull requests:** no open pull requests were returned by the repository search at this check. **Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open** because its broader acceptance requirements are not complete.
-- **Production:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app) is READY at deployment [dpl_8gVHJjEpsbWoRxPnVRxHx9bcoDfT](https://vercel.com/stevenkeefe/avenra/8gVHJjEpsbWoRxPnVRxHx9bcoDfT), with source commit 86f3b33b9bca56daf467e822f41f00f8ee095620. Vercel's deployment metadata identifies the same GitHub main SHA. This deployment includes the merged PR #72 local-runtime and recording changes.
-- **Latest CI:** [run #53100825957](https://github.com/CallmeKeefe/Avenra/actions/runs/53100825957) completed successfully on this exact commit. Its log records 31 test suites and **299/299 Jest tests passed**, **30/30 responsive route/viewport smoke checks passed**, and all checks through production build succeeded.
-- **Dependency audit:** that CI run reports npm audit **0 info, 0 low, 0 moderate, 0 high, 0 critical, 0 total vulnerabilities** at the time of the run. This is an advisory-database snapshot, not a guarantee that dependencies are vulnerability-free forever.
-- **CodeQL:** [run #53100825844](https://github.com/CallmeKeefe/Avenra/actions/runs/53100825844) completed successfully and uploaded analysis results. It covered **218/218 TypeScript files, 8/8 JavaScript files, and 4/4 GitHub Actions files**. Its log also records one raw diagnostic message during JavaScript analysis; this status does not claim that the repository has zero CodeQL alerts.
-- **Secret scanning:** [run #53100825893](https://github.com/CallmeKeefe/Avenra/actions/runs/53100825893) completed successfully. Gitleaks reports no leaks in the pushed change and no leaks across **1,046 reachable commits** in the full-history scan. This cannot inspect deleted/unavailable refs, secrets never committed, or credentials leaked outside Git history.
-- **Production response headers:** a live response included a baseline CSP, HSTS max-age=63072000, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, and Referrer-Policy: strict-origin-when-cross-origin. The CSP still permits unsafe-inline and wasm-unsafe-eval; it is not a strict nonce-based CSP or a security certification.
-- **Storage/privacy boundary:** learning sessions remain browser-local in IndexedDB. There is no V1 account, server-side session database, cloud sync, or claim of encryption at rest. Do not use real sensitive student information in tests.
+- **Current main HEAD:** [189006cb61204406ea618d47dc1982902038ba90](https://github.com/CallmeKeefe/Avenra/commit/189006cb61204406ea618d47dc1982902038ba90). PR #80 is merged. No open PRs were returned by the repository search at this check.
+- **Production:** [avenra-learn.vercel.app](https://avenra-learn.vercel.app) is READY at deployment [dpl_CKUYxceenhsQufY1EVMWtmUDGkdg](https://vercel.com/stevenkeefe/avenra/CKUYxceenhsQufY1EVMWtmUDGkdg), source commit 189006cb61204406ea618d47dc1982902038ba90. Deployment metadata and current main SHA match.
+- **Main CI:** [run #53114669963](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669963) completed successfully on current main. It records **32/32 Jest suites, 307/307 tests**, and **30/30 responsive route/viewport smoke checks** (15 mobile and 15 desktop). It includes the no-source flow and Companion context-propagation regression test.
+- **Dependency audit:** PR #80 CI reports npm audit **0 info, 0 low, 0 moderate, 0 high, 0 critical, 0 total vulnerabilities** at scan time. This is an advisory-database snapshot.
+- **Main-commit security checks:** [CodeQL #53114669982](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669982) completed successfully and [Gitleaks #53114669940](https://github.com/CallmeKeefe/Avenra/actions/runs/53114669940) completed successfully on current main. The [PR #80 risk audit](https://github.com/CallmeKeefe/Avenra/actions/runs/53114449388) recommended REVIEW, with no automated blockers.
+- **Production headers:** live responses include CSP, HSTS max-age=63072000, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, and Referrer-Policy: strict-origin-when-cross-origin. CSP still permits unsafe-inline and wasm-unsafe-eval; this is not a strict nonce-based CSP or certification.
+- **Storage/privacy boundary:** learning sessions remain browser-local in IndexedDB. No V1 account, server-side session database, cloud sync, or encryption-at-rest claim.
 
 ## Production verification — 1 January 2027
 
-The following tests used an isolated, unauthenticated hosted browser or direct HTTP requests. They did not use the project owner's device, credentials, or personal learning data.
+Tests used an isolated, unauthenticated hosted browser and direct HTTP requests. They did not use the project owner's device, credentials, or personal learning data.
 
-- **Route availability:** **20/20** production paths returned HTTP 200: /, /think, /arena, /detective, /investigate, /reflect, /companion, /live, /connectors, /connectors/github, /models, /models/local, /models/local/runtime, /models/local/speech, /models/explore, /dashboard, /library, /preferences, /privacy, and /about. This check confirms HTTP route responses and page titles, not full interactions on all routes.
-- **Seven-stage workflow and local persistence:** an earlier hosted-browser QA run completed a synthetic seven-stage inquiry, reloaded it, confirmed the saved record in the Library, and then cleared the test data through Preferences. The current CI smoke suite separately passed checks for stage restoration after reload, browser persistence, export, and clearing. These tests do not establish learning gains or a supervised student outcome.
-- **Responsive UI:** the current CI log records 15 mobile and 15 desktop route/viewport checks as passing.
-- **Local Model Hub inference:** the production page showed onnx-community/SmolLM2-135M-Instruct-ONNX-GQA using **CPU/WASM** and a completed response to “Name one question to ask before trusting an online claim.” The UI reported approximately **4.1 seconds total** and **0.9 seconds to first visible text** in the latest hosted-browser run. The answer was: “What is the source of the information? Is it credible, unbiased, and relevant to the topic?” This is one short English inference result, not a quality benchmark. The test session showed the model as saved; it does not conclusively distinguish a first-time download from a cached load.
-- **WebGPU:** the hosted test browser did not provide a usable WebGPU adapter, and Avenra disabled the WebGPU option while exposing CPU/WASM as the fallback. This verifies the fallback selection in that environment, not the owner's GPU support.
-- **Companion local inference:** in a separate production hosted-browser session, selecting SmolLM2 135M and sending a synthetic reasoning prompt produced a reply while the UI reported **Reply complete** and **on this device**. The observed response was brief and generic (“Is the claim credible and reliable?”); this is evidence of one local Companion load-and-send path, not broad response-quality proof. Opt-in saved-inquiry context was not verified: the test browser had no prior saved session, and a synthetic inquiry could not proceed past Investigate because the UI required at least one source title or URL even though the test case honestly had no source.
-- **Public GitHub connector:** one read-only request for CallmeKeefe/Avenra returned public repository metadata and a README preview. The UI labels the feature as Preview; this does not verify private GitHub OAuth, Gmail, Drive, Discord, or other account connectors.
+- **Route availability:** **20/20** actual production page paths returned HTTP 200: /, /think, /arena, /detective, /investigate, /reflect, /companion, /live, /connectors, /connectors/github, /models, /models/local, /models/local/runtime, /models/local/speech, /models/explore, /dashboard, /library, /preferences, /privacy, and /about. Workspace stages are held within the workspace route, not separate top-level /attempt, /challenge, or /verify routes.
+- **Seven-stage workflow:** CI confirms stage restoration after reload, IndexedDB persistence, JSON export, and clearing. The new no-source test completed Investigate only after an investigation question, a working note, and explicit acknowledgement that no relevant source was found.
+- **Insufficient Evidence:** the test selected Insufficient Evidence, required a written justification and explicit no-source acknowledgement, proceeded to Reflect, then reloaded Investigate and Verify and confirmed both acknowledgements persisted. Missing evidence is not represented as proof that the claim is false.
+- **Companion saved-work context:** the saved-work checkbox is **off by default**. The test verified that after a learner explicitly attaches local saved work, the saved synthetic inquiry note and both no-source flags reach the browser-local Companion worker. The worker was deterministic test code that echoes the generated prompt. This proves UI opt-in and context propagation, **not** that a real 135M/0.5B model reliably understands or reviews a full notebook.
+- **Export and deletion:** the same Playwright test exported the synthetic saved inquiry and cleared local sessions through Preferences; the final check confirmed the record was removed.
+- **Responsive UI:** 15 mobile and 15 desktop route/viewport smoke checks passed.
+- **Local model inference:** an earlier hosted production browser completed one short prompt with onnx-community/SmolLM2-135M-Instruct-ONNX-GQA on CPU/WASM (about 4.1 seconds total, 0.9 seconds to first visible text). It is one short English generation, not a benchmark or device acceptance result.
+- **Companion real-model smoke:** an isolated production-browser check loaded SmolLM2 135M in Companion and produced one generic coaching reply. This is one local load-and-send result, not a model-quality benchmark.
+- **WebGPU:** the hosted test browser exposed no usable WebGPU adapter, and Avenra selected CPU/WASM. This says nothing definitive about the owner's GPU.
+- **Public GitHub connector:** one read-only lookup returned public repository metadata and a README preview. Private OAuth and other account connectors are not established.
 
 ## Issue #37 — open acceptance work
 
-Issue #37 covers substantially more than physical-device verification. The model explorer already queries the live Hugging Face Hub with cursor pagination and exposes separate Ollama Library search and Ollama Cloud API catalogue views. The separate Local Model Hub provides a curated five-model browser-ONNX execution list. Issue #37 remains open because catalogue metadata, on-device Ollama endpoint lifecycle verification, verified size/runtime compatibility, model installation and hardware acceptance still have gaps. The following acceptance areas remain open:
+The model explorer already provides cursor-paginated Hugging Face discovery, separate Ollama Library and Ollama Cloud views, capability/size filters, and a curated browser-ONNX execution catalogue. The Local Model Hub also includes the loopback Ollama /api/tags installed-model view, /api/pull progress, and /api/chat streaming paths. Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open because implementation is not the same as real-device acceptance.
 
-1. Complete and verify discovery metadata: Hugging Face pagination exists; Ollama Library search currently scrapes its public HTML and may expose only its first result page; the Ollama Cloud catalogue is a separate view. The Local Model Hub includes an installed-model view by connecting to the user-configured loopback Ollama `/api/tags` endpoint; unit tests cover local model-list parsing. A live target-device connection and refresh have not been verified. Task, source, license, runtime and verified download-size fields can be missing or approximate, so unknowns must remain explicit.
-2. Capability and size filter controls already exist, including Chat/Vision/Audio/Reasoning/Tools/Code/Embedding/STT/TTS and All/Up to 4 GB/4–12 GB/Over 12 GB. The remaining work is to test classifications and boundaries against upstream task/config metadata, distinguish parameter-size labels from actual download bytes, preserve unknown values, and make live/cached/curated status clear.
-3. Hardware-aware preflight that reports only browser-exposed signals, estimates memory overhead cautiously, and performs a small real inference before marking a model ready.
-4. Target-device acceptance for the implemented Ollama `/api/tags` connect/refresh, `/api/pull` download-progress, and `/api/chat` streaming paths, including local browser CORS permissions, abort/failure recovery, and successful inference on a machine with Ollama installed.
-5. Real model-weight download, cold/warm load, and inference through both Local Model Hub and Companion on the owner's target PC; WebGPU must only be reported when a usable adapter exists.
-6. STT/TTS model catalogue, license/language metadata, actual model download/load/transcription/synthesis, and Indonesian/English quality checks with real microphone/speaker hardware.
-7. BYOK is **not an implemented V1 capability**. Any later implementation requires explicit privacy, provider eligibility, browser-CORS, memory-only key handling, and no-server/no-log/no-storage verification. Do not encourage bypassing provider age or account restrictions.
-8. Responsive/accessibility review beyond the current automated smoke checks, error-state review, and human testing with appropriate approval and non-identifying data.
+1. Verify catalogue metadata from upstream tasks/config/model cards, including unknown task/license/runtime/size values, and validate size bands against actual download bytes rather than parameter labels.
+2. Verify the public Ollama HTML search pagination/capability extraction and status labelling; do not infer missing metadata.
+3. Test Ollama connection/refresh, model pull, streaming chat, cancellation, and error recovery on a target device with Ollama installed and browser-origin access configured.
+4. Test Hugging Face ONNX download, cache, cold/warm load, CPU/WASM/WebGPU inference, and Companion on the owner's target PC. Record revision, backend, free memory, latency, output and failure modes.
+5. Verify hardware preflight conservatively. Browser hints do not reveal exact total RAM or dedicated VRAM.
+6. Test actual STT/TTS model loading, transcription, synthesis, Indonesian/English samples, and real microphone/speaker permission flows.
+7. BYOK is **not implemented in V1**. Any future work must verify provider browser eligibility, no server/key storage, no logs, no analytics, memory-only key lifecycle, and external data disclosures. Do not bypass age or provider rules.
+8. Test **real-model** Companion review of saved Avenra work for evidence-grounded usefulness and limitations. Current CI confirms saved context is passed to a deterministic local worker only after explicit opt-in; it does not benchmark a real LLM's notebook analysis.
 
-Do not close issue #37 until its acceptance criteria are independently evidenced. Hosted Chromium and CI are not physical-device acceptance.
+Do not close issue #37 until the remaining criteria have evidence attached. CI and hosted Chromium are not physical-device acceptance.
 
 ## Security and release limitations
 
-- The automated security baseline now includes npm advisory checks, CodeQL for JavaScript/TypeScript and GitHub Actions, Gitleaks changed-range and reachable-history scanning, and weekly Dependabot proposals.
-- No independent penetration test or formal security certification is established by these checks.
-- The production CSP is a compatibility-oriented baseline with permissive inline/WASM directives, not a strict nonce policy.
-- IndexedDB contents are not claimed to be encrypted at rest. The V1 product should not receive sensitive student data.
-- /api/companion remains deliberately disabled for V1. Main Companion inference is browser-local; there is no hosted AI provider or automatic cloud fallback.
-- Live capture is not a connected real-time AI media-understanding service. Browser capture/recording, speech transcription, and speech synthesis still need target-device verification.
-- The application does not claim million-user capacity, measured learning gains, full WCAG conformance, universal model compatibility, or guaranteed hackathon results.
+- Automated baseline includes npm advisory checks, CodeQL for JavaScript/TypeScript and GitHub Actions, Gitleaks change/history scanning, and Dependabot.
+- No independent penetration test or formal security certification is established.
+- CSP remains compatibility-oriented, allowing inline scripts and WASM evaluation.
+- IndexedDB contents are not claimed encrypted at rest. Do not use sensitive student data.
+- /api/companion remains deliberately disabled for V1. Main Companion inference is browser-local; no hosted AI provider or automatic cloud fallback.
+- Live capture is not a real-time AI media-understanding service. Capture/recording, speech transcription, and speech synthesis still require target-device testing.
+- The application does not claim measured learning gains, full WCAG conformance, universal model compatibility, million-user capacity, or guaranteed hackathon results.
 
 ## Implemented V1 capabilities
 
 | Area | Implementation | Boundary |
 |---|---|---|
-| Guest-first learning workspace | No account required; seven-stage inquiry flow. | Learning impact has not been established by a supervised study. |
-| Session persistence | Browser IndexedDB on the current device, plus local export and clear/delete controls. | No server database, cloud backup, or cross-device sync. |
+| Guest-first learning workspace | No account required; seven-stage inquiry flow, including an explicit no-source Investigate path and an Insufficient Evidence conclusion without fabricated citations. | Learning impact has not been established by a supervised study. |
+| Session persistence | Browser IndexedDB on the current device, plus local export, clear/delete controls, and persisted no-source acknowledgements. | No server database, cloud backup, or cross-device sync. |
 | Thinking Ledger | Learner-authored initial position, evidence, counterarguments, final reasoning, confidence, and uncertainty. | It reflects recorded work; it is not an objective score of a learner. |
 | Opinion Arena | Curated practice with positions and counterarguments. | Practice material is not a measure of real-world belief or ability. |
 | Media Detective | Text-first claim and media-literacy exercises. | Not an AI-content, bot, or deepfake detector. |
-| Main Companion | Browser-local model worker using the curated Hugging Face ONNX text-generation catalogue. | Small models can be wrong or shallow; no hosted fallback, durable chat memory, or web search. |
-| Local Model Hub | User-approved browser model downloads and optional Ollama connection; worker startup/runtime import fixed and covered by Chromium preflight in main. | Model-weight download/load/inference and Ollama pull/generation remain unverified on physical devices; not an unrestricted Hugging Face installer. |
+| Main Companion | Browser-local model worker using the curated Hugging Face ONNX text-generation catalogue; saved Avenra work can be attached as bounded, read-only context after explicit user opt-in. | Small models can be wrong or shallow; real-model notebook-review quality is unverified; no hosted fallback, durable chat memory, or web search. |
+| Local Model Hub | User-approved browser model downloads; Ollama installed-model listing, pull progress, and chat-stream paths; worker startup/runtime import covered by Chromium preflight. | Real model-weight download/load/inference and Ollama lifecycle remain unverified on physical devices; not an unrestricted Hugging Face installer. |
 | Live | Browser microphone, camera, and screen capture permission/preview. | Not Gemini Live or real-time AI understanding. |
 | Speech Studio | Separate browser-local STT/TTS paths; worker startup/runtime import fixed and covered by Chromium preflight in main. | Speech model downloads, transcription, synthesis, real microphone/speaker capture, and language quality remain unverified. |
 
@@ -81,9 +82,10 @@ Account, Memory, and some Connector screens are prototypes or previews. Do not p
 
 ## Automated verification
 
-The GitHub Actions workflow includes dependency security checks, ESLint, TypeScript, Jest, a Next.js production build, Chromium installation, and responsive browser smoke tests. The smoke suite checks selected UI and architecture boundaries at mobile and desktop viewport sizes.
+The GitHub Actions workflow includes dependency security checks, ESLint, TypeScript, Jest, a Next.js production build, Chromium installation, and responsive browser smoke tests. Current main run #53114669963 passed 32 Jest suites / 307 tests and 30 mobile/desktop route checks. The Playwright suite verifies no-source Investigate/Insufficient Evidence persistence, explicit Companion context opt-in and propagation to a deterministic local worker, and export/clear of its synthetic test session.
 
 Automated checks do not prove:
+- real-model reasoning quality over an attached saved notebook; CI verifies only that the opted-in context reaches a deterministic stub worker;
 - model download, cache restoration, inference latency, or output quality on every physical device;
 - successful Ollama installation and inference on a user's computer;
 - real microphone capture, speech recognition accuracy, or speaker playback;

@@ -49,8 +49,11 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
   const [questions, setQuestions] = useState<string[]>(session.investigate.investigableQuestions ?? [])
   const [sources, setSources] = useState<Source[]>(session.investigate.sources ?? [])
   const [notes, setNotes] = useState<ResearchNote[]>(session.investigate.notes ?? [])
+  const hasSavedSource = (session.investigate.sources ?? []).some(
+    (source) => Boolean(source.title?.trim() || source.url?.trim())
+  )
   const [noRelevantSourcesFound, setNoRelevantSourcesFound] = useState(
-    session.investigate.noRelevantSourcesFound ?? false
+    !hasSavedSource && (session.investigate.noRelevantSourcesFound ?? false)
   )
 
   const isValid = canCompleteInvestigate({

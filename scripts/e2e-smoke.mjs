@@ -365,7 +365,7 @@ async function main() {
     )
     await persistencePage.getByRole('button', { name: 'Add a note' }).click()
     await persistencePage.getByRole('textbox', { name: 'Working notes 1' }).fill(
-      'I could not find a relevant dated source. The author and original publication date remain unknown.'
+      'NO-SOURCE-EVIDENCE-SMOKE: I could not find a relevant dated source. The author and original publication date remain unknown.'
     )
     const noSourceSwitch = persistencePage.getByRole('switch', { name: 'I could not find a relevant source' })
     await noSourceSwitch.click()
@@ -414,6 +414,60 @@ async function main() {
       'Verify: the explicit no-source acknowledgement must persist after reload'
     )
     process.stdout.write('PASS no-source investigation and Insufficient Evidence can be completed and restored after reload\\n')
+
+    // Verify the opt-in saved-work context reaches the local Companion worker.
+    await persistencePage.route('**/workers/local-model.worker.js', (route) => route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `
+        self.postMessage({ type: 'status', message: 'Browser model worker ready.' });
+        self.onmessage = (event) => {
+          if (event.data.type === 'load') {
+            self.postMessage({ type: 'loaded', modelId: event.data.modelId, device: event.data.device });
+          }
+          if (event.data.type === 'generate') {
+            self.postMessage({ type: 'token', text: event.data.prompt });
+            self.postMessage({ type: 'result', text: event.data.prompt });
+          }
+        };
+      `,
+    }))
+    await persistencePage.goto(new URL('/companion', baseUrl).toString(), {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    })
+    const contextToggle = persistencePage.getByRole('checkbox', {
+      name: /Attach Dashboard & saved Avenra work to Companion messages/,
+    })
+    await contextToggle.waitFor({ state: 'visible', timeout: 15_000 })
+    await assert.doesNotReject(async () => {
+      const started = Date.now()
+      while (await contextToggle.isDisabled()) {
+        if (Date.now() - started > 10_000) throw new Error('Saved-work context toggle remained disabled.')
+        await delay(150)
+      }
+    })
+    assert.equal(await contextToggle.isChecked(), false,
+      'Companion: saved-work context must remain opt-in by default')
+    await persistencePage.getByRole('button', { name: /Qwen 2\\.5/ }).click()
+    await persistencePage.getByRole('heading', { name: 'Choose your on-device learning model' }).waitFor({ state: 'visible' })
+    await persistencePage.getByRole('button', { name: 'Load selected model' }).click()
+    await persistencePage.getByText(/Ready on (this device|wasm|webgpu)/i).waitFor({ state: 'visible', timeout: 10_000 })
+    await persistencePage.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
+    await contextToggle.check()
+    await persistencePage.getByText('Local workspace context will be attached to outgoing messages.').waitFor({ state: 'visible' })
+    await persistencePage.locator('#companion-composer').fill('Review my saved inquiry and identify one limitation.')
+    await persistencePage.getByRole('button', { name: 'Send message' }).click()
+    await persistencePage.getByText(/Explicitly attached Avenra dashboard and saved-work context/).waitFor({
+      state: 'visible',
+      timeout: 15_000,
+    })
+    const companionOutput = await persistencePage.locator('body').innerText()
+    assert.ok(companionOutput.includes('NO-SOURCE-EVIDENCE-SMOKE'),
+      'Companion: the attached local context must include the specific saved inquiry note')
+    assert.equal(companionOutput.includes('Vercel AI Gateway'), false,
+      'Companion: saved-work review must remain on the local worker path')
+    process.stdout.write('PASS Companion requires opt-in and receives the saved inquiry context through its local worker\\n')
 
     await persistencePage.goto(new URL('/preferences', baseUrl).toString(), {
       waitUntil: 'domcontentloaded',

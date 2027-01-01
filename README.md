@@ -35,26 +35,25 @@
 | Area | Verified state | Boundary |
 |---|---|---|
 | Main branch | [5fcdf344421e948ba7a32e3fd0b47ca9a268be46](https://github.com/CallmeKeefe/Avenra/commit/5fcdf344421e948ba7a32e3fd0b47ca9a268be46); PRs #80–#84 are merged and no open pull requests remain. | Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model/runtime and target-device acceptance. |
-| Production | [avenra-learn.vercel.app](https://avenra-learn.vercel.app) — READY deployment [dpl_HDCL1chTQcEDF9f69A4EUTcALamz](https://vercel.com/stevenkeefe/avenra/HDCL1chTQcEDF9f69A4EUTcALamz), source SHA exactly matches main. | Includes PR #80 no-source learning flow, PR #84 Ollama Library parser repair, and all documentation changes. READY does not prove every feature. |
+| Production | [avenra-learn.vercel.app](https://avenra-learn.vercel.app) — READY deployment [dpl_HDCL1chTQcEDF9f69A4EUTcALamz](https://vercel.com/stevenkeefe/avenra/HDCL1chTQcEDF9f69A4EUTcALamz), source SHA exactly matches main. | Includes the no-source learning path and repaired Ollama Library search parser. READY does not prove every feature. |
 | CI and dependencies | [Main CI run #53119289696](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289696): 32/32 Jest suites, 309/309 tests, 30/30 responsive mobile/desktop smoke checks, and npm audit 0 advisories at scan time. | Automated evidence; not a guarantee of zero defects. |
-| Security analysis | [CodeQL #53119289785](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289785) and [Gitleaks #53119289691](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289691) passed on main. PR #84's risk audit found no automated blockers. | Automated coverage is not a penetration test or certification. |
-| Production routes and headers | 20/20 checked production page routes returned HTTP 200. Baseline CSP, HSTS, nosniff, frame protection, and Referrer-Policy are present. | CSP allows unsafe-inline and wasm-unsafe-eval; it is not a strict nonce-based policy. |
-| Seven-stage learning flow | Playwright completes the seven-stage persistence checks and explicit no-source path: Investigate question + note → Insufficient Evidence justification → both flags persist after reload. | Synthetic tests do not establish learning gains or supervised student outcomes. |
-| Companion context | Saved-work context stays off by default; CI checks opt-in propagation of the saved note and both no-source flags to a local worker. | Uses a deterministic test worker; real-model notebook reasoning quality remains unverified. |
-| Model discovery | Hugging Face search returns 30 results with a next-page cursor; Ollama Library search now returns 20 cards and hasMore; Ollama catalogue API returns 29 entries. | Catalogue responses do not prove model installation or real runtime execution. |
-| Local Model Hub | Hosted browser completed one short CPU/WASM inference using SmolLM2 135M. | One short English generation, not a quality benchmark or proof for the owner's PC. |
-| Connectors | One public GitHub repository lookup returned metadata and README preview. | Private GitHub OAuth, Gmail, Drive, Discord, and other account integrations are not established. |
-| Live and Speech | Browser capture/preview and local speech-worker paths exist. | Real STT/TTS, mic/speaker quality, recording lifecycle, and real-time AI media understanding remain unverified on target hardware. |
+| Security analysis | [CodeQL #53119289785](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289785) and [Gitleaks #53119289691](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289691) passed on main. PR #84's audit found no automated blockers. | Automated coverage is not a penetration test or certification. |
+| Production routes | 20/20 checked production page routes returned HTTP 200. | Route availability does not verify every interaction. |
+| Model discovery | Hugging Face search: 30 results plus next-page cursor. Ollama Library search: 20 results with hasMore. Ollama public API catalogue: 29 results. All three APIs returned HTTP 200. | Catalogue discovery does not prove model installation or local-runtime execution. |
+| Seven-stage flow | Playwright verified stage persistence, the explicit no-source path, Insufficient Evidence, reload persistence, export, and clear. | Synthetic tests do not establish learning gains or school/community impact. |
+| Companion context | Saved-work context is off by default; CI verifies opted-in context reaches the local worker. | Uses a deterministic test worker; real-model notebook reasoning quality remains unverified. |
+| Local model | One hosted CPU/WASM inference and one Companion local load/send smoke check were observed. | Individual smoke tests only; not a model-quality benchmark or proof for the recording computer. |
+| Connectors and speech | One public GitHub repository lookup returned metadata and README preview; local speech/model code paths exist. | Private account connectors, real STT/TTS quality, microphone/speaker operation, and real-time AI media understanding are not established. |
 
 ### Current release gates
 
-- **Open engineering work:** [Issue #37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model metadata correctness, Ollama live target-device lifecycle, exact model size/runtime and hardware estimates, model execution on the target PC, speech quality/device tests, real-model Companion notebook reasoning quality, and BYOK (not implemented in V1).
-- **Target-device verification:** run cold/warm model load and inference through Local Model Hub and Companion on the intended recording PC; record model revision, backend, memory, latency, output quality, and errors. Use only the smallest model that actually works on that device.
-- **Ollama and speech:** test Ollama /api/tags, /api/pull, and /api/chat against an installed local runtime; test actual STT/TTS model load, transcription, synthesis, microphone, speaker, and permission-denied states.
-- **Security:** no independent penetration test or formal certification is established. IndexedDB data is not claimed encrypted at rest; CSP retains compatibility-oriented inline and WASM permissions.
-- **Product evidence:** use genuine school/community observations and appropriately approved feedback before claiming impact. No measured learning gains, million-user capacity, universal model compatibility, or guaranteed award outcome are established.
+- **Open engineering work:** [Issue #37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model metadata, actual Ollama lifecycle, target-device inference, speech, and real-model Companion quality. BYOK is not implemented in V1.
+- **Recording computer:** load the selected small model and complete one useful prompt on the actual machine before including it in the demo. Use CPU/WASM if WebGPU is not demonstrably available.
+- **Ollama and speech:** show these as implementation/preview paths unless their actual install, inference, transcription, and synthesis are demonstrated on the device.
+- **Security:** no independent penetration test or formal certification is established. IndexedDB is not claimed encrypted at rest; CSP retains compatibility-oriented inline and WASM permissions.
+- **Product evidence:** use genuine school/community observations and approved user feedback before claiming impact. No measured learning gains, million-user capacity, universal model compatibility, or guaranteed award result is established.
 
-Avenra V1 should be presented as a guest-first learning prototype with a working seven-stage workflow, an honest Insufficient Evidence path, and a limited browser-local model path—not as a fully integrated AI platform. See docs/CURRENT_STATUS.md for detailed evidence and limitations.
+Avenra V1 should be presented as a guest-first learning prototype with a working seven-stage workflow, an honest Insufficient Evidence path, local-first storage, and a limited browser-local model path—not as a fully integrated AI platform. See [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) for detailed evidence and limitations.
 
 ## Why Avenra exists
 

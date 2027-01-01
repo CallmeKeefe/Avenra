@@ -355,6 +355,66 @@ async function main() {
     assert.ok(savedCount >= 1, 'session persistence: IndexedDB should contain the saved inquiry')
     process.stdout.write('PASS browser persistence survives reload\\n')
 
+    // Verify the explicit no-source path through the real Investigate and Verify UI.
+    await persistencePage.evaluate(() => { window.location.hash = 'investigate' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-investigate').waitFor({ state: 'visible', timeout: 15_000 })
+    await persistencePage.getByRole('button', { name: 'Add', exact: true }).click()
+    await persistencePage.getByRole('textbox', { name: 'Questions to investigate 1' }).fill(
+      'Where is the original announcement, who published it, and when?'
+    )
+    await persistencePage.getByRole('button', { name: 'Add a note' }).click()
+    await persistencePage.getByRole('textbox', { name: 'Working notes 1' }).fill(
+      'I could not find a relevant dated source. The author and original publication date remain unknown.'
+    )
+    const noSourceSwitch = persistencePage.getByRole('switch', { name: 'I could not find a relevant source' })
+    await noSourceSwitch.click()
+    assert.equal(await noSourceSwitch.getAttribute('aria-checked'), 'true',
+      'Investigate: the learner must explicitly acknowledge that no relevant source was found')
+    const investigateContinue = persistencePage.getByRole('button', { name: 'Continue', exact: true })
+    assert.equal(await investigateContinue.isDisabled(), false,
+      'Investigate: an explicit no-source outcome with a question and working note should be allowed')
+    await investigateContinue.click()
+    await persistencePage.locator('#stage-title-challenge').waitFor({ state: 'visible', timeout: 15_000 })
+    await delay(500)
+
+    await persistencePage.evaluate(() => { window.location.hash = 'verify' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-verify').waitFor({ state: 'visible', timeout: 15_000 })
+    await persistencePage.getByRole('button', { name: 'Insufficient Evidence', exact: true }).click()
+    await persistencePage.getByRole('textbox', { name: 'Justification' }).fill(
+      'I cannot determine whether the claim is true because I could not identify a reliable, dated source to assess it.'
+    )
+    const verifyNoSourceSwitch = persistencePage.getByRole('switch', { name: 'I could not verify a source for this claim' })
+    await verifyNoSourceSwitch.click()
+    assert.equal(await verifyNoSourceSwitch.getAttribute('aria-checked'), 'true',
+      'Verify: the no-source acknowledgement should be available only with Insufficient Evidence')
+    const verifyContinue = persistencePage.getByRole('button', { name: 'Continue', exact: true })
+    assert.equal(await verifyContinue.isDisabled(), false,
+      'Verify: Insufficient Evidence with a justification and explicit no-source acknowledgement should be allowed')
+    await verifyContinue.click()
+    await persistencePage.locator('#stage-title-reflect').waitFor({ state: 'visible', timeout: 15_000 })
+    await delay(500)
+
+    await persistencePage.evaluate(() => { window.location.hash = 'investigate' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-investigate').waitFor({ state: 'visible', timeout: 15_000 })
+    assert.equal(
+      await persistencePage.getByRole('switch', { name: 'I could not find a relevant source' }).getAttribute('aria-checked'),
+      'true',
+      'Investigate: the explicit no-source acknowledgement must persist after reload'
+    )
+
+    await persistencePage.evaluate(() => { window.location.hash = 'verify' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-verify').waitFor({ state: 'visible', timeout: 15_000 })
+    assert.equal(
+      await persistencePage.getByRole('switch', { name: 'I could not verify a source for this claim' }).getAttribute('aria-checked'),
+      'true',
+      'Verify: the explicit no-source acknowledgement must persist after reload'
+    )
+    process.stdout.write('PASS no-source investigation and Insufficient Evidence can be completed and restored after reload\\n')
+
     await persistencePage.goto(new URL('/preferences', baseUrl).toString(), {
       waitUntil: 'domcontentloaded',
       timeout: 30_000,

@@ -65,7 +65,6 @@ function parseOllamaSearchPage(html: string): { models: OllamaLibraryModel[]; ha
     const tagCountMatch = card.match(/<span[^>]*>(\d+) tags<\/span>/)
     const parameterSizes = [...card.matchAll(/<span\\b[^>]*class="[^"]*bg-\\[#ddf4ff\\][^"]*"[^>]*>([^<]+)<\\/span>/gi)]
       .map((item) => decodeHtml(item[1]))
-      .map((item) => decodeHtml(item[1]))
 
     return [{
       id: decodeHtml(title),

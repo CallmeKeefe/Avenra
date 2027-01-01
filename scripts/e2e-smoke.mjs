@@ -465,6 +465,10 @@ async function main() {
     const companionOutput = await persistencePage.locator('body').innerText()
     assert.ok(companionOutput.includes('NO-SOURCE-EVIDENCE-SMOKE'),
       'Companion: the attached local context must include the specific saved inquiry note')
+    assert.ok(companionOutput.includes('"noRelevantSourcesFound":true'),
+      'Companion: the attached record must preserve the explicit no-source Investigate outcome')
+    assert.ok(companionOutput.includes('"noSourcesVerified":true'),
+      'Companion: the attached record must preserve the explicit no-source Verify outcome')
     assert.equal(companionOutput.includes('Vercel AI Gateway'), false,
       'Companion: saved-work review must remain on the local worker path')
     process.stdout.write('PASS Companion requires opt-in and receives the saved inquiry context through its local worker\\n')

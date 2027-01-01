@@ -1,4 +1,4 @@
-name: Secret scanning
+name: Secret scanning (change and history)
 
 on:
   push:
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   scan:
-    name: Scan repository history for secrets
+    name: Detect new secrets and scan fetched Git history
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -32,10 +32,20 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Scan with Gitleaks
+      - name: Scan pull-request or push changes with Gitleaks
         uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
           GITLEAKS_ENABLE_SUMMARY: "true"
+
+      - name: Scan all fetched Git refs and their reachable history
+        shell: bash
+        run: |
+          gitleaks git \
+            --log-opts="--all --full-history" \
+            --redact \
+            --report-format sarif \
+            --report-path gitleaks-full-history.sarif \
+            .

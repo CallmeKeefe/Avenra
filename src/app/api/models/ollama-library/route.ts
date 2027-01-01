@@ -37,9 +37,21 @@ function parseOllamaSearchPage(html: string): { models: OllamaLibraryModel[]; ha
 
   const models = cards.flatMap((match) => {
     const card = match[1]
-    const href = card.match(/<a\s+href="https:\/\/ollama\.com\/library\/([^"?#]+)"/)?.[1]
+    const hrefValue = card.match(/<a\b[^>]*\bhref="([^"]+)"/i)?.[1]
     const title = card.match(/<h2[^>]*title="([^"]+)"/)?.[1]
-    if (!href || !title) return []
+    if (!hrefValue || !title) return []
+
+    let libraryUrl: URL
+    try {
+      libraryUrl = new URL(decodeHtml(hrefValue), 'https://ollama.com')
+    } catch {
+      return []
+    }
+    if (libraryUrl.origin !== 'https://ollama.com' || !libraryUrl.pathname.startsWith('/library/')) {
+      return []
+    }
+    const slug = libraryUrl.pathname.slice('/library/'.length).split('/').filter(Boolean)
+    if (!slug.length) return []
 
     const capabilityBlock = card.match(/<div class="order-last[\s\S]*?">([\s\S]*?)<\/div>/)?.[1] || ''
     const capabilities = [...capabilityBlock.matchAll(/<span[^>]*>([^<]+)<\/span>/g)]
@@ -51,7 +63,7 @@ function parseOllamaSearchPage(html: string): { models: OllamaLibraryModel[]; ha
     const updatedLabel = updatedTitle ? card.match(/title="Updated [^"]+"[^>]*>([^<]+)</)?.[1] || null : null
     const downloadsMatch = card.match(/title="([\d,]+) downloads"/)
     const tagCountMatch = card.match(/<span[^>]*>(\d+) tags<\/span>/)
-    const parameterSizes = [...card.matchAll(/<span class="inline-flex items-center rounded-md bg-\[#ddf4ff\][^>]*>([^<]+)<\/span>/g)]
+    const parameterSizes = [...card.matchAll(/<span\b[^>]*class="[^"]*bg-\[#ddf4ff\][^"]*"[^>]*>([^<]+)<\/span>/gi)]
       .map((item) => decodeHtml(item[1]))
 
     return [{
@@ -63,7 +75,7 @@ function parseOllamaSearchPage(html: string): { models: OllamaLibraryModel[]; ha
       downloads: downloadsMatch ? Number(downloadsMatch[1].replace(/,/g, '')) : null,
       tagCount: tagCountMatch ? Number(tagCountMatch[1]) : null,
       parameterSizes,
-      url: `https://ollama.com/library/${href.split('/').map(encodeURIComponent).join('/')}`,
+      url: `https://ollama.com/library/${slug.map(encodeURIComponent).join('/')}`,
     }]
   })
 

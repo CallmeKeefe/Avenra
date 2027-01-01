@@ -28,7 +28,10 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
   const [claimLabel, setClaimLabel] = useState<EvidenceLabel | undefined>(session.verify.claimLabel)
   const [justification, setJustification] = useState(session.verify.justification ?? '')
   const [sourcesVerified, setSourcesVerified] = useState<string[]>(session.verify.sourcesVerified ?? [])
-  const [noSourcesVerified, setNoSourcesVerified] = useState(session.verify.noSourcesVerified ?? false)
+  const hasSavedVerifiedSource = (session.verify.sourcesVerified ?? []).some((source) => source.trim())
+  const [noSourcesVerified, setNoSourcesVerified] = useState(
+    !hasSavedVerifiedSource && (session.verify.noSourcesVerified ?? false)
+  )
 
   const isValid = canCompleteVerify({
     claimLabel,

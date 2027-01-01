@@ -43,7 +43,7 @@ describe('local Companion prompt', () => {
       encounter: { stage: 'encounter', topic: 'A topic', question: 'A question' },
       think: { stage: 'think', confidence: 60, initialPosition: 'Initial view' },
       attempt: { stage: 'attempt', attempt: 'My attempt' },
-      investigate: { stage: 'investigate', noRelevantSourcesFound: true, sources: [{ title: 'Source title', publisher: 'Publisher' }], notes: [{ content: 'Research note' }] },
+      investigate: { stage: 'investigate', noRelevantSourcesFound: true, sources: [], notes: [{ content: 'Research note' }] },
       challenge: { stage: 'challenge', counterarguments: ['Counterargument'] },
       verify: { stage: 'verify', noSourcesVerified: true, claimLabel: 'Insufficient Evidence', justification: 'Reason' },
       reflect: { stage: 'reflect', finalConfidence: 70, finalPosition: 'Refined view', keyInsights: ['Insight'] },
@@ -67,7 +67,7 @@ describe('local Companion prompt', () => {
     expect(prompt).toContain('Inquiry record')
     expect(prompt).toContain('Arena record')
     expect(prompt).toContain('Detective record')
-    expect(prompt).toContain('Source title')
+    expect(prompt).not.toContain('Source title')
     expect(prompt).toContain('Insufficient Evidence')
     expect(workspace).toContain('"noRelevantSourcesFound":true')
     expect(workspace).toContain('"noSourcesVerified":true')

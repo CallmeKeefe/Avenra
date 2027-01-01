@@ -55,7 +55,8 @@
 
 Avenra's V1 should be presented as a working guest-first learning prototype with a demonstrated seven-stage workflow and a limited browser-local model path—not as a fully integrated AI platform. See [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) for the detailed evidence and remaining acceptance boundaries.
 
-
+---
+## Why Avenra exists
 
 Students regularly encounter claims, arguments, and media that ask them to decide what is credible. At the same time, answer-first AI can make it easy to accept a polished response before forming an independent view.
 

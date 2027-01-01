@@ -34,7 +34,7 @@
 
 | Area | Verified state | Boundary |
 |---|---|---|
-| Main branch | [5fcdf344421e948ba7a32e3fd0b47ca9a268be46](https://github.com/CallmeKeefe/Avenra/commit/5fcdf344421e948ba7a32e3fd0b47ca9a268be46); PRs #80–#84 are merged and no open pull requests remain. | Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model/runtime and target-device acceptance. |
+| Application release | [5fcdf344421e948ba7a32e3fd0b47ca9a268be46](https://github.com/CallmeKeefe/Avenra/commit/5fcdf344421e948ba7a32e3fd0b47ca9a268be46); app PRs #80–#84 are merged, and PR #85 records this final documentation snapshot. | Issue [#37](https://github.com/CallmeKeefe/Avenra/issues/37) remains open for model/runtime and target-device acceptance. |
 | Production | [avenra-learn.vercel.app](https://avenra-learn.vercel.app) — READY deployment [dpl_HDCL1chTQcEDF9f69A4EUTcALamz](https://vercel.com/stevenkeefe/avenra/HDCL1chTQcEDF9f69A4EUTcALamz), source SHA exactly matches main. | Includes the no-source learning path and repaired Ollama Library search parser. READY does not prove every feature. |
 | CI and dependencies | [Main CI run #53119289696](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289696): 32/32 Jest suites, 309/309 tests, 30/30 responsive mobile/desktop smoke checks, and npm audit 0 advisories at scan time. | Automated evidence; not a guarantee of zero defects. |
 | Security analysis | [CodeQL #53119289785](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289785) and [Gitleaks #53119289691](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289691) passed on main. PR #84's audit found no automated blockers. | Automated coverage is not a penetration test or certification. |

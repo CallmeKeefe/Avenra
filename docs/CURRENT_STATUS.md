@@ -14,7 +14,7 @@ This file is the authoritative release snapshot. It separates repository state, 
 - **CI:** [run #53119289696](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289696) passed on the exact application release SHA: **32/32 Jest suites, 309/309 tests**, and **30/30 responsive route/viewport checks** (15 mobile and 15 desktop).
 - **Dependency audit:** that CI run reports npm audit **0 info, 0 low, 0 moderate, 0 high, 0 critical, 0 total advisories** at scan time. This is an advisory-database snapshot, not a guarantee that future advisories will remain zero.
 - **CodeQL:** [run #53119289785](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289785) completed successfully on the exact application release SHA.
-- **Secret scanning:** [Gitleaks run #53119289691](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289691) completed successfully on the exact main SHA.
+- **Secret scanning:** [Gitleaks run #53119289691](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289691) completed successfully on the exact application release SHA.
 - **PR risk review:** PR #84's [automated audit #53119048327](https://github.com/CallmeKeefe/Avenra/actions/runs/53119048327) recommended REVIEW with no automated blockers. This is advisory automation, not a security certification.
 - **Production headers:** live responses include a baseline CSP, HSTS max-age=63072000, X-Frame-Options: SAMEORIGIN, X-Content-Type-Options: nosniff, and Referrer-Policy: strict-origin-when-cross-origin. CSP still permits unsafe-inline and wasm-unsafe-eval; it is not a strict nonce-based CSP.
 - **Storage/privacy:** learning sessions are stored locally in browser IndexedDB. V1 has no account backend, server-side session database, cloud sync, or claim of encryption at rest.
@@ -38,7 +38,7 @@ Tests used direct production HTTP/API requests or isolated hosted browsers. They
 - **Export and deletion:** CI exports the synthetic inquiry and clears local sessions through Preferences. A separate isolated production-browser profile showed 0 stored locally after cleanup and an empty Library.
 - **Real-model smoke tests:** an isolated hosted browser completed one short CPU/WASM generation with onnx-community/SmolLM2-135M-Instruct-ONNX-GQA in Local Model Hub (about 4.1 seconds total, 0.9 seconds to first visible text). A separate Companion browser check loaded SmolLM2 135M and produced one generic local coaching reply. These are individual smoke tests, not model-quality benchmarks or target-device acceptance.
 - **WebGPU:** the hosted test browser exposed no usable WebGPU adapter and selected CPU/WASM. This says nothing definitive about the project owner's GPU.
-- **Manual Verify caveat:** the hosted-browser manual click-through of the evidence-label selector was inconclusive. The automated Playwright regression on the merged main commit is the accepted evidence for the no-source/Insufficient Evidence transition.
+- **Manual Verify caveat:** the hosted-browser manual click-through of the evidence-label selector was inconclusive. The automated Playwright regression on the merged application release commit is the accepted evidence for the no-source/Insufficient Evidence transition.
 
 ## 4. Model and runtime implementation boundaries
 

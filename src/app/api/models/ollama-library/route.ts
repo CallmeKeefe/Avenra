@@ -63,7 +63,7 @@ function parseOllamaSearchPage(html: string): { models: OllamaLibraryModel[]; ha
     const updatedLabel = updatedTitle ? card.match(/title="Updated [^"]+"[^>]*>([^<]+)</)?.[1] || null : null
     const downloadsMatch = card.match(/title="([\d,]+) downloads"/)
     const tagCountMatch = card.match(/<span[^>]*>(\d+) tags<\/span>/)
-    const parameterSizes = [...card.matchAll(/<span\\b[^>]*class="[^"]*bg-\\[#ddf4ff\\][^"]*"[^>]*>([^<]+)<\\/span>/gi)]
+    const parameterSizes = [...card.matchAll(/<span\b[^>]*class="[^"]*bg-\[#ddf4ff\][^"]*"[^>]*>([^<]+)<\/span>/gi)]
       .map((item) => decodeHtml(item[1]))
 
     return [{

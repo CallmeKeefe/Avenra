@@ -9,7 +9,7 @@ This file is the authoritative release snapshot. It separates repository state, 
 
 ## 1. Repository, deployment, and automated checks
 
-- **Main branch:** 5fcdf344421e948ba7a32e3fd0b47ca9a268be46. PRs #80–#84 are merged; the final repository search returned no open pull requests.
+- **Application release source:** 5fcdf344421e948ba7a32e3fd0b47ca9a268be46. Application PRs #80–#84 are merged; PR #85 is the documentation-only release snapshot update.
 - **Production:** Vercel deployment dpl_HDCL1chTQcEDF9f69A4EUTcALamz is READY and aliases avenra-learn.vercel.app. Vercel metadata confirms the exact main SHA above.
 - **CI:** [run #53119289696](https://github.com/CallmeKeefe/Avenra/actions/runs/53119289696) passed on the exact main SHA: **32/32 Jest suites, 309/309 tests**, and **30/30 responsive route/viewport checks** (15 mobile and 15 desktop).
 - **Dependency audit:** that CI run reports npm audit **0 info, 0 low, 0 moderate, 0 high, 0 critical, 0 total advisories** at scan time. This is an advisory-database snapshot, not a guarantee that future advisories will remain zero.

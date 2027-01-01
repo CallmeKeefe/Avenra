@@ -371,12 +371,14 @@
     "addNote": "Add a note",
     "notePlaceholder": "Write a note…",
     "manualNote": "Manual sources only — nothing is fetched or verified automatically.",
+    "noSourcesFound": "I could not find a relevant source",
+    "noSourcesFoundHelp": "Record at least one investigation question and a working note about what you checked or could not find. This records an honest search outcome; it is not a source or proof.",
     "prompts": [
       "Which questions would change your view?",
       "What kind of source would help you answer them?",
       "What did the source actually say, in its own words?"
     ],
-    "hint": "Add at least one source with a title or URL to continue."
+    "hint": "Add a source with a title or URL, or record what you investigated when no relevant source was found."
   },
   "challenge": {
     "title": "Challenge",
@@ -426,13 +428,15 @@
     "sourcesVerified": "Sources checked",
     "sourcesVerifiedHelp": "List the sources you actually examined for this judgment.",
     "sourcesVerifiedPlaceholder": "Add a source you checked…",
+    "noSourcesVerified": "I could not verify a source for this claim",
+    "noSourcesVerifiedHelp": "Use this only with Insufficient Evidence. Explain what you tried to check; do not list a source you did not examine.",
     "addSourceVerified": "Add source",
     "prompts": [
       "What exact claim are you labeling?",
       "Which sources did you actually check?",
       "Why this label and not a neighbouring one?"
     ],
-    "hint": "Choose a label, write a justification, and list at least one checked source."
+    "hint": "Choose a label and explain your reasoning. For Insufficient Evidence, you may explicitly record that no source could be verified."
   },
   "evidenceLabels": {
     "Supported": "Supported",

@@ -25,6 +25,7 @@ The repository includes the following automated checks:
 
 - Dependency advisories: `npm audit --audit-level=moderate` in the main CI workflow.
 - CodeQL: JavaScript/TypeScript and GitHub Actions analysis using GitHub's maintained CodeQL Action.
+- Third-party CI actions are pinned to immutable commit SHAs when their source and release commit have been verified.
 - Gitleaks: changed-range detection plus a second full-history scan across all refs fetched by a full-depth checkout on pull requests, pushes to `main`, and a weekly schedule. The scan cannot find commits in deleted/unavailable refs or material that was never committed.
 - Dependabot: weekly npm and GitHub Actions update proposals.
 

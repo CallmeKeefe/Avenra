@@ -449,7 +449,7 @@ async function main() {
     })
     assert.equal(await contextToggle.isChecked(), false,
       'Companion: saved-work context must remain opt-in by default')
-    await persistencePage.getByRole('button', { name: /Qwen 2\.5/ }).click()
+    await persistencePage.locator('button[aria-haspopup="dialog"]').first().click()
     await persistencePage.getByRole('heading', { name: 'Choose your on-device learning model' }).waitFor({ state: 'visible' })
     await persistencePage.getByRole('button', { name: 'Load selected model' }).click()
     await persistencePage.getByText(/Ready on (this device|wasm|webgpu)/i).waitFor({ state: 'visible', timeout: 10_000 })

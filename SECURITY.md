@@ -25,7 +25,7 @@ The repository includes the following automated checks:
 
 - Dependency advisories: `npm audit --audit-level=moderate` in the main CI workflow.
 - CodeQL: JavaScript/TypeScript and GitHub Actions analysis using GitHub's maintained CodeQL Action.
-- Gitleaks: full-history secret scanning on pull requests, pushes to `main`, and a weekly schedule.
+- Gitleaks: changed-range detection plus a second full-history scan across all refs fetched by a full-depth checkout on pull requests, pushes to `main`, and a weekly schedule. The scan cannot find commits in deleted/unavailable refs or material that was never committed.
 - Dependabot: weekly npm and GitHub Actions update proposals.
 
 A green automated scan only describes the exact commit and scan configuration that ran. It does not prove the absence of all vulnerabilities, leaked credentials outside Git history, insecure Vercel settings, runtime bugs, or third-party service risks. Record the exact workflow run and findings before making a release claim.

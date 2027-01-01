@@ -37,7 +37,7 @@ function parseOllamaSearchPage(html: string): { models: OllamaLibraryModel[]; ha
 
   const models = cards.flatMap((match) => {
     const card = match[1]
-    const hrefValue = card.match(/<a\\b[^>]*\\bhref="([^"]+)"/i)?.[1]
+    const hrefValue = card.match(/<a\b[^>]*\bhref="([^"]+)"/i)?.[1]
     const title = card.match(/<h2[^>]*title="([^"]+)"/)?.[1]
     if (!hrefValue || !title) return []
 

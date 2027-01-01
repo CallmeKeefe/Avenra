@@ -381,7 +381,7 @@ async function main() {
     await persistencePage.evaluate(() => { window.location.hash = 'verify' })
     await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
     await persistencePage.locator('#stage-title-verify').waitFor({ state: 'visible', timeout: 15_000 })
-    await persistencePage.getByRole('button', { name: 'Insufficient Evidence', exact: true }).click()
+    await persistencePage.getByRole('button', { name: /Insufficient Evidence/ }).click()
     await persistencePage.getByRole('textbox', { name: 'Justification' }).fill(
       'I cannot determine whether the claim is true because I could not identify a reliable, dated source to assess it.'
     )

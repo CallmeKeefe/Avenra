@@ -63,7 +63,7 @@ function parseOllamaSearchPage(html: string): { models: OllamaLibraryModel[]; ha
       downloads: downloadsMatch ? Number(downloadsMatch[1].replace(/,/g, '')) : null,
       tagCount: tagCountMatch ? Number(tagCountMatch[1]) : null,
       parameterSizes,
-      url: `https://ollama.com/library/${href.split('/').map(encodeURIComponent).join('/')}`,
+      url: `https://ollama.com/library/${slug.map(encodeURIComponent).join('/')}`,
     }]
   })
 

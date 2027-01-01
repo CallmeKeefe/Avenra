@@ -371,12 +371,14 @@
     "addNote": "Tambah catatan",
     "notePlaceholder": "Tulis catatan…",
     "manualNote": "Hanya sumber manual — tidak ada yang diambil atau diverifikasi secara otomatis.",
+    "noSourcesFound": "Saya belum menemukan sumber yang relevan",
+    "noSourcesFoundHelp": "Catat setidaknya satu pertanyaan penelusuran dan catatan kerja tentang apa yang sudah Anda periksa atau belum berhasil ditemukan. Ini mencatat hasil penelusuran secara jujur; bukan sumber atau bukti.",
     "prompts": [
       "Pertanyaan mana yang akan mengubah pandangan Anda?",
       "Jenis sumber apa yang akan membantu menjawabnya?",
       "Apa yang sebenarnya dikatakan sumber itu, dengan kata-katanya sendiri?"
     ],
-    "hint": "Tambahkan setidaknya satu sumber dengan judul atau URL untuk melanjutkan."
+    "hint": "Tambahkan sumber dengan judul atau URL, atau catat apa yang telah ditelusuri ketika belum ada sumber relevan yang ditemukan."
   },
   "challenge": {
     "title": "Tantang",
@@ -426,13 +428,15 @@
     "sourcesVerified": "Sumber yang diperiksa",
     "sourcesVerifiedHelp": "Sebutkan sumber yang benar-benar Anda periksa untuk penilaian ini.",
     "sourcesVerifiedPlaceholder": "Tambahkan sumber yang Anda periksa…",
+    "noSourcesVerified": "Saya belum dapat memverifikasi sumber untuk klaim ini",
+    "noSourcesVerifiedHelp": "Gunakan ini hanya bersama label Bukti Tidak Cukup. Jelaskan apa yang sudah Anda coba periksa; jangan mencantumkan sumber yang tidak Anda periksa.",
     "addSourceVerified": "Tambah sumber",
     "prompts": [
       "Klaim persis apa yang Anda beri label?",
       "Sumber mana yang benar-benar Anda periksa?",
       "Mengapa label ini dan bukan label sebelahnya?"
     ],
-    "hint": "Pilih label, tulis justifikasi, dan sebutkan setidaknya satu sumber yang diperiksa."
+    "hint": "Pilih label dan jelaskan alasan Anda. Untuk Bukti Tidak Cukup, Anda dapat mencatat secara eksplisit bahwa belum ada sumber yang dapat diverifikasi."
   },
   "evidenceLabels": {
     "Supported": "Didukung",

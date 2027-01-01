@@ -5,10 +5,12 @@ import { Field } from '@/components/Field'
 import { Input } from '@/components/Input'
 import { Textarea } from '@/components/Textarea'
 import { EvidenceLabelPicker } from '@/components/stage/EvidenceLabelPicker'
+import { Switch } from '@/components/Switch'
 import { ListEditor } from '@/components/stage/ListEditor'
 import { StageFrame } from '@/components/stage/StageFrame'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { getPreviousStage } from '@/lib/session-utils'
+import { canCompleteVerify } from '@/lib/stage-validation'
 import { type EvidenceLabel, type LearningSession } from '@/types/session'
 import { useWorkspace } from '../WorkspaceContext'
 
@@ -26,10 +28,17 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
   const [claimLabel, setClaimLabel] = useState<EvidenceLabel | undefined>(session.verify.claimLabel)
   const [justification, setJustification] = useState(session.verify.justification ?? '')
   const [sourcesVerified, setSourcesVerified] = useState<string[]>(session.verify.sourcesVerified ?? [])
-
-  const isValid = Boolean(
-    claimLabel && justification.trim() && sourcesVerified.some((source) => source.trim())
+  const hasSavedVerifiedSource = (session.verify.sourcesVerified ?? []).some((source) => source.trim())
+  const [noSourcesVerified, setNoSourcesVerified] = useState(
+    !hasSavedVerifiedSource && (session.verify.noSourcesVerified ?? false)
   )
+
+  const isValid = canCompleteVerify({
+    claimLabel,
+    justification,
+    sourcesVerified,
+    noSourcesVerified,
+  })
   const previousStage = getPreviousStage('verify')
 
   const handleContinue = () => {
@@ -74,6 +83,11 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
           value={claimLabel}
           onChange={(label) => {
             setClaimLabel(label)
+            if (label !== 'Insufficient Evidence' && noSourcesVerified) {
+              setNoSourcesVerified(false)
+              onUpdate({ claimLabel: label, noSourcesVerified: false })
+              return
+            }
             onUpdate({ claimLabel: label })
           }}
           labelId={labelHeadingId}
@@ -104,12 +118,30 @@ export default function VerifyStage({ session, onUpdate, onComplete }: VerifySta
           items={sourcesVerified}
           onChange={(items) => {
             setSourcesVerified(items)
+            const hasVerifiedSource = items.some((source) => source.trim())
+            if (hasVerifiedSource && noSourcesVerified) {
+              setNoSourcesVerified(false)
+              onUpdate({ sourcesVerified: items, noSourcesVerified: false })
+              return
+            }
             onUpdate({ sourcesVerified: items })
           }}
           placeholder={t('verify.sourcesVerifiedPlaceholder')}
           addLabel={t('verify.addSourceVerified')}
           itemLabel={t('verify.sourcesVerified')}
         />
+        {claimLabel === 'Insufficient Evidence' && !sourcesVerified.some((source) => source.trim()) ? (
+          <Switch
+            className="mt-4 rounded-xl border border-border px-4"
+            checked={noSourcesVerified}
+            onChange={(checked) => {
+              setNoSourcesVerified(checked)
+              onUpdate({ noSourcesVerified: checked })
+            }}
+            label={t('verify.noSourcesVerified')}
+            description={t('verify.noSourcesVerifiedHelp')}
+          />
+        ) : null}
       </div>
     </StageFrame>
   )

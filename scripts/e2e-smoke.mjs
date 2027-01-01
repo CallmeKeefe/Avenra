@@ -355,6 +355,124 @@ async function main() {
     assert.ok(savedCount >= 1, 'session persistence: IndexedDB should contain the saved inquiry')
     process.stdout.write('PASS browser persistence survives reload\\n')
 
+    // Verify the explicit no-source path through the real Investigate and Verify UI.
+    await persistencePage.evaluate(() => { window.location.hash = 'investigate' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-investigate').waitFor({ state: 'visible', timeout: 15_000 })
+    await persistencePage.getByRole('button', { name: 'Add', exact: true }).click()
+    await persistencePage.getByRole('textbox', { name: 'Questions to investigate 1' }).fill(
+      'Where is the original announcement, who published it, and when?'
+    )
+    await persistencePage.getByRole('button', { name: 'Add a note' }).click()
+    await persistencePage.getByRole('textbox', { name: 'Working notes 1' }).fill(
+      'NO-SOURCE-EVIDENCE-SMOKE: I could not find a relevant dated source. The author and original publication date remain unknown.'
+    )
+    const noSourceSwitch = persistencePage.getByRole('switch', { name: 'I could not find a relevant source' })
+    await noSourceSwitch.click()
+    assert.equal(await noSourceSwitch.getAttribute('aria-checked'), 'true',
+      'Investigate: the learner must explicitly acknowledge that no relevant source was found')
+    const investigateContinue = persistencePage.getByRole('button', { name: 'Continue', exact: true })
+    assert.equal(await investigateContinue.isDisabled(), false,
+      'Investigate: an explicit no-source outcome with a question and working note should be allowed')
+    await investigateContinue.click()
+    await persistencePage.locator('#stage-title-challenge').waitFor({ state: 'visible', timeout: 15_000 })
+    await delay(500)
+
+    await persistencePage.evaluate(() => { window.location.hash = 'verify' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-verify').waitFor({ state: 'visible', timeout: 15_000 })
+    await persistencePage.getByRole('button', { name: /Insufficient Evidence/ }).click()
+    await persistencePage.getByRole('textbox', { name: 'Justification' }).fill(
+      'I cannot determine whether the claim is true because I could not identify a reliable, dated source to assess it.'
+    )
+    const verifyNoSourceSwitch = persistencePage.getByRole('switch', { name: 'I could not verify a source for this claim' })
+    await verifyNoSourceSwitch.click()
+    assert.equal(await verifyNoSourceSwitch.getAttribute('aria-checked'), 'true',
+      'Verify: the no-source acknowledgement should be available only with Insufficient Evidence')
+    const verifyContinue = persistencePage.getByRole('button', { name: 'Continue', exact: true })
+    assert.equal(await verifyContinue.isDisabled(), false,
+      'Verify: Insufficient Evidence with a justification and explicit no-source acknowledgement should be allowed')
+    await verifyContinue.click()
+    await persistencePage.locator('#stage-title-reflect').waitFor({ state: 'visible', timeout: 15_000 })
+    await delay(500)
+
+    await persistencePage.evaluate(() => { window.location.hash = 'investigate' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-investigate').waitFor({ state: 'visible', timeout: 15_000 })
+    assert.equal(
+      await persistencePage.getByRole('switch', { name: 'I could not find a relevant source' }).getAttribute('aria-checked'),
+      'true',
+      'Investigate: the explicit no-source acknowledgement must persist after reload'
+    )
+
+    await persistencePage.evaluate(() => { window.location.hash = 'verify' })
+    await persistencePage.reload({ waitUntil: 'domcontentloaded', timeout: 30_000 })
+    await persistencePage.locator('#stage-title-verify').waitFor({ state: 'visible', timeout: 15_000 })
+    assert.equal(
+      await persistencePage.getByRole('switch', { name: 'I could not verify a source for this claim' }).getAttribute('aria-checked'),
+      'true',
+      'Verify: the explicit no-source acknowledgement must persist after reload'
+    )
+    process.stdout.write('PASS no-source investigation and Insufficient Evidence can be completed and restored after reload\\n')
+
+    // Verify the opt-in saved-work context reaches the local Companion worker.
+    await persistencePage.route('**/workers/local-model.worker.js', (route) => route.fulfill({
+      status: 200,
+      contentType: 'text/javascript',
+      body: `
+        self.postMessage({ type: 'status', message: 'Browser model worker ready.' });
+        self.onmessage = (event) => {
+          if (event.data.type === 'load') {
+            self.postMessage({ type: 'loaded', modelId: event.data.modelId, device: event.data.device });
+          }
+          if (event.data.type === 'generate') {
+            self.postMessage({ type: 'token', text: event.data.prompt });
+            self.postMessage({ type: 'result', text: event.data.prompt });
+          }
+        };
+      `,
+    }))
+    await persistencePage.goto(new URL('/companion', baseUrl).toString(), {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    })
+    const contextToggle = persistencePage.getByRole('checkbox', {
+      name: /Attach Dashboard & saved Avenra work to Companion messages/,
+    })
+    await contextToggle.waitFor({ state: 'visible', timeout: 15_000 })
+    await assert.doesNotReject(async () => {
+      const started = Date.now()
+      while (await contextToggle.isDisabled()) {
+        if (Date.now() - started > 10_000) throw new Error('Saved-work context toggle remained disabled.')
+        await delay(150)
+      }
+    })
+    assert.equal(await contextToggle.isChecked(), false,
+      'Companion: saved-work context must remain opt-in by default')
+    await persistencePage.getByRole('button', { name: /Qwen 2\.5/ }).click()
+    await persistencePage.getByRole('heading', { name: 'Choose your on-device learning model' }).waitFor({ state: 'visible' })
+    await persistencePage.getByRole('button', { name: 'Load selected model' }).click()
+    await persistencePage.getByText(/Ready on (this device|wasm|webgpu)/i).waitFor({ state: 'visible', timeout: 10_000 })
+    await persistencePage.getByRole('dialog').getByRole('button', { name: 'Close' }).click()
+    await contextToggle.check()
+    await persistencePage.getByText('Local workspace context will be attached to outgoing messages.').waitFor({ state: 'visible' })
+    await persistencePage.locator('#companion-composer').fill('Review my saved inquiry and identify one limitation.')
+    await persistencePage.getByRole('button', { name: 'Send message' }).click()
+    await persistencePage.getByText(/Explicitly attached Avenra dashboard and saved-work context/).waitFor({
+      state: 'visible',
+      timeout: 15_000,
+    })
+    const companionOutput = await persistencePage.locator('body').innerText()
+    assert.ok(companionOutput.includes('NO-SOURCE-EVIDENCE-SMOKE'),
+      'Companion: the attached local context must include the specific saved inquiry note')
+    assert.ok(companionOutput.includes('"noRelevantSourcesFound":true'),
+      'Companion: the attached record must preserve the explicit no-source Investigate outcome')
+    assert.ok(companionOutput.includes('"noSourcesVerified":true'),
+      'Companion: the attached record must preserve the explicit no-source Verify outcome')
+    assert.equal(companionOutput.includes('Vercel AI Gateway'), false,
+      'Companion: saved-work review must remain on the local worker path')
+    process.stdout.write('PASS Companion requires opt-in and receives the saved inquiry context through its local worker\\n')
+
     await persistencePage.goto(new URL('/preferences', baseUrl).toString(), {
       waitUntil: 'domcontentloaded',
       timeout: 30_000,

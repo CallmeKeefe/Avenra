@@ -56,6 +56,8 @@ export interface InvestigateStage {
   investigableQuestions?: string[]
   sources: Source[]
   notes?: ResearchNote[]
+  /** True when the learner searched but could not identify a relevant source. */
+  noRelevantSourcesFound?: boolean
 }
 
 export interface ChallengeStage {
@@ -70,6 +72,8 @@ export interface VerifyStage {
   claimLabel?: EvidenceLabel
   justification?: string
   sourcesVerified?: string[]
+  /** Explicitly records that no source could be verified; valid only with Insufficient Evidence. */
+  noSourcesVerified?: boolean
 }
 
 export type PositionShift = 'changed' | 'refined' | 'retained' | 'suspended'

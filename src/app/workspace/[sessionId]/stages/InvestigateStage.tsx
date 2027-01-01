@@ -2,12 +2,14 @@
 
 import { useState, type ReactNode } from 'react'
 import { Info } from 'lucide-react'
+import { Switch } from '@/components/Switch'
 import { StageFrame } from '@/components/stage/StageFrame'
 import { ListEditor } from '@/components/stage/ListEditor'
 import { NotesEditor } from '@/components/stage/NotesEditor'
 import { SourceListEditor } from '@/components/stage/SourceListEditor'
 import { useTranslation } from '@/lib/i18n/use-translation'
 import { getPreviousStage } from '@/lib/session-utils'
+import { canCompleteInvestigate } from '@/lib/stage-validation'
 import { type LearningSession, type ResearchNote, type Source } from '@/types/session'
 import { useWorkspace } from '../WorkspaceContext'
 
@@ -47,8 +49,19 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
   const [questions, setQuestions] = useState<string[]>(session.investigate.investigableQuestions ?? [])
   const [sources, setSources] = useState<Source[]>(session.investigate.sources ?? [])
   const [notes, setNotes] = useState<ResearchNote[]>(session.investigate.notes ?? [])
+  const hasSavedSource = (session.investigate.sources ?? []).some(
+    (source) => Boolean(source.title?.trim() || source.url?.trim())
+  )
+  const [noRelevantSourcesFound, setNoRelevantSourcesFound] = useState(
+    !hasSavedSource && (session.investigate.noRelevantSourcesFound ?? false)
+  )
 
-  const isValid = sources.some((source) => Boolean(source.title?.trim() || source.url?.trim()))
+  const isValid = canCompleteInvestigate({
+    sources,
+    noRelevantSourcesFound,
+    questions,
+    notes,
+  })
   const previousStage = getPreviousStage('investigate')
 
   const handleContinue = () => {
@@ -98,9 +111,29 @@ export default function InvestigateStage({ session, onUpdate, onComplete }: Inve
             sources={sources}
             onChange={(nextSources) => {
               setSources(nextSources)
+              const hasSource = nextSources.some(
+                (source) => Boolean(source.title?.trim() || source.url?.trim())
+              )
+              if (hasSource && noRelevantSourcesFound) {
+                setNoRelevantSourcesFound(false)
+                onUpdate({ sources: nextSources, noRelevantSourcesFound: false })
+                return
+              }
               onUpdate({ sources: nextSources })
             }}
           />
+          {!sources.some((source) => Boolean(source.title?.trim() || source.url?.trim())) ? (
+            <Switch
+              className="mt-4 rounded-xl border border-border px-4"
+              checked={noRelevantSourcesFound}
+              onChange={(checked) => {
+                setNoRelevantSourcesFound(checked)
+                onUpdate({ noRelevantSourcesFound: checked })
+              }}
+              label={t('investigate.noSourcesFound')}
+              description={t('investigate.noSourcesFoundHelp')}
+            />
+          ) : null}
         </StageSection>
 
         <StageSection
